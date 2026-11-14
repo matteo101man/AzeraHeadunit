@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "groups": 14,
+  "checks": [
+    "Pair before USB attach retains its original deadline; the matching connection consumes it once",
+    "trusted connection updates live state and saved-phone count; detach returns to ready waiting without retaining a pairing window",
+    "resident attempt budget survives three backend leases and blocks a fourth enrollment window",
+    "stale USB generations cannot mutate or detach another lease; epochs never wrap or reuse",
+    "lost backend fails closed at exactly three seconds and remains held until cooperative detach",
+    "backend progress and stale-backend failure cannot impersonate the resident publisher heartbeat",
+    "stop withdraws readiness before waiting; live backend prevents final disposal until it retires",
+    "service session rejects stale callers; backend watchdog handles unsigned tick wrap",
+    "CE owner/client share the private state; owner cannot close live authority and orderly stop preserves ownership until disposal",
+    "failed gate release retains ownership and prevents recursive acquisition or a second operation",
+    "creation and cleanup failures retain handles; abandoned private gates are released and refused",
+    "subscribers refuse expired publisher heartbeats and replacement service sessions",
+    "live duplicate service is refused; a stale idle owner can be replaced with a fresh session without letting the old context clear it",
+    "unknown layouts, nonzero empty-state payload and stale held backends are never overwritten on claim"
+  ],
+  "sourceSHA256": {
+    "carplay-ce\\app-control.c": "0a60396d668457edb5342155d15c2237df2f72b169323ff37fb2e7c69588d6c9",
+    "carplay-ce\\service-state.c": "4829b3459ec577357d5bfae306c46a9a14a2d0b6734f49d9d934e18b6cd6b0b2",
+    "carplay-ce\\ce-service-bus.c": "f7497ac4b99cf8412e6b68b2ba85500a32c4130eb7d20b6d2b872be38af37695",
+    "carplay-ce\\tests\\service-state-arm.c": "c974dfe8d65d394a61b398021d09a2cf316ebd0574b298e56ba844b86b04575c",
+    "carplay-ce\\app-control.h": "639c6edf5b2896cd94f56073fda2a1ee1bcf3e567a1676897182eaa0685ed2a5",
+    "carplay-ce\\service-state.h": "705f244982cab35dd1c2ef648ae2b4c43724f14d922e5f8dec0e8bb768b8a0a3",
+    "carplay-ce\\ce-service-bus.h": "b6e5ac435401d3b60b8c8bf18a5409011427c6a2573b6d0a86138660e2be2ae0",
+    "carplay-ce\\tests\\validate_service_state.py": "d06e2050961b9ae58f0e4f6da95c14ff59666911c65b66d6f88e8658798565b0"
+  },
+  "armSHA256": "560a417cf92e18f89980cee84471506a773f308cc37cc2398354e39fe901438b",
+  "serviceStateBytes": 128,
+  "busContextBytes": 24,
+  "nativeCETested": false,
+  "USBReceiverServiceIntegrated": false,
+  "physicalPhoneTested": false,
+  "scope": "Resident pointer-free policy and CE gate/view/handle lifecycle. Actual ARM; CE APIs mocked. No production service executable or migrated USB owner claimed."
+}

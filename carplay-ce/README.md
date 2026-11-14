@@ -1,5 +1,10 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [resident service foundation](../integration-lab/STATUS-carplay-resident-service.md)
+adds a persistent policy/CE publisher worker and cross-process bus. ARM and
+original-ROM UI/backend-process tests pass. USB migration and production startup
+remain separate unfinished work; this does not add authentication or media.
+
 Based on LIVI by Lasse Heitgres (https://github.com/f-io/LIVI)
 
 This component translates portable parts of the public receiver to bounded C
