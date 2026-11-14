@@ -1,0 +1,4214 @@
+{
+  "title": "G Market standalone replacement development candidate",
+  "completeReplacementReady": false,
+  "startupTakeoverEnabled": false,
+  "scope": {
+    "target": "standalone HGA feature parity excluding navigation",
+    "navigationRequired": false,
+    "navigationStartupRequired": false,
+    "factoryFilesPreserved": true
+  },
+  "physicalCarTested": false,
+  "files": [
+    {
+      "path": "BluetoothContract/STANDALONE-REUSE.md",
+      "bytes": 13193,
+      "sha256": "66b111b51d00515cba91935f2e2db65a09b48cb854bda9383da34c65d9ebe811"
+    },
+    {
+      "path": "BluetoothContract/bluetooth-host-arm-validation.json",
+      "bytes": 15747,
+      "sha256": "296b91595288f277be683f0ecd34bf828d7ea482114ab50a214b9409204d2e5e"
+    },
+    {
+      "path": "BluetoothContract/owner.c",
+      "bytes": 12572,
+      "sha256": "e27e28966215c9a2884ff876ae68cd35afb6d73bc7ef96263ca2b08b0a480bb9"
+    },
+    {
+      "path": "BluetoothContract/protocol.h",
+      "bytes": 2108,
+      "sha256": "125b7d838730829747f93070ab40d1194176da5ea309c80b63e09c1ddb8c8218"
+    },
+    {
+      "path": "BrightnessEmulator/analysis/emulator-tools/build-brightness-cerf.ps1",
+      "bytes": 3139,
+      "sha256": "db121037c558f04d66ef67df8c126369b3918ee879d7bc5c4d1131c474e1e4d7"
+    },
+    {
+      "path": "BrightnessEmulator/analysis/emulator-tools/cerf-source/cerf/boot/guest_additions_injector.cpp",
+      "bytes": 18622,
+      "sha256": "4c51cf503d239b6f4946c458ca409c979c4815708001f12f4691f283ec08d35d"
+    },
+    {
+      "path": "BrightnessEmulator/analysis/emulator-tools/cerf-source/cerf/socs/omap3530/omap3530_dss.cpp",
+      "bytes": 22787,
+      "sha256": "6ffc2d71dc7ff8166dd0d1f4cbc19d67c737a5058228e6052b5221b583617f82"
+    },
+    {
+      "path": "BrightnessEmulator/analysis/emulator-tools/cerf-source/cerf/socs/omap3530/omap3530_dss.h",
+      "bytes": 7023,
+      "sha256": "8fc0a10475afc2a250b790c5cbfc5a6c471e38e81fd005976c419b592f3bbcb6"
+    },
+    {
+      "path": "BrightnessEmulator/analysis/emulator-tools/cerf-source/cerf/socs/omap3530/omap3530_dss_renderer.cpp",
+      "bytes": 5965,
+      "sha256": "0fa81cd89a4b47c5919e6ae15a2197e01d1c3a55f773a556cb8a755077b1fc31"
+    },
+    {
+      "path": "BrightnessEmulator/analysis/emulator-tools/cerf-source/cerf/socs/omap3530/omap3530_mcspi1.cpp",
+      "bytes": 18226,
+      "sha256": "d391b17bc2d72d75def45807fbfa93fe760942ac6e54429821a607c3f8f797d8"
+    },
+    {
+      "path": "BrightnessEmulator/analysis/emulator-tools/cerf-source/cerf/socs/omap3530/omap3530_mcspi1.h",
+      "bytes": 5663,
+      "sha256": "2c6ae0c74ced05ccb4fa4a2ebe2e8dbc9e61ee8f0be3ea5d2b9c021858ceb652"
+    },
+    {
+      "path": "BrightnessEmulator/analysis/emulator-tools/cerf-source/cerf/socs/raster_scan_peripheral.cpp",
+      "bytes": 7175,
+      "sha256": "683146e72a46fb8ee1b56ccffb07a14e3dac41a50f746a9dae3ff60010760356"
+    },
+    {
+      "path": "BrightnessEmulator/analysis/emulator-tools/cerf-source/cerf/socs/raster_scan_peripheral.h",
+      "bytes": 2460,
+      "sha256": "e35143c54fafd061d97126e11a9503e940f13011a268db54f0887f06f7a79ded"
+    },
+    {
+      "path": "BrightnessEmulator/analysis/emulator-tools/cerf-source/cerf/tracing/azera_private/brightness_guest_bootstrap.cpp",
+      "bytes": 5264,
+      "sha256": "e056e86686c043edbad9267cd97daba79696d7496eb40188e18866e79cab0963"
+    },
+    {
+      "path": "BrightnessEmulator/brightness-bootstrap-build-validation.json",
+      "bytes": 3020,
+      "sha256": "cdab64dccb49682d7c88fe5594d8d2804f3f9604a99c74003c1877903bf3d294"
+    },
+    {
+      "path": "BrightnessEmulator/brightness-build-validation.json",
+      "bytes": 2045,
+      "sha256": "8bfcd13b83deb32fe5b5500d1c279a2c0dcd883d3b3cfcd69dcbe9346000ac54"
+    },
+    {
+      "path": "BrightnessEmulator/brightness-native-boot.log",
+      "bytes": 98330,
+      "sha256": "5e56d6a41f75ac980fb8e731bdfb15d4f8747fb62b16c9586d1e483db9eb6cdd"
+    },
+    {
+      "path": "BrightnessEmulator/brightness-settings-invalid-native-frame.png",
+      "bytes": 18349,
+      "sha256": "227a2bd8001a41851b00cea539206d8ddf5660fff5ea343793b93e2fb6b2722f"
+    },
+    {
+      "path": "BrightnessEmulator/brightness-settings-native-boot.log",
+      "bytes": 116607,
+      "sha256": "745dc2ed064e7f78344da3718e97a406a2952d32a94c72c05a9feccf2ff5ab07"
+    },
+    {
+      "path": "BrightnessEmulator/brightness-settings-native-frame.png",
+      "bytes": 17941,
+      "sha256": "c850a63a7cd6c4f4bf75a2d861b63be9cc0781e7b1f755e686da81f8375308af"
+    },
+    {
+      "path": "BrightnessEmulator/brightness-timeout-native-boot.log",
+      "bytes": 89716,
+      "sha256": "e6a12f4c8403e5747e24a2e37edcf66b1ecea2b54ce887379d7f3974fb86bed5"
+    },
+    {
+      "path": "BrightnessEmulator/brightness-ui-native-frame.png",
+      "bytes": 21895,
+      "sha256": "ff138c559b89b79a3957ce0d50cb98369d9ed9bf6a3462b5a38b3c650db25c17"
+    },
+    {
+      "path": "BrightnessEmulator/original-display-boot.log",
+      "bytes": 99783,
+      "sha256": "52cda9e09ea118796ea07462989deb4ef5c35d4a915d3b363e4ee2a8360ee680"
+    },
+    {
+      "path": "BrightnessEmulator/original-display-native-frame.png",
+      "bytes": 18564,
+      "sha256": "53a818cfdaa22bda45bbd50fae9cd33c5de60ffb3be4fced9331cab859caefc2"
+    },
+    {
+      "path": "BrightnessEmulator/standalone-brightness-native-boot.log",
+      "bytes": 104696,
+      "sha256": "621be73e87b5fa27762a5c563c223fc98d5f34fb26e1b1d5b6342cad000e323c"
+    },
+    {
+      "path": "BrightnessEmulator/usb-sky-menu/source-replacement/build-brightness-bootstrap.py",
+      "bytes": 8705,
+      "sha256": "74582749f591e54dddf85275d71d5391ff2ea9fa037e69f74a77f3232096656e"
+    },
+    {
+      "path": "BrightnessEmulator/usb-sky-menu/source-replacement/private/brightness-bootstrap.c",
+      "bytes": 8792,
+      "sha256": "798d4612bb34844c738abe9e88175dd24c291b488bcf941b9932f697be301096"
+    },
+    {
+      "path": "COVERAGE.md",
+      "bytes": 22984,
+      "sha256": "338a919d9bccef7a67c7dc3c885b619cd142ddde8c556f41a6ce48e24392b475"
+    },
+    {
+      "path": "DialogueContract/speech-dialogue-contract-validation.json",
+      "bytes": 43709,
+      "sha256": "a1918a747c8308bd524f69308044f432e4e714b4b1505327c3ac934d5ea680ec"
+    },
+    {
+      "path": "DialogueContract/validate_speech_dialogue_contract.py",
+      "bytes": 5491,
+      "sha256": "10b6dd0ef9898b2490911a0d4a4ee6556f637674b483e1cdb694ec1658dd5037"
+    },
+    {
+      "path": "DimmerContract/dimmer-control-validation.json",
+      "bytes": 3842,
+      "sha256": "12239c2c7dbb3385e451fc98de9816b0af72691c9359c0b3fc1a4b1a42cbf80f"
+    },
+    {
+      "path": "DimmerContract/dimmer-validation.json",
+      "bytes": 7246,
+      "sha256": "79672c4234cf8c5a64242822f68eab031d6d493562b985989ffa021155e2686a"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-1.png",
+      "bytes": 19580,
+      "sha256": "4f3f2cca21c4570fa5cdf1f12e2cbfd71c88cdc46b6a49bdf3e195609ea47529"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-10.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-11.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-12.png",
+      "bytes": 13579,
+      "sha256": "b409c750e8f74a0086fc9490665f25d035d3be21cc63d79d3db2fba05a11c334"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-13.png",
+      "bytes": 13579,
+      "sha256": "b409c750e8f74a0086fc9490665f25d035d3be21cc63d79d3db2fba05a11c334"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-14.png",
+      "bytes": 13579,
+      "sha256": "b409c750e8f74a0086fc9490665f25d035d3be21cc63d79d3db2fba05a11c334"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-15.png",
+      "bytes": 19580,
+      "sha256": "4f3f2cca21c4570fa5cdf1f12e2cbfd71c88cdc46b6a49bdf3e195609ea47529"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-16.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-17.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-18.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-19.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-2.png",
+      "bytes": 19809,
+      "sha256": "1cdc28e89b0c5b20fc631cb15eb6876464b0d31c2246a81519aaae13325a253d"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-20.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-21.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-22.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-23.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-24.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-25.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-26.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-27.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-28.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-29.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-3.png",
+      "bytes": 19912,
+      "sha256": "500d2ee401efcdcd91d7cade7fb8fa6aea3da91f41fe560a7f34d4ebd4ad9bcb"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-30.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-31.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-32.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-33.png",
+      "bytes": 19581,
+      "sha256": "6dad0bcba2d455f6713e62e598251a5c804e0280153dcb5fdd15f8423bec5d1f"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-34.png",
+      "bytes": 19386,
+      "sha256": "f0811bccf7c4ba79857067dd291f03e160459d6a348048b004181f03fc54ddb9"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-35.png",
+      "bytes": 19386,
+      "sha256": "f0811bccf7c4ba79857067dd291f03e160459d6a348048b004181f03fc54ddb9"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-36.png",
+      "bytes": 19386,
+      "sha256": "f0811bccf7c4ba79857067dd291f03e160459d6a348048b004181f03fc54ddb9"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-37.png",
+      "bytes": 19386,
+      "sha256": "f0811bccf7c4ba79857067dd291f03e160459d6a348048b004181f03fc54ddb9"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-38.png",
+      "bytes": 19386,
+      "sha256": "f0811bccf7c4ba79857067dd291f03e160459d6a348048b004181f03fc54ddb9"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-39.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-4.png",
+      "bytes": 19962,
+      "sha256": "9ddc26ea573df463302acad6ebe5453371eba367d860517cc76c39faf71dab63"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-40.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-41.png",
+      "bytes": 19302,
+      "sha256": "cffc63bb0ec4b562c3830c7b3677ec8db101dac433f43bc0b0d7741c2d1f648b"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-42.png",
+      "bytes": 18594,
+      "sha256": "111bdd3f3637f3dc2d0d45a9ec57cc70a23f8f436080662269b77a9a95ff4518"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-43.png",
+      "bytes": 18594,
+      "sha256": "111bdd3f3637f3dc2d0d45a9ec57cc70a23f8f436080662269b77a9a95ff4518"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-44.png",
+      "bytes": 17805,
+      "sha256": "a3a06ee05ca0a1b953479675a8d4f4da4849856f2f6688ef6add46c1545c4fa9"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-45.png",
+      "bytes": 19302,
+      "sha256": "d5ffb22aad34fbf83b31c2be2f27f78a1d0f235ee0f3ed7b19ce5435b474b825"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-46.png",
+      "bytes": 19591,
+      "sha256": "b6203da40ea89da913cc09fdd0ae576020748fa48f129241bc2bb92ab07c0798"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-47.png",
+      "bytes": 19591,
+      "sha256": "b6203da40ea89da913cc09fdd0ae576020748fa48f129241bc2bb92ab07c0798"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-48.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-49.png",
+      "bytes": 19591,
+      "sha256": "b6203da40ea89da913cc09fdd0ae576020748fa48f129241bc2bb92ab07c0798"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-5.png",
+      "bytes": 19525,
+      "sha256": "075a0f7028865f57a546aa5b0d7cac29927aada841270fa5f50255c814111568"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-50.png",
+      "bytes": 19591,
+      "sha256": "b6203da40ea89da913cc09fdd0ae576020748fa48f129241bc2bb92ab07c0798"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-51.png",
+      "bytes": 19591,
+      "sha256": "b6203da40ea89da913cc09fdd0ae576020748fa48f129241bc2bb92ab07c0798"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-52.png",
+      "bytes": 19591,
+      "sha256": "b6203da40ea89da913cc09fdd0ae576020748fa48f129241bc2bb92ab07c0798"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-53.png",
+      "bytes": 19591,
+      "sha256": "b6203da40ea89da913cc09fdd0ae576020748fa48f129241bc2bb92ab07c0798"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-54.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-55.png",
+      "bytes": 19302,
+      "sha256": "d5ffb22aad34fbf83b31c2be2f27f78a1d0f235ee0f3ed7b19ce5435b474b825"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-56.png",
+      "bytes": 18910,
+      "sha256": "053784fe5ce7481b20346dd39dec914daa1c7cc9c4db4acd9a8a3d5ccc838280"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-57.png",
+      "bytes": 18910,
+      "sha256": "053784fe5ce7481b20346dd39dec914daa1c7cc9c4db4acd9a8a3d5ccc838280"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-58.png",
+      "bytes": 18910,
+      "sha256": "053784fe5ce7481b20346dd39dec914daa1c7cc9c4db4acd9a8a3d5ccc838280"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-59.png",
+      "bytes": 18910,
+      "sha256": "053784fe5ce7481b20346dd39dec914daa1c7cc9c4db4acd9a8a3d5ccc838280"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-6.png",
+      "bytes": 19946,
+      "sha256": "4ea59daf0502edcc28332c741889aacc6c7073899558570e075acecb47db2912"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-7.png",
+      "bytes": 19946,
+      "sha256": "4ea59daf0502edcc28332c741889aacc6c7073899558570e075acecb47db2912"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-8.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/Frames/frame-9.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/dimmer-ui-native-boot.log",
+      "bytes": 152006,
+      "sha256": "abb38cd8f0579208cab04a76af6060197898d5d5b22e0d54c65809df427113c7"
+    },
+    {
+      "path": "DimmerEmulator/dimmer-ui-native-frame.png",
+      "bytes": 19511,
+      "sha256": "f0b057ea1549c25474eb1b3a06a816b804018fba278d43972b92f930f7dba686"
+    },
+    {
+      "path": "DimmerEmulator/dimmer-ui-unavailable-native-frame.png",
+      "bytes": 19386,
+      "sha256": "f0811bccf7c4ba79857067dd291f03e160459d6a348048b004181f03fc54ddb9"
+    },
+    {
+      "path": "EmulatorDiagnostic/azera_controller_trace.h",
+      "bytes": 14015,
+      "sha256": "2e03c125ebb20d2f3b4e905f65253052e1b1feec13fa9c61101ecf4e567f901f"
+    },
+    {
+      "path": "EmulatorDiagnostic/azera_speech_trace.h",
+      "bytes": 2999,
+      "sha256": "13a763fc1d68fe4f220848a2521674751ec3d57bf6c50c0006940c08420c6ccc"
+    },
+    {
+      "path": "EmulatorDiagnostic/build-speech-trace-cerf.ps1",
+      "bytes": 1372,
+      "sha256": "f9e3a6ca1044fc49fb26a46af9f4fb89a279dcde648d2efe7ef7f1741946b0ef"
+    },
+    {
+      "path": "EmulatorFixture/omap3530_sdma.cpp",
+      "bytes": 1841,
+      "sha256": "84101c2a02490c1bd529c20af388275ac1359383a5576b7c18b7a8293bf8a155"
+    },
+    {
+      "path": "EmulatorFixture/omap3530_sdma.h",
+      "bytes": 1864,
+      "sha256": "7a038e9fc47a5cd981c843126c39c059e3ef3ad50762431fdce99c605d2ce1a5"
+    },
+    {
+      "path": "EmulatorFixture/omap3530_sdma_base.cpp",
+      "bytes": 20052,
+      "sha256": "11597f764fdada5e8b7097c18254fb3963f25774de5c916669afe623e557fba5"
+    },
+    {
+      "path": "EmulatorFixture/omap3530_sdma_base.h",
+      "bytes": 6410,
+      "sha256": "6e0be9a82b5d170c63f0dfca4926d64f75941ce2f21c4a560a75f04d8f458330"
+    },
+    {
+      "path": "EmulatorFixture/test_azera_boot.py",
+      "bytes": 20813,
+      "sha256": "5bde74911a712eb88391ce240cfc4ebb87561e288a3151e4d1b0203eab160ada"
+    },
+    {
+      "path": "GMarket.exe",
+      "bytes": 408576,
+      "sha256": "8c38f201c9fe9aa8ebbd292c256a06520019dead720857ced8cac1ca9ef3be9f"
+    },
+    {
+      "path": "GMarketManage.exe",
+      "bytes": 632320,
+      "sha256": "5d5caf43af08a8da123fb4d985f476351874d9deca5d440ffa5a8eb22c313d79"
+    },
+    {
+      "path": "GenericContract/speech-generic-contract-validation.json",
+      "bytes": 15635,
+      "sha256": "01e2b9643a087b49e743dbb14a2db5186c59a160c6e18e30457be89a289d42bd"
+    },
+    {
+      "path": "GenericContract/validate_speech_generic_contract.py",
+      "bytes": 3832,
+      "sha256": "5d785067a6819725c171009ecc15a6b0639b044463d06929835c3db02ca15d0b"
+    },
+    {
+      "path": "NameContract/speech-name-contract-validation.json",
+      "bytes": 2399,
+      "sha256": "cb3c3c8bbd8f165aebfd410c9dfd3758f5603376f45403a4febd209e4a384948"
+    },
+    {
+      "path": "NameContract/validate_speech_name_contract.py",
+      "bytes": 3418,
+      "sha256": "4f88e31103f5fe4984c07e373af8b27d48a0347f7e9641a326d62cdc10e93824"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-1.png",
+      "bytes": 15146,
+      "sha256": "3cd0d1d03e4cd669a056d76f9fd09282f64f10b2bf8ebe6291738fc03ef6c3e9"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-10.png",
+      "bytes": 24778,
+      "sha256": "561a48ac066fddd356bdcc4a74b3e5caf5c24fbea6ea98da2062e0d5d543ae4c"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-11.png",
+      "bytes": 24587,
+      "sha256": "204e161970372d935ebbc2b785779c86444e40b5c5f9e18662b65f1ab659425a"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-12.png",
+      "bytes": 16883,
+      "sha256": "9991fdeede6468abb2fb075be9af1b659f05286bc619817434fc4c7025017ebd"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-13.png",
+      "bytes": 15392,
+      "sha256": "2c10596763263ba92790c0c3771898521bd2fb9ecee14c0825a99028dd82c26f"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-14.png",
+      "bytes": 24778,
+      "sha256": "561a48ac066fddd356bdcc4a74b3e5caf5c24fbea6ea98da2062e0d5d543ae4c"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-15.png",
+      "bytes": 24778,
+      "sha256": "561a48ac066fddd356bdcc4a74b3e5caf5c24fbea6ea98da2062e0d5d543ae4c"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-16.png",
+      "bytes": 26071,
+      "sha256": "0677f015478a67b1b62110c9cdeb6f285400e68070902e631f796043132730cc"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-17.png",
+      "bytes": 26071,
+      "sha256": "0677f015478a67b1b62110c9cdeb6f285400e68070902e631f796043132730cc"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-18.png",
+      "bytes": 18634,
+      "sha256": "cf7fcdc2a273b9a43aa8e47444807f0a6c28b54b0655bdc8cb7a93eb203a165d"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-19.png",
+      "bytes": 18634,
+      "sha256": "cf7fcdc2a273b9a43aa8e47444807f0a6c28b54b0655bdc8cb7a93eb203a165d"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-2.png",
+      "bytes": 21454,
+      "sha256": "99a3bb7ed812bd56e2de7d5b7839d323099688559f54349eefc9c368efea8a79"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-3.png",
+      "bytes": 24735,
+      "sha256": "c90607b91e223cee55af990fd8765494d49f189971f8fb0c0cd56919a941d24a"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-4.png",
+      "bytes": 24972,
+      "sha256": "767c9292ebb1fadca9681e66366714c9a9f77d876252d22e013a7b7433e20761"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-5.png",
+      "bytes": 18049,
+      "sha256": "34ad3e046149a6a75987feb73950377809f633522fce5ed284f2c61ae57f549d"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-6.png",
+      "bytes": 24778,
+      "sha256": "561a48ac066fddd356bdcc4a74b3e5caf5c24fbea6ea98da2062e0d5d543ae4c"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-7.png",
+      "bytes": 24686,
+      "sha256": "53e73b789ff3886e1e5d283b6e5fd6dec427ccd4c8fb2b90ea570127dea632a4"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-8.png",
+      "bytes": 24778,
+      "sha256": "561a48ac066fddd356bdcc4a74b3e5caf5c24fbea6ea98da2062e0d5d543ae4c"
+    },
+    {
+      "path": "PhoneEmulator/Frames/frame-9.png",
+      "bytes": 25035,
+      "sha256": "ae9c755c213dcd835582692b218f4f0ceec37004317a56406a7ed66b8721598f"
+    },
+    {
+      "path": "PhoneEmulator/phone-ui-native-boot.log",
+      "bytes": 91282,
+      "sha256": "9be4bbc0934ba33d1b1663ba93e6c6b8651cd1162eaebac51a0c5e4048325845"
+    },
+    {
+      "path": "PhoneEmulator/phone-ui-native-frame.png",
+      "bytes": 24778,
+      "sha256": "561a48ac066fddd356bdcc4a74b3e5caf5c24fbea6ea98da2062e0d5d543ae4c"
+    },
+    {
+      "path": "PhoneEmulator/phone-ui-unmanaged-native-frame.png",
+      "bytes": 25035,
+      "sha256": "ae9c755c213dcd835582692b218f4f0ceec37004317a56406a7ed66b8721598f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7744,
+      "sha256": "8dce75dbc40c3ea746058fc773206c76afe18d0b7417cd16455cf0eea1fbf8ac"
+    },
+    {
+      "path": "RadioContract/RADIO-ADAPTER-EVIDENCE.md",
+      "bytes": 6353,
+      "sha256": "843ffde8629ae662c59aac26304647ce5a35f79a8bdabfd8f8726e36184b8181"
+    },
+    {
+      "path": "RadioContract/mode-arm-validation.json",
+      "bytes": 1742,
+      "sha256": "5ff0511fc5c3bac288c7352cfce0600864b399e26f49d4836c723a890cc93e6a"
+    },
+    {
+      "path": "RadioContract/ordinal-maps.json",
+      "bytes": 309366,
+      "sha256": "89f33545b238bd3f47e8bf85f9497fa0955854310266b4664a8027f20baabf46"
+    },
+    {
+      "path": "RadioContract/original-radio-arm-validation.json",
+      "bytes": 8189,
+      "sha256": "11bd639a9d68b417ee80a75a2dd3372becaf729c9c56cece528177909a556265"
+    },
+    {
+      "path": "RadioContract/original-system-arm-validation.json",
+      "bytes": 31851,
+      "sha256": "dc45ecdd03a363d9bb1a3a1aa24cec6c44db42875f32c6fa4bffda0179dda20a"
+    },
+    {
+      "path": "RadioContract/radio-arm-validation.json",
+      "bytes": 32380,
+      "sha256": "d849435239c10379e3c376b5956c9bd7600a104d5716fd87d6033606e08476ac"
+    },
+    {
+      "path": "RadioContract/verify-original-radio.py",
+      "bytes": 7499,
+      "sha256": "3eb478b6570c3ace84e6157db9a754002742b39c94bca0aa111a50389832e584"
+    },
+    {
+      "path": "RadioContract/verify-original-system.py",
+      "bytes": 9371,
+      "sha256": "44ffa3eba18e95e2a5f203018f524c1f43ced743e2b4963d9a9d5f85ad0f8b04"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-1.png",
+      "bytes": 27049,
+      "sha256": "0c0bcc0a3ca45c96f7ad3703729e71de6f1ab95ee2db17a6618dfba52f080826"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-10.png",
+      "bytes": 27032,
+      "sha256": "0684e9b5d6ea4ce17a757413359f9bd209779c25e52255b684b3bc7ec8d6f43e"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-11.png",
+      "bytes": 26940,
+      "sha256": "29d68e2f2b92cd54265baea8db5b7a22140b99698ab58aa07497ff86aba3e76b"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-12.png",
+      "bytes": 28096,
+      "sha256": "9e0971671859f0fac4bae62752a61c55dded255d199b69bbf59f77dcede73db6"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-13.png",
+      "bytes": 28176,
+      "sha256": "a1c0e41f36d7db6b756e74d231f6cd176a423fe107caec293167ca6a0940e61a"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-14.png",
+      "bytes": 28176,
+      "sha256": "a1c0e41f36d7db6b756e74d231f6cd176a423fe107caec293167ca6a0940e61a"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-15.png",
+      "bytes": 29433,
+      "sha256": "516e859b676b5d31e1305d18ab12c6a3cd6a3be4bd34a0dbc246634f2e694672"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-16.png",
+      "bytes": 27301,
+      "sha256": "998de6b2251c58c0ca6eece84e1e04b74ff7ff78ab552ba915e9013667f79816"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-17.png",
+      "bytes": 27401,
+      "sha256": "026e9f2590d5143356fd8850c4b526cf80fe40fd9c444484e0ac36b6d4bc101c"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-18.png",
+      "bytes": 27431,
+      "sha256": "bfd1e1fff9a1bccbf2bb0889705ae5e7e9f78ded69ad242a93faa954879982cd"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-19.png",
+      "bytes": 27391,
+      "sha256": "633b9611ec66903551a396a0b901c47c29bbd0538ce06c2241d66026b05a24af"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-2.png",
+      "bytes": 26964,
+      "sha256": "328ebe078287db02d0f1bca07cef1f5bd0f22b373e8befeb198fe21729203569"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-20.png",
+      "bytes": 27352,
+      "sha256": "50b3470971fb475a5983229f46f792841e6d283f32e443c8ea940b107dfe00f0"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-21.png",
+      "bytes": 27381,
+      "sha256": "30ec2c293cc36e7224f50463e2ba85a811a6efde4b9d092fbb01d075e4165783"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-22.png",
+      "bytes": 26234,
+      "sha256": "6d947d9806e9bb0d03ee1f5440d87da62580337f9463de0387a16ff450c85bcf"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-23.png",
+      "bytes": 26267,
+      "sha256": "f8738580ad97f32659d3d6c30ee013ef9e0696fc6bab00a08790d7cbcae6ac4a"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-24.png",
+      "bytes": 26180,
+      "sha256": "1a8acb25247c75161d7bb09293d2d50c0e3c7097a143d52facd3e20e999617ed"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-25.png",
+      "bytes": 26117,
+      "sha256": "8c106be94ea63fb7b64e28358d4d033c5052d0eb4e81a9da56e630b2eb50ca6c"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-26.png",
+      "bytes": 26084,
+      "sha256": "5f7afede63ea3f9f39fd48fe1d472d98f2551f55c20dd3d0f78b9fa5acf55d65"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-27.png",
+      "bytes": 26072,
+      "sha256": "0ce5bed80a3b58c42f7caf038c08043082816f8827e43df856058d4c2dbec89b"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-28.png",
+      "bytes": 26197,
+      "sha256": "c582a3360bcc0e15cedb41abe631bb0f6b08142fb78aad43b692e2edc2be5389"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-29.png",
+      "bytes": 26212,
+      "sha256": "66b2b50ee79d9e0ec4d085760e5262efcf08b0ac692947864fad23708212b252"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-3.png",
+      "bytes": 27079,
+      "sha256": "b97bfe33a5992db0649dd7caa14e03abb23e8aeb9e6e603bc239d86a6aa4d1de"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-30.png",
+      "bytes": 26314,
+      "sha256": "539051bcb30113d93bc124c93e958555a5337bb393fd72792d01341a733d1234"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-31.png",
+      "bytes": 26391,
+      "sha256": "62b8895be93e14f54724903889ac5e069505f5d190f36c100c8e7a083e608df2"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-32.png",
+      "bytes": 26413,
+      "sha256": "0ad190ce2b8adbb6eb9bd65df12086e9f0848ec59c030025154d0ed134cc55f1"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-33.png",
+      "bytes": 26252,
+      "sha256": "6d9ecc7be3e2e311f89ae3c7438abf0439b771b1bf14e405f9521e51e1cb0918"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-34.png",
+      "bytes": 26173,
+      "sha256": "efb80b7f812bf694fc65fce6e88f5ba51f34934d90f1d6415a7c3506438d96a6"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-35.png",
+      "bytes": 26158,
+      "sha256": "5abdd40ffeb49bd7fce6e315bb8751c63fe561ee3e564c3c7702dbde06ed81b2"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-36.png",
+      "bytes": 26179,
+      "sha256": "63309561583578ba5bbd3e7646ddd70e923d1e5cec1413e71ecfe4a1f76682aa"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-37.png",
+      "bytes": 26237,
+      "sha256": "8dd294e75d0fc28ee96b61372b6551bca0ef5e042c323e1cda34dfe743f78f1d"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-38.png",
+      "bytes": 26242,
+      "sha256": "2750292971d6df1d2f5e6aafe84d2e08b256bd9429f7c2b5cf032ab7bbcd484f"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-39.png",
+      "bytes": 26339,
+      "sha256": "549cafb875d78e81b6cae89e4d85541bf4e030f59a95811a48ead1468b680501"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-4.png",
+      "bytes": 27128,
+      "sha256": "90703fd3ebe9b45ecdd2a59461780607218294cc8c4d9f3611aca27ec39fb97f"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-40.png",
+      "bytes": 26389,
+      "sha256": "9c02ee077f0b15546c9296d1fe285bfa56556867d3e93354a39428007854ab2d"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-41.png",
+      "bytes": 16221,
+      "sha256": "9b5549704be10ebbbf9e57fe603a7f7f9fd4c07d15293ffe078bb179bbcb1ac4"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-42.png",
+      "bytes": 16221,
+      "sha256": "9b5549704be10ebbbf9e57fe603a7f7f9fd4c07d15293ffe078bb179bbcb1ac4"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-43.png",
+      "bytes": 16689,
+      "sha256": "9f87f7941bdc0513285ae5296fe366c98f77fdf69892c30321e46cb2c9c1e1d1"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-44.png",
+      "bytes": 16689,
+      "sha256": "9f87f7941bdc0513285ae5296fe366c98f77fdf69892c30321e46cb2c9c1e1d1"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-45.png",
+      "bytes": 17190,
+      "sha256": "58f8cf0dca12f6206d4a45e5e39441a2fdfc0f2b62385e2d7d77350968343617"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-46.png",
+      "bytes": 16770,
+      "sha256": "53809b7e4e6f3744dce852d6d5f8d213d69a634e286cc7a08cf08c023b0fa4fe"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-47.png",
+      "bytes": 16770,
+      "sha256": "53809b7e4e6f3744dce852d6d5f8d213d69a634e286cc7a08cf08c023b0fa4fe"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-48.png",
+      "bytes": 16770,
+      "sha256": "53809b7e4e6f3744dce852d6d5f8d213d69a634e286cc7a08cf08c023b0fa4fe"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-49.png",
+      "bytes": 17270,
+      "sha256": "da5a5d40bc3406c584cb87262d6ecfe04f931fdfe48179062b1a8285471e4594"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-5.png",
+      "bytes": 27212,
+      "sha256": "e802fc6a73ce17e6961b3c558f1a2be0749405a75edb8ad2c3f7d3d4e8f2bbd7"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-50.png",
+      "bytes": 16461,
+      "sha256": "fc562ce00791aa2208d6da6a266607b09b654b00ea227bd1a2fb304a8316cfab"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-51.png",
+      "bytes": 16709,
+      "sha256": "d8458ae7210b70cbb8d36f9d92250988fa53f1d61356c67b9452d37fe485b5ac"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-52.png",
+      "bytes": 16709,
+      "sha256": "d8458ae7210b70cbb8d36f9d92250988fa53f1d61356c67b9452d37fe485b5ac"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-53.png",
+      "bytes": 16709,
+      "sha256": "d8458ae7210b70cbb8d36f9d92250988fa53f1d61356c67b9452d37fe485b5ac"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-54.png",
+      "bytes": 16715,
+      "sha256": "40e28db3cf083ca81110bb08b6c56b65ab4edcbb4810376c3fe943924831b3ab"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-55.png",
+      "bytes": 16715,
+      "sha256": "40e28db3cf083ca81110bb08b6c56b65ab4edcbb4810376c3fe943924831b3ab"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-56.png",
+      "bytes": 16715,
+      "sha256": "40e28db3cf083ca81110bb08b6c56b65ab4edcbb4810376c3fe943924831b3ab"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-57.png",
+      "bytes": 16715,
+      "sha256": "40e28db3cf083ca81110bb08b6c56b65ab4edcbb4810376c3fe943924831b3ab"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-58.png",
+      "bytes": 16715,
+      "sha256": "40e28db3cf083ca81110bb08b6c56b65ab4edcbb4810376c3fe943924831b3ab"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-59.png",
+      "bytes": 18594,
+      "sha256": "111bdd3f3637f3dc2d0d45a9ec57cc70a23f8f436080662269b77a9a95ff4518"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-6.png",
+      "bytes": 26850,
+      "sha256": "1186a4801abb25ca6a5bbfc92d19aa7402b9912682e4f794ff27fc816aa5650f"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-7.png",
+      "bytes": 26878,
+      "sha256": "c7c6f9ffafd2934149b2d2be01218670ec2fa16bc3e7b64029164fffb8ba821d"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-8.png",
+      "bytes": 27165,
+      "sha256": "c3e9d75732c8aab8489bdbd71951f307e594ea38db751bdcac9aedfae91d3c28"
+    },
+    {
+      "path": "RadioEmulator/Frames/frame-9.png",
+      "bytes": 27228,
+      "sha256": "ede0cb486c1749b9090e7c12e72f2edea3fbe2b8c022f28d6684bc1ab2dc607b"
+    },
+    {
+      "path": "RadioEmulator/azera_micom_preview.h",
+      "bytes": 4958,
+      "sha256": "3c006477c6abf0c36aae77b5eaf131a2e5b42c707413238f5c62e62efa9625cd"
+    },
+    {
+      "path": "RadioEmulator/build-radio-cerf.ps1",
+      "bytes": 3713,
+      "sha256": "b57100675dc4df1758d7105a288a9abf04839f296ee98d1302c460f40066a84d"
+    },
+    {
+      "path": "RadioEmulator/omap3530_uart.cpp",
+      "bytes": 26667,
+      "sha256": "3c216e55e7e74a1cd7f95d75eb688a3d479562c352fee97cf3faeafa39c4d6fa"
+    },
+    {
+      "path": "RadioEmulator/radio-build-validation.json",
+      "bytes": 2811,
+      "sha256": "19396f5560644ad219ecfd74b41b7f179270ed09f7f16a699510179a8b5933b4"
+    },
+    {
+      "path": "RadioEmulator/radio-ui-native-boot.log",
+      "bytes": 117696,
+      "sha256": "dd05af4646f685b430765fac57f13c4e2e8bb597bc6588a01422877f36c7cd7d"
+    },
+    {
+      "path": "RadioEmulator/radio-ui-native-validation.json",
+      "bytes": 20252,
+      "sha256": "e8b08e1c0907c1cf18b2a984546307537046873ae6cd683dd8355827b59be877"
+    },
+    {
+      "path": "RadioEmulator/radio-ui-observed-native-frame.png",
+      "bytes": 28096,
+      "sha256": "9e0971671859f0fac4bae62752a61c55dded255d199b69bbf59f77dcede73db6"
+    },
+    {
+      "path": "RadioEmulator/radio-ui-presets-native-frame.png",
+      "bytes": 16709,
+      "sha256": "d8458ae7210b70cbb8d36f9d92250988fa53f1d61356c67b9452d37fe485b5ac"
+    },
+    {
+      "path": "RadioEmulator/radio-ui-ready-native-frame.png",
+      "bytes": 27032,
+      "sha256": "0684e9b5d6ea4ce17a757413359f9bd209779c25e52255b684b3bc7ec8d6f43e"
+    },
+    {
+      "path": "RadioEmulator/radio-ui-unavailable-native-frame.png",
+      "bytes": 16715,
+      "sha256": "40e28db3cf083ca81110bb08b6c56b65ab4edcbb4810376c3fe943924831b3ab"
+    },
+    {
+      "path": "RootContract/speech-file-contract-validation.json",
+      "bytes": 1023,
+      "sha256": "6075d5ff765738d53432040d8d257ae0fadca7372075fcd9ca3e02c019bbabc2"
+    },
+    {
+      "path": "RootContract/validate_speech_file_contract.py",
+      "bytes": 2865,
+      "sha256": "2fe067baa898bc1dee17e69339984dadbe9881fb99d44604ed92e790244d6bf8"
+    },
+    {
+      "path": "SdkInputContract/speech-sdk-input-contract-validation.json",
+      "bytes": 2143,
+      "sha256": "779f8ae6a5c66d0e1043f486cc08d1ee13d2cdd64e070104e3d29084ff9c066a"
+    },
+    {
+      "path": "SdkInputContract/validate_speech_sdk_input_contract.py",
+      "bytes": 3198,
+      "sha256": "4e48190777f5ac15068c2a7d96aad109e99a57cd0a31ac40170b01b689771293"
+    },
+    {
+      "path": "Source/BRIGHTNESS-BOOTSTRAP-NOTES.md",
+      "bytes": 10202,
+      "sha256": "8ecc9051b3d4d6e8d47346f9af45edd50a0e24c884cffb5bf7b12871b124bd95"
+    },
+    {
+      "path": "Source/BRIGHTNESS-NOTES.md",
+      "bytes": 4897,
+      "sha256": "d6da68604600717e5ba9d71427891585c67a43c7d65634730cc76b9aaaeeea93"
+    },
+    {
+      "path": "Source/BRIGHTNESS-PEER-NOTES.md",
+      "bytes": 4508,
+      "sha256": "007eebafd802caf760d35c1d6a0aec39bed69c246c5454cd746826965c291c64"
+    },
+    {
+      "path": "Source/BRIGHTNESS-PEER-PLAN.md",
+      "bytes": 7866,
+      "sha256": "18cb88c9af221f8733995794f30e78f629225ddd41f02cfd2b4a396891ac4d05"
+    },
+    {
+      "path": "Source/BRIGHTNESS-SETTINGS-NOTES.md",
+      "bytes": 4413,
+      "sha256": "e6032fa010a8097737cc0582e1c70f5fdf1b1e37089dba3fa38d5e410eec0cd7"
+    },
+    {
+      "path": "Source/CLOCK-FORMAT-NOTES.md",
+      "bytes": 4995,
+      "sha256": "9adff7f97a8517f5a31fc474550406a3c8feca30c101218b979b2e3a050c4d17"
+    },
+    {
+      "path": "Source/CLOCK-NOTES.md",
+      "bytes": 4027,
+      "sha256": "58d2771cc664717cb129a081086905a1dd5a87fa63f94e7d851db0ae734865cd"
+    },
+    {
+      "path": "Source/CONTROLLER-INTEGRATION-NOTES.md",
+      "bytes": 4362,
+      "sha256": "c3ea8fc1a4369922e6329323ceae059fcd2d717366ef58dccd8868415ad09969"
+    },
+    {
+      "path": "Source/DIMMER-CONTROL-NOTES.md",
+      "bytes": 5020,
+      "sha256": "828283b716d3c9b35b389cf839a325f49245e2951d212232d52212da173bd761"
+    },
+    {
+      "path": "Source/DIMMER-NOTES.md",
+      "bytes": 7271,
+      "sha256": "022554eee2b73d6d11a11dcb56d556e8e80ad6eb92e6a9cace405fed48c8ef60"
+    },
+    {
+      "path": "Source/DIMMER-UI-NATIVE-NOTES.md",
+      "bytes": 3875,
+      "sha256": "ca83ef7b8987080b4581d4244c72f2d9e43eac6cffa74ee540501ea459d96d80"
+    },
+    {
+      "path": "Source/DISPLAY-NOTES.md",
+      "bytes": 3390,
+      "sha256": "b86caff6c94178f816c4c4f113e8cc7dd9a93de1c880c8ed3913ed5ce258c3a9"
+    },
+    {
+      "path": "Source/DISPLAY-SHADOW-NOTES.md",
+      "bytes": 9856,
+      "sha256": "f64e623c56ebfc9b2f23b6e3d8775c500327d95a709c57dbc01af5c324222347"
+    },
+    {
+      "path": "Source/LIFECYCLE-NOTES.md",
+      "bytes": 3249,
+      "sha256": "84579cc4e8f0538b44f3226833d44de90f90d6d3bf2c3d29c69418320adf55a6"
+    },
+    {
+      "path": "Source/MIM-NOTES.md",
+      "bytes": 3136,
+      "sha256": "ce7c40e726f4178446105a6c93f499f3fdf8444fc674044c1f9366d12a2db05e"
+    },
+    {
+      "path": "Source/MODE-NOTES.md",
+      "bytes": 3129,
+      "sha256": "fd08938a0513d07b6089c90f25942b79d36f5da03fde4ffbfcb1d1f5335048ac"
+    },
+    {
+      "path": "Source/NAV-ROUTE-NOTES.md",
+      "bytes": 2625,
+      "sha256": "b945c5e83a79efed382062e6499eb0af3659c5b428ec4262a7b234b510f81f08"
+    },
+    {
+      "path": "Source/NAV-VOICE-NOTES.md",
+      "bytes": 3713,
+      "sha256": "8c0336b9a3284712a98885a90fd39acad75226d6bd6627c50982f944d16d5c2a"
+    },
+    {
+      "path": "Source/NAVIGATION-CONTRACT-NOTES.md",
+      "bytes": 5140,
+      "sha256": "18c01bfcb5f8596b143a1be6eedeaf828f5f1aa5ecb7e12ce6cf7bf42da12ec8"
+    },
+    {
+      "path": "Source/PCM-IN-NOTES.md",
+      "bytes": 10045,
+      "sha256": "4bc4b346db3d3423352d7877681c4ad0525944f99a205c5fecea40f31b943919"
+    },
+    {
+      "path": "Source/PCM-OUT-NOTES.md",
+      "bytes": 7702,
+      "sha256": "f7a42d8e2c70f0610a2530726ef0a1db0268f750b3d42d25d6607b0506d96cef"
+    },
+    {
+      "path": "Source/PHONE-UI-NOTES.md",
+      "bytes": 3966,
+      "sha256": "7836ff48b28fd3be6a488178c72b0f04d842da57b321fc8fea3a01a65b87a0f5"
+    },
+    {
+      "path": "Source/RADIO-NOTES.md",
+      "bytes": 14319,
+      "sha256": "835c90c66fb9a60b135cca615c594d07bd3b22d27eaa47c2b2ed3df08615495b"
+    },
+    {
+      "path": "Source/README.md",
+      "bytes": 32907,
+      "sha256": "0e1bbb0d91ef09a8373563cd14bc9caa4f2d67eb0d678da550cc8a444c680cd0"
+    },
+    {
+      "path": "Source/SPEECH-ASSETS-NOTES.md",
+      "bytes": 5199,
+      "sha256": "31d428e87f08db0b94730b20ec55e5b3f7c703c46daf9db21a2ae80fd30bd19a"
+    },
+    {
+      "path": "Source/SPEECH-BODY-NOTES.md",
+      "bytes": 3926,
+      "sha256": "887eb6309d37ee7bfe4301293e3607f3af03ff1f28348aaed4ced90721b55cbb"
+    },
+    {
+      "path": "Source/SPEECH-COLLECT-SHUTDOWN-NOTES.md",
+      "bytes": 1908,
+      "sha256": "18bd7a0a2454b31add21375d84e5425ee18441396dc3e0767c3f8c6deed9888e"
+    },
+    {
+      "path": "Source/SPEECH-COLLECTION-NOTES.md",
+      "bytes": 2235,
+      "sha256": "8c1d317cb92284d98fdda0676f2b526b9f0d6d615bea0ac398ae60653b2f4297"
+    },
+    {
+      "path": "Source/SPEECH-CONTROLLER-NOTES.md",
+      "bytes": 3399,
+      "sha256": "538bead35e4199f70e7445ad1de6a596b3f136f57b6ad3462f6d6295787f2398"
+    },
+    {
+      "path": "Source/SPEECH-DIALOGUE-NATIVE-NOTES.md",
+      "bytes": 2798,
+      "sha256": "3baf19bf5a548408c48efe84e105e51b6c8c475e0c24492570151de1aa7756d2"
+    },
+    {
+      "path": "Source/SPEECH-DIALOGUE-NOTES.md",
+      "bytes": 3510,
+      "sha256": "8c311f47892f2f96fcf3f1941267af630a822491bed9b9221df0000fdbc378dc"
+    },
+    {
+      "path": "Source/SPEECH-ENGINE-NATIVE-NOTES.md",
+      "bytes": 4700,
+      "sha256": "666e6bcbcca66a535af59724892e9c1e6efcba01ac6aa06284779b3cc78cff08"
+    },
+    {
+      "path": "Source/SPEECH-ENGINE-NOTES.md",
+      "bytes": 4220,
+      "sha256": "d592f11bf25d26b8652bc2c211177fffb6df606d4413b961fe5db3c360aaaf58"
+    },
+    {
+      "path": "Source/SPEECH-ENTRY-NOTES.md",
+      "bytes": 2715,
+      "sha256": "fdb923f78ac2c9c27fbc8734d9fcf8b438cd99018a1718c6cdca4743b2527d38"
+    },
+    {
+      "path": "Source/SPEECH-EVENTS-NOTES.md",
+      "bytes": 3098,
+      "sha256": "30c3de112e480071e645f913edcee71eec1acb20c9b3e00c982b3c47f0757d9e"
+    },
+    {
+      "path": "Source/SPEECH-FLOW-NOTES.md",
+      "bytes": 2970,
+      "sha256": "8bc5bd791f2206b021e2a88c0abd339a49b20ccadd8923d1964c1c2daf71dfab"
+    },
+    {
+      "path": "Source/SPEECH-FRAME-NOTES.md",
+      "bytes": 2700,
+      "sha256": "45628d1be66902dbd008e78941609883a1b3db2ffaf49acc8d73d6dfe1be068e"
+    },
+    {
+      "path": "Source/SPEECH-HISTORY-NOTES.md",
+      "bytes": 2586,
+      "sha256": "5e510a25f57bd61bcd38f28280752ead650bf580e136f76f6cd240d03ed06231"
+    },
+    {
+      "path": "Source/SPEECH-LIBRARY-NOTES.md",
+      "bytes": 3564,
+      "sha256": "d34a77b32228217d16ea3b48220c788f5b6d4b0ddd8295f4225bf84632620847"
+    },
+    {
+      "path": "Source/SPEECH-LISTEN-NOTES.md",
+      "bytes": 2750,
+      "sha256": "051b5523dfc5f1926bb3df791529047513023725becfe9f8e4ce252c9ce28c2b"
+    },
+    {
+      "path": "Source/SPEECH-NAME-NOTES.md",
+      "bytes": 4572,
+      "sha256": "667bd0572fafa20a8b0a60c09c3fb75993e5cc9abe101a66525e25b1c47e2ffd"
+    },
+    {
+      "path": "Source/SPEECH-NEXT-NOTES.md",
+      "bytes": 2801,
+      "sha256": "7b6f5a608abaf239ed7e78915376ba448626341aa147a95bd28e9cdec87a0917"
+    },
+    {
+      "path": "Source/SPEECH-OUTPUT-NOTES.md",
+      "bytes": 6243,
+      "sha256": "e8862d1aec07a632361b28a597a12df87dc95b128e8d394dc2630a80c820ff0d"
+    },
+    {
+      "path": "Source/SPEECH-PLAY-NOTES.md",
+      "bytes": 2689,
+      "sha256": "4cee003e24865bbb61738ee72f302d92312e4e351d40e568a4e4fee7c9c9e416"
+    },
+    {
+      "path": "Source/SPEECH-PPL-NOTES.md",
+      "bytes": 3083,
+      "sha256": "156a07358895534867c9734e3c638882d5cb3da5a10c7ca155a69b7dd087c835"
+    },
+    {
+      "path": "Source/SPEECH-PROMPTS-NOTES.md",
+      "bytes": 3624,
+      "sha256": "aea8570a5dd8f6b21157aa12811564e2b8d38bdf773cf1eb678fe892ecf7a01a"
+    },
+    {
+      "path": "Source/SPEECH-QDC-NOTES.md",
+      "bytes": 2344,
+      "sha256": "8bf582cd0eb3d2590b61670be10a7ebb27b030e9d5c722d4626df5f77b1bd7d4"
+    },
+    {
+      "path": "Source/SPEECH-RENDER-NOTES.md",
+      "bytes": 2945,
+      "sha256": "cbc881a06b35bb12e2fe65433d968a06ac73e288d1f6d7b0f8db537c5fef3d74"
+    },
+    {
+      "path": "Source/SPEECH-RESULT-NOTES.md",
+      "bytes": 3665,
+      "sha256": "2403614a2a83b38576be1faf06fe159444434a2652dc21927934602902110700"
+    },
+    {
+      "path": "Source/SPEECH-RETIRE-NOTES.md",
+      "bytes": 2900,
+      "sha256": "4317ca449c933b6bb9d594026fdc231417b40e6275c84337f5f90ed40d4f3acc"
+    },
+    {
+      "path": "Source/SPEECH-ROOT-NOTES.md",
+      "bytes": 3169,
+      "sha256": "59740d5906ce768737881a9965bce2770d822b1798865147e90f98acb354cbdb"
+    },
+    {
+      "path": "Source/SPEECH-RUN-NOTES.md",
+      "bytes": 3080,
+      "sha256": "bf92a1d58ebe07eed9508fc867e8146968f38a534bc7b10e4e34aa85b6d5711a"
+    },
+    {
+      "path": "Source/SPEECH-SERVICES-NOTES.md",
+      "bytes": 2475,
+      "sha256": "90991ca08f69d71c41b6007c8a55c19f0f5f50f1898584ae7071cf39d1302cdc"
+    },
+    {
+      "path": "Source/SPEECH-SESSION-NOTES.md",
+      "bytes": 4264,
+      "sha256": "bd936c8db0ba5a44da76013fce3cd132ae79a1b6fce75aa61062cb2fbfd021fd"
+    },
+    {
+      "path": "Source/SPEECH-SHUTDOWN-NOTES.md",
+      "bytes": 1289,
+      "sha256": "55f852be89c5434359fd712c53d54ad52ee418fe0f77641aecfebb4700c1badb"
+    },
+    {
+      "path": "Source/SPEECH-STOP-NOTES.md",
+      "bytes": 3381,
+      "sha256": "9bf6a4664f43e9b1ce3506fcfe33da2f241f76bc29062f8100e3d703c962c436"
+    },
+    {
+      "path": "Source/SPEECH-STORE-NOTES.md",
+      "bytes": 3457,
+      "sha256": "20643cc26e3fdd5314d4869d5a95237f933c944f074adb791a7657421bc7f2d5"
+    },
+    {
+      "path": "Source/SPEECH-TURN-NOTES.md",
+      "bytes": 2296,
+      "sha256": "069411c4c2944d7399daabadc692653b1e0fe867cd1a944a9736509b1a401e6e"
+    },
+    {
+      "path": "Source/SPEECH-UI-NOTES.md",
+      "bytes": 2861,
+      "sha256": "d0929e98d77f392a00d87f17b0aea56f67309b6266368a8029e1e152ba70979c"
+    },
+    {
+      "path": "Source/SPEECH-USE-NOTES.md",
+      "bytes": 3247,
+      "sha256": "2901ed806db845b3b7dbe4d8062cfcb1b865465fb54cc67dd242c72879166ba5"
+    },
+    {
+      "path": "Source/SPEECH-VAD-NOTES.md",
+      "bytes": 5401,
+      "sha256": "88386efa8c56532a20f45ab0a29bc7d74e9152a2fd72ca53707d3871db4a7214"
+    },
+    {
+      "path": "Source/SPEECH-VDE-NOTES.md",
+      "bytes": 3344,
+      "sha256": "0043d445a6e8acf091211ceedefe9d05dc7265da9f8ef3e7bb4453d03c2c9012"
+    },
+    {
+      "path": "Source/SPEECH-WORKER-NOTES.md",
+      "bytes": 3284,
+      "sha256": "8702cd051bfa5666b69c8dbcf6d596f05fbe79b2c52ed15da7b81cb5f1ad0b38"
+    },
+    {
+      "path": "Source/STATUS-INIT-NOTES.md",
+      "bytes": 2308,
+      "sha256": "5f017e385196c804776ccef96b6ea54dc0905354c39c2d928a07bd0b8e826e38"
+    },
+    {
+      "path": "Source/SYSTEM-INFO-NOTES.md",
+      "bytes": 3008,
+      "sha256": "4ea0efa59b65c8920214e6cb735ac38b5d06a69d63b5ec9e0268d24b6905d6f8"
+    },
+    {
+      "path": "Source/TIME-ZONE-NOTES.md",
+      "bytes": 5565,
+      "sha256": "4da7cfdfe71820aac37a759af32f39fab83b6b836757347a95a9d873c32e7bdb"
+    },
+    {
+      "path": "Source/VEHICLE-PEER-NOTES.md",
+      "bytes": 4260,
+      "sha256": "75ca200fd6dda694606fe53d551b799021b217ad228184cb8e233cb2205746a4"
+    },
+    {
+      "path": "Source/VEHICLE-STATUS-NOTES.md",
+      "bytes": 7094,
+      "sha256": "693a5de6f80399278b3f86cdf00a56de7bcd5bcf01b970ca0f547bf1e1d7a622"
+    },
+    {
+      "path": "Source/VEHICLE-UI-NATIVE-NOTES.md",
+      "bytes": 3466,
+      "sha256": "8faa6b64ef509c63132f50b8a5cad9b79703dd2344b5adad93a09e5752ebebf7"
+    },
+    {
+      "path": "Source/VIDEO-NOTES.md",
+      "bytes": 3875,
+      "sha256": "e9ea5e2b9ebf7a9243172569c099173a6433078d3902e1bad42469f82015694f"
+    },
+    {
+      "path": "Source/VUI-USE-NOTES.md",
+      "bytes": 10808,
+      "sha256": "e7dc2280e9323d45beab817ca7cc9948ac87d81e97a11f4e19d8be9fa6bf452b"
+    },
+    {
+      "path": "Source/build-brightness-bootstrap.py",
+      "bytes": 8705,
+      "sha256": "74582749f591e54dddf85275d71d5391ff2ea9fa037e69f74a77f3232096656e"
+    },
+    {
+      "path": "Source/build-vehicle-ui-app.py",
+      "bytes": 1161,
+      "sha256": "38f921a433c6af10a383bc9877cf3f719d39a750b3a260e992012312496bfc10"
+    },
+    {
+      "path": "Source/build.py",
+      "bytes": 15306,
+      "sha256": "3fe8946ae95c6c386223458afd690c0b9757c92b09937ad6423cdb9dc4b365f2"
+    },
+    {
+      "path": "Source/collector.c",
+      "bytes": 8480,
+      "sha256": "00a68b2a36b5a3a8115d910143b2b492255580549aa7c57a448710df942ea352"
+    },
+    {
+      "path": "Source/controller-test.c",
+      "bytes": 7067,
+      "sha256": "ad6160061ad385c45b78398bbe55441aaac562f1fe4b5779cfcfaa3957ab342a"
+    },
+    {
+      "path": "Source/display-test.c",
+      "bytes": 5184,
+      "sha256": "df9bbd8eb4822b29ec9a2ca5b8794aa3ce8cecdf5a75e6c1194be5d1c9b122ed"
+    },
+    {
+      "path": "Source/extract-speech-tables.py",
+      "bytes": 1890,
+      "sha256": "c451f974c327d49e4e7cebfadc78411548dccad88a3bd6bf70d137410ef16e2e"
+    },
+    {
+      "path": "Source/inventory.py",
+      "bytes": 40042,
+      "sha256": "bb0843bf481b49fc0fa0336701ee86e4d2e7bdf28e0b368e23351a8f679bfc08"
+    },
+    {
+      "path": "Source/maintenance/storage.c",
+      "bytes": 7188,
+      "sha256": "46cd637feb0de1622e5d3ce56a6e1e6881f3e956e6d59e1b47209abd811c4ec5"
+    },
+    {
+      "path": "Source/manager.c",
+      "bytes": 5995,
+      "sha256": "cb7885e3bf170c14088526122f69a9665549ec0f7f8c565fe3eec7e09f68aa8a"
+    },
+    {
+      "path": "Source/mim-test.c",
+      "bytes": 4187,
+      "sha256": "e9951f98772e38f43affc97a502b2ca3729462f33addfda24c8db041e6696a3e"
+    },
+    {
+      "path": "Source/native_host.py",
+      "bytes": 1928,
+      "sha256": "bbef7b6c90237e332966a19404565db720f0f39596f804ad0b26210d808e4bbd"
+    },
+    {
+      "path": "Source/nav-test.c",
+      "bytes": 9573,
+      "sha256": "d5173328c83c6dc274f2da45c2a907c5a04f7b345966cae3e341b8c5ac257bb3"
+    },
+    {
+      "path": "Source/package.py",
+      "bytes": 167123,
+      "sha256": "9a3916a977bf83347ebfe93391251b6bae0de9bcb3d95fb16c5ba40bf2cd57ba"
+    },
+    {
+      "path": "Source/pcm-in-test.c",
+      "bytes": 4251,
+      "sha256": "7872cbb1764161e9c60182cd1975a0d6c6da1ba6772353a6007c27d099783096"
+    },
+    {
+      "path": "Source/pcm-test.c",
+      "bytes": 5716,
+      "sha256": "05f97cedecd81a28e797594fa5d691275d37eb781b6a48038cd0fa6ede6d3c22"
+    },
+    {
+      "path": "Source/prepare-speech-dialogue-fixtures.py",
+      "bytes": 1753,
+      "sha256": "6c8e132b53e0ae27ec8a829cee7685433ebd52dd2e9acd4907bd6c29a79f5822"
+    },
+    {
+      "path": "Source/prepare-speech-flow.py",
+      "bytes": 2646,
+      "sha256": "7f2e29545c4e51d7570678472718b8f31b29c7d9c24b7cdc58c3623cab86ca95"
+    },
+    {
+      "path": "Source/prepare-speech-ppl-fixtures.py",
+      "bytes": 1690,
+      "sha256": "81b34131229beee626dbb499e41114febd653d932d4d24268345766e35141029"
+    },
+    {
+      "path": "Source/prepare-speech-slot-keys.py",
+      "bytes": 1725,
+      "sha256": "89252714c733c45ccf34e4598270fd4aaf6868da9b1de81b2153921293fcff9b"
+    },
+    {
+      "path": "Source/private/brightness-bootstrap.c",
+      "bytes": 8792,
+      "sha256": "798d4612bb34844c738abe9e88175dd24c291b488bcf941b9932f697be301096"
+    },
+    {
+      "path": "Source/private/brightness-settings-ui-test.c",
+      "bytes": 7447,
+      "sha256": "57aa3319ba712311822066f3478fdb89f1b7343d2543bc49234a47e348421452"
+    },
+    {
+      "path": "Source/private/dimmer-ui-test.c",
+      "bytes": 8150,
+      "sha256": "397ee050ce33d069839b9ba95547e182e94f95c221065a02319709d2882d59e8"
+    },
+    {
+      "path": "Source/private/phone-ui-test.c",
+      "bytes": 8138,
+      "sha256": "83e5bd8ea2f21daa075af06109325177b3f1dcded58c43044a2a26b7d7c73c84"
+    },
+    {
+      "path": "Source/private/radio-ui-test.c",
+      "bytes": 6204,
+      "sha256": "e18af08a059d2622c20f69226bcc0f9fd2882554e32355750b79b70f1a844a24"
+    },
+    {
+      "path": "Source/private/vehicle-ui-app.c",
+      "bytes": 58,
+      "sha256": "c133ffc43d244f37c94c13b3b7c422b350c3d09fb18ae1726550039b39c2897c"
+    },
+    {
+      "path": "Source/private/vehicle-ui-test.c",
+      "bytes": 6176,
+      "sha256": "feb6b96247ada51bc6b00ef703e8e03764ff77b448f60e99b80312c572aed360"
+    },
+    {
+      "path": "Source/recover-mim.py",
+      "bytes": 2426,
+      "sha256": "43a58e7b6f44caf256021955106e42b0f90a07eaab2073ac9119ea1bc49177fa"
+    },
+    {
+      "path": "Source/run-brightness-native.py",
+      "bytes": 8618,
+      "sha256": "47f6ce14ae5d58aa3f810aa5c53ef724376fd06e7e9e0c7017c66809b49da123"
+    },
+    {
+      "path": "Source/run-brightness-settings-native.py",
+      "bytes": 7762,
+      "sha256": "5e1cbbdeee55697b827a06a055b6530d5a84e219959223e266af9d45cf78be9c"
+    },
+    {
+      "path": "Source/run-controller-native.py",
+      "bytes": 5069,
+      "sha256": "f6cf17e2c14a36c345c371ee189c2fef00d6659fdd94adbaf0c640ddc10d28e1"
+    },
+    {
+      "path": "Source/run-dimmer-ui-native.py",
+      "bytes": 8511,
+      "sha256": "63c10f1508b63d3bd196c3736d29bf84a18000f4a23dc20f668574bd4d1b80a0"
+    },
+    {
+      "path": "Source/run-display-native.py",
+      "bytes": 3656,
+      "sha256": "1b1812fcae7873f78ba4516489a21acecd6e076e2ab57834ab736830e1abf0ad"
+    },
+    {
+      "path": "Source/run-maintenance-native.py",
+      "bytes": 8297,
+      "sha256": "f653a657d6f9ae0c30c53a2e6b8b3a4f50233d2e81e146213c6ef157411780a5"
+    },
+    {
+      "path": "Source/run-mim-native.py",
+      "bytes": 2889,
+      "sha256": "9fd76b97119d32d41b67c4190ee94bea2b39040aa088e53acbed75701e48f69a"
+    },
+    {
+      "path": "Source/run-native.py",
+      "bytes": 25162,
+      "sha256": "a957aacdf023de4241900dced8d24b37c3f087b7f8a2712be58a56f953308cbc"
+    },
+    {
+      "path": "Source/run-nav-native.py",
+      "bytes": 4783,
+      "sha256": "ca471f75a69850e702fac7338b715163f3b12d107f2b6a877e29b1f3af48396d"
+    },
+    {
+      "path": "Source/run-original-display-boot.py",
+      "bytes": 2528,
+      "sha256": "de730796edcb1a545a2b0a6801be39264f3dce65d91f245837893b0dd3dd2a9a"
+    },
+    {
+      "path": "Source/run-pcm-in-native.py",
+      "bytes": 5301,
+      "sha256": "886fddb1376bde46e10e6a9e168f16777e4a236460447ed53c29b92dd558507b"
+    },
+    {
+      "path": "Source/run-pcm-native.py",
+      "bytes": 4219,
+      "sha256": "e52870a201cd025597c6fdd7002a84a948452b3e44b3db9e59a8709d1d89d025"
+    },
+    {
+      "path": "Source/run-phone-ui-native.py",
+      "bytes": 6208,
+      "sha256": "7dd553e4b9c94571d876cd72c999a478f7dfcd522e4d9981ca815721d2195cd2"
+    },
+    {
+      "path": "Source/run-radio-ui-native.py",
+      "bytes": 7757,
+      "sha256": "47a9edcd9f3b356cf0f0ae5067384df836ec636b8e371f4d6c5f1cb8e56aa89d"
+    },
+    {
+      "path": "Source/run-speech-assets-native.py",
+      "bytes": 4520,
+      "sha256": "63122ff9757904d6f49d52b9984faf48e9aa65f75c244bd4756ab8b238587b1d"
+    },
+    {
+      "path": "Source/run-speech-collect-shutdown-native.py",
+      "bytes": 10730,
+      "sha256": "5e2615e1389459437376ee18e89b9f75bf8a882a52914dae6235d456944cfda9"
+    },
+    {
+      "path": "Source/run-speech-collection-native.py",
+      "bytes": 13548,
+      "sha256": "0813a8352d41178bb4451390cd3fc2ad2d04509d1ab4eadc3548d2add2d2b69e"
+    },
+    {
+      "path": "Source/run-speech-controller-native.py",
+      "bytes": 13719,
+      "sha256": "78e6a4bd0a9aff567b0223aa43c297841a34906a373cc6b3c060adc52297fbfa"
+    },
+    {
+      "path": "Source/run-speech-dialogue-native.py",
+      "bytes": 9108,
+      "sha256": "83aff258cc0b570f18e54013e3d6dc3202079c19c208295f8325e04ddefd2efb"
+    },
+    {
+      "path": "Source/run-speech-engine-native.py",
+      "bytes": 9478,
+      "sha256": "f1c64ad761a54202cd2d98cb8810e09ad76464a97081fc2807d258a31e5451d2"
+    },
+    {
+      "path": "Source/run-speech-engine-trace.py",
+      "bytes": 3618,
+      "sha256": "bf1eea2f1a757d8fddbf7884448384b44849c49e33ffb7dae79525aaaa1b7e93"
+    },
+    {
+      "path": "Source/run-speech-entry-native.py",
+      "bytes": 11911,
+      "sha256": "be362911ffc071c9e9783b96859003bcc66ec02cb5a53dcf0d14a6476ccd84cb"
+    },
+    {
+      "path": "Source/run-speech-flow-native.py",
+      "bytes": 12018,
+      "sha256": "4338ba959efe4552ec3ea139ccdab08c672bf16582a7288736dcbe2db36d06b8"
+    },
+    {
+      "path": "Source/run-speech-frame-native.py",
+      "bytes": 13119,
+      "sha256": "09b08c5fb3bb47a1efa16c94a78a6bc73b010901dfa5017c61df903508a3e225"
+    },
+    {
+      "path": "Source/run-speech-history-native.py",
+      "bytes": 12485,
+      "sha256": "f6fb25adc2915b007bd6503c140483e098a0e49d7f4e23100c6bf2e554518787"
+    },
+    {
+      "path": "Source/run-speech-library-native.py",
+      "bytes": 4474,
+      "sha256": "f35f5e7a3cada87d4f987888538bc0fdce3491686ca54b5b1d60ebcf4ce8ac05"
+    },
+    {
+      "path": "Source/run-speech-listen-native.py",
+      "bytes": 11781,
+      "sha256": "b22d2a6a379e516763a6ea071a62510f599c90de397b31addac73b6991a35029"
+    },
+    {
+      "path": "Source/run-speech-name-native.py",
+      "bytes": 4535,
+      "sha256": "7664e59d528115c184d38ff2a6bb43995b9bd30dd02c2230f94aa41be36d965e"
+    },
+    {
+      "path": "Source/run-speech-next-native.py",
+      "bytes": 12303,
+      "sha256": "a01089fe1542ac097fb264197fa700a330e11792e067b2cc9c1f67072648d32d"
+    },
+    {
+      "path": "Source/run-speech-output-native.py",
+      "bytes": 3734,
+      "sha256": "05432f9193bae0668fb624bc0bf7d28e7efe6eb21b2c8741e96fcd4a054f232a"
+    },
+    {
+      "path": "Source/run-speech-play-native.py",
+      "bytes": 12911,
+      "sha256": "401e0ca63a3e892c258541a77563079b35c00a66bffbd97174779337a56864f8"
+    },
+    {
+      "path": "Source/run-speech-ppl-native.py",
+      "bytes": 8106,
+      "sha256": "0f3b44d929f591b8442cab3ce102ef6aab84d62d7a1b99ba858ef47b79bc6a3a"
+    },
+    {
+      "path": "Source/run-speech-qdc-native.py",
+      "bytes": 11776,
+      "sha256": "4b6f17fbb10a053c70bff336b4016c5d33ba62cda2456017bffbc6c3fc0d409b"
+    },
+    {
+      "path": "Source/run-speech-render-native.py",
+      "bytes": 12659,
+      "sha256": "8cc444f57fc437ad5b98aead22ac78f434e43e361d5108c55596403586b9ebf7"
+    },
+    {
+      "path": "Source/run-speech-result-native.py",
+      "bytes": 10296,
+      "sha256": "cc342cf7a85cc8007f7f6f9d5cc298a8e19f1a8f4aa923343fbdbe18a027694d"
+    },
+    {
+      "path": "Source/run-speech-retire-native.py",
+      "bytes": 13836,
+      "sha256": "42a196f4e2d010ef983e5b8f87be55ae68fad173014b19f89afdac358cb05d8f"
+    },
+    {
+      "path": "Source/run-speech-root-native.py",
+      "bytes": 5810,
+      "sha256": "980685832eccddd2ac4b441b67ef2a366a9990397a2303e80735a53b622cd055"
+    },
+    {
+      "path": "Source/run-speech-run-native.py",
+      "bytes": 9797,
+      "sha256": "0bf69eff43e9d136759db23d6baa5a0e87fd57c55d518db17ebb3827da11fb62"
+    },
+    {
+      "path": "Source/run-speech-session-native.py",
+      "bytes": 9614,
+      "sha256": "2206f9ed7c39db1ea409cda371a4093499e4c34089186a79268380fe38ab682b"
+    },
+    {
+      "path": "Source/run-speech-shutdown-native.py",
+      "bytes": 10403,
+      "sha256": "c2c28c2e00bf3894183023eb985f5735878cdf8348f0cd96f0c0d7c5bfec2d19"
+    },
+    {
+      "path": "Source/run-speech-stop-native.py",
+      "bytes": 10231,
+      "sha256": "08f0ff6085fe06ed977644e7588ddf11124c690a2c3ee4489ede8da1434af68f"
+    },
+    {
+      "path": "Source/run-speech-stop-trace.py",
+      "bytes": 3605,
+      "sha256": "39ab90856d1fefd587e5378815928c98007c2eb5623bb302d16fe66516b21c81"
+    },
+    {
+      "path": "Source/run-speech-store-native.py",
+      "bytes": 3876,
+      "sha256": "43bbe1523250daa31e653cbdfdf2f7ea4077cfef50d0215b1600ccf132277bcd"
+    },
+    {
+      "path": "Source/run-speech-turn-native.py",
+      "bytes": 13246,
+      "sha256": "8d31152fc73a294216b2f6dcb0c6af8b98afc5af0315f768c5778763f7e7f445"
+    },
+    {
+      "path": "Source/run-speech-vad-native.py",
+      "bytes": 3722,
+      "sha256": "ac5bb74d90209169041e64257e268d2d86c321b4c2f9826c7b09a5af83674282"
+    },
+    {
+      "path": "Source/run-speech-worker-native.py",
+      "bytes": 13392,
+      "sha256": "f5ab62b68c119260950be8bcc46dae1cc61b93fdfcb94384e7eeab544bb7e6f9"
+    },
+    {
+      "path": "Source/run-vehicle-ui-native.py",
+      "bytes": 6777,
+      "sha256": "c4991032671b1b10e8fa4b2aa3fec5ebde1cd6a45361112f8ba780cd37e71f13"
+    },
+    {
+      "path": "Source/run-vui-route-native.py",
+      "bytes": 4441,
+      "sha256": "ae130b037518e0c30b9e7b9c1a1905d0815465f13adc5a7d6ebd1f92eaa1337f"
+    },
+    {
+      "path": "Source/run-vui-shutdown-native.py",
+      "bytes": 4489,
+      "sha256": "5571be9d454242c182c1eb036a2b7ce78585b8fc07de56fe17007bdbb18b9340"
+    },
+    {
+      "path": "Source/runtime/bluetooth-host.c",
+      "bytes": 6712,
+      "sha256": "181051fbc725f378066500b711bb0c8cf42be04e022052e30d2a5fdc34f5b3d8"
+    },
+    {
+      "path": "Source/runtime/bluetooth-host.h",
+      "bytes": 4117,
+      "sha256": "3ddb2e3450f8432fb16dabbdbb1e6168ccb00db2a06f75dd01b6ca6806453e59"
+    },
+    {
+      "path": "Source/runtime/bootstrap.c",
+      "bytes": 2484,
+      "sha256": "e94459159b17dec7802db343753cc3153c629caf488cbf7191c2e6decd78a8e9"
+    },
+    {
+      "path": "Source/runtime/bootstrap.h",
+      "bytes": 861,
+      "sha256": "b46af11d32b69c5f40c4bb4308f14dd2f28eade9c456a21083d54dcc10d3ca52"
+    },
+    {
+      "path": "Source/runtime/brightness-ce.c",
+      "bytes": 1376,
+      "sha256": "7807e592e4eaecf8ad8cf31f3ea93725865ba26149759d845654c3035a8818c9"
+    },
+    {
+      "path": "Source/runtime/brightness-ce.h",
+      "bytes": 272,
+      "sha256": "aff25305e525f66e3a63c694ac8811a66a7b1a07345a6790093627ec71cdc85b"
+    },
+    {
+      "path": "Source/runtime/brightness-settings.c",
+      "bytes": 2876,
+      "sha256": "3060d54ee26b7a1bf7d0baf8dd1f33b515a33ca901dd675a35ad4f558c77fddd"
+    },
+    {
+      "path": "Source/runtime/brightness-settings.h",
+      "bytes": 749,
+      "sha256": "75b96ae4a3811e36b03104cec7a0f9ba3b0b8946b6c2795bd47c1a18fca7901f"
+    },
+    {
+      "path": "Source/runtime/camera-signal.c",
+      "bytes": 391,
+      "sha256": "c0eb1f4153fc535dff1b1b46c230f0e4f90d3578e5a751177c10523ff089f195"
+    },
+    {
+      "path": "Source/runtime/camera-signal.h",
+      "bytes": 299,
+      "sha256": "5e5353c02fbf325a3834a589dad2202fe2f70b185fb1b78e81750107f1f6a186"
+    },
+    {
+      "path": "Source/runtime/ce-runtime.c",
+      "bytes": 15762,
+      "sha256": "bd5cc36195cb4a7b58b358890e33268e1335007181795d4dfc0a64dc45125c72"
+    },
+    {
+      "path": "Source/runtime/core.c",
+      "bytes": 9675,
+      "sha256": "6fc697668f42d8803cb3b5050ed3bf87ea0ec72e6363e77846acbf8db0b9f087"
+    },
+    {
+      "path": "Source/runtime/core.h",
+      "bytes": 935,
+      "sha256": "a991a02c71366bdb940c85def71afd3f66750ca9c7d49e40b9f56ccea9876d54"
+    },
+    {
+      "path": "Source/runtime/dimmer.c",
+      "bytes": 1298,
+      "sha256": "6f64c1a2cbe66fd09d41b71bace6434bf10b95e6f2509860993336b31b89872f"
+    },
+    {
+      "path": "Source/runtime/dimmer.h",
+      "bytes": 1069,
+      "sha256": "8cb2e84f79bd32bbdbf6ac12e859c73aa958fb07a7a59a5e453cc181210e81d1"
+    },
+    {
+      "path": "Source/runtime/display.c",
+      "bytes": 4731,
+      "sha256": "96ec008787c641c236d4854831dcdb210119f8ffcb87daab1efeaf5843876148"
+    },
+    {
+      "path": "Source/runtime/display.h",
+      "bytes": 1081,
+      "sha256": "429481c8b64951ae7962381c24a8549feed70a33b155e165d5b31325ff907d55"
+    },
+    {
+      "path": "Source/runtime/legacy.c",
+      "bytes": 2167,
+      "sha256": "f5d3ed80fd6e4bf094b22520b7b116ed3e868bbdd33ae47c964b7798794fd358"
+    },
+    {
+      "path": "Source/runtime/legacy.h",
+      "bytes": 846,
+      "sha256": "65e917a6acdc1b7f848d89d7ffd99924a51fb41d7ca5fc620da755e970094ffb"
+    },
+    {
+      "path": "Source/runtime/lifecycle.c",
+      "bytes": 1822,
+      "sha256": "e2dfc5f5f98925088cb199207e6c42529916d75ce8edc1e85f912e42daa9b9f4"
+    },
+    {
+      "path": "Source/runtime/lifecycle.h",
+      "bytes": 804,
+      "sha256": "e76a5d0bbd297530c1e356e292c8ca3c59fe4d64dbcf831856725f1ced4da3af"
+    },
+    {
+      "path": "Source/runtime/mim.c",
+      "bytes": 5142,
+      "sha256": "9524476dc6f603c6237627cbaab61cec5f3fb59da48865c2f85adf82d09b420e"
+    },
+    {
+      "path": "Source/runtime/mode.c",
+      "bytes": 4427,
+      "sha256": "03015055e5a5d307ef69239d3091210fe7dae8422f09f73ebc5fecddeef6e8a7"
+    },
+    {
+      "path": "Source/runtime/mode.h",
+      "bytes": 1832,
+      "sha256": "362e9c237a00d75a43711861082cd02b874c4ab6e27397b6e0095551852c13ec"
+    },
+    {
+      "path": "Source/runtime/nav-owner.c",
+      "bytes": 4301,
+      "sha256": "db4e26b737f7aea32b9b9944a67dd257450aea493cfe851b0938a2b5f2a0f12d"
+    },
+    {
+      "path": "Source/runtime/nav-owner.h",
+      "bytes": 1200,
+      "sha256": "adec97f6ba5237f5b3134ff080186a8531d5545702d516cd9e03c7f2dd29cc45"
+    },
+    {
+      "path": "Source/runtime/nav-route.c",
+      "bytes": 811,
+      "sha256": "f45df4486d0992bc3b89f02c03d29bfa0bacd3a687683860f4979ea487f855dc"
+    },
+    {
+      "path": "Source/runtime/nav-route.h",
+      "bytes": 289,
+      "sha256": "93d07e907c14e5c6f51bd99080d646da9d44ffb610a24a544d1ee85f9c48164e"
+    },
+    {
+      "path": "Source/runtime/nav-voice.c",
+      "bytes": 1230,
+      "sha256": "e3505aeb377fa5fdbeea485480ad155b0e80a3d1438773fa5f931b2022f00f2e"
+    },
+    {
+      "path": "Source/runtime/nav-voice.h",
+      "bytes": 834,
+      "sha256": "a67c26feb327024abc3126d8429bec9293d7dd7281d573c56db6e78265c5fc96"
+    },
+    {
+      "path": "Source/runtime/owners.c",
+      "bytes": 1879,
+      "sha256": "515ee3953143aa91823a600c002093159e210ee57dc1c41fb0f86511760e54c3"
+    },
+    {
+      "path": "Source/runtime/pcm-ce.c",
+      "bytes": 1067,
+      "sha256": "711fdc2caa7f07fc7f49f2f286063a28e8f15230adfd84663942cefc0215ada7"
+    },
+    {
+      "path": "Source/runtime/pcm-in-ce.c",
+      "bytes": 1218,
+      "sha256": "707b6296e14c730d8fd85d066e542ed58a4814f2cd3391a07f75f585973a2242"
+    },
+    {
+      "path": "Source/runtime/pcm-in.c",
+      "bytes": 6277,
+      "sha256": "0f187e58dd52e5da802e5dba464aa779cdd6a978935473fd367ab2099180ca53"
+    },
+    {
+      "path": "Source/runtime/pcm-in.h",
+      "bytes": 1701,
+      "sha256": "552d71ea03e5d167a6e5a73b908ccee9eddd23001b77b49b70e4c1539dad8473"
+    },
+    {
+      "path": "Source/runtime/pcm-out.c",
+      "bytes": 4316,
+      "sha256": "ff9b65baef5efa702f8cfda0636f77a3da447cabaee57a4acb9ec49f6387a268"
+    },
+    {
+      "path": "Source/runtime/pcm-out.h",
+      "bytes": 1530,
+      "sha256": "79b39e527920c6727c4b9e20ad4a8b307e8c4c9e9825b45825ce1ba322691fd6"
+    },
+    {
+      "path": "Source/runtime/protocol.h",
+      "bytes": 1574,
+      "sha256": "58cdfff917065f10193697cfefb02e6f1e813b1b4cbe53ff7c4fcfbe93c36c6d"
+    },
+    {
+      "path": "Source/runtime/radio.c",
+      "bytes": 8987,
+      "sha256": "f7c6c5a8cc3d3c50dedc222f98f898ce2d7f6e19e845637a8b279b1973a5c52d"
+    },
+    {
+      "path": "Source/runtime/radio.h",
+      "bytes": 1892,
+      "sha256": "56bddd4bf82937f143e3cf591f185f4a1963905cb8c746b9a8d05d221aab5ff2"
+    },
+    {
+      "path": "Source/runtime/speech-assets-ce.c",
+      "bytes": 1404,
+      "sha256": "274c3a3357c35600569a7a264358c62aea9bf133b47ae4e6317dbf27562c89bf"
+    },
+    {
+      "path": "Source/runtime/speech-assets.c",
+      "bytes": 3887,
+      "sha256": "8e66119b33802494cd3d70935353d25659610be08640a2652eb4351aa202a5aa"
+    },
+    {
+      "path": "Source/runtime/speech-assets.h",
+      "bytes": 1171,
+      "sha256": "6d20276ddb7d6d3442696c20202ee9a69894ce181ad1208fdf86129d198f9b26"
+    },
+    {
+      "path": "Source/runtime/speech-body.c",
+      "bytes": 3939,
+      "sha256": "1ce235de95a629662fa7cdf3846c796d77cf1962e937197fb026d12e4ab32180"
+    },
+    {
+      "path": "Source/runtime/speech-body.h",
+      "bytes": 852,
+      "sha256": "d43822488942950ca8804ec66af9da3d05afb8ba675202861633077d0a35f1b7"
+    },
+    {
+      "path": "Source/runtime/speech-collection.c",
+      "bytes": 2135,
+      "sha256": "b3c63c41c486d6a595e11c0167dbbceb491e4ba9c3c6501ecf1c0401465e01c9"
+    },
+    {
+      "path": "Source/runtime/speech-collection.h",
+      "bytes": 764,
+      "sha256": "3da962a1fd904f23ba869873951a7f867278b1e8efacff15c0480915fbf22353"
+    },
+    {
+      "path": "Source/runtime/speech-controller.c",
+      "bytes": 4109,
+      "sha256": "c20b5499bf50fa00567482d834b768d137a2fb7f85c6b701df9992575d9ef23e"
+    },
+    {
+      "path": "Source/runtime/speech-controller.h",
+      "bytes": 1299,
+      "sha256": "75dc5664a5786f8c66f74bc05aade07c298a2cc6ecc7c5171f63118eb4948c85"
+    },
+    {
+      "path": "Source/runtime/speech-dialogue-table.h",
+      "bytes": 2545,
+      "sha256": "730b13504f01fdb9a164f85c5bdadac7755b6cfc34c4813c27e9412d30acb463"
+    },
+    {
+      "path": "Source/runtime/speech-dialogue.c",
+      "bytes": 3192,
+      "sha256": "daa653d1e3e6ba26f709e889343d89a1698c4007ba18b77c32e953d09b41b493"
+    },
+    {
+      "path": "Source/runtime/speech-dialogue.h",
+      "bytes": 1021,
+      "sha256": "687b3366df8075137fe0f622c1a2f54d998745dd85df1ee9984b9430e872c37b"
+    },
+    {
+      "path": "Source/runtime/speech-engine.c",
+      "bytes": 4239,
+      "sha256": "bf8e0e407fd945fb100507288d7757558bd35612204a3d642b6547429746ca74"
+    },
+    {
+      "path": "Source/runtime/speech-engine.h",
+      "bytes": 1824,
+      "sha256": "76acb5e1e3b1ad1ab684858b175badce1afa559c36411d89271093a846ad35f1"
+    },
+    {
+      "path": "Source/runtime/speech-entry.c",
+      "bytes": 1676,
+      "sha256": "9f64e47d6b427eaea5817063005564d64e63b9169bab2de39eef8ce3867d1da9"
+    },
+    {
+      "path": "Source/runtime/speech-entry.h",
+      "bytes": 502,
+      "sha256": "157dea56a3280a74141b1021e65d3377d1c6141b2943788ed5ad073204355955"
+    },
+    {
+      "path": "Source/runtime/speech-events.c",
+      "bytes": 2025,
+      "sha256": "a6df007a92dbf54a7e9b2b6d9cd96637ef44c48e669ef009cca7bf6b638a669f"
+    },
+    {
+      "path": "Source/runtime/speech-events.h",
+      "bytes": 984,
+      "sha256": "76c011defaf7326f1db2269ef8b78252b0ffda066119298c4c949fe7f6472503"
+    },
+    {
+      "path": "Source/runtime/speech-flow-table.h",
+      "bytes": 13941,
+      "sha256": "d0846085e778918f06cb486218eb7641a9d0962a6c63999a95859c0a16f091a9"
+    },
+    {
+      "path": "Source/runtime/speech-flow.c",
+      "bytes": 2225,
+      "sha256": "32431545f3dd4e055a9ae3a047b6276229e4fec9bb86e34797dffe4150966f03"
+    },
+    {
+      "path": "Source/runtime/speech-flow.h",
+      "bytes": 762,
+      "sha256": "bea1fca9f8a732397ae426a9d7234f30fd404b1a7a2bc3a8c871f24d62d0e83d"
+    },
+    {
+      "path": "Source/runtime/speech-frame.c",
+      "bytes": 1898,
+      "sha256": "3579b7bcab224037b42881c9e83b4c8fdd665b09c5ec2a21ea365e140700215c"
+    },
+    {
+      "path": "Source/runtime/speech-frame.h",
+      "bytes": 502,
+      "sha256": "ab121a7181e3180c68d05155fe03a4abc425e294172fd5d7bf885308cc377196"
+    },
+    {
+      "path": "Source/runtime/speech-history.c",
+      "bytes": 2708,
+      "sha256": "11187020faec26664191d99170155063830938b291bdba751404b0db972fc16a"
+    },
+    {
+      "path": "Source/runtime/speech-history.h",
+      "bytes": 929,
+      "sha256": "bcc610243e2787503344c1415488c89fe410cc6379fdeb5ce24a92f0fced559a"
+    },
+    {
+      "path": "Source/runtime/speech-input.c",
+      "bytes": 4822,
+      "sha256": "51051c76d42d7053e86959b0a2e34c2fa5865258801d35916972915416c31f0e"
+    },
+    {
+      "path": "Source/runtime/speech-input.h",
+      "bytes": 1166,
+      "sha256": "9ead6d85143a5c4e530b294cb4f9d196c0d594cfba093b688453f1a9925ccb93"
+    },
+    {
+      "path": "Source/runtime/speech-library.c",
+      "bytes": 2740,
+      "sha256": "18df8dad594622b73099b479267bce84d4f737aefd9630aeef31db73e9e85b77"
+    },
+    {
+      "path": "Source/runtime/speech-library.h",
+      "bytes": 551,
+      "sha256": "8062b88006fd0e0e82a5f700b599d58f0d855ad98364f0b018db23c76f24cb71"
+    },
+    {
+      "path": "Source/runtime/speech-name.c",
+      "bytes": 3549,
+      "sha256": "5cd3ad8cf58b402e09c09f0c23f364c502f3aed29d90a66a68fe8c6fd2a90c6a"
+    },
+    {
+      "path": "Source/runtime/speech-name.h",
+      "bytes": 1514,
+      "sha256": "4c3f687c1cf1c96bb321d65de343df20e5420286768c93c9435309f564c9c5c6"
+    },
+    {
+      "path": "Source/runtime/speech-next.c",
+      "bytes": 2976,
+      "sha256": "2b9e93d1b5f5c316b3610087b7a4c71d9b20fab296cd81115ab18ebde2261f54"
+    },
+    {
+      "path": "Source/runtime/speech-next.h",
+      "bytes": 406,
+      "sha256": "01c962ffe7a7030c6aa53df8683b07c00a2effe8174f4a5440c897cc35810eb1"
+    },
+    {
+      "path": "Source/runtime/speech-output.c",
+      "bytes": 4169,
+      "sha256": "578535a6b68a304f2ca4b4dc4868d4e3d561b759f74740a3b859b9b9853829e6"
+    },
+    {
+      "path": "Source/runtime/speech-output.h",
+      "bytes": 1151,
+      "sha256": "4dd0fd4708a08d8dd5a337ecfe116b2b2f2c16a81806e47faaf3a42556f24f62"
+    },
+    {
+      "path": "Source/runtime/speech-play.c",
+      "bytes": 2616,
+      "sha256": "78dd1340517e005e3cd2d4b903d1e4f625703f328fd610c28fb240dda8794ce0"
+    },
+    {
+      "path": "Source/runtime/speech-play.h",
+      "bytes": 598,
+      "sha256": "035ce7fb3326bd5f109ef9056ff828c365817edbf7ea1596612d25413351febd"
+    },
+    {
+      "path": "Source/runtime/speech-prompts.c",
+      "bytes": 4380,
+      "sha256": "abf2e1d67f51f327edaaa3e84ae85021c8321283c850ae23de45ac1baf7884ba"
+    },
+    {
+      "path": "Source/runtime/speech-prompts.h",
+      "bytes": 1262,
+      "sha256": "0ecec7d3147839aec7065e43d78b66ffed1a1de89a2737fedc9e7775e7de87a6"
+    },
+    {
+      "path": "Source/runtime/speech-qdc.c",
+      "bytes": 890,
+      "sha256": "11e19eb239e1d1f3b5c3acf52ce84fac60c167eb409de4f94ef100dbc9648930"
+    },
+    {
+      "path": "Source/runtime/speech-qdc.h",
+      "bytes": 294,
+      "sha256": "31d17f94f0705e50844b8639d112f5151e0d37d6425c6abb26023c119db28e77"
+    },
+    {
+      "path": "Source/runtime/speech-render.c",
+      "bytes": 3053,
+      "sha256": "aab3b33c0508693c8ee11501392751346a991e6d8c889dc1005ffd821f72f772"
+    },
+    {
+      "path": "Source/runtime/speech-render.h",
+      "bytes": 604,
+      "sha256": "b77d6437b392dfde03c3eb01064b670289cdeece05b8a36af89d65ccf6b0603b"
+    },
+    {
+      "path": "Source/runtime/speech-result.c",
+      "bytes": 5298,
+      "sha256": "45da54e4e20e1b47cda4aae21462621c4f4022f9f0d07aba4a2b11f311574b72"
+    },
+    {
+      "path": "Source/runtime/speech-result.h",
+      "bytes": 1346,
+      "sha256": "18cae15c5f55fa40a6bc95316c5daca96cc7e334da56757c964a3fbfbc0ec9e3"
+    },
+    {
+      "path": "Source/runtime/speech-retire.c",
+      "bytes": 2775,
+      "sha256": "7f67dc2477edd3fe62df121ce473644c790f86efe8a67f5330a63b0d48a6306a"
+    },
+    {
+      "path": "Source/runtime/speech-retire.h",
+      "bytes": 892,
+      "sha256": "1848d4dfb907cb9ddc90ba8c8a7aae7903e17ddf17dcf04a214bc1baf3797c54"
+    },
+    {
+      "path": "Source/runtime/speech-services.c",
+      "bytes": 6117,
+      "sha256": "f1d5fc66ef0ccc97b7559d3f8c21243546a1795889df600ce013fe105cb385e7"
+    },
+    {
+      "path": "Source/runtime/speech-services.h",
+      "bytes": 1548,
+      "sha256": "d538663b82b8990fa5f9f229db4ac413bfaf31ce22d531e1daebf1bd7e2fdb7e"
+    },
+    {
+      "path": "Source/runtime/speech-session.c",
+      "bytes": 7326,
+      "sha256": "04a50504a015bf1817e041b9aebcde27280bb92c8703a7e21d0eccb1c67f20af"
+    },
+    {
+      "path": "Source/runtime/speech-session.h",
+      "bytes": 2159,
+      "sha256": "2e9d63a8ca45c98d862a6838a992f328fa273f1bd831d4a47f758c0cabb5cb14"
+    },
+    {
+      "path": "Source/runtime/speech-slot-keys.h",
+      "bytes": 3403,
+      "sha256": "e6acaf26b72db73f571b74c335011a8547400a8aaf260f8804c5ecac5001f141"
+    },
+    {
+      "path": "Source/runtime/speech-store-ce.c",
+      "bytes": 7949,
+      "sha256": "452fb139bf3ba49c1b63e4545d63dab30e6c4666658f264151b90c755472b858"
+    },
+    {
+      "path": "Source/runtime/speech-store.c",
+      "bytes": 6279,
+      "sha256": "f6cd47babf70d3023501d9376f7fe667982bd54fd10f053c4fb5313e079fe896"
+    },
+    {
+      "path": "Source/runtime/speech-store.h",
+      "bytes": 1252,
+      "sha256": "a7920202139badfddde76784048e3865a300e06c8fb257a31b86f2e1b78aacb9"
+    },
+    {
+      "path": "Source/runtime/speech-tables-provenance.json",
+      "bytes": 349,
+      "sha256": "10fa2d935b8945a3a493f49d49a6f4a3f4d47ccd83df2bb2dcd8413612c1593d"
+    },
+    {
+      "path": "Source/runtime/speech-tables.h",
+      "bytes": 8558,
+      "sha256": "a81ebec3f432030f4b9c80992aa0af4bb0df13d923431d387c24b5387bc3e291"
+    },
+    {
+      "path": "Source/runtime/speech-turn.c",
+      "bytes": 1871,
+      "sha256": "c4362a366bf94b947d4f9c096dc453d366425659c9f69123d736e0b3e30a1586"
+    },
+    {
+      "path": "Source/runtime/speech-turn.h",
+      "bytes": 674,
+      "sha256": "99c601c82f46be0624991a9e2f8841a205a1ba622162eb61e02c69833e75a8c1"
+    },
+    {
+      "path": "Source/runtime/speech-ui.c",
+      "bytes": 1871,
+      "sha256": "faad0953cfc2dc85e58aa68587b2496700b0a9c813cc570af77c4a64684edbb3"
+    },
+    {
+      "path": "Source/runtime/speech-use.c",
+      "bytes": 3772,
+      "sha256": "ba19ec389fbcae579c89020464af9ddc671c42a838e29e2af39d1f9d67329a78"
+    },
+    {
+      "path": "Source/runtime/speech-use.h",
+      "bytes": 812,
+      "sha256": "93b02b6666058f2842887ef2ccb85c93673ad41dc9d173728ba225dd65151dcb"
+    },
+    {
+      "path": "Source/runtime/speech-vad-store-ce.c",
+      "bytes": 1047,
+      "sha256": "81fa03a7175fd9d2479ea0d0e4f721877561c1d762d62155dfc1defd19ccb61c"
+    },
+    {
+      "path": "Source/runtime/speech-vad.c",
+      "bytes": 4579,
+      "sha256": "47340aa0ea62601fe1d54141e0d71b12be5334b36fc99be7f7a1fa5d5c9334ed"
+    },
+    {
+      "path": "Source/runtime/speech-vad.h",
+      "bytes": 1082,
+      "sha256": "3a367f18da33f5e92de1c8eaf801132ed1fd0328ddd9bee6c90bdc8fe58de7b1"
+    },
+    {
+      "path": "Source/runtime/speech-vde.c",
+      "bytes": 3557,
+      "sha256": "97278355ab4d6395afc30eb64cb61838623f1da84d88e4062edfead1884ad72c"
+    },
+    {
+      "path": "Source/runtime/speech-vde.h",
+      "bytes": 962,
+      "sha256": "922537aeb298bb340476ac69830ca4a6dcf671e2add1a58d283fa12240c3e3c1"
+    },
+    {
+      "path": "Source/runtime/speech-worker-ce.c",
+      "bytes": 807,
+      "sha256": "5dc4e63e97da7a4b312fb433ccbea2bb46c875000d89e5452124e90317b37eee"
+    },
+    {
+      "path": "Source/runtime/speech-worker-ce.h",
+      "bytes": 141,
+      "sha256": "af212b1d3ed4be965357c1d59f9fe614dc619a1e3c9204da88758419161814dc"
+    },
+    {
+      "path": "Source/runtime/speech-worker.c",
+      "bytes": 3572,
+      "sha256": "ff758bc68278b7329b865b435c1a2127daff256c0932595b4249a01b26e91bcb"
+    },
+    {
+      "path": "Source/runtime/speech-worker.h",
+      "bytes": 1095,
+      "sha256": "04524d4c31cd7643e32715bca0c444405a95e2a666d69001a29a5203ea196cbc"
+    },
+    {
+      "path": "Source/runtime/status-init.c",
+      "bytes": 1677,
+      "sha256": "3b08eb2a5ec66c12bb446be674d5b678c3329bf1fd649c07292a5edece30c179"
+    },
+    {
+      "path": "Source/runtime/status-init.h",
+      "bytes": 781,
+      "sha256": "52fbdfa2e1448a12ff300ec0d317b6ba656308576a2ecdd8a94740a0147fd29b"
+    },
+    {
+      "path": "Source/runtime/stream.c",
+      "bytes": 577,
+      "sha256": "4d3f1764732d2fade889c1e4618c95791de9dcac6cd92e1326e05cbb5810dd02"
+    },
+    {
+      "path": "Source/runtime/stream.h",
+      "bytes": 475,
+      "sha256": "4d5783e82641044c2df7c67432e2e5a385b07466aa8611e84d57c7125b76fbc3"
+    },
+    {
+      "path": "Source/runtime/vui-route.c",
+      "bytes": 2799,
+      "sha256": "9df9dbf9b816f282792617cf2bc1a1f4e8c35193de122d4828208db4e8221049"
+    },
+    {
+      "path": "Source/runtime/vui-route.h",
+      "bytes": 965,
+      "sha256": "f24617c233b7dc25fcb0bc3e26219fb14e54be493dd3667218747db94233a181"
+    },
+    {
+      "path": "Source/runtime/vui-use.c",
+      "bytes": 4968,
+      "sha256": "5868e014b2ca107fff292c70933e1dab167a2a1d69308a32afd13fe292c1c7ce"
+    },
+    {
+      "path": "Source/runtime/vui-use.h",
+      "bytes": 1034,
+      "sha256": "65e2f9f9f78277ef96d17abbbf418af69c51d3b6bf70ffffef9bd2cb22d57c1e"
+    },
+    {
+      "path": "Source/seed-ui.py",
+      "bytes": 3138,
+      "sha256": "68ee12bbcaf330a2293cde53492ad205f6885047fe38443c33d5b5ffaae2ad95"
+    },
+    {
+      "path": "Source/speech-assets-fixtures.h",
+      "bytes": 274,
+      "sha256": "baff7d8e627ed2e8910a4ff8b6332e42187923606c5b7a82722ea767ef13af60"
+    },
+    {
+      "path": "Source/speech-assets-test.c",
+      "bytes": 5026,
+      "sha256": "678cf2c2a8015c967e559314776df14af5c2da774e216f0d45b724872b21dafd"
+    },
+    {
+      "path": "Source/speech-collect-shutdown-test.c",
+      "bytes": 21276,
+      "sha256": "27797302507e29601c77edf288dae86c5b9c0085f29f72210b734829d757a0f6"
+    },
+    {
+      "path": "Source/speech-collection-test.c",
+      "bytes": 26494,
+      "sha256": "01d29acef96b1a5556d035322496697eb5192540d5c669a166ea30caebf3cf2c"
+    },
+    {
+      "path": "Source/speech-controller-test.c",
+      "bytes": 26590,
+      "sha256": "4f7fc6e732e55af54b06cc08e64d0ad7d06f0143a6b3d026f2cc8d51f2562413"
+    },
+    {
+      "path": "Source/speech-dialogue-fixtures.h",
+      "bytes": 19096,
+      "sha256": "85f4faf96312590e32b26ec597b4b1e8b91bbed9e14210d1b697cb9ca489f5bc"
+    },
+    {
+      "path": "Source/speech-dialogue-test.c",
+      "bytes": 10660,
+      "sha256": "fe1a224f261e0f85ee23812b7f7d75781646a309d4d6a0d19aa48a62a960b45e"
+    },
+    {
+      "path": "Source/speech-engine-test.c",
+      "bytes": 11436,
+      "sha256": "05b9ca6b1a6103c8a019bbee10ae53886d74aff08add1363ba6c25b1992d8558"
+    },
+    {
+      "path": "Source/speech-entry-test.c",
+      "bytes": 18039,
+      "sha256": "50a6d5fe55f2c681724a10bc44804ec8acc613a36957058273d0ade28f608a0f"
+    },
+    {
+      "path": "Source/speech-flow-test.c",
+      "bytes": 18860,
+      "sha256": "d972467c037724a115710eedc32e713ae50d035a977a2ae03d0164adfe54ba56"
+    },
+    {
+      "path": "Source/speech-frame-test.c",
+      "bytes": 24551,
+      "sha256": "ece6318f22f077309a3721e4b551037437271bf59d50ee45b11d25a7da5175a6"
+    },
+    {
+      "path": "Source/speech-history-test.c",
+      "bytes": 21410,
+      "sha256": "bb5f7d8aa1db29efd38bb1bdb9ba7dc00b79ea8a84e737feae685fbc06b61372"
+    },
+    {
+      "path": "Source/speech-library-test.c",
+      "bytes": 2988,
+      "sha256": "b29e8df8debda0040ab354dd5df25ffd8dab51a930d94d6c2f77bb710d71091b"
+    },
+    {
+      "path": "Source/speech-listen-test.c",
+      "bytes": 17633,
+      "sha256": "97579e51cae18b6b7cdf9006389962e7b4bd8afbf7563187218ead5e01b6f6cd"
+    },
+    {
+      "path": "Source/speech-name-test.c",
+      "bytes": 3482,
+      "sha256": "b3fd5d6b59703f4a9742684bb71551117ecfb97fe45b47abc5f464a163d54515"
+    },
+    {
+      "path": "Source/speech-next-test.c",
+      "bytes": 19888,
+      "sha256": "7acd70a44ffc33f71eb7a1c9f93e35b8b44378e394ec13a7e712ec397ea6c241"
+    },
+    {
+      "path": "Source/speech-output-test.c",
+      "bytes": 4450,
+      "sha256": "585e620fc9cfc281ddfce1a9d9be8484cfd6b1fbb321d26f6bb12d403aa7376a"
+    },
+    {
+      "path": "Source/speech-play-test.c",
+      "bytes": 23951,
+      "sha256": "16a01392ecaf99a5f86b833a914db725941b8e78eedfd14d9025ba86dada9831"
+    },
+    {
+      "path": "Source/speech-ppl-fixtures.h",
+      "bytes": 21132,
+      "sha256": "447362faf12dc926bd0d1f0e737f960e522acc737a8e976776f22cbdc097032e"
+    },
+    {
+      "path": "Source/speech-ppl-test.c",
+      "bytes": 7726,
+      "sha256": "a9a74b05ec0b2e712ada8d4502f663dd8f5eca12c3ac7ba39b3a1de906eddc2e"
+    },
+    {
+      "path": "Source/speech-qdc-test.c",
+      "bytes": 17601,
+      "sha256": "919a9004efb58fec94b45af0dd22374b50481ba7f6f45b28d0d5d5cd6495716f"
+    },
+    {
+      "path": "Source/speech-render-test.c",
+      "bytes": 22786,
+      "sha256": "b2cd66b03871351e4cccff3df962d789688ad2b67c8c161e38a82a5c3e171abe"
+    },
+    {
+      "path": "Source/speech-result-test.c",
+      "bytes": 15407,
+      "sha256": "3766f8808bfd9ba441a4bc21e705e766258bc39825b4f8ed556c7919b8756f7a"
+    },
+    {
+      "path": "Source/speech-retire-test.c",
+      "bytes": 27081,
+      "sha256": "d8c65dd128dfcdf69874b50ed6d46cd68ff42d0a2d247a002539cfa34e9b8607"
+    },
+    {
+      "path": "Source/speech-root-test.c",
+      "bytes": 7551,
+      "sha256": "c51606efcef5ac50210ddcd06a6e89aebeadfec0c7b6d4a233448f85eec4b23f"
+    },
+    {
+      "path": "Source/speech-run-test.c",
+      "bytes": 12628,
+      "sha256": "5a6721844dc0b4505968f7abafc243f88110ddaf3117d1b55db01fc0e8b84045"
+    },
+    {
+      "path": "Source/speech-session-test.c",
+      "bytes": 12554,
+      "sha256": "fb9aae6434198faa89742ac9fca62396e9dc18d3f3f6cc8e6d17cc94d0c588b8"
+    },
+    {
+      "path": "Source/speech-shutdown-test.c",
+      "bytes": 19068,
+      "sha256": "84a8b4d44df2fc3e581a46d2f4cd633604117f28eb545281cd5a79e9584e7a6f"
+    },
+    {
+      "path": "Source/speech-stop-test.c",
+      "bytes": 14251,
+      "sha256": "2355c1e2ce81e155016c96bb116f0e801202617344f766d7e0eb4d4cf3cb0503"
+    },
+    {
+      "path": "Source/speech-store-test.c",
+      "bytes": 6544,
+      "sha256": "a30a2f7f02c31f0533539301aa6926cbba0ca4b742571e5b71f24043333e0f8c"
+    },
+    {
+      "path": "Source/speech-turn-test.c",
+      "bytes": 25091,
+      "sha256": "55750b0a91bd45c7325d0a430f15671466e3175da339c89cbadf8fec70c70305"
+    },
+    {
+      "path": "Source/speech-vad-test.c",
+      "bytes": 6271,
+      "sha256": "29aa33a61d956fd0393af9d8a14d87362b2f22b0744bfe6294a2f3381bfa3c71"
+    },
+    {
+      "path": "Source/speech-worker-test.c",
+      "bytes": 25801,
+      "sha256": "e9bb7de46bc29e1374c5bd7e8f2299bcf04828a4011f0d60162f92ce2237aae1"
+    },
+    {
+      "path": "Source/ui-provenance.json",
+      "bytes": 2922,
+      "sha256": "442eda3b63752e3e4b47c71497711f302bba8064b313425165cf8a7c1d26ca31"
+    },
+    {
+      "path": "Source/ui/bluetooth-diagnostics.c",
+      "bytes": 7442,
+      "sha256": "d8b3481fd961e26d1701b427295653bc2241709f76dfb347f5b0ac37e98b1bf8"
+    },
+    {
+      "path": "Source/ui/bluetooth-menu.c",
+      "bytes": 17840,
+      "sha256": "c0d3352ade8cdd3beb686386979c854433a2f296fda1cf705807ead3fc720ed7"
+    },
+    {
+      "path": "Source/ui/bluetooth-owner-client.c",
+      "bytes": 13241,
+      "sha256": "2b8158d63397c85a89454e1cab0fcaa041848481d473e0a0429d1961c6991cf5"
+    },
+    {
+      "path": "Source/ui/bluetooth-owner-protocol.h",
+      "bytes": 2108,
+      "sha256": "125b7d838730829747f93070ab40d1194176da5ea309c80b63e09c1ddb8c8218"
+    },
+    {
+      "path": "Source/ui/bluetooth-routing.c",
+      "bytes": 6608,
+      "sha256": "9d203969ca402d782f9ac8206aaf0d189e9f20dbad63da374859a4b0431b61fa"
+    },
+    {
+      "path": "Source/ui/brightness-preference.c",
+      "bytes": 2847,
+      "sha256": "29c29c9cc60753cee31041fa4a398cb056b9a259e64e04d3c87329bab757818a"
+    },
+    {
+      "path": "Source/ui/brightness.c",
+      "bytes": 6129,
+      "sha256": "513436c6d2d6225c7e0acb1331447c9a78e71e0225ae177c2ae603f329ac2e7a"
+    },
+    {
+      "path": "Source/ui/clock-format.c",
+      "bytes": 5115,
+      "sha256": "a2df9beb12536fc3be8cc2f3b0692c1f3f5c87d38f88e6746e2299b5831e71df"
+    },
+    {
+      "path": "Source/ui/clock.c",
+      "bytes": 5142,
+      "sha256": "9ee477b7f9fc8193eae9b3b8f0c983911e832a9f910359897ca3b92b57362a97"
+    },
+    {
+      "path": "Source/ui/collector.c",
+      "bytes": 126372,
+      "sha256": "552eb4f3427105f2f876b8e7265e33e29ff1919743fa0fe10beab035d057df55"
+    },
+    {
+      "path": "Source/ui/controller-client.c",
+      "bytes": 3148,
+      "sha256": "9157ed566348501739f6fe5235a99845c371178e40db427c1c436fcbf153944b"
+    },
+    {
+      "path": "Source/ui/dimmer-control.c",
+      "bytes": 6703,
+      "sha256": "78243c391df9cbadc3cfbfa8612f833ee78312022141e022f54e52b4fe87dbf4"
+    },
+    {
+      "path": "Source/ui/music-codec-anchors.h",
+      "bytes": 385,
+      "sha256": "61c1fd70d9c6080a492c581405abdcf653e87967065cb3bcd5eade90139efa5f"
+    },
+    {
+      "path": "Source/ui/music-spectrum-tables.h",
+      "bytes": 11879,
+      "sha256": "096d586b583b140d84243b01ac670974f9b630cda4af51b6bfb61e1501a28518"
+    },
+    {
+      "path": "Source/ui/music-spectrum.c",
+      "bytes": 8340,
+      "sha256": "5bcdf7c57565f1ecf555fdd866187aefa9cfbe2d468a722f1965bad631112a1e"
+    },
+    {
+      "path": "Source/ui/oem-status-observer.c",
+      "bytes": 5497,
+      "sha256": "42779628cfad2de8c9be44bcbe2362239298cf778f0a361b31de01106ab5f178"
+    },
+    {
+      "path": "Source/ui/pages.c",
+      "bytes": 5671,
+      "sha256": "34e4e8033295a124b4d82ceb9fdcbcabf41492582fb069127e1f725357ed6352"
+    },
+    {
+      "path": "Source/ui/radio-presets.c",
+      "bytes": 2570,
+      "sha256": "45d1d1538756bae95062d73d6693db3ffe33cd2c25908f505b519b1963025cdc"
+    },
+    {
+      "path": "Source/ui/runtime-log.c",
+      "bytes": 5785,
+      "sha256": "9afb0259175f3e8b9ee9295b8049a799aa32da695f88469eb056e80dfb8bc88f"
+    },
+    {
+      "path": "Source/ui/scene.c",
+      "bytes": 149488,
+      "sha256": "901c3230fb53ff65d1e7d4f265f54e58ed6ca1452f343a1c558d8802607c9854"
+    },
+    {
+      "path": "Source/ui/status-refresh.c",
+      "bytes": 2395,
+      "sha256": "7de540d3a1fee9422e9eb88e0ddad151dae7419ff0c2e099f31bea1716a4e86a"
+    },
+    {
+      "path": "Source/ui/system-info.c",
+      "bytes": 3647,
+      "sha256": "7c2476c275fb5d4d9ec542eafbf1b9c31f55da87beef4e40831e609d4c15d17e"
+    },
+    {
+      "path": "Source/ui/time-zone.c",
+      "bytes": 6295,
+      "sha256": "4a23ed643aa5a908b1b543ab20539a8e027dd9c3c8a1fde31090b9d5549178a7"
+    },
+    {
+      "path": "Source/ui/vehicle-status.c",
+      "bytes": 2853,
+      "sha256": "3528f57af78c9672aeeb30c26c1909dd78822b9c218775862293011a55e3496c"
+    },
+    {
+      "path": "Source/ui/voice-bridge.c",
+      "bytes": 6260,
+      "sha256": "ca6ccbb4f2d9d10590558c4caace79b484261bfc57e5ff2ee4be1a24d111d522"
+    },
+    {
+      "path": "Source/ui/voice-shared.h",
+      "bytes": 619,
+      "sha256": "04afb20dab4e6d46c97e0eff1f6dd0b836d86c9207e8ec5bde70b7d2aa933ace"
+    },
+    {
+      "path": "Source/validate-bluetooth-host.py",
+      "bytes": 15354,
+      "sha256": "13b4560f3df2554ea1bae540988fed3471dd1ee32bbd61c983fb61f36f3b573a"
+    },
+    {
+      "path": "Source/validate-bootstrap.py",
+      "bytes": 9096,
+      "sha256": "25e78a6da3bc89843b30c0f5005cdf7cab225b4bf4023c409ddcaf0bf0217488"
+    },
+    {
+      "path": "Source/validate-brightness-settings.py",
+      "bytes": 9564,
+      "sha256": "dc335abb94a99e4fd9358543de569bfdab0fc69678441323fb3ab6aff506394f"
+    },
+    {
+      "path": "Source/validate-brightness-ui.py",
+      "bytes": 13845,
+      "sha256": "ce29b7e48119869d52ec143d235c32960882d05b5cc992d71f978ef06e22a0ef"
+    },
+    {
+      "path": "Source/validate-camera-signal.py",
+      "bytes": 4385,
+      "sha256": "feeef052dc34ce654b36207c78e0cf23f85c5f184aa0604a04f0aeaee2e718e1"
+    },
+    {
+      "path": "Source/validate-clock-format.py",
+      "bytes": 10690,
+      "sha256": "192ba3891d938761ff0fd21e9af3f41f29a5f6e63cfca687489a210f354abecd"
+    },
+    {
+      "path": "Source/validate-clock-ui.py",
+      "bytes": 10094,
+      "sha256": "7d68d80144016829f36492f867c8938f5b74e22d311943e06f127277b454d4a2"
+    },
+    {
+      "path": "Source/validate-controller.py",
+      "bytes": 19202,
+      "sha256": "f6f91f6a2d717732bb070f1589cf3e8f70aedca5ecbb58e9257955131b61295a"
+    },
+    {
+      "path": "Source/validate-dimmer-control.py",
+      "bytes": 10775,
+      "sha256": "0cd73a7a3cb2f3264970f3cc90dbbce5bafddfb885c0ba33c3cde384d93e562a"
+    },
+    {
+      "path": "Source/validate-dimmer.py",
+      "bytes": 7855,
+      "sha256": "32ac261c4c2430a165da1b485d0fd9a3db606921f58092049e6d0dff0d14a472"
+    },
+    {
+      "path": "Source/validate-display-shadow.py",
+      "bytes": 17635,
+      "sha256": "a9c03908c35d9bc5485071292bc4bf20ffe1e3b9b4c6746e988bcf971039942a"
+    },
+    {
+      "path": "Source/validate-display.py",
+      "bytes": 11238,
+      "sha256": "b00978acfb28d687d6710ed3e85a7dea768fdcf7c65a6ee9303b2458fb5a14de"
+    },
+    {
+      "path": "Source/validate-legacy.py",
+      "bytes": 7622,
+      "sha256": "c48f61c2f20713b99a500b50f4639599a419dd84a4e6a8f3523fa531bbc370db"
+    },
+    {
+      "path": "Source/validate-lifecycle.py",
+      "bytes": 10387,
+      "sha256": "b1438aa0584726f4e16a5e7132de6bd84e38dda030b09188a08746bb2ddf87ce"
+    },
+    {
+      "path": "Source/validate-maintenance.py",
+      "bytes": 10520,
+      "sha256": "09c93a17a71b04ed5a4e59654211e26dbbe0bb931a45ccbe537a85b8ec201a46"
+    },
+    {
+      "path": "Source/validate-mim.py",
+      "bytes": 7606,
+      "sha256": "13a04ab337b732012bff525b0031c0349f00d76a6f374241346f7671cabce65f"
+    },
+    {
+      "path": "Source/validate-mode.py",
+      "bytes": 13339,
+      "sha256": "905bdca0bda5c0cd73f2f645c0d050f0de065dea596056cb513774ca617ab983"
+    },
+    {
+      "path": "Source/validate-native-host.py",
+      "bytes": 1814,
+      "sha256": "3e68f6f01c987c3c912b593182dfaa152fdfd57bf07d0ce51ab1af738a1ce63e"
+    },
+    {
+      "path": "Source/validate-nav-owner.py",
+      "bytes": 9715,
+      "sha256": "5db49caa7e8fca18e21e2c184811f8543a4e1d692d678c54060ec5e99f5dfa9c"
+    },
+    {
+      "path": "Source/validate-nav-route.py",
+      "bytes": 9747,
+      "sha256": "bc9cdac5f020893b4f2ea879a2de9fadc520561a5ceb3c4a12d48ee711295d99"
+    },
+    {
+      "path": "Source/validate-nav-voice.py",
+      "bytes": 9539,
+      "sha256": "d7c4ef215735882de47f3ca254472fac83d532a13cda8fcf224fc935b839cd5b"
+    },
+    {
+      "path": "Source/validate-pcm-in-fixture.py",
+      "bytes": 5573,
+      "sha256": "15652e56cfe9c4f42908e29b8bff413b66145b7c0eab980162555e5ff649087a"
+    },
+    {
+      "path": "Source/validate-pcm-in.py",
+      "bytes": 22442,
+      "sha256": "f3a0d04b8981700e4f6d363824326ff03a1ab1f6047c74be7e0c036878837168"
+    },
+    {
+      "path": "Source/validate-pcm-out.py",
+      "bytes": 13503,
+      "sha256": "f8ed727f95495c8001e2c698337ed2a16d89091f1b730391594d8af892be6e07"
+    },
+    {
+      "path": "Source/validate-phone-ui.py",
+      "bytes": 12984,
+      "sha256": "f77f9bcbc95fd585461f471f756ce5d2eef90a031f2f5ac237e37eda31586baa"
+    },
+    {
+      "path": "Source/validate-radio.py",
+      "bytes": 14495,
+      "sha256": "0f2c5fa405e617d45f15d54ceac9e0ed76854fda36467182f2353262f011eeb2"
+    },
+    {
+      "path": "Source/validate-speech-assets.py",
+      "bytes": 7920,
+      "sha256": "dd6e584b7c503ef80d8fc4c2b31e75c929b91e5b349c2c36bca5def5a32e5367"
+    },
+    {
+      "path": "Source/validate-speech-body.py",
+      "bytes": 14653,
+      "sha256": "63ec3b31d9b3535f1f7db1d126dfb0049f43311fe1891df5e09154596c64c2fe"
+    },
+    {
+      "path": "Source/validate-speech-collection.py",
+      "bytes": 6400,
+      "sha256": "f69dc751d19e3bc9b7902643c761aaace8d3930f46c5e96946bdf95c48ca21ae"
+    },
+    {
+      "path": "Source/validate-speech-controller.py",
+      "bytes": 9105,
+      "sha256": "24fdc18d6cfbc6eed0d99823d9851c98a1bf9c0d352cb869147a9aff57e6c24d"
+    },
+    {
+      "path": "Source/validate-speech-dialogue.py",
+      "bytes": 7676,
+      "sha256": "6299f6bfc769638c62cb977d00eb9008b70019399bc0d990dbc17cd2d0d67dcd"
+    },
+    {
+      "path": "Source/validate-speech-engine.py",
+      "bytes": 13093,
+      "sha256": "a89d69a3e98914621e2f0877d32f88adca6de294f9208eeb5d91be7a857dcfc7"
+    },
+    {
+      "path": "Source/validate-speech-entry.py",
+      "bytes": 17924,
+      "sha256": "88c0422c6ca411b0695e7cd88b45d37e795c78e2939a1ee470aceb85c3ce7df3"
+    },
+    {
+      "path": "Source/validate-speech-events.py",
+      "bytes": 6607,
+      "sha256": "0da18ae05fa038315a20029533aeebfd98418b920b0b68c69a19d77882035f60"
+    },
+    {
+      "path": "Source/validate-speech-flow.py",
+      "bytes": 8312,
+      "sha256": "aa77f22d8930eeace53e34009068f01be866d36ecd17c40fd6b5b7b3742ab453"
+    },
+    {
+      "path": "Source/validate-speech-frame.py",
+      "bytes": 7503,
+      "sha256": "3b97bb090f56b6344134f0f17311165e5566ffebaaddd6c7b442e215811d09b2"
+    },
+    {
+      "path": "Source/validate-speech-history.py",
+      "bytes": 6725,
+      "sha256": "32cc977fa2cf3d837c39da2c69ddfd3cded0cd87e9a5d8bbaabbff2e920a009e"
+    },
+    {
+      "path": "Source/validate-speech-library.py",
+      "bytes": 6940,
+      "sha256": "ef2a97b92fbef98df534315e7f36fe977cc710e739663864f0451e40098ed258"
+    },
+    {
+      "path": "Source/validate-speech-name.py",
+      "bytes": 9636,
+      "sha256": "9616f96dc5f6dcd8d957a1852c207d5760b1fa6ce334af17b0d5c1367d232df9"
+    },
+    {
+      "path": "Source/validate-speech-next.py",
+      "bytes": 11684,
+      "sha256": "0e2d48ab718309f047c795fcfc018007435bf21e6d6e5173b89ab4990064f800"
+    },
+    {
+      "path": "Source/validate-speech-output.py",
+      "bytes": 16096,
+      "sha256": "808b2d6f4840c6cc5ac3b8104a4693ae52dfc157e7d3a9b3e3f4a876a5631ca4"
+    },
+    {
+      "path": "Source/validate-speech-play.py",
+      "bytes": 12892,
+      "sha256": "01441c57dcc5402b1ab557a132b064d5f09487205d8ef8383e0b2264de8faf5c"
+    },
+    {
+      "path": "Source/validate-speech-prompts.py",
+      "bytes": 11010,
+      "sha256": "1b359512de9381601bdc5f9a0bddad7731bac25da75e619780f89092f295406f"
+    },
+    {
+      "path": "Source/validate-speech-qdc.py",
+      "bytes": 14447,
+      "sha256": "51cd322d627be280a0b5ef6d15ab9c7c7e456e3db31505bf9c34cbd252920bcc"
+    },
+    {
+      "path": "Source/validate-speech-render.py",
+      "bytes": 7707,
+      "sha256": "b290f1c8f0a316f2a909036948a426759762cf7e7b43be4ff6285b2ae34ef56d"
+    },
+    {
+      "path": "Source/validate-speech-result.py",
+      "bytes": 16170,
+      "sha256": "60aa749e0ac446b610f0b1fb3711c5de8656fdf23052767d9b23a71cdf5a5b23"
+    },
+    {
+      "path": "Source/validate-speech-retire.py",
+      "bytes": 7426,
+      "sha256": "f9e411f0f5deffed93f96533bdb77608d1c43e6cec21249820f9cd9fe3f95d88"
+    },
+    {
+      "path": "Source/validate-speech-services.py",
+      "bytes": 13129,
+      "sha256": "83354c5b1a3e10b9986df2ca8976af16c03adff374fcb2cb475a141458183145"
+    },
+    {
+      "path": "Source/validate-speech-session.py",
+      "bytes": 14359,
+      "sha256": "335ef08c45b5e24269ed725229b6ae374f1500520e8b7c55a7fa776fe232f6d6"
+    },
+    {
+      "path": "Source/validate-speech-store-ce.py",
+      "bytes": 6518,
+      "sha256": "204c9404aeff5c356065cf60b6be7bb56a8f8f556cc7301075d47390f0c3fba6"
+    },
+    {
+      "path": "Source/validate-speech-store.py",
+      "bytes": 10129,
+      "sha256": "021fb0a3ede1c45d540d21e894c009c9abd043472c0c5a8f39cc27a126b89bd7"
+    },
+    {
+      "path": "Source/validate-speech-turn.py",
+      "bytes": 8513,
+      "sha256": "af0b8c3d8b88268ffac347bb0989cb1080b0e00e670224b764b873286bbd01f4"
+    },
+    {
+      "path": "Source/validate-speech-use.py",
+      "bytes": 12563,
+      "sha256": "031a9e4f13cb05725c26bdadf53d289a0e091dbd3fb3ccc2d5e7a0df77f27812"
+    },
+    {
+      "path": "Source/validate-speech-vad.py",
+      "bytes": 12489,
+      "sha256": "47938311dbd068de5c84179c227a478e5ec373e40093983b6162bed1480d92c1"
+    },
+    {
+      "path": "Source/validate-speech-vde.py",
+      "bytes": 8804,
+      "sha256": "a82f09877a37fc8fd22d885b19283ab9ddc544dd2de3799facb73bad382c8563"
+    },
+    {
+      "path": "Source/validate-speech-worker-ce.py",
+      "bytes": 5348,
+      "sha256": "df7b8dc5b22c247cfadb68d04e388f89aceef7d45e474e1b858d6258b0dc1eae"
+    },
+    {
+      "path": "Source/validate-speech-worker.py",
+      "bytes": 8893,
+      "sha256": "1c879c1309f7ecdf1bbcbfa0a52e6b719d61605aad5e7267a2c2ae1dc512b982"
+    },
+    {
+      "path": "Source/validate-status-init.py",
+      "bytes": 8276,
+      "sha256": "861ef494543a275ef17e356d9b6413b714fd7afb3de3eab33a59f07f6df20336"
+    },
+    {
+      "path": "Source/validate-stream.py",
+      "bytes": 8925,
+      "sha256": "d21a51fbc600178ab1b77160a7ed9b3559dd40c0e1a55b32f9bab8bca4a9a8f9"
+    },
+    {
+      "path": "Source/validate-time-zone.py",
+      "bytes": 9781,
+      "sha256": "1b345cf417918d89ff7baca14841d68ee8c2259f1a1e262803479aee06ba72f3"
+    },
+    {
+      "path": "Source/validate-vehicle-ui.py",
+      "bytes": 9789,
+      "sha256": "3bf15b438809427eb711bae0a0d5b936823c50d699032514f8be9a4fe0fda7a5"
+    },
+    {
+      "path": "Source/validate-vehicle.py",
+      "bytes": 8275,
+      "sha256": "2227c4e28115fd66bafff84bbde079eafca890665f162a96518d636ff871f06d"
+    },
+    {
+      "path": "Source/validate-vui-use.py",
+      "bytes": 19549,
+      "sha256": "6a1caae6955c97a51d5661103bb45bda32e0bc566f9f1acffa9418866ac807bd"
+    },
+    {
+      "path": "Source/validate.py",
+      "bytes": 8385,
+      "sha256": "0c860755df93ccd64c8c6ba4d533847b0e693fdbef2d8c4dcdf493f1e3e3cd9b"
+    },
+    {
+      "path": "Source/verify-speech-ui.py",
+      "bytes": 3313,
+      "sha256": "fb7ed038069e109e64a4880e1864a75fd545b52f3bff4c61bc235ab7dadc03a2"
+    },
+    {
+      "path": "Source/vui-route-test.c",
+      "bytes": 3797,
+      "sha256": "c01a65dafc2f53b8c9e1890f91820e929b5523bf92b1e16212ee241a947b4701"
+    },
+    {
+      "path": "Source/vui-shutdown-test.c",
+      "bytes": 4016,
+      "sha256": "e19635c6a0c728a48c7cebd806e8ff5f4ff3222371d7ecc718e36eb6cba7abf5"
+    },
+    {
+      "path": "StreamContract/speech-stream-contract-validation.json",
+      "bytes": 4176,
+      "sha256": "46e3c1471b670ee2ed1ce18b63f2196c0eea5234bd8ea7414e546aeb8a9fcbbd"
+    },
+    {
+      "path": "StreamContract/validate_speech_stream_contract.py",
+      "bytes": 3449,
+      "sha256": "65d6eb9ec76e6501c1e7512838f1fa41994b3667f9b4672c97acd7b6405e717e"
+    },
+    {
+      "path": "VadContract/speech-vad-contract-validation.json",
+      "bytes": 2230,
+      "sha256": "f3ec975797a8e5ed57cfc418cebb86c374095b85673cb75e9e6cb985db95e0b6"
+    },
+    {
+      "path": "VadContract/validate_speech_vad_contract.py",
+      "bytes": 4311,
+      "sha256": "9eabcec27524b5ce5214dc3704c0c40c3941664de533a30d9b9f725fcf0945b9"
+    },
+    {
+      "path": "VehicleEmulator/build-vehicle-cerf.ps1",
+      "bytes": 3777,
+      "sha256": "f2d6a3a15f112489fd375dee2ae7363d467d9d93d97ba2158e8274614fcc9c1e"
+    },
+    {
+      "path": "VehicleEmulator/cerf-source/cerf/boot/guest_additions_injector.cpp",
+      "bytes": 18622,
+      "sha256": "4c51cf503d239b6f4946c458ca409c979c4815708001f12f4691f283ec08d35d"
+    },
+    {
+      "path": "VehicleEmulator/cerf-source/cerf/socs/omap3530/azera_micom_preview.h",
+      "bytes": 2704,
+      "sha256": "9d0945a5661a553ad37566b4fe2292cab8fada0fa9d645cf61238ec6990e23c7"
+    },
+    {
+      "path": "VehicleEmulator/cerf-source/cerf/socs/omap3530/azera_vehicle_peer.h",
+      "bytes": 3819,
+      "sha256": "9130eb7ea9140d00cae8d56e81c1350fe003d926f1334294997ea1af20ebf55a"
+    },
+    {
+      "path": "VehicleEmulator/cerf-source/cerf/socs/omap3530/omap3530_dss.cpp",
+      "bytes": 22787,
+      "sha256": "6ffc2d71dc7ff8166dd0d1f4cbc19d67c737a5058228e6052b5221b583617f82"
+    },
+    {
+      "path": "VehicleEmulator/cerf-source/cerf/socs/omap3530/omap3530_dss.h",
+      "bytes": 7023,
+      "sha256": "8fc0a10475afc2a250b790c5cbfc5a6c471e38e81fd005976c419b592f3bbcb6"
+    },
+    {
+      "path": "VehicleEmulator/cerf-source/cerf/socs/omap3530/omap3530_dss_renderer.cpp",
+      "bytes": 5965,
+      "sha256": "0fa81cd89a4b47c5919e6ae15a2197e01d1c3a55f773a556cb8a755077b1fc31"
+    },
+    {
+      "path": "VehicleEmulator/cerf-source/cerf/socs/omap3530/omap3530_mcspi1.cpp",
+      "bytes": 18226,
+      "sha256": "d391b17bc2d72d75def45807fbfa93fe760942ac6e54429821a607c3f8f797d8"
+    },
+    {
+      "path": "VehicleEmulator/cerf-source/cerf/socs/omap3530/omap3530_mcspi1.h",
+      "bytes": 5663,
+      "sha256": "2c6ae0c74ced05ccb4fa4a2ebe2e8dbc9e61ee8f0be3ea5d2b9c021858ceb652"
+    },
+    {
+      "path": "VehicleEmulator/cerf-source/cerf/socs/omap3530/omap3530_uart.cpp",
+      "bytes": 25548,
+      "sha256": "f0be5d0b1c8652c9e19f3b1f4f4799b6938ddf1cbd6eb255aee17fd8edad695e"
+    },
+    {
+      "path": "VehicleEmulator/cerf-source/cerf/socs/raster_scan_peripheral.cpp",
+      "bytes": 7175,
+      "sha256": "683146e72a46fb8ee1b56ccffb07a14e3dac41a50f746a9dae3ff60010760356"
+    },
+    {
+      "path": "VehicleEmulator/cerf-source/cerf/socs/raster_scan_peripheral.h",
+      "bytes": 2460,
+      "sha256": "e35143c54fafd061d97126e11a9503e940f13011a268db54f0887f06f7a79ded"
+    },
+    {
+      "path": "VehicleEmulator/cerf-source/cerf/tracing/azera_private/brightness_guest_bootstrap.cpp",
+      "bytes": 5264,
+      "sha256": "e056e86686c043edbad9267cd97daba79696d7496eb40188e18866e79cab0963"
+    },
+    {
+      "path": "VehicleEmulator/test-vehicle-peer.py",
+      "bytes": 4483,
+      "sha256": "c7ff8fc0d35cbe9328c675930577c8b903267259b2573456475ae08bd9b0de3f"
+    },
+    {
+      "path": "VehicleEmulator/vehicle-build-validation.json",
+      "bytes": 2263,
+      "sha256": "a2b624de949f55ab9035839c75abfbd198f1e81cd923ce09daa277f09baa3acb"
+    },
+    {
+      "path": "VehicleEmulator/vehicle-peer-tests-validation.json",
+      "bytes": 673,
+      "sha256": "72a31605ec52a8c830957974445e54fca4e7d8265f69fed07376d4d404ec1536"
+    },
+    {
+      "path": "VehicleEmulator/vehicle-ui-app-build-validation.json",
+      "bytes": 10341,
+      "sha256": "2b4a7aa31637ab2a72026c0d16e761a0e04c9db01f8b213ed5fa785f0c989792"
+    },
+    {
+      "path": "VehicleEmulator/vehicle-ui-disconnected-native-frame.png",
+      "bytes": 15602,
+      "sha256": "1484aa4f6525553a3fbf3aa619ad37eca96d449311afcafd965a70bc1aad1d28"
+    },
+    {
+      "path": "VehicleEmulator/vehicle-ui-native-boot.log",
+      "bytes": 117918,
+      "sha256": "88011928b05abd466f8449ab6ebb1b5bcb0fd2b47ce0fc59d55f121eb58ccc86"
+    },
+    {
+      "path": "VehicleEmulator/vehicle-ui-native-frame.png",
+      "bytes": 13490,
+      "sha256": "8b3eafebd531a2acfb43e6b25eed9796a61463bf4866d82f18dc076496c0c587"
+    },
+    {
+      "path": "arm-validation.json",
+      "bytes": 9444,
+      "sha256": "bbbe62d1e2402ee11305e5b32575cd7d640e3d32a855957103d6d75261ba5f6d"
+    },
+    {
+      "path": "bluetooth-host-arm-validation.json",
+      "bytes": 15747,
+      "sha256": "296b91595288f277be683f0ecd34bf828d7ea482114ab50a214b9409204d2e5e"
+    },
+    {
+      "path": "bootstrap-arm-validation.json",
+      "bytes": 461939,
+      "sha256": "be86fe4c6fce7dbb3cc84b7b55d32929ddfbac61f0c1abf47611fb9b135b983b"
+    },
+    {
+      "path": "brightness-native-validation.json",
+      "bytes": 6171,
+      "sha256": "a7f5c48d2f990c72500999eeca370410259941db235a17a8e9ab132182f73f9a"
+    },
+    {
+      "path": "brightness-settings-arm-validation.json",
+      "bytes": 37317,
+      "sha256": "fc86de270c68c26b8ead53824137c4081f4631f5b77caf8201d06568db559446"
+    },
+    {
+      "path": "brightness-settings-native-validation.json",
+      "bytes": 29192,
+      "sha256": "0feca37662e3ba97f98c8a86d13dcd6bb7c160b8ac7d358060183a390208e77b"
+    },
+    {
+      "path": "brightness-timeout-native-validation.json",
+      "bytes": 4727,
+      "sha256": "ab394461a9deeb1bd20dad774d0afd37b3a4733771710dd3c7aed3fc255e5471"
+    },
+    {
+      "path": "brightness-ui-arm-validation.json",
+      "bytes": 12992,
+      "sha256": "a0ee357a89b809a739a7ccbf1edf3eec52217d93047d823318644d7bd59d37f4"
+    },
+    {
+      "path": "build-validation.json",
+      "bytes": 9854,
+      "sha256": "98054798fb224779484108e65597eac6d37c2f0b814073eb2527fbd94fafcbbb"
+    },
+    {
+      "path": "camera-signal-arm-validation.json",
+      "bytes": 17913,
+      "sha256": "1eeace2a5eb8a1df161c626f4686810c87cadfed515283335ceb7b48477a913a"
+    },
+    {
+      "path": "clock-format-arm-validation.json",
+      "bytes": 4032,
+      "sha256": "64a625aa6ce7216962d0bfeae8818a75883bbc7ea82963f89b5a9d17123a99b6"
+    },
+    {
+      "path": "clock-ui-arm-validation.json",
+      "bytes": 3252,
+      "sha256": "ccd26bf386a967ecdd796d75048b5fd6dc872ca6437895f2e85305a7f237be04"
+    },
+    {
+      "path": "controller-arm-validation.json",
+      "bytes": 10403,
+      "sha256": "f5ff4ed9c64a1a18dc099a3e650c0e5e9de81c808e4fafe1bafe53bc87aa6f3f"
+    },
+    {
+      "path": "controller-native-boot.log",
+      "bytes": 109107,
+      "sha256": "4f3d16834e3d60f0d0beed667b5c381ab84dfb497db4d0133c341ab8392c798d"
+    },
+    {
+      "path": "controller-native-console.txt",
+      "bytes": 37779,
+      "sha256": "8bae66b65be027efac889c03460f19df2ea400463efc22bd0738edb4de233aa0"
+    },
+    {
+      "path": "controller-native-validation.json",
+      "bytes": 5400,
+      "sha256": "ea3630993048675f2e8b2d1f2247fa7c0c17e90c9a3ea6d9d4ced5c0112463de"
+    },
+    {
+      "path": "controller-test-build-validation.json",
+      "bytes": 3190,
+      "sha256": "91fe6ef1d8d7c63c1fb87721d94ac62add828774440bca81bc5ab19f09378023"
+    },
+    {
+      "path": "dimmer-arm-validation.json",
+      "bytes": 7246,
+      "sha256": "79672c4234cf8c5a64242822f68eab031d6d493562b985989ffa021155e2686a"
+    },
+    {
+      "path": "dimmer-control-arm-validation.json",
+      "bytes": 3842,
+      "sha256": "12239c2c7dbb3385e451fc98de9816b0af72691c9359c0b3fc1a4b1a42cbf80f"
+    },
+    {
+      "path": "dimmer-ui-native-validation.json",
+      "bytes": 39134,
+      "sha256": "0771ed25ad78443b0d76288b1c2bf03dd8d238cc434af06d589ff738da47d4a7"
+    },
+    {
+      "path": "display-arm-validation.json",
+      "bytes": 62792,
+      "sha256": "ca1194f4aa0db7e4d3ff0612629939a9e9a01441761e22495b9e6bd535f7ad7a"
+    },
+    {
+      "path": "display-native-console.txt",
+      "bytes": 29291,
+      "sha256": "c0d6346399acb7a367146e23215dc480f518d0d4b74c4117e65809cbd3348e13"
+    },
+    {
+      "path": "display-native-validation.json",
+      "bytes": 2501,
+      "sha256": "38bb57102e2ea92f281b5fa7eb5315a5adc3334f4b6ded4d4ce2a6cd4b5fa2f5"
+    },
+    {
+      "path": "display-shadow-validation.json",
+      "bytes": 2248,
+      "sha256": "b287edd4075356a2e69e5445c204099983f38b96c7f0bd3ff7cd5e17079c8d86"
+    },
+    {
+      "path": "display-test-build-validation.json",
+      "bytes": 1613,
+      "sha256": "6a61f1542fe3c738b59c6c448a98ef70958f4fe8c52c6a8d6df1963280d0ae4e"
+    },
+    {
+      "path": "legacy-arm-validation.json",
+      "bytes": 6229,
+      "sha256": "e524fd16fdf327ea89a9c2bed1b4cb82f30ca23ff1398e121ae6569ffab3cef0"
+    },
+    {
+      "path": "lifecycle-arm-validation.json",
+      "bytes": 143864,
+      "sha256": "a9fc312320e1e9011c4d91d61a093364a1aba850949b1dd1611cdb5c564721b5"
+    },
+    {
+      "path": "maintenance-arm-validation.json",
+      "bytes": 2874,
+      "sha256": "83450a2f36608d4d9b508fb74aba1c2cfbb52e742b6a4966eea24e2799ae5636"
+    },
+    {
+      "path": "maintenance-native-console.txt",
+      "bytes": 29484,
+      "sha256": "716cec9f97798e483020470c3b77488f9e8d70b7f92e3dd172d1bb49f6f23454"
+    },
+    {
+      "path": "maintenance-native-validation.json",
+      "bytes": 2029,
+      "sha256": "27405ed09ab2989d92a7858c74880e5b33e5b314805ce5b1d1b8dffdedbc2120"
+    },
+    {
+      "path": "manager-build-validation.json",
+      "bytes": 1561,
+      "sha256": "276e60a9d4fc253f9d96bcd4adb747f2c56ad8117ba0daf1349865195e0a8238"
+    },
+    {
+      "path": "mim-arm-validation.json",
+      "bytes": 2741,
+      "sha256": "97e61770eb7b50a87a9f0846248b6e558cb7749ad22114b80a8a0f04260cac0b"
+    },
+    {
+      "path": "mim-native-console.txt",
+      "bytes": 37073,
+      "sha256": "e4217b5d5b4d90d0f1e60a6a46cf31ac7e6f81d799f9db581ad769637e8fd421"
+    },
+    {
+      "path": "mim-native-validation.json",
+      "bytes": 2164,
+      "sha256": "815ddf8ca7711f134a5c589deb2ae102f2cdd6161b32df9a20d99d835b2335e4"
+    },
+    {
+      "path": "mim-test-build-validation.json",
+      "bytes": 2044,
+      "sha256": "cfee9babd5a1c2402552dc9224ebda40c85b20d5271ffaca7d3b26d8e9558e9b"
+    },
+    {
+      "path": "mode-arm-validation.json",
+      "bytes": 1742,
+      "sha256": "5ff0511fc5c3bac288c7352cfce0600864b399e26f49d4836c723a890cc93e6a"
+    },
+    {
+      "path": "native-console.txt",
+      "bytes": 41699,
+      "sha256": "94043317ea96b15b6100f5f696087d5b821cf803f1b21644dfafe9eb39e52fbc"
+    },
+    {
+      "path": "native-host-validation.json",
+      "bytes": 605,
+      "sha256": "f19e05e1e19c35d0fa0df87cf437313cb5c4d68d060da782899c6edccdba1ae9"
+    },
+    {
+      "path": "native-validation.json",
+      "bytes": 10852,
+      "sha256": "182fdbea29b2e9d1f209b3627d09c0d6892bede1e695d46e20eca8f61d1ea610"
+    },
+    {
+      "path": "nav-native-console.txt",
+      "bytes": 57846,
+      "sha256": "20dc204160f5e54580b7504653431bfe6400425c613d380ebfe3888247aaa83f"
+    },
+    {
+      "path": "nav-native-validation.json",
+      "bytes": 8079,
+      "sha256": "9ef99f71b220bb0ac0796d6d0ed884c8643902dd69748a1467fc97ed78e7f153"
+    },
+    {
+      "path": "nav-owner-arm-validation.json",
+      "bytes": 2930,
+      "sha256": "a42a6cde0d31a85b2b470ebce859a94a98fcd22e6afa5773aa888f4e1fa7fd8f"
+    },
+    {
+      "path": "nav-route-arm-validation.json",
+      "bytes": 29630,
+      "sha256": "5448baa214a95054b4283d3178a5a79d6f96bdd02461401429c7829598d6e37b"
+    },
+    {
+      "path": "nav-test-build-validation.json",
+      "bytes": 2048,
+      "sha256": "d99e90b1f955ccb2ebcd9bd25ece6dfa4e0fc778b377a621e9d749cf02c47f79"
+    },
+    {
+      "path": "nav-voice-arm-validation.json",
+      "bytes": 3435,
+      "sha256": "f38a87cc9f829e02f545447875e4fa71f735d0264a40b843dc96ea73d7b4b73f"
+    },
+    {
+      "path": "original-display-boot-validation.json",
+      "bytes": 6670,
+      "sha256": "c06575b0090e62f56ce9916761f0de5456116d3b61a1b13f68a76baaf9353c39"
+    },
+    {
+      "path": "pcm-in-arm-validation.json",
+      "bytes": 12010,
+      "sha256": "71eebee5c22f248520c445b9d86fedec04521b8b46a6aeff50746b4f95053604"
+    },
+    {
+      "path": "pcm-in-fixture-guard-validation.json",
+      "bytes": 563,
+      "sha256": "b8b551da8f3a4b466b708e5abb08899652b9beeeb56c069f901f7a2efb347dd1"
+    },
+    {
+      "path": "pcm-in-fixture-native-console.txt",
+      "bytes": 108548,
+      "sha256": "579cf49ee15bb51b25a8994950be9ab349408fd818f8c46a5aea1f67ef16d1a6"
+    },
+    {
+      "path": "pcm-in-fixture-native-validation.json",
+      "bytes": 4487,
+      "sha256": "9f562d31f724df5e18d53929b07834141c2058dc6ecbe25869d1ddddc047c2d4"
+    },
+    {
+      "path": "pcm-in-native-console.txt",
+      "bytes": 108890,
+      "sha256": "05014a3b98f73e26aeaefd571e802ddd549a0ccba3ba7129f0c227099dbf6693"
+    },
+    {
+      "path": "pcm-in-native-validation.json",
+      "bytes": 4491,
+      "sha256": "121c5a4c78db4f63742bd660d9796d1479e523d522f8b28c9483ae71ede7d24a"
+    },
+    {
+      "path": "pcm-in-test-build-validation.json",
+      "bytes": 2226,
+      "sha256": "f59a1c29a04a810bc8a929522e804172ba2398383986b697d6ea8a6e59985fba"
+    },
+    {
+      "path": "pcm-native-console.txt",
+      "bytes": 45693,
+      "sha256": "09e8bc20f63e18619f04f8a1ec22f937daa2a931160931accb7c5ad8eef77336"
+    },
+    {
+      "path": "pcm-native-validation.json",
+      "bytes": 2914,
+      "sha256": "8db9cb15dfc738e71c3cd10d16f20c4afec046b52c61bbf7eea00257a914ca53"
+    },
+    {
+      "path": "pcm-out-arm-validation.json",
+      "bytes": 5897,
+      "sha256": "280c99e4f6435bb61e6ef08112d6d0deafdcd1beed0164e8ff0d23b95d3d927c"
+    },
+    {
+      "path": "pcm-partial-tail-native-validation.json",
+      "bytes": 2650,
+      "sha256": "69e95fe01d86ec770cbf92658081ddcde32981b5305d50033d67455a7e1edcdf"
+    },
+    {
+      "path": "pcm-test-build-validation.json",
+      "bytes": 1763,
+      "sha256": "fcc33805809543d9a1b5ae460978d743e7b3828b244800648f79f11beb6ba260"
+    },
+    {
+      "path": "phone-ui-arm-validation.json",
+      "bytes": 9071,
+      "sha256": "804f9fa1fe6c00abda2363e73d26250e95955a2883d8ebd7b4870fa1d5488443"
+    },
+    {
+      "path": "phone-ui-native-validation.json",
+      "bytes": 20238,
+      "sha256": "b4e79b3d8e4e87018c8ef5dfeec88c4f7d71e2a317d296d9cb60232c6407bd3c"
+    },
+    {
+      "path": "radio-arm-validation.json",
+      "bytes": 32380,
+      "sha256": "d849435239c10379e3c376b5956c9bd7600a104d5716fd87d6033606e08476ac"
+    },
+    {
+      "path": "radio-ui-native-validation.json",
+      "bytes": 20252,
+      "sha256": "e8b08e1c0907c1cf18b2a984546307537046873ae6cd683dd8355827b59be877"
+    },
+    {
+      "path": "replacement-contract.json",
+      "bytes": 297451,
+      "sha256": "fc274060ec79a43f049fd34466cc28f6a94aee454a5555d98f4ca303b44c717e"
+    },
+    {
+      "path": "speech-assets-arm-validation.json",
+      "bytes": 6953,
+      "sha256": "45cc95cf328d44168ed60d97e01675e5e19197eaee067be20a8bdd9a1b2f772d"
+    },
+    {
+      "path": "speech-assets-native-console.txt",
+      "bytes": 29514,
+      "sha256": "937e6c7f17611238f40bd7be37b56b2f3d40c8798634c99efeb73b9b9eebb22d"
+    },
+    {
+      "path": "speech-assets-native-validation.json",
+      "bytes": 3788,
+      "sha256": "09774e185dc19f4840cfb17088e0afe80be53e1816ed6a5e03144331a4e9a9ce"
+    },
+    {
+      "path": "speech-assets-test-build-validation.json",
+      "bytes": 1644,
+      "sha256": "250b2c7a61339a3c8b319a6dd774a7f182a15dbecf83f0536e75129e35569b1c"
+    },
+    {
+      "path": "speech-body-arm-validation.json",
+      "bytes": 26193,
+      "sha256": "efcf33059e14e3f6e4621f61575b5d243b06690d305cef5087dd9476b0610866"
+    },
+    {
+      "path": "speech-collect-shutdown-native-console.txt",
+      "bytes": 113027,
+      "sha256": "c143d576b13a9c08e0b86908e4f95de6f84765964ea158ca0f5d075597de035c"
+    },
+    {
+      "path": "speech-collect-shutdown-native-validation.json",
+      "bytes": 62901,
+      "sha256": "a2d1a4c2f81f9dc0c49b5687beb577029897cae122b0efa90dfc3802a0495419"
+    },
+    {
+      "path": "speech-collect-shutdown-test-build-validation.json",
+      "bytes": 8936,
+      "sha256": "0dcc5495ec9c4bf09d687d839e41cd5fda69037dd782c8b07b91a2eca0db708a"
+    },
+    {
+      "path": "speech-collection-arm-validation.json",
+      "bytes": 2386,
+      "sha256": "d0941f38e7b4362c42270576dfb349c4c35f0bbacf300a3ce6941ff19ddea260"
+    },
+    {
+      "path": "speech-collection-native-console.txt",
+      "bytes": 124247,
+      "sha256": "dc90dda2514f6d48c58e8e045cc2f548d0765ea346b7d1127a9faefbd0b3fc22"
+    },
+    {
+      "path": "speech-collection-native-validation.json",
+      "bytes": 64936,
+      "sha256": "d4b13fb85084d002ad997eaf8eeccb29e7f68e9ebdb337d4e17e0a29c1a82f7a"
+    },
+    {
+      "path": "speech-collection-test-build-validation.json",
+      "bytes": 8676,
+      "sha256": "e645be69ad1e6c7aec8f50c9c6ce2ea97b657160bfab0f03fae35179189e6544"
+    },
+    {
+      "path": "speech-controller-arm-validation.json",
+      "bytes": 3010,
+      "sha256": "e71b1ec510944fb7d9fc9bc098c9bda9557340347a077991cfd9922741d3729a"
+    },
+    {
+      "path": "speech-controller-native-console.txt",
+      "bytes": 123749,
+      "sha256": "99c468c4453fa403e990f769489808001a03d6a6672e5eb34ca2e95e23fec531"
+    },
+    {
+      "path": "speech-controller-native-validation.json",
+      "bytes": 65318,
+      "sha256": "5b47235f218e33c59a0f9e795fead345fa437b00a4288697217b9e5c274462d2"
+    },
+    {
+      "path": "speech-controller-test-build-validation.json",
+      "bytes": 8884,
+      "sha256": "be733187496c3747904172959ec2a7f5f34f72bebdc6ad64a9c3753c44884def"
+    },
+    {
+      "path": "speech-dialogue-arm-validation.json",
+      "bytes": 21837,
+      "sha256": "6c449125eac989c19ecedfecb8c2337e5fc43085a4fa589aa6057cde8fc5184a"
+    },
+    {
+      "path": "speech-dialogue-fixtures.json",
+      "bytes": 14577,
+      "sha256": "a42dc49f45d2591d052262dfe7de6eea6f2d431a5743bf42efb90b00962c239b"
+    },
+    {
+      "path": "speech-dialogue-native-console.txt",
+      "bytes": 88534,
+      "sha256": "2704ceb11e4e456c1cbce3b509d59f87c281a5b2ae30d36bd5953e59da586260"
+    },
+    {
+      "path": "speech-dialogue-native-validation.json",
+      "bytes": 58149,
+      "sha256": "2d1ba6b2bab436471ad4818e75ae724e4a89caa48356ec4e25abcc3ed06be0a7"
+    },
+    {
+      "path": "speech-dialogue-test-build-validation.json",
+      "bytes": 5301,
+      "sha256": "5e7dc5ec137aae2fec62cb5882b5caa216e0034bc84938982b44260f6d2a8fd4"
+    },
+    {
+      "path": "speech-engine-arm-validation.json",
+      "bytes": 7662,
+      "sha256": "2604cfb2aecd379efb3349934084d3df04c6f1f3f1887b5541b291a9f8325a0b"
+    },
+    {
+      "path": "speech-engine-native-console.txt",
+      "bytes": 88614,
+      "sha256": "78a0a80315d79989a01f3b8b558dc83998501aeccff40614718fe915dc104237"
+    },
+    {
+      "path": "speech-engine-native-validation.json",
+      "bytes": 58921,
+      "sha256": "d0e2830d1002648d17d972209937500ce2a8225906a4b5ac9526da7c57a23ae8"
+    },
+    {
+      "path": "speech-engine-test-build-validation.json",
+      "bytes": 5597,
+      "sha256": "8b3a1012656c7290122c89b30e82a0319369736c3bb77201678a57996e35765a"
+    },
+    {
+      "path": "speech-engine-trace-console.txt",
+      "bytes": 88544,
+      "sha256": "f9d0f3106f336b8d71820c682c29e30f236b7d902aa39f6e32dbe34cc401964c"
+    },
+    {
+      "path": "speech-engine-trace-validation.json",
+      "bytes": 59634,
+      "sha256": "51c2b21da5aef71b16418383d140f57e45aa5ddd0e79ded853901650eccbeff9"
+    },
+    {
+      "path": "speech-entry-arm-validation.json",
+      "bytes": 5587,
+      "sha256": "c4a66c92403e034c8f51385e4b853491298ed6cede4624f6f0c395c5878dd219"
+    },
+    {
+      "path": "speech-entry-native-console.txt",
+      "bytes": 112828,
+      "sha256": "5cabfc015387fcd15f26df87554fba603a15f9d15adafe93d80d9d5064f1cc2e"
+    },
+    {
+      "path": "speech-entry-native-validation.json",
+      "bytes": 61107,
+      "sha256": "3172bd1f4abc846aae1623851bf326c659d8e899a7ca6809d7f98386d87f245b"
+    },
+    {
+      "path": "speech-entry-test-build-validation.json",
+      "bytes": 6461,
+      "sha256": "dc86e98bad9a6c10bc948bb936faeae4d9e105f3497217dd41086ec7d02b3f3d"
+    },
+    {
+      "path": "speech-events-arm-validation.json",
+      "bytes": 5592,
+      "sha256": "7e176b0f21072502fe1b023e2184e69b83bf7d569831453c59d18f9203733863"
+    },
+    {
+      "path": "speech-flow-arm-validation.json",
+      "bytes": 14407,
+      "sha256": "79cdd6c086d6bd68b5361cbf66ec3e76bd48093e251a97b7ce39db0011975ec2"
+    },
+    {
+      "path": "speech-flow-native-console.txt",
+      "bytes": 113024,
+      "sha256": "b17897f0f967f0c9c0e291a7cb8436f84f7b75a8404d104a4497c980038f8497"
+    },
+    {
+      "path": "speech-flow-native-validation.json",
+      "bytes": 61526,
+      "sha256": "77ec601c8a54e503a197e11b11ae7d6599e411ab6a6be37f5f1432d7e80ffa8c"
+    },
+    {
+      "path": "speech-flow-partition.json",
+      "bytes": 53545,
+      "sha256": "8420a9fa0e58ea2c1cabe8d1b06fc69c1e6ac75a43c7706e0a942303c9ac3420"
+    },
+    {
+      "path": "speech-flow-test-build-validation.json",
+      "bytes": 6759,
+      "sha256": "dc5107eebbdeeb504afe6ac518608df1ec72547607ae0d1dd527da177f63e71f"
+    },
+    {
+      "path": "speech-frame-arm-validation.json",
+      "bytes": 13524,
+      "sha256": "70fa2636cddafe3fe6c720fafbc95d40e73b756c66c026c159e3c680e9636635"
+    },
+    {
+      "path": "speech-frame-native-console.txt",
+      "bytes": 124108,
+      "sha256": "ad9c5fef585f5b1980fefa2b4aad38df005b55a33a26d9a1c99daaa720845a88"
+    },
+    {
+      "path": "speech-frame-native-validation.json",
+      "bytes": 63733,
+      "sha256": "de7e6cecb848897e7121d29f44fe90cb6be53445976b398b98d9c0f7ca1550c0"
+    },
+    {
+      "path": "speech-frame-test-build-validation.json",
+      "bytes": 7856,
+      "sha256": "bce71936fcd3f14401dda4cec180781adb19baa7ecfaf5d030e7a95e61e06cad"
+    },
+    {
+      "path": "speech-history-arm-validation.json",
+      "bytes": 3039,
+      "sha256": "b02f55a3a55337bde5cfc4b3f2916fd3a208e3322b8e4f7fb05373064731e5a7"
+    },
+    {
+      "path": "speech-history-native-console.txt",
+      "bytes": 112217,
+      "sha256": "fefd517e619b3616e8f6d38c8455ff3afe566bcc61edf4890d91b574d6f9484d"
+    },
+    {
+      "path": "speech-history-native-validation.json",
+      "bytes": 62373,
+      "sha256": "b3e161223f5cd7629c1837f607c474437e9900b0e9a75d9efeed8bbfe037b64d"
+    },
+    {
+      "path": "speech-history-test-build-validation.json",
+      "bytes": 7163,
+      "sha256": "01df2a00392d7a227d9103ea7ee9ff03838d901495edc4fee1dc4f25b17b8ccb"
+    },
+    {
+      "path": "speech-library-arm-validation.json",
+      "bytes": 4413,
+      "sha256": "e5b4650bfe5c428398269e7283636b4d1d92141487f1077a29ff8f8a2674fd68"
+    },
+    {
+      "path": "speech-library-native-console.txt",
+      "bytes": 29333,
+      "sha256": "4920a761c5c0406169dbbfc66297f86ca6b38ecae1865410150977c2e203d2d9"
+    },
+    {
+      "path": "speech-library-native-validation.json",
+      "bytes": 4252,
+      "sha256": "09a9d7239cac60ec3bd1303e782db3a809853c195c41dee40bb3783493057265"
+    },
+    {
+      "path": "speech-library-test-build-validation.json",
+      "bytes": 1728,
+      "sha256": "0eaa445ea79c7da8bec82b02cda10fce46a1a93d3a8d12e2b7c5fdfa5c3c4b04"
+    },
+    {
+      "path": "speech-listen-native-console.txt",
+      "bytes": 123552,
+      "sha256": "4e4b46ca49564a52a9c7f1173cfb864811e80c3caeb413f4d4b726a9a2a5e07a"
+    },
+    {
+      "path": "speech-listen-native-validation.json",
+      "bytes": 60586,
+      "sha256": "2051f95f20f280422bea38d2f8227a472a999c412a32f0ab489a2166d7ba2498"
+    },
+    {
+      "path": "speech-listen-test-build-validation.json",
+      "bytes": 6071,
+      "sha256": "4ebddc2ae9c1a1bf364a7917bedfa390e9e41f452ebb5d0f73a572b3f32394b8"
+    },
+    {
+      "path": "speech-name-arm-validation.json",
+      "bytes": 3086,
+      "sha256": "53ba0f8170de51691d60885a619ca05f765dc63015e82153fdbaaf0152ed48dc"
+    },
+    {
+      "path": "speech-name-native-console.txt",
+      "bytes": 87815,
+      "sha256": "64bdf4c179ba421a04a2efb0f7390cf9e94faf06a2d661adc641a8e952f17bf1"
+    },
+    {
+      "path": "speech-name-native-validation.json",
+      "bytes": 4977,
+      "sha256": "746b2353396a20084cb7e692154c8d71508823d216142ce863661f2fa7a38579"
+    },
+    {
+      "path": "speech-name-test-build-validation.json",
+      "bytes": 1918,
+      "sha256": "770bbd661690f59594cc245aef1ad6237bde03d9a8aa46507b28c7afcf4f7fb9"
+    },
+    {
+      "path": "speech-next-arm-validation.json",
+      "bytes": 3715,
+      "sha256": "492d85c971404dab93dc94c80674d4590e39ad6231b394c005abe7f249dcfe9d"
+    },
+    {
+      "path": "speech-next-native-console.txt",
+      "bytes": 112825,
+      "sha256": "4b211079ff9e727c1de16fb54369099503766e984da94b34c1ece548c3c2f14d"
+    },
+    {
+      "path": "speech-next-native-validation.json",
+      "bytes": 62013,
+      "sha256": "7a040febbfc3f88549c91d8a79a3fafb796f6c64af21b6771ca3ccd56425dad9"
+    },
+    {
+      "path": "speech-next-test-build-validation.json",
+      "bytes": 6955,
+      "sha256": "b445ccd3f0e74b8b636bea027018243599b214a275d4412f6e6c86569ea137d2"
+    },
+    {
+      "path": "speech-output-arm-validation.json",
+      "bytes": 8821,
+      "sha256": "61c7cfb704a587094ff9a6bbee64515d62cc59d20ab5c4d32c0ebf019b03bdb9"
+    },
+    {
+      "path": "speech-output-native-console.txt",
+      "bytes": 42299,
+      "sha256": "12f035c7650e46f662078bc98c42223a20d1da5bfe94a17e807c7019705fdf47"
+    },
+    {
+      "path": "speech-output-native-validation.json",
+      "bytes": 3410,
+      "sha256": "34ba03dc68ebf9bbfa9208f08de63a7829a8c10e7dba93ee68910599f108bf68"
+    },
+    {
+      "path": "speech-output-test-build-validation.json",
+      "bytes": 1929,
+      "sha256": "f41076d342f9499b5d27dad1d43cad4f78420e5967954ff46fee1c17baa61c24"
+    },
+    {
+      "path": "speech-play-arm-validation.json",
+      "bytes": 3385,
+      "sha256": "5582687534f8702c80a4d47322a226b36b90c0e8279d4b9d329d24602fbe80e3"
+    },
+    {
+      "path": "speech-play-native-console.txt",
+      "bytes": 124180,
+      "sha256": "926af21ba3197fe408ce0a7dda9dd0c606a219610af82c445d2779329da7e1b0"
+    },
+    {
+      "path": "speech-play-native-validation.json",
+      "bytes": 63230,
+      "sha256": "0b1cedaa48552c02172da9d8ad3723087f5d1e1b8e4e3e6bc3339fd1562b2208"
+    },
+    {
+      "path": "speech-play-test-build-validation.json",
+      "bytes": 7553,
+      "sha256": "ac78c756d9b94581c0ebe03dec2ededb1ec1bd582c85e1f6fcc256aa29e31ed1"
+    },
+    {
+      "path": "speech-ppl-fixtures.json",
+      "bytes": 16124,
+      "sha256": "2788e65bacb1803943d783a62b9190d063e953ebea7e584ef7379fc97b13192d"
+    },
+    {
+      "path": "speech-ppl-native-console.txt",
+      "bytes": 88331,
+      "sha256": "8e5b4f03ebdc108363c3b4bdab0146fbbd569bac4f7a95077de6e24038eda790"
+    },
+    {
+      "path": "speech-ppl-native-validation.json",
+      "bytes": 35587,
+      "sha256": "cce4347432226119d9136248342d8f5d280025aa811b0e92cc510d8e1cc7ff12"
+    },
+    {
+      "path": "speech-ppl-test-build-validation.json",
+      "bytes": 4280,
+      "sha256": "b227da5a3f71cc4a605604b75c6e275ce982e122acdf3e71089b2102c01376de"
+    },
+    {
+      "path": "speech-prompts-arm-validation.json",
+      "bytes": 22930,
+      "sha256": "05f7a4e72140319624c1ab6ec0c6daf3deb0709b711be5a1fe15a7515d1dc0e2"
+    },
+    {
+      "path": "speech-qdc-arm-validation.json",
+      "bytes": 4422,
+      "sha256": "3cc07d25e2d88a5469c65e83cfcd259b8bebc37009b09176b11d62ff5f8376a6"
+    },
+    {
+      "path": "speech-qdc-native-console.txt",
+      "bytes": 110535,
+      "sha256": "7d7cb59a6b165fc7f45473956842eaffb5df6e5dace30494da37ddea1b31a4c8"
+    },
+    {
+      "path": "speech-qdc-native-validation.json",
+      "bytes": 60783,
+      "sha256": "2a01b45ea7d8bf80b0d410f78f87bd7db306589c4004c952961c3488c94aa3fd"
+    },
+    {
+      "path": "speech-qdc-test-build-validation.json",
+      "bytes": 6259,
+      "sha256": "574054a3ff7c47836811b254ab3d34edf0e00d89d113ce3838359bfa9ebf6d1f"
+    },
+    {
+      "path": "speech-render-arm-validation.json",
+      "bytes": 10261,
+      "sha256": "1d83f458dad8264790b3f4660a63de36da3cf131b02f9f057be9e9650efabb2a"
+    },
+    {
+      "path": "speech-render-native-console.txt",
+      "bytes": 112131,
+      "sha256": "a890604373ce86ccd7ba94784d10d5f07745ea859609837411aca5de0e478290"
+    },
+    {
+      "path": "speech-render-native-validation.json",
+      "bytes": 62759,
+      "sha256": "c5b48a26afc62b0c1d0790eed07b1771fb386a8cf495b3f4ed56858084c4df89"
+    },
+    {
+      "path": "speech-render-test-build-validation.json",
+      "bytes": 7361,
+      "sha256": "41995b69f53f3e7906c40a68792a415eefdb55907cd4d0ae336779dd08987509"
+    },
+    {
+      "path": "speech-result-arm-validation.json",
+      "bytes": 5111,
+      "sha256": "ad821cf2e9a972c5d5afe8e4fb6075082d5f9174d97b5d9ee6a4e0ed90c4ea10"
+    },
+    {
+      "path": "speech-result-native-console.txt",
+      "bytes": 93091,
+      "sha256": "10d0ae971ee5edca86afb88452adf2cde885cd0b8eea852b89a276eaef107bb1"
+    },
+    {
+      "path": "speech-result-native-validation.json",
+      "bytes": 59799,
+      "sha256": "ce88eeb458e4be754cabc93372833fd9bac36677439f5034b47acef000ee0871"
+    },
+    {
+      "path": "speech-result-test-build-validation.json",
+      "bytes": 6071,
+      "sha256": "076ade26beafdd9628853ef071759e8b652c83613b4bd7743f2cc2e0eb425f48"
+    },
+    {
+      "path": "speech-retire-arm-validation.json",
+      "bytes": 2972,
+      "sha256": "5ebe42f449bbebc8d329a56a836a37a53750483d805cdd601773d3d69ad1ae85"
+    },
+    {
+      "path": "speech-retire-native-console.txt",
+      "bytes": 124368,
+      "sha256": "b8abb39a7da1d369579d9b2ff31d84ea8c536a58292ecb7ea411b299fa9e943b"
+    },
+    {
+      "path": "speech-retire-native-validation.json",
+      "bytes": 65674,
+      "sha256": "ecfe53f259c59a1fb94942ad24d9d2e3589b3ff49562e5f957e6a4a88284b77c"
+    },
+    {
+      "path": "speech-retire-test-build-validation.json",
+      "bytes": 9076,
+      "sha256": "27184d08b9731384d4555764119a74661ea74e9c0e0dec90d02c53508625822e"
+    },
+    {
+      "path": "speech-root-native-console.txt",
+      "bytes": 87815,
+      "sha256": "f952646cf8ba35cb6da2e71ed275ca9e0620bf57e9ac5cbacb9986021170fe7b"
+    },
+    {
+      "path": "speech-root-native-validation.json",
+      "bytes": 8121,
+      "sha256": "cc63a4020974a44739ac5c7aaf0e09dc04f1a464d9857717542613a726b174ec"
+    },
+    {
+      "path": "speech-root-test-build-validation.json",
+      "bytes": 4184,
+      "sha256": "062e3aaad692033aba8ee150961bb447142bd13440e5590a38e6820bccfaaaa6"
+    },
+    {
+      "path": "speech-run-native-console.txt",
+      "bytes": 96569,
+      "sha256": "f4718359a4f1ecef6286298a9faaebf532aaec334e1e762981dceb8cd54a9e20"
+    },
+    {
+      "path": "speech-run-native-validation.json",
+      "bytes": 59306,
+      "sha256": "377e4bd8e057eaef739eeb3631f3452b0f0e7291862f7822ab5a7005abd3b65c"
+    },
+    {
+      "path": "speech-run-test-build-validation.json",
+      "bytes": 5793,
+      "sha256": "8d8f00f42e06dbe37dacefc60f452f06dc7117cb1ae11a27ddb7994f4123cfd2"
+    },
+    {
+      "path": "speech-services-arm-validation.json",
+      "bytes": 6325,
+      "sha256": "bfb0d3012ff35959877456577f39325f6f8d1c6ed1b5647da6bd7c159e89ee8f"
+    },
+    {
+      "path": "speech-session-arm-validation.json",
+      "bytes": 4224,
+      "sha256": "2ea940938755db5a43d528551e79569efb2573f444b2723578a9d319b19be1e7"
+    },
+    {
+      "path": "speech-session-native-console.txt",
+      "bytes": 88617,
+      "sha256": "07ae8030b8fb531c8a2864c146f622f5546123029c59ed533c80fa6f67708985"
+    },
+    {
+      "path": "speech-session-native-validation.json",
+      "bytes": 59256,
+      "sha256": "78074c7d811d020de4924604afd95c760bfe7c41b5b97e730ab5d1102dec4d32"
+    },
+    {
+      "path": "speech-session-test-build-validation.json",
+      "bytes": 5801,
+      "sha256": "ae36fe1a0e7eb32d6a285e75a1b1e5fab4c5d9cedd6451647908acdffbf502e8"
+    },
+    {
+      "path": "speech-shutdown-native-console.txt",
+      "bytes": 112991,
+      "sha256": "a13c2b08576287cecc957fff4b5a06260bef79b9ec6db3d199f727dc2755e3b2"
+    },
+    {
+      "path": "speech-shutdown-native-validation.json",
+      "bytes": 62621,
+      "sha256": "2043e7cebc7792ccfce8ac91f99f074791cf7d5ae9f0552e23178d5911a38878"
+    },
+    {
+      "path": "speech-shutdown-test-build-validation.json",
+      "bytes": 8880,
+      "sha256": "43258f8e8b6d0324fac5ee46bd7136dad063e988981e688907db5842e2a1c50b"
+    },
+    {
+      "path": "speech-slot-keys-validation.json",
+      "bytes": 14497,
+      "sha256": "c7dcbff18664c77462f828df322c9f5300dadc28634491282dbf171dc64fa9b7"
+    },
+    {
+      "path": "speech-stop-native-console.txt",
+      "bytes": 93078,
+      "sha256": "fb8e2fe821889e72b3fee8294e5dec39cd775f34dc0dbad4e3044d03bec581e4"
+    },
+    {
+      "path": "speech-stop-native-validation.json",
+      "bytes": 59536,
+      "sha256": "8b3914f4360d618f1e2867ba863974534b1ee4b0944931a8b1a2b14d5e6934ea"
+    },
+    {
+      "path": "speech-stop-test-build-validation.json",
+      "bytes": 5867,
+      "sha256": "502d304c485ac89a636d37b650fed381a39cf9a1dc695e65879554b5e6af71e6"
+    },
+    {
+      "path": "speech-stop-trace-console.txt",
+      "bytes": 92570,
+      "sha256": "89df1b6e8fd4f1a627a2c210f69684c9cd54cf76fa7e131c7ab2e6e317813425"
+    },
+    {
+      "path": "speech-stop-trace-validation.json",
+      "bytes": 60249,
+      "sha256": "3d31d483c64a6d8d7f88444ced682fbfe8c42335f7feb67cc6b7f19f60856606"
+    },
+    {
+      "path": "speech-store-arm-validation.json",
+      "bytes": 5339,
+      "sha256": "11e211bb36a46c135af29499e56bffd3f6ad582ab1217ee112ba0f63a2939b06"
+    },
+    {
+      "path": "speech-store-ce-arm-validation.json",
+      "bytes": 2244,
+      "sha256": "d637b281065917e5e1129befeffb6c15b63b9996392b33c1bbdad908b4e3c301"
+    },
+    {
+      "path": "speech-store-native-console.txt",
+      "bytes": 29329,
+      "sha256": "cad4eb261a8e9c46f018897780e3417ca9a5014fa1adf7c4bca01923840c8424"
+    },
+    {
+      "path": "speech-store-native-validation.json",
+      "bytes": 3185,
+      "sha256": "c96ea6b0364ccb990a0630d98fe6ec79e2ffe89a9a6b02cca102117f8c518ebc"
+    },
+    {
+      "path": "speech-store-test-build-validation.json",
+      "bytes": 2009,
+      "sha256": "2aff785d8e6b5bec9d448823600c52de651b66321ffec7bcbc58b65cd267c50b"
+    },
+    {
+      "path": "speech-turn-arm-validation.json",
+      "bytes": 3151,
+      "sha256": "8cbde512a2cda4b0d337fdf2b05bed5bacdca89631c864254d0a8f9a481a66f6"
+    },
+    {
+      "path": "speech-turn-native-console.txt",
+      "bytes": 124181,
+      "sha256": "9633cb4a1bcdf90bd67106c299c0d43195be435bbb1943e9a648bbe4ef0c030a"
+    },
+    {
+      "path": "speech-turn-native-validation.json",
+      "bytes": 64068,
+      "sha256": "bd7422c95d3692c96b53bcea1541ce7036abcf70a82b91d422c9059b32584d7a"
+    },
+    {
+      "path": "speech-turn-test-build-validation.json",
+      "bytes": 8050,
+      "sha256": "37b71221e79402ef9894a7fe97454ec6ce9f1ad99788044e8f2b181a5ce2cee1"
+    },
+    {
+      "path": "speech-ui-validation.json",
+      "bytes": 8773,
+      "sha256": "98118b51907b39fc49b983a5a872162655e1c4fb76a325e99731b2f70b0503b5"
+    },
+    {
+      "path": "speech-use-arm-validation.json",
+      "bytes": 14140,
+      "sha256": "22e667bf6b900c3da43e4ed8456390ca16082539948f1b27624a108816b7d1ba"
+    },
+    {
+      "path": "speech-vad-arm-validation.json",
+      "bytes": 4840,
+      "sha256": "f65cc951b909a6fd12934845ec259cf1cf8e727ae469735d5b915911960a9066"
+    },
+    {
+      "path": "speech-vad-native-console.txt",
+      "bytes": 29469,
+      "sha256": "d9e66ba714733f9d04b2ed7515025e2306a05b5c8454e1bafb3716887eeb00ea"
+    },
+    {
+      "path": "speech-vad-native-validation.json",
+      "bytes": 3798,
+      "sha256": "cba2e4f560f75f1467c05258c2ab256e2d1abf441dc011d542f6311705880be6"
+    },
+    {
+      "path": "speech-vad-test-build-validation.json",
+      "bytes": 2203,
+      "sha256": "1e428de0cb580da1c8c9df23c7f758f4218e546da64302dfc57469da6002386a"
+    },
+    {
+      "path": "speech-vde-arm-validation.json",
+      "bytes": 3924,
+      "sha256": "1bd8f65525c5358d269f58f61372cfaa7812c423780b8ff9dfdc94381b21b7f0"
+    },
+    {
+      "path": "speech-worker-arm-validation.json",
+      "bytes": 2525,
+      "sha256": "23c5a6638bf685c938ac12dd972991e568f807e8b75aa98134f8b00ea9193b69"
+    },
+    {
+      "path": "speech-worker-ce-arm-validation.json",
+      "bytes": 1867,
+      "sha256": "9fccf844ba4e1ca35d71136366f197bca6d78486791960b28b59aeaf799edf84"
+    },
+    {
+      "path": "speech-worker-native-console.txt",
+      "bytes": 120252,
+      "sha256": "a9fe89045d0f816f9c52d5f5a847e7ad783912c54acea4342bd5a3738bf6dadf"
+    },
+    {
+      "path": "speech-worker-native-validation.json",
+      "bytes": 64605,
+      "sha256": "ef495588dc8208767a6f8c51620ba491e4a8fd63a2d4f8718427b8e0ad267d5a"
+    },
+    {
+      "path": "speech-worker-test-build-validation.json",
+      "bytes": 8460,
+      "sha256": "b12396a06bf109ca20b6ea06ef8c20d7b9708d3a77e5fb7b224cbef925e45cbd"
+    },
+    {
+      "path": "status-init-arm-validation.json",
+      "bytes": 3888,
+      "sha256": "3fe758155297aaddce458a60ce8a8f26ec48990deaaba0a74e952fd952ab19e8"
+    },
+    {
+      "path": "stream-arm-validation.json",
+      "bytes": 385874,
+      "sha256": "3e90b181843a6c070ff350a1d3b53ea5f45ab6c2726f0aa6e15fc0f83e285a40"
+    },
+    {
+      "path": "time-zone-arm-validation.json",
+      "bytes": 3664,
+      "sha256": "b6b07a9ec8cff8ea05980d3328351de440563a25ccbdf55e07f12116ba5c0037"
+    },
+    {
+      "path": "vehicle-arm-validation.json",
+      "bytes": 2764,
+      "sha256": "dae67b3f5e327713ac737ffd5386021cbbe6ff7bc6f099dc544ac7407b1a8822"
+    },
+    {
+      "path": "vehicle-ui-arm-validation.json",
+      "bytes": 22409,
+      "sha256": "220f03678ef92e61e32f379430fc788e53346b9bb8186a35f32a18c9b266cb56"
+    },
+    {
+      "path": "vehicle-ui-native-validation.json",
+      "bytes": 22542,
+      "sha256": "7778f761c0d6d8e8502163a3fbd15366a40f4c4dfe20c4bca255b8ab0c4bd187"
+    },
+    {
+      "path": "video-contract-validation.json",
+      "bytes": 16409,
+      "sha256": "5fd0c8effbf5bba3709045b0808f68fd433ded9f49339b251f646ae75e1587b1"
+    },
+    {
+      "path": "vui-route-native-boot.log",
+      "bytes": 102560,
+      "sha256": "f25935835f17a53919dce8d92123166113c91b7243dd5889d1da86bdd8dff8f6"
+    },
+    {
+      "path": "vui-route-native-console.txt",
+      "bytes": 37083,
+      "sha256": "0ee74df49a8a394fd0f764e7025dc8915eac22aaf130132f2446b187012c88a8"
+    },
+    {
+      "path": "vui-route-native-validation.json",
+      "bytes": 4400,
+      "sha256": "a7b2ce62e483d34a6e7affcddd3a308d788fc5f4a9fa1d9c1ce4d52ed81ec5b8"
+    },
+    {
+      "path": "vui-route-test-build-validation.json",
+      "bytes": 2501,
+      "sha256": "156cfa2bfaa8adc3c07092d879431b4385cab7b49f0699f452205b5d240a772e"
+    },
+    {
+      "path": "vui-shutdown-native-boot.log",
+      "bytes": 108561,
+      "sha256": "52299e30734af5a24d6199a5856b77c8ef5257ea2bd82b75d69946d7d92fa57c"
+    },
+    {
+      "path": "vui-shutdown-native-console.txt",
+      "bytes": 37512,
+      "sha256": "3178188e3cfa0c624f3f68988821ed0dd56e8452ff94e59466f6df6be1874f61"
+    },
+    {
+      "path": "vui-shutdown-native-validation.json",
+      "bytes": 5097,
+      "sha256": "553b9713cc8bb0732258ca43dee8a16ecd1aae5dbedb74132acf1726d8c7285f"
+    },
+    {
+      "path": "vui-shutdown-test-build-validation.json",
+      "bytes": 3166,
+      "sha256": "f925c92d8bc98e0f0220590011436a372728b841709d0e193e401976567264f4"
+    },
+    {
+      "path": "vui-use-arm-validation.json",
+      "bytes": 10523,
+      "sha256": "bb59c457b1d4aa43acd13af799991847c69536fe00b168f1c481d783547a664c"
+    }
+  ]
+}

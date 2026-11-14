@@ -1,0 +1,31 @@
+{
+  "method": "Original CE6 ROM in offline CERF; real ARM plugin/helper, emulator RAM staging and virtual pen/Micom input",
+  "helperSha256": "5f2e963a6f855d8a9c8e28c3da7045c418a16d75a3b1bcf7799a32850e1df91b",
+  "pluginSha256": "2e2f26b5639a22306de13b0728c4751d49dd208b14f82d73513e89497d0bf494",
+  "physicalCarTested": false,
+  "originalHostRestored": true,
+  "network": false,
+  "passed": [
+    "Both header buttons coexist",
+    "CE desktop visible with readable Return button",
+    "Return restores factory Radio and helper exits"
+  ],
+  "phaseEvidence": [
+    "[t+77.555671s][T2416] [NKDBG] UART3: PHASE entering helper message loop.",
+    "[t+85.908151s][T2416] [NKDBG] UART3: PHASE hide OEM returned.",
+    "[t+85.909865s][T2416] [NKDBG] UART3: PHASE shell foreground returned.",
+    "[t+85.910028s][T2416] [NKDBG] UART3: Existing CE desktop revealed; OEM frame hidden, processes retained.",
+    "[t+85.928897s][T2416] [NKDBG] UART3: PHASE Return foreground returned.",
+    "[t+123.636265s][T2416] [NKDBG] UART3: Hyundai window restored.",
+    "[t+123.637829s][T2416] [NKDBG] UART3: Helper ended."
+  ],
+  "screenshots": [
+    "desktop-emulator/azera-ce-access-v1-header.png",
+    "desktop-emulator/azera-ce-access-v1-desktop.png"
+  ],
+  "limitations": [
+    "Only Radio desktop switching verified natively; Sound/Clock ownership covered by ARM fixtures",
+    "Cold emulator paint/init delayed first transition",
+    "Physical OEM keys may foreground factory window again"
+  ]
+}

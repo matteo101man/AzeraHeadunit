@@ -1,0 +1,83 @@
+{
+  "productionSourceSHA256": "0bac0d0bc16eed7db7b28af59482d7a09c0fd366e8604797959e71cb4dd7508d",
+  "method": "Original production module compiled ARMv4T O1, actual instructions executed with CE API fixtures; no native device or emulator launched",
+  "queueBytes": 57344,
+  "workerBatchBytes": 4096,
+  "actualCEExports": {
+    "GetModuleHandleW": "0x40026b18",
+    "GetProcAddressW": "0x4003ada8",
+    "GetTickCount": "0x40026ae0",
+    "CreateFileW": "0x4002cc80",
+    "WriteFile": "0x4002cce8",
+    "FlushFileBuffers": "0x4002a79c",
+    "CloseHandle": "0x400288e8",
+    "GetLastError": "0x40026798",
+    "GetFileAttributesW": "0x4002cc44",
+    "InterlockedExchange": "0x4004fcbc",
+    "InterlockedIncrement": "0x4004fce0",
+    "Sleep": "0x40026684",
+    "CreateThread": "0x4002832c"
+  },
+  "cases": [
+    {
+      "case": "UI initialization and enqueue perform no filesystem calls",
+      "passed": true
+    },
+    {
+      "case": "Worker preserves enqueue timestamps UTF16 BOM and batched flush with worker-only close",
+      "passed": true
+    },
+    {
+      "case": "Existing USB runtime log is skipped without overwrite",
+      "passed": true
+    },
+    {
+      "case": "Full bounded queue counts and reports 35 dropped lines",
+      "passed": true
+    },
+    {
+      "case": "UI lock contention drops immediately without spin or I/O",
+      "passed": true
+    },
+    {
+      "case": "Stalled worker USB write allows UI enqueue and nonblocking detach without close or termination",
+      "passed": true
+    },
+    {
+      "case": "Failure handling: missing",
+      "passed": true
+    },
+    {
+      "case": "Failure handling: zero",
+      "passed": true
+    },
+    {
+      "case": "Failure handling: write",
+      "passed": true
+    },
+    {
+      "case": "Failure handling: flush",
+      "passed": true
+    },
+    {
+      "case": "Failure handling: partial",
+      "passed": true
+    },
+    {
+      "case": "Failure handling: apis",
+      "passed": true
+    },
+    {
+      "case": "Failure handling: thread",
+      "passed": true
+    },
+    {
+      "case": "Oversized line is bounded and retains CRLF",
+      "passed": true
+    },
+    {
+      "case": "Start is idempotent and detach suppresses further enqueue",
+      "passed": true
+    }
+  ]
+}

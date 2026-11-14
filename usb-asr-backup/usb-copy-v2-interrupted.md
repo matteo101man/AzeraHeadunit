@@ -1,0 +1,3 @@
+# V2 USB staging incomplete
+
+October 7, 2026: writes to E: repeatedly stalled, including 354-byte manifest and 2013-byte README. FAT32 reports healthy with 31,390,302,208 bytes free; that status does not establish reliable media or connection. The V2 EXE was read back and matched the local hash, but the complete folder did not pass verification. All copy/check subprocesses were stopped. Do not treat E:\AzeraASRBackup-v2 as a complete package; its partial staging files can be removed manually. The validated local AzeraASRBackup-v2-USB.zip is ready for another USB. Original v1 and its collected results were not modified, and the physical incomplete run was preserved locally with hashes.

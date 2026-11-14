@@ -1,0 +1,6 @@
+# Ready banner (HGaPcomH 12D6C) + *PBDADDR (btNeoP 66874, hex arg): nonzero address -> d14=1, timer 0xBD 4000 ms -> 6B600 sends +CGMI.
+BOOT	300	\r\n*PSTU\r\n\r\n*PBDADDR:001E4C112233\r\n
+# +CGMI parser 669EC stores manufacturer at +0x17C then sends *PPAU? (0x13).
+ON	AT+CGMI	\r\n+CGMI:PARROT\r\n\r\nOK\r\n
+# +CGMREX parser 66A84 (5 args: quoted,dec,quoted,quoted,hex): firmware at +0x13C; "3." prefix (DAT_9EDF4) clears DAT_AA545; then *PSFN? (7). Version value is a guess until a car capture.
+ON	AT+CGMREX	\r\n+CGMREX:'3.0.0',0,'CK5050P','x',0\r\n\r\nOK\r\n

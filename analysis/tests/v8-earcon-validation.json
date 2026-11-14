@@ -1,0 +1,103 @@
+{
+  "physicalDeviceTested": false,
+  "method": "Actual source-v8/earcon.c ARMv4T code with explicit device1 multimedia and native-route fixtures",
+  "limitations": [
+    "Unknown navigation state suppresses sounds until observed END",
+    "ACKs lack request IDs; simultaneous owner requests cannot be distinguished",
+    "Closing unacknowledged START relies on continuing observer for late ACK cleanup"
+  ],
+  "cases": [
+    {
+      "name": "Read-only explicit device1 query; unknown initial route suppresses playback",
+      "passed": true
+    },
+    {
+      "name": "Observed external START holds earcons",
+      "passed": true
+    },
+    {
+      "name": "START ACK precedes playback; PCM copied; rapid request cannot overwrite owned sample",
+      "passed": true
+    },
+    {
+      "name": "WAVE_DONE resets/closes PCM and releases acknowledged lease",
+      "passed": true
+    },
+    {
+      "name": "Suppressed by voicebusy",
+      "passed": true
+    },
+    {
+      "name": "Suppressed by callbusy",
+      "passed": true
+    },
+    {
+      "name": "Suppressed by knownsound",
+      "passed": true
+    },
+    {
+      "name": "Suppressed by knowncall",
+      "passed": true
+    },
+    {
+      "name": "Suppressed by transport",
+      "passed": true
+    },
+    {
+      "name": "Unavailable device/API missing",
+      "passed": true
+    },
+    {
+      "name": "Unavailable device/API countdev",
+      "passed": true
+    },
+    {
+      "name": "Unavailable device/API queryfail",
+      "passed": true
+    },
+    {
+      "name": "Oversized PCM is rejected before lease",
+      "passed": true
+    },
+    {
+      "name": "Unacknowledged START timeout never sends foreign END",
+      "passed": true
+    },
+    {
+      "name": "Closing while START pending releases on late ACK without playing",
+      "passed": true
+    },
+    {
+      "name": "Closing active playback cleans PCM and releases own lease",
+      "passed": true
+    },
+    {
+      "name": "PCM error releases acknowledged route stage 1",
+      "passed": true
+    },
+    {
+      "name": "PCM error releases acknowledged route stage 2",
+      "passed": true
+    },
+    {
+      "name": "PCM error releases acknowledged route stage 3",
+      "passed": true
+    },
+    {
+      "name": "New call aborts owned playback and releases route",
+      "passed": true
+    },
+    {
+      "name": "END timeout becomes unknown without repeated writes",
+      "passed": true
+    },
+    {
+      "name": "Close failure retains handle and disables reuse until successful cleanup",
+      "passed": true
+    },
+    {
+      "name": "Malformed COPYDATA framing does not establish idle",
+      "passed": true
+    }
+  ]
+}

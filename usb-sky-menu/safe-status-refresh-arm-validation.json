@@ -1,0 +1,39 @@
+{
+  "method": "Released ARM callbacks with explicit OEM-dispatch boundary; OS/physical I/O are fixtures.",
+  "sceneSha256": "e0dfb3bde98e3c5f20f6df94de0f2075aa8733d9b4746b7e1fd6a519d842d649",
+  "physicalHeadunitTested": false,
+  "cases": [
+    {
+      "case": "Original callback queues refresh; explicit post-OEM dispatch updates volume and lights within10ms without filesystem I/O",
+      "passed": true
+    },
+    {
+      "case": "Multiple OEM packets coalesce to one queued refresh retaining newest observed value",
+      "passed": true
+    },
+    {
+      "case": "PostMessage failure leaves polling fallback that updates at120ms",
+      "passed": true
+    },
+    {
+      "case": "Queued seek start/completion apply busy state and icon lighting immediately",
+      "passed": true
+    },
+    {
+      "case": "Only verified same-process radio/sound/clock foreground shots restore Homebrew",
+      "passed": true
+    },
+    {
+      "case": "Navigation, camera, foreign PID, hidden and undersized windows preserve foreground",
+      "passed": true
+    },
+    {
+      "case": "Foreground restoration executes on40ms scene timer independently of120ms status polling",
+      "passed": true
+    },
+    {
+      "case": "Closed Homebrew does not queue UI refresh",
+      "passed": true
+    }
+  ]
+}

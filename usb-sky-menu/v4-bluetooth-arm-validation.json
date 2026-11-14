@@ -1,0 +1,98 @@
+{
+  "physicalPhoneTested": false,
+  "method": "Run recovered ARM Bluetooth dispatch/connection gates with state fixtures.\n\nNo full machine, serial port or physical phone is used. Locks, descriptor-copy,\nlogging and final module command submission are fixtures; request dispatch,\ncached-state getters and transport connection gates execute original ARM code.",
+  "cases": [
+    {
+      "name": "original PComh COPYDATA routing 0",
+      "packet": "c9025200",
+      "passed": true
+    },
+    {
+      "name": "original btNeo dispatcher 0",
+      "connectedFixture": false,
+      "streamingFixture": false,
+      "moduleRequests": [],
+      "passed": true
+    },
+    {
+      "name": "original btNeo dispatcher 0",
+      "connectedFixture": true,
+      "streamingFixture": false,
+      "moduleRequests": [],
+      "passed": true
+    },
+    {
+      "name": "original btNeo dispatcher 0",
+      "connectedFixture": false,
+      "streamingFixture": true,
+      "moduleRequests": [],
+      "passed": true
+    },
+    {
+      "name": "original btNeo dispatcher 0",
+      "connectedFixture": true,
+      "streamingFixture": true,
+      "moduleRequests": [
+        {
+          "command": 51,
+          "key": 4,
+          "pressed": 1
+        },
+        {
+          "command": 51,
+          "key": 4,
+          "pressed": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "original PComh COPYDATA routing 1",
+      "packet": "c9025201",
+      "passed": true
+    },
+    {
+      "name": "original btNeo dispatcher 1",
+      "connectedFixture": false,
+      "streamingFixture": false,
+      "moduleRequests": [],
+      "passed": true
+    },
+    {
+      "name": "original btNeo dispatcher 1",
+      "connectedFixture": true,
+      "streamingFixture": false,
+      "moduleRequests": [],
+      "passed": true
+    },
+    {
+      "name": "original btNeo dispatcher 1",
+      "connectedFixture": false,
+      "streamingFixture": true,
+      "moduleRequests": [],
+      "passed": true
+    },
+    {
+      "name": "original btNeo dispatcher 1",
+      "connectedFixture": true,
+      "streamingFixture": true,
+      "moduleRequests": [
+        {
+          "command": 51,
+          "key": 8,
+          "pressed": 1
+        },
+        {
+          "command": 51,
+          "key": 8,
+          "pressed": 0
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "binaryHashes": {
+    "btNeoP.exe": "865589bf8d8014dbbde9c07253a125d4d368293c718197a70a4660971d31536b",
+    "HGaPcomH.exe": "8ce3f5f891eb45665ac440cd0dd0b2a6956e4b2e363327498e2f669add14bc59"
+  }
+}

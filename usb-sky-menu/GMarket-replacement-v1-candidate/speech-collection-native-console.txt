@@ -1,0 +1,1149 @@
+[t+0.000000s][T33144] [CERF] run timeout set: 150 s
+[t+0.000205s][T33144] [CERF] == CE Runtime Foundation 7.0 ==
+[t+0.000226s][T33144] [CERF] main.cpp compiled at: Oct  6 2026 23:48:38
+[t+0.000750s][T33144] [CERF] Host OS: Windows NT 10.0.19045; registry: Windows 10 Pro, Professional, 22H2, build 19045.6466
+[t+0.000958s][T33144] [CERF] Host CPU: Intel(R) Core(TM) i9-10900KF CPU @ 3.70GHz; 20 logical processors; native x64; cerf.exe runs under WOW64
+[t+0.000981s][T33144] [CERF] Host memory: 32670 MB physical, 16936 MB available; cerf.exe address space 2047 MB
+[t+0.001186s][T33144] [CERF] Host locale: en-US; ANSI code page 932; OEM code page 932
+[t+0.001486s][T33144] [CERF] Process: elevated no; compatibility layers (none)
+[t+0.001508s][T33144] [CERF] Process executable: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\cerf.exe
+[t+0.001536s][T33144] [CERF] Process working directory: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32
+[t+0.001556s][T33144] [CERF] Process command line: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\cerf.exe --device=azera-test --board-id=omap_3530_evm --rom-primary=original-os.nb0 --disable-network --boot=cold --no-focus --timeout=150 --log=BOOT,BOARD,NKDBG,CAUTION,GUEST_HOST,GUEST,PERIPH --flush-outputs --log-file=azera-boot.log
+[t+0.014974s][T33144] [BOARD] board: OMAP 3530 EVM (SoC TI OMAP 3530)
+[t+0.016775s][T33144] [BOARD] OmapEvm3530BspArgs: BSP_ARGS at PA 0x80000000 signature=0x53475241 coldBoot=1
+[t+0.054181s][T33144] [BOOT] RomParser: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\devices\azera-test\original-os.nb0 - 21977108 bytes (21.0 MB)
+[t+0.054225s][T33144] [BOOT] RomParser original-os.nb0: NB0 flat 21462 KB
+[t+0.075886s][T33144] [BOOT] RomParser original-os.nb0: 1 ECEC marker(s) in flat
+[t+0.075990s][T33144] [BOOT] RomParser original-os.nb0: XIP[0] ECEC @ 0x40  load_offset=0x84001000  romhdr_va=0x854F47EC  physfirst=0x84001000..physlast=0x854F6814  nummods=189  numfiles=75
+[t+0.076125s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[0] nk.exe                           loadVA=0x84001000 size=121856 e32=0x84307F88 o32=0x84A68F6C attrs=0x7
+[t+0.076145s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[1] kernel.dll                       loadVA=0x84032000 size=246784 e32=0x84D46F78 o32=0x845A5FB0 attrs=0x7
+[t+0.076176s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[2] osaxst0.dll                      loadVA=0x84075000 size=40960 e32=0x84391F84 o32=0x8401AFB8 attrs=0x7
+[t+0.076202s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[3] hd.dll                           loadVA=0x84085000 size=5120 e32=0x84597F70 o32=0x845C3FB4 attrs=0x7
+[t+0.076215s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[4] coredll.dll                      loadVA=0x8408B000 size=587776 e32=0x84479F84 o32=0x842FFF9C attrs=0x1007
+[t+0.076228s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[5] oalioctl.dll                     loadVA=0x8411F000 size=4096 e32=0x8447BF6C o32=0x8429EFB8 attrs=0x7
+[t+0.076239s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[6] k.coredll.dll                    loadVA=0x84125000 size=584704 e32=0x84CB9F64 o32=0x8474AF94 attrs=0x7
+[t+0.076250s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[7] filesys.dll                      loadVA=0x841B8000 size=262144 e32=0x84CACF80 o32=0x84255F70 attrs=0x7
+[t+0.076261s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[8] romfsd.dll                       loadVA=0x84205000 size=10240 e32=0x842B6F74 o32=0x84794FA8 attrs=0x7
+[t+0.076272s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[9] gwes.dll                         loadVA=0x8420C000 size=740352 e32=0x84A8BF88 o32=0x846FBF80 attrs=0x1007
+[t+0.076284s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[10] mgtt_o.dll                       loadVA=0x842CA000 size=209920 e32=0x84748F8C o32=0x845F0FB4 attrs=0x7
+[t+0.076295s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[11] device.dll                       loadVA=0x84302000 size=4096 e32=0x8446C6AC o32=0x843EFFB4 attrs=0x7
+[t+0.076356s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[12] udevice.exe                      loadVA=0x84308000 size=14336 e32=0x8446C71C o32=0x84A47FB0 attrs=0x7
+[t+0.076372s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[13] devmgr.dll                       loadVA=0x8430F000 size=63488 e32=0x8446C78C o32=0x845C8FB0 attrs=0x1007
+[t+0.076407s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[14] regenum.dll                      loadVA=0x84322000 size=7168 e32=0x8446C7FC o32=0x84C9FFB0 attrs=0x7
+[t+0.076429s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[15] busenum.dll                      loadVA=0x84329000 size=14336 e32=0x8446C86C o32=0x8458EFAC attrs=0x7
+[t+0.076471s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[16] pm.dll                           loadVA=0x84331000 size=48128 e32=0x8446C8DC o32=0x84A70F98 attrs=0x1007
+[t+0.076497s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[17] servicesEnum.dll                 loadVA=0x84340000 size=14848 e32=0x8446C94C o32=0x84601FA4 attrs=0x7
+[t+0.076517s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[18] servicesd.exe                    loadVA=0x84348000 size=28160 e32=0x8446C9BC o32=0x84A74FB0 attrs=0x7
+[t+0.076538s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[19] services.exe                     loadVA=0x84353000 size=11264 e32=0x8446CA2C o32=0x8446CA9C attrs=0x5
+[t+0.076559s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[20] servicesStart.exe                loadVA=0x8435A000 size=4096 e32=0x8446CAFC o32=0x8446CB6C attrs=0x7
+[t+0.076577s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[21] notify.dll                       loadVA=0x8435F000 size=37888 e32=0x8446CBB4 o32=0x8446CC24 attrs=0x807
+[t+0.076594s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[22] exfat.dll                        loadVA=0x8436D000 size=90112 e32=0x8446CC84 o32=0x8446CCF4 attrs=0x7
+[t+0.076611s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[23] diskcache.dll                    loadVA=0x84386000 size=11776 e32=0x8446CD3C o32=0x8446CDAC attrs=0x7
+[t+0.076629s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[24] fatutil.dll                      loadVA=0x8438E000 size=34816 e32=0x8446CDF4 o32=0x8446CE64 attrs=0x7
+[t+0.076643s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[25] k.fatutil.dll                    loadVA=0x8439C000 size=34816 e32=0x8446CEDC o32=0x8446CF4C attrs=0x7
+[t+0.076657s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[26] shell.exe                        loadVA=0x843AA000 size=55808 e32=0x844756AC o32=0x8446CFAC attrs=0x1
+[t+0.076674s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[27] shellcelog.dll                   loadVA=0x843BC000 size=10752 e32=0x8447571C o32=0x8447578C attrs=0x7
+[t+0.076690s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[28] toolhelp.dll                     loadVA=0x843C3000 size=7168 e32=0x844757D4 o32=0x84475844 attrs=0x1007
+[t+0.076706s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[29] k.toolhelp.dll                   loadVA=0x843CA000 size=7168 e32=0x844758A4 o32=0x84475914 attrs=0x7
+[t+0.076722s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[30] zlib.dll                         loadVA=0x843D1000 size=38912 e32=0x8447595C o32=0x844759CC attrs=0x1007
+[t+0.076741s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[31] console.dll                      loadVA=0x843DF000 size=38912 e32=0x84475A14 o32=0x84475A84 attrs=0x7
+[t+0.076757s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[32] cmd.exe                          loadVA=0x843ED000 size=70144 e32=0x84475AE4 o32=0x84475B54 attrs=0x1
+[t+0.076775s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[33] commctrl.dll                     loadVA=0x84402000 size=388096 e32=0x84475BB4 o32=0x84475C24 attrs=0x1007
+[t+0.076791s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[34] commdlg.dll                      loadVA=0x84465000 size=88576 e32=0x84475C84 o32=0x84475CF4 attrs=0x1007
+[t+0.076849s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[35] softkb.dll                       loadVA=0x84480000 size=19968 e32=0x84475D54 o32=0x84475DC4 attrs=0x7
+[t+0.076869s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[36] largekb.dll                      loadVA=0x8448A000 size=103424 e32=0x84475E24 o32=0x84475E94 attrs=0x7
+[t+0.076888s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[37] connmc.exe                       loadVA=0x844A8000 size=130560 e32=0x84475EF4 o32=0x84475F64 attrs=0x1
+[t+0.076905s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[38] rnaapp.exe                       loadVA=0x844CC000 size=36352 e32=0x849E76A0 o32=0x849E7710 attrs=0x3
+[t+0.076922s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[39] fsdmgr.dll                       loadVA=0x844DA000 size=131584 e32=0x849E7770 o32=0x849E77E0 attrs=0x1007
+[t+0.076939s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[40] mspart.dll                       loadVA=0x844FE000 size=21504 e32=0x849E7828 o32=0x849E7898 attrs=0x7
+[t+0.076957s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[41] waveapi.dll                      loadVA=0x84508000 size=119296 e32=0x849E78E0 o32=0x849E7950 attrs=0x7
+[t+0.076979s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[42] audevman.dll                     loadVA=0x8452A000 size=29184 e32=0x849E79C8 o32=0x849E7A38 attrs=0x1007
+[t+0.076997s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[43] ceddk.dll                        loadVA=0x84535000 size=31232 e32=0x849E7A80 o32=0x849E7AF0 attrs=0x1007
+[t+0.077013s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[44] k.ceddk.dll                      loadVA=0x84541000 size=31232 e32=0x849E7B50 o32=0x849E7BC0 attrs=0x7
+[t+0.077051s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[45] netmui.dll                       loadVA=0x8454D000 size=4608 e32=0x849E7C08 o32=0x849E7C78 attrs=0x7
+[t+0.077070s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[46] ethman.dll                       loadVA=0x84554000 size=8704 e32=0x849E7CD8 o32=0x849E7D48 attrs=0x7
+[t+0.077087s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[47] ppp.dll                          loadVA=0x8455B000 size=112128 e32=0x849E7D90 o32=0x849E7E00 attrs=0x7
+[t+0.077098s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[48] asyncmac.dll                     loadVA=0x8457A000 size=15872 e32=0x849E7E60 o32=0x849E7ED0 attrs=0x7
+[t+0.077108s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[49] cxport.dll                       loadVA=0x84582000 size=22016 e32=0x849E7F18 o32=0x849E7F88 attrs=0x1007
+[t+0.077117s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[50] iphlpapi.dll                     loadVA=0x8458C000 size=55296 e32=0x8416F674 o32=0x8416F6E4 attrs=0x1007
+[t+0.077127s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[51] k.iphlpapi.dll                   loadVA=0x8459D000 size=55296 e32=0x8416F72C o32=0x8416F79C attrs=0x7
+[t+0.077136s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[52] ws2.dll                          loadVA=0x845AE000 size=39424 e32=0x8416F7E4 o32=0x8416F854 attrs=0x1007
+[t+0.077146s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[53] k.ws2.dll                        loadVA=0x845BC000 size=39424 e32=0x8416F8B4 o32=0x8416F924 attrs=0x7
+[t+0.077155s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[54] ws2instl.dll                     loadVA=0x845CA000 size=9216 e32=0x8416F96C o32=0x8416F9DC attrs=0x7
+[t+0.077164s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[55] wspm.dll                         loadVA=0x845D1000 size=9216 e32=0x8416FA24 o32=0x8416FA94 attrs=0x7
+[t+0.077174s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[56] k.wspm.dll                       loadVA=0x845D8000 size=9216 e32=0x8416FAF4 o32=0x8416FB64 attrs=0x7
+[t+0.077183s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[57] nspm.dll                         loadVA=0x845DF000 size=10752 e32=0x8416FBAC o32=0x8416FC1C attrs=0x7
+[t+0.077197s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[58] k.nspm.dll                       loadVA=0x845E6000 size=10752 e32=0x8416FC7C o32=0x8416FCEC attrs=0x7
+[t+0.077214s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[59] ws2k.dll                         loadVA=0x845ED000 size=52736 e32=0x8416FD34 o32=0x8416FDA4 attrs=0x1007
+[t+0.077225s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[60] ws2serv.dll                      loadVA=0x845FD000 size=33792 e32=0x8416FDEC o32=0x8416FE5C attrs=0x7
+[t+0.077234s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[61] ssllsp.dll                       loadVA=0x84609000 size=32256 e32=0x8416FEA4 o32=0x8416FF14 attrs=0x7
+[t+0.077244s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[62] k.ssllsp.dll                     loadVA=0x84615000 size=32256 e32=0x8416FF74 o32=0x8444B668 attrs=0x7
+[t+0.077253s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[63] schannel.dll                     loadVA=0x84621000 size=96768 e32=0x8444B6B0 o32=0x8444B720 attrs=0x7
+[t+0.077263s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[64] k.schannel.dll                   loadVA=0x8463C000 size=96768 e32=0x8444B780 o32=0x8444B7F0 attrs=0x7
+[t+0.077272s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[65] credsvc.dll                      loadVA=0x84657000 size=56320 e32=0x8444B838 o32=0x8444B8A8 attrs=0x7
+[t+0.077282s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[66] afd.dll                          loadVA=0x84668000 size=108544 e32=0x8444B8F0 o32=0x8444B960 attrs=0x7
+[t+0.077291s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[67] ndis.dll                         loadVA=0x84686000 size=135168 e32=0x8444B9A8 o32=0x8444BA18 attrs=0x1007
+[t+0.077300s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[68] netui.dll                        loadVA=0x846AB000 size=215552 e32=0x8444BA60 o32=0x8444BAD0 attrs=0x807
+[t+0.077310s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[69] ndisuio.dll                      loadVA=0x846E9000 size=22528 e32=0x8444BB30 o32=0x8444BBA0 attrs=0x7
+[t+0.077319s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[70] ndispwr.dll                      loadVA=0x846F3000 size=7168 e32=0x8444BBE8 o32=0x8444BC58 attrs=0x7
+[t+0.077329s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[71] autoras.dll                      loadVA=0x846FA000 size=7680 e32=0x8444BCA0 o32=0x8444BD10 attrs=0x7
+[t+0.077338s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[72] dhcp.dll                         loadVA=0x84701000 size=29184 e32=0x8444BD58 o32=0x8444BDC8 attrs=0x7
+[t+0.077347s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[73] tcpstk.dll                       loadVA=0x8470D000 size=332288 e32=0x8444BE10 o32=0x8444BE80 attrs=0x7
+[t+0.077357s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[74] tapi.dll                         loadVA=0x84769000 size=75264 e32=0x8444BEC8 o32=0x8444BF38 attrs=0x7
+[t+0.077366s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[75] unimodem.dll                     loadVA=0x84780000 size=45056 e32=0x842B765C o32=0x8444BF98 attrs=0x7
+[t+0.077375s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[76] netbios.dll                      loadVA=0x84790000 size=39936 e32=0x842B76CC o32=0x842B773C attrs=0x7
+[t+0.077385s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[77] lpcd.dll                         loadVA=0x8479E000 size=27136 e32=0x842B7784 o32=0x842B77F4 attrs=0x7
+[t+0.077394s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[78] lpcrt.dll                        loadVA=0x847A9000 size=6656 e32=0x842B783C o32=0x842B78AC attrs=0x1007
+[t+0.077403s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[79] veim.dll                         loadVA=0x847AF000 size=17408 e32=0x842B78F4 o32=0x842B7964 attrs=0x1007
+[t+0.077413s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[80] dhcpsrv.dll                      loadVA=0x847B8000 size=6144 e32=0x842B79AC o32=0x842B7A1C attrs=0x1007
+[t+0.077422s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[81] k.dhcpsrv.dll                    loadVA=0x847BE000 size=6144 e32=0x842B7A7C o32=0x842B7AEC attrs=0x7
+[t+0.077433s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[82] serial.dll                       loadVA=0x847C4000 size=29184 e32=0x842B7B34 o32=0x842B7BA4 attrs=0x7
+[t+0.077444s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[83] sdbus.dll                        loadVA=0x847D0000 size=70656 e32=0x842B7BEC o32=0x842B7C5C attrs=0x7
+[t+0.077454s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[84] sdmemory.dll                     loadVA=0x847E5000 size=28160 e32=0x842B7CA4 o32=0x842B7D14 attrs=0x7
+[t+0.077474s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[85] usbd.dll                         loadVA=0x847F0000 size=22016 e32=0x842B7D5C o32=0x842B7DCC attrs=0x1007
+[t+0.077484s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[86] usbhid.dll                       loadVA=0x847FA000 size=19456 e32=0x842B7E14 o32=0x842B7E84 attrs=0x7
+[t+0.077494s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[87] usbmsc.dll                       loadVA=0x84803000 size=25600 e32=0x842B7ECC o32=0x842B7F3C attrs=0x1007
+[t+0.077503s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[88] usbdisk6.dll                     loadVA=0x8480E000 size=26112 e32=0x842B7F84 o32=0x84CA3F8C attrs=0x7
+[t+0.077520s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[89] rndisfn.dll                      loadVA=0x84819000 size=27648 e32=0x8424E5C4 o32=0x8424E634 attrs=0x7
+[t+0.077530s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[90] serialusbfn.dll                  loadVA=0x84824000 size=36352 e32=0x8424E67C o32=0x8424E6EC attrs=0x7
+[t+0.077538s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[91] hidparse.dll                     loadVA=0x84831000 size=29184 e32=0x8424E734 o32=0x8424E7A4 attrs=0x1007
+[t+0.077545s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[92] kbdhid.dll                       loadVA=0x8483D000 size=9728 e32=0x8424E7EC o32=0x8424E85C attrs=0x7
+[t+0.077553s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[93] conshid.dll                      loadVA=0x84844000 size=5120 e32=0x8424E8A4 o32=0x8424E914 attrs=0x7
+[t+0.077561s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[94] MouHid.dll                       loadVA=0x8484A000 size=6144 e32=0x8424E95C o32=0x8424E9CC attrs=0x7
+[t+0.077568s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[95] mmtimer.dll                      loadVA=0x84850000 size=7168 e32=0x8424EA14 o32=0x8424EA84 attrs=0x7
+[t+0.077576s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[96] k.mmtimer.dll                    loadVA=0x84857000 size=7168 e32=0x8424EAE4 o32=0x8424EB54 attrs=0x7
+[t+0.077583s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[97] uiproxy.dll                      loadVA=0x8485E000 size=4608 e32=0x8424EB9C o32=0x8424EC0C attrs=0x7
+[t+0.077591s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[98] secur32.dll                      loadVA=0x84864000 size=12800 e32=0x8424EC54 o32=0x8424ECC4 attrs=0x1007
+[t+0.077608s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[99] k.secur32.dll                    loadVA=0x8486C000 size=12800 e32=0x8424ED24 o32=0x8424ED94 attrs=0x7
+[t+0.077617s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[100] msasn1.dll                       loadVA=0x84874000 size=44032 e32=0x8424EDDC o32=0x8424EE4C attrs=0x1007
+[t+0.077625s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[101] k.msasn1.dll                     loadVA=0x84883000 size=44032 e32=0x8424EEAC o32=0x8424EF1C attrs=0x7
+[t+0.077632s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[102] crypt32.dll                      loadVA=0x84892000 size=278528 e32=0x8424EF64 o32=0x84CF05BC attrs=0x1007
+[t+0.077640s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[103] k.crypt32.dll                    loadVA=0x848DC000 size=278528 e32=0x84CF0634 o32=0x84CF06A4 attrs=0x7
+[t+0.077647s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[104] winsock.dll                      loadVA=0x84926000 size=6656 e32=0x84CF0704 o32=0x84CF0774 attrs=0x1007
+[t+0.077657s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[105] k.winsock.dll                    loadVA=0x8492C000 size=6656 e32=0x84CF07D4 o32=0x84CF0844 attrs=0x7
+[t+0.077665s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[106] credprov.dll                     loadVA=0x84932000 size=6144 e32=0x84CF088C o32=0x84CF08FC attrs=0x7
+[t+0.077685s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[107] ole32.dll                        loadVA=0x84938000 size=478720 e32=0x84CF0944 o32=0x84CF09B4 attrs=0x1007
+[t+0.077696s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[108] oleaut32.dll                     loadVA=0x849B3000 size=198144 e32=0x84CF0A14 o32=0x84CF0A84 attrs=0x1007
+[t+0.077703s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[109] dcomssd.dll                      loadVA=0x849E9000 size=99328 e32=0x84CF0AFC o32=0x84CF0B6C attrs=0x7
+[t+0.077711s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[110] dllhost.exe                      loadVA=0x84A04000 size=8704 e32=0x84CF0BB4 o32=0x84CF0C24 attrs=0x7
+[t+0.077718s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[111] rpcrt4.dll                       loadVA=0x84A0A000 size=327168 e32=0x84CF0C6C o32=0x84CF0CDC attrs=0x1007
+[t+0.077725s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[112] imaging.dll                      loadVA=0x84A5D000 size=355840 e32=0x84CF0D3C o32=0x84CF0DAC attrs=0x5
+[t+0.077732s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[113] shlwapi.dll                      loadVA=0x84AB9000 size=136192 e32=0x84CF0E0C o32=0x84CF0E7C attrs=0x1007
+[t+0.077740s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[114] IECEExt.dll                      loadVA=0x84ADE000 size=12800 e32=0x84CF0EDC o32=0x84CF0F4C attrs=0x1007
+[t+0.077747s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[115] msxml3.dll                       loadVA=0x84AE6000 size=748032 e32=0x844CD5BC o32=0x844CD62C attrs=0x7
+[t+0.077755s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[116] shdocvw.dll                      loadVA=0x84BA1000 size=201728 e32=0x844CD68C o32=0x844CD6FC attrs=0x7
+[t+0.077762s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[117] wininet.dll                      loadVA=0x84BD7000 size=486400 e32=0x844CD75C o32=0x844CD7CC attrs=0x1007
+[t+0.077770s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[118] jsproxy.dll                      loadVA=0x84C53000 size=19456 e32=0x844CD82C o32=0x84CF0FAC attrs=0x7
+[t+0.077777s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[119] obexsrvr.dll                     loadVA=0x84C5C000 size=29184 e32=0x844CD89C o32=0x844CD90C attrs=0x7
+[t+0.077794s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[120] timesvc.dll                      loadVA=0x84C68000 size=10240 e32=0x844CD954 o32=0x844CD9C4 attrs=0x7
+[t+0.077804s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[121] ceshell.dll                      loadVA=0x84C70000 size=289792 e32=0x844CDA24 o32=0x844CDA94 attrs=0x1007
+[t+0.077812s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[122] explorer.exe                     loadVA=0x84CBC000 size=266240 e32=0x844CDAF4 o32=0x844CDB64 attrs=0x5
+[t+0.077831s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[123] shcore.dll                       loadVA=0x84D01000 size=11264 e32=0x844CDBC4 o32=0x844CDC34 attrs=0x1007
+[t+0.077855s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[124] DwXfer.dll                       loadVA=0x84D09000 size=15360 e32=0x844CDC7C o32=0x844CDCEC attrs=0x7
+[t+0.077873s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[125] control.exe                      loadVA=0x84D12000 size=17408 e32=0x844CDD34 o32=0x844CDDA4 attrs=0x1
+[t+0.077890s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[126] ctlpnl.exe                       loadVA=0x84D1B000 size=7680 e32=0x844CDE04 o32=0x844CDE74 attrs=0x3
+[t+0.077908s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[127] cplmain.cpl                      loadVA=0x84D21000 size=227840 e32=0x844CDED4 o32=0x844CDF44 attrs=0x3
+[t+0.077925s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[128] intll.cpl                        loadVA=0x84D5D000 size=52224 e32=0x8499A5BC o32=0x8499A62C attrs=0x7
+[t+0.077941s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[129] connpnl.cpl                      loadVA=0x84D6E000 size=9728 e32=0x8499A68C o32=0x8499A6FC attrs=0x7
+[t+0.077952s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[130] stguil.cpl                       loadVA=0x84D76000 size=23552 e32=0x8499A75C o32=0x8499A7CC attrs=0x7
+[t+0.077984s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[131] ddraw.dll                        loadVA=0x84D81000 size=29184 e32=0x8499A82C o32=0x844CDFA4 attrs=0x7
+[t+0.077997s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[132] repllog.exe                      loadVA=0x84D8C000 size=58880 e32=0x8499A89C o32=0x8499A90C attrs=0x1
+[t+0.078008s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[133] udp2tcp.exe                      loadVA=0x84D9E000 size=8192 e32=0x8499A96C o32=0x8499A9DC attrs=0x1
+[t+0.078018s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[134] rapisrv.exe                      loadVA=0x84DA4000 size=51200 e32=0x8499AA24 o32=0x8499AA94 attrs=0x1
+[t+0.078037s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[135] wceload.exe                      loadVA=0x84DB5000 size=58880 e32=0x8499AAF4 o32=0x8499AB64 attrs=0x1
+[t+0.078055s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[136] unload.exe                       loadVA=0x84DC7000 size=14848 e32=0x8499ABC4 o32=0x8499AC34 attrs=0x1
+[t+0.078067s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[137] rra_stm.dll                      loadVA=0x84DCF000 size=12800 e32=0x8499AC94 o32=0x8499AD04 attrs=0x3
+[t+0.078083s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[138] cefobj.dll                       loadVA=0x84DD7000 size=11776 e32=0x8499AD4C o32=0x8499ADBC attrs=0x3
+[t+0.078093s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[139] eventrst.exe                     loadVA=0x84DDF000 size=4096 e32=0x8499AE1C o32=0x8499AE8C attrs=0x3
+[t+0.078104s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[140] system.cpl                       loadVA=0x84DE4000 size=4096 e32=0x8499AED4 o32=0x8499AF44 attrs=0x3
+[t+0.078114s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[141] mscoree.dll                      loadVA=0x84DEA000 size=61456 e32=0x8499AF8C o32=0x844B75BC attrs=0x807
+[t+0.078124s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[142] mscoree2_0.dll                   loadVA=0x84DFC000 size=822808 e32=0x844B761C o32=0x844B768C attrs=0x1807
+[t+0.078134s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[143] netcfagl2_0.dll                  loadVA=0x84EC8000 size=250904 e32=0x844B76EC o32=0x844B775C attrs=0x807
+[t+0.078145s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[144] netcfd3dm2_0.dll                 loadVA=0x84F06000 size=162848 e32=0x844B77BC o32=0x844B782C attrs=0x807
+[t+0.078155s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[145] cgacutil.exe                     loadVA=0x84F2F000 size=21368 e32=0x844B788C o32=0x844B78FC attrs=0xA01
+[t+0.078165s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[146] srvkm.dll                        loadVA=0x84F36000 size=137728 e32=0x844B795C o32=0x844B79CC attrs=0x7
+[t+0.078187s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[147] srvclum.dll                      loadVA=0x84F5B000 size=62976 e32=0x844B7A14 o32=0x844B7A84 attrs=0x1007
+[t+0.078205s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[148] libimgegl.dll                    loadVA=0x84F6E000 size=45056 e32=0x844B7ACC o32=0x844B7B3C attrs=0x1007
+[t+0.078217s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[149] libegl.dll                       loadVA=0x84F7E000 size=6144 e32=0x844B7B84 o32=0x844B7BF4 attrs=0x7
+[t+0.078228s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[150] nullws.dll                       loadVA=0x84F84000 size=21504 e32=0x844B7C3C o32=0x844B7CAC attrs=0x7
+[t+0.078242s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[151] libGLES_CM.dll                   loadVA=0x84F8E000 size=470528 e32=0x844B7CF4 o32=0x844B7D64 attrs=0x7
+[t+0.078276s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[152] libGLESv1_CM.dll                 loadVA=0x85004000 size=10752 e32=0x844B7DAC o32=0x844B7E1C attrs=0x7
+[t+0.078295s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[153] libglesv2.dll                    loadVA=0x8500B000 size=228352 e32=0x844B7E64 o32=0x844B7ED4 attrs=0x7
+[t+0.078303s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[154] glslcompiler.dll                 loadVA=0x85046000 size=863232 e32=0x844B7F1C o32=0x844B7F8C attrs=0x7
+[t+0.078310s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[155] libopenvg.dll                    loadVA=0x8511D000 size=317952 e32=0x84D675B8 o32=0x84D67628 attrs=0x1007
+[t+0.078316s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[156] libopenvgu.dll                   loadVA=0x8516F000 size=14336 e32=0x84D67670 o32=0x84D676E0 attrs=0x7
+[t+0.078322s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[157] omap_shell.dll                   loadVA=0x85177000 size=159744 e32=0x84D67728 o32=0x84D67798 attrs=0x7
+[t+0.078328s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[158] GIISR.dll                        loadVA=0x851A2000 size=3584 e32=0x84D677E0 o32=0x84D67850 attrs=0x7
+[t+0.078351s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[159] bus.dll                          loadVA=0x851A8000 size=23552 e32=0x84D67898 o32=0x84D67908 attrs=0x7
+[t+0.078372s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[160] dma.dll                          loadVA=0x851B2000 size=13312 e32=0x84D67950 o32=0x84D679C0 attrs=0x7
+[t+0.078383s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[161] gpio.dll                         loadVA=0x851BA000 size=12288 e32=0x84D67A08 o32=0x84D67A78 attrs=0x7
+[t+0.078392s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[162] gps.dll                          loadVA=0x851C2000 size=12800 e32=0x84D67AC0 o32=0x84D67B30 attrs=0x7
+[t+0.078400s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[163] dbg_log.dll                      loadVA=0x851CA000 size=7680 e32=0x84D67B78 o32=0x84D67BE8 attrs=0x7
+[t+0.078408s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[164] eps.dll                          loadVA=0x851D1000 size=9728 e32=0x84D67C30 o32=0x84D67CA0 attrs=0x7
+[t+0.078416s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[165] spi.dll                          loadVA=0x851D8000 size=13824 e32=0x84D67CE8 o32=0x84D67D58 attrs=0x7
+[t+0.078424s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[166] rtc.dll                          loadVA=0x851E0000 size=7168 e32=0x84D67DA0 o32=0x84D67E10 attrs=0x7
+[t+0.078432s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[167] mcbsp.dll                        loadVA=0x851E6000 size=17920 e32=0x84D67E58 o32=0x84D67EC8 attrs=0x7
+[t+0.078440s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[168] digen_touch.dll                  loadVA=0x851EF000 size=13312 e32=0x84D67F10 o32=0x84D67F80 attrs=0x7
+[t+0.078447s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[169] uart.dll                         loadVA=0x851F7000 size=26624 e32=0x845D25A8 o32=0x845D2618 attrs=0x7
+[t+0.078455s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[170] quart.dll                        loadVA=0x85202000 size=30720 e32=0x845D2660 o32=0x845D26D0 attrs=0x7
+[t+0.078463s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[171] saf7730wav.dll                   loadVA=0x8520E000 size=43520 e32=0x845D2718 o32=0x845D2788 attrs=0x7
+[t+0.078471s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[172] camera.dll                       loadVA=0x8521D000 size=18944 e32=0x845D27D0 o32=0x845D2840 attrs=0x7
+[t+0.078559s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[173] musbotg.dll                      loadVA=0x85226000 size=38912 e32=0x845D2888 o32=0x845D28F8 attrs=0x7
+[t+0.078663s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[174] ISP1582Function.dll              loadVA=0x85234000 size=65536 e32=0x845D2940 o32=0x845D29B0 attrs=0x7
+[t+0.078687s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[175] musbhcd.dll                      loadVA=0x85248000 size=75776 e32=0x845D2A10 o32=0x845D2A80 attrs=0x7
+[t+0.078702s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[176] ddi.dll                          loadVA=0x8525E000 size=262656 e32=0x845D2AC8 o32=0x845D2B38 attrs=0x7
+[t+0.078713s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[177] BspInfo.cpl                      loadVA=0x852A6000 size=5632 e32=0x845D2B80 o32=0x845D2BF0 attrs=0x7
+[t+0.078721s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[178] omap2430_micommgr_cdp.dll        loadVA=0x852AD000 size=33280 e32=0x845D2C50 o32=0x845D2CC0 attrs=0x7
+[t+0.078729s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[179] omap2430_atapicd.dll             loadVA=0x852BA000 size=43520 e32=0x845D2D08 o32=0x845D2D78 attrs=0x7
+[t+0.078914s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[180] UDFS_CDATAPI.dll                 loadVA=0x852CA000 size=23040 e32=0x845D2DC0 o32=0x845D2E30 attrs=0x7
+[t+0.078931s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[181] dvd_deck.dll                     loadVA=0x852D4000 size=32768 e32=0x845D2E78 o32=0x845D2EE8 attrs=0x7
+[t+0.078940s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[182] deck_udfs.dll                    loadVA=0x852E0000 size=22528 e32=0x845D2F30 o32=0x845D2FA0 attrs=0x7
+[t+0.078949s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[183] AutoStartUp.exe                  loadVA=0x852EA000 size=7680 e32=0x8458D594 o32=0x8458D604 attrs=0x1
+[t+0.078957s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[184] FPCRT.dll                        loadVA=0x852F0000 size=46592 e32=0x8458D64C o32=0x8458D6BC attrs=0x7
+[t+0.078966s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[185] k.fpcrt.dll                      loadVA=0x85300000 size=46592 e32=0x8458D704 o32=0x8458D774 attrs=0x7
+[t+0.078984s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[186] Touch_Calib.exe                  loadVA=0x85310000 size=5632 e32=0x8458D7BC o32=0x8458D82C attrs=0x1
+[t+0.078996s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[187] AVNSysInit.exe                   loadVA=0x85315000 size=6656 e32=0x8458D874 o32=0x8458D8E4 attrs=0x1
+[t+0.079004s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] mod[188] AVNRecovery.exe                  loadVA=0x8531B000 size=7168 e32=0x8458D92C o32=0x8458D99C attrs=0x1
+[t+0.079035s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[0] ceconfig.h                       loadVA=0x8472E144 rsz=18059 csz=3730 attrs=0x801
+[t+0.079052s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[1] wince.nls                        loadVA=0x84E32258 rsz=537826 csz=537826 attrs=0x7
+[t+0.079062s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[2] initobj.dat                      loadVA=0x84D2B1BC rsz=18900 csz=3648 attrs=0x807
+[t+0.079070s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[3] boot.hv                          loadVA=0x84EB573C rsz=36864 csz=5066 attrs=0x807
+[t+0.079078s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[4] default.hv                       loadVA=0x84EB6B08 rsz=204800 csz=48779 attrs=0x807
+[t+0.079086s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[5] user.hv                          loadVA=0x84EC2994 rsz=36864 csz=5150 attrs=0x807
+[t+0.079118s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[6] initdb.ini                       loadVA=0x84A5A588 rsz=7349 csz=2427 attrs=0x807
+[t+0.079131s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[7] close.2bp                        loadVA=0x8458D9FC rsz=134 csz=134 attrs=0x3
+[t+0.079140s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[8] ok.2bp                           loadVA=0x8458DA84 rsz=134 csz=134 attrs=0x3
+[t+0.079147s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[9] stdsm.2bp                        loadVA=0x8458DB0C rsz=1030 csz=598 attrs=0x803
+[t+0.079162s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[10] viewsm.2bp                       loadVA=0x8458DD64 rsz=838 csz=456 attrs=0x803
+[t+0.079181s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[11] stdsm.bmp                        loadVA=0x84C90580 rsz=2038 csz=702 attrs=0x803
+[t+0.079196s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[12] viewsm.bmp                       loadVA=0x84C90840 rsz=1654 csz=518 attrs=0x803
+[t+0.079205s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[13] rsaenh.dll                       loadVA=0x84EC3DB4 rsz=176120 csz=96016 attrs=0x807
+[t+0.079213s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[14] sysroots.p7b                     loadVA=0x84EDB4C4 rsz=8779 csz=5658 attrs=0x807
+[t+0.079221s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[15] appdata.ini                      loadVA=0x8458DF2C rsz=69 csz=69 attrs=0x7
+[t+0.079229s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[16] desktopdirectory.ini             loadVA=0x84A5AF04 rsz=144 csz=144 attrs=0x7
+[t+0.079237s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[17] favorites.ini                    loadVA=0x8458DF74 rsz=69 csz=69 attrs=0x7
+[t+0.079245s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[18] fonts.ini                        loadVA=0x84A5AF94 rsz=69 csz=69 attrs=0x7
+[t+0.079252s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[19] mydocuments.ini                  loadVA=0x84C90A48 rsz=69 csz=69 attrs=0x7
+[t+0.079260s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[20] programfiles.ini                 loadVA=0x84C90A90 rsz=69 csz=69 attrs=0x7
+[t+0.079268s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[21] programs.ini                     loadVA=0x84C90AD8 rsz=69 csz=69 attrs=0x7
+[t+0.079275s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[22] recent.ini                       loadVA=0x84C90B20 rsz=69 csz=69 attrs=0x7
+[t+0.079283s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[23] startup.ini                      loadVA=0x84C90B68 rsz=69 csz=69 attrs=0x7
+[t+0.079291s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[24] explore.lnk                      loadVA=0x84480FE4 rsz=24 csz=24 attrs=0x7
+[t+0.079310s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[25] WindowsCE.jpg                    loadVA=0x84EDCAE0 rsz=10786 csz=10588 attrs=0x805
+[t+0.079331s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[26] cmd.lnk                          loadVA=0x8489CFEC rsz=19 csz=19 attrs=0x7
+[t+0.079346s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[27] control.lnk                      loadVA=0x842CCFE8 rsz=23 csz=23 attrs=0x7
+[t+0.079360s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[28] copyrts.txt                      loadVA=0x84C90BB0 rsz=739 csz=502 attrs=0x807
+[t+0.079369s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[29] asterisk.wav                     loadVA=0x8405456C rsz=3116 csz=1862 attrs=0x805
+[t+0.079377s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[30] close.wav                        loadVA=0x84D48558 rsz=3388 csz=1822 attrs=0x805
+[t+0.079385s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[31] critical.wav                     loadVA=0x84A2D538 rsz=2970 csz=2610 attrs=0x805
+[t+0.079393s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[32] default.wav                      loadVA=0x84D48C78 rsz=2682 csz=898 attrs=0x805
+[t+0.079459s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[33] empty.wav                        loadVA=0x84C93448 rsz=3946 csz=2984 attrs=0x805
+[t+0.079475s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[34] exclam.wav                       loadVA=0x84989140 rsz=9204 csz=3734 attrs=0x805
+[t+0.079485s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[35] infbeg.wav                       loadVA=0x849EA504 rsz=5656 csz=2283 attrs=0x805
+[t+0.079494s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[36] infend.wav                       loadVA=0x847E7504 rsz=1778 csz=1000 attrs=0x805
+[t+0.079505s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[37] infintr.wav                      loadVA=0x84703500 rsz=2088 csz=1980 attrs=0x805
+[t+0.079515s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[38] menupop.wav                      loadVA=0x84054CB4 rsz=834 csz=824 attrs=0x805
+[t+0.079527s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[39] menusel.wav                      loadVA=0x84C90DA8 rsz=360 csz=360 attrs=0x5
+[t+0.079534s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[40] openprog.wav                     loadVA=0x846934C0 rsz=3388 csz=1964 attrs=0x805
+[t+0.079546s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[41] question.wav                     loadVA=0x847E78EC rsz=1836 csz=1314 attrs=0x805
+[t+0.079553s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[42] startup.wav                      loadVA=0x84EDF43C rsz=8508 csz=6624 attrs=0x805
+[t+0.079560s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[43] windmax.wav                      loadVA=0x846534C0 rsz=2712 csz=2112 attrs=0x805
+[t+0.079569s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[44] windmin.wav                      loadVA=0x842864BC rsz=2866 csz=2140 attrs=0x805
+[t+0.079577s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[45] recstart.wav                     loadVA=0x84A304A4 rsz=3388 csz=1964 attrs=0x805
+[t+0.079585s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[46] recend.wav                       loadVA=0x84C8A460 rsz=3388 csz=1822 attrs=0x805
+[t+0.079593s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[47] eventrst.lnk                     loadVA=0x849DAFE4 rsz=24 csz=24 attrs=0x7
+[t+0.079601s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[48] GAC_CustomMarshalers_v2_0_0_0_cneutral_1.dll loadVA=0x84EE0E1C rsz=16936 csz=9254 attrs=0x807
+[t+0.079609s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[49] GAC_Microsoft.VisualBasic_v8_0_0_0_cneutral_1.dll loadVA=0x84EE3244 rsz=353840 csz=140354 attrs=0x807
+[t+0.079617s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[50] GAC_Microsoft.WindowsCE.Forms_v2_0_0_0_cneutral_1.dll loadVA=0x84F05688 rsz=33848 csz=17242 attrs=0x807
+[t+0.079625s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[51] GAC_Microsoft.WindowsMobile.DirectX_v2_0_0_0_cneutral_1.dll loadVA=0x84F099E4 rsz=185920 csz=74917 attrs=0x807
+[t+0.079633s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[52] GAC_mscorlib_v2_0_0_0_cneutral_1.dll loadVA=0x84F1BE8C rsz=913432 csz=353811 attrs=0x807
+[t+0.079641s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[53] GAC_System.Data_v2_0_0_0_cneutral_1.dll loadVA=0x84F724A0 rsz=696344 csz=294530 attrs=0x807
+[t+0.079649s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[54] GAC_System_v2_0_0_0_cneutral_1.dll loadVA=0x84FBA324 rsz=465936 csz=206285 attrs=0x807
+[t+0.079657s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[55] GAC_System.Drawing_v2_0_0_0_cneutral_1.dll loadVA=0x84FEC8F4 rsz=60960 csz=28466 attrs=0x807
+[t+0.079665s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[56] GAC_System.Messaging_v2_0_0_0_cneutral_1.dll loadVA=0x84FF3828 rsz=77864 csz=35377 attrs=0x807
+[t+0.079673s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[57] GAC_System.Net.IrDA_v2_0_0_0_cneutral_1.dll loadVA=0x84FFC25C rsz=20000 csz=10490 attrs=0x807
+[t+0.079681s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[58] GAC_System.Web.Services_v2_0_0_0_cneutral_1.dll loadVA=0x84FFEB58 rsz=65576 csz=32182 attrs=0x807
+[t+0.079689s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[59] GAC_System.Windows.Forms_v2_0_0_0_cneutral_1.dll loadVA=0x85006910 rsz=243248 csz=109143 attrs=0x807
+[t+0.079697s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[60] GAC_System.Windows.Forms.DataGrid_v2_0_0_0_cneutral_1.dll loadVA=0x85021368 rsz=52288 csz=24612 attrs=0x807
+[t+0.079705s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[61] GAC_System.Xml_v2_0_0_0_cneutral_1.dll loadVA=0x8502738C rsz=1031704 csz=423827 attrs=0x807
+[t+0.079716s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[62] musb_sessreq.exe                 loadVA=0x8440F444 rsz=5120 csz=1789 attrs=0x807
+[t+0.079726s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[63] dsp_bridge.dll                   loadVA=0x8508EB20 rsz=2465792 csz=1613783 attrs=0x807
+[t+0.079734s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[64] videodev.dll                     loadVA=0x85218AF8 rsz=60928 csz=21776 attrs=0x807
+[t+0.079742s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[65] AComH_New.exe                    loadVA=0x8521E008 rsz=58368 csz=24152 attrs=0x805
+[t+0.079750s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[66] vfp_util.dll                     loadVA=0x843D2438 rsz=4608 csz=1447 attrs=0x807
+[t+0.079758s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[67] USB_TEST.exe                     loadVA=0x85223E60 rsz=35328 csz=9440 attrs=0x801
+[t+0.079766s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[68] dmb.dll                          loadVA=0x85226340 rsz=68096 csz=25376 attrs=0x807
+[t+0.079773s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[69] tpg.dll                          loadVA=0x8522C660 rsz=61952 csz=23501 attrs=0x807
+[t+0.079781s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[70] HDB.ttf                          loadVA=0x85232230 rsz=704820 csz=704820 attrs=0x7
+[t+0.079789s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[71] HDR.ttf                          loadVA=0x852DE364 rsz=2131992 csz=2131992 attrs=0x7
+[t+0.079797s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[72] moviDisk.dll                     loadVA=0x854E6B7C rsz=98816 csz=35894 attrs=0x807
+[t+0.079804s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[73] drv_i2c.dll                      loadVA=0x854EF7B4 rsz=16384 csz=6527 attrs=0x807
+[t+0.079812s][T33144] [BOOT] RomParser original-os.nb0:   xip[0] file[74] sc16is740.dll                    loadVA=0x854F1134 rsz=30720 csz=14007 attrs=0x807
+[t+0.079820s][T33144] [BOOT] RomParser original-os.nb0: 1 XIP region(s), entry kva=0x8400AADC
+[t+0.079828s][T33144] [BOOT] RomParser: 1 partition(s) loaded (primary=original-os.nb0)
+[t+0.085394s][T33144] [BOOT] RomPlacer original-os.nb0: xip[0] run 21977108 bytes  src_off=0x0  kva=0x84001000..0x854F6814  pa=0x80001000
+[t+0.085465s][T33144] [BOOT] RomParser: kernel subsystem version 6.0
+[t+0.085479s][T33144] [GUEST_HOST] CE version=6.0; e32_rom layout=CE5+
+[t+0.087332s][T33144] [BOOT] [PeImage] parsed: entry_rva=0x1DB0 image_base=0x10000000 image_size=0x6000 subsys=9 sections=4
+[t+0.087464s][T33144] [GUEST_HOST] orig ddi.dll e32 @KVA 0x845D2AC8 imageflags=0x2122 objcnt=3 subsysver=6.00 o32 @KVA 0x845D2B38
+[t+0.087493s][T33144] [GUEST_HOST]   ORIG o32[0] vsize=0x2FD32 rva=0x01000 psize=0x2FE00 dataptr=0x84CF1000 realaddr=0xC08E1000 flags=0x60000020
+[t+0.087514s][T33144] [GUEST_HOST]   ORIG o32[1] vsize=0x11D4C rva=0x31000 psize=0x0360D dataptr=0x84E2EC48 realaddr=0xC0911000 flags=0xC0002040
+[t+0.087534s][T33144] [GUEST_HOST]   ORIG o32[2] vsize=0x01358 rva=0x43000 psize=0x00A2B dataptr=0x84D235CC realaddr=0xC0923000 flags=0x40002040
+[t+0.087564s][T33144] [GUEST_HOST] ddi.dll host = SQUAT: victim section VA 0x84CF1000 PA 0x80CF1000 size 0x2FE00 holds footprint 0x60D0
+[t+0.087586s][T33144] [GUEST_HOST] ddi.dll reloc code_delta=0x74CF1000 patched=72 unhandled=0
+[t+0.087606s][T33144] [GUEST_HOST] base sentinel stamped -> 0xF0000000 at image offset 0x1B54
+[t+0.087638s][T33144] [GUEST_HOST]   o32[0] vsize=0x012D9 rva=0x01000 psize=0x01400 dataptr=0x84CF2000 realaddr=0x84CF2000 flags=0x60000020
+[t+0.087657s][T33144] [GUEST_HOST]   o32[1] vsize=0x00524 rva=0x03000 psize=0x00400 dataptr=0x84CF4000 realaddr=0x84CF4000 flags=0xD0000040
+[t+0.087680s][T33144] [GUEST_HOST]   o32[2] vsize=0x000A8 rva=0x04000 psize=0x00200 dataptr=0x84CF5000 realaddr=0x84CF5000 flags=0x40000040
+[t+0.087700s][T33144] [GUEST_HOST]   o32[3] vsize=0x000BA rva=0x05000 psize=0x00200 dataptr=0x84CF6000 realaddr=0x84CF6000 flags=0x42000040
+[t+0.087723s][T33144] [GUEST_HOST] ddi.dll stub injected (squat, in-place): idx=176 entry_kva=0x854F5E40 host VA=0x84CF1000 PA=0x80CF1000 used=0x60D0 avail=0x2FE00 e32=0x84CF7000 o32=0x84CF7070 sections=4 vbase=0x84CF1000 run_base=0x84CF1000
+[t+0.087761s][T33144] [BOOT] GuestColdBoot: recorded 24784-byte patch at PA 0x80CF1000
+[t+0.087775s][T33144] [BOOT] GuestColdBoot: recorded 4-byte patch at PA 0x814F5E4C
+[t+0.087787s][T33144] [BOOT] GuestColdBoot: recorded 4-byte patch at PA 0x814F5E54
+[t+0.087797s][T33144] [BOOT] GuestColdBoot: recorded 4-byte patch at PA 0x814F5E58
+[t+0.087806s][T33144] [BOOT] GuestColdBoot: recorded 4-byte patch at PA 0x814F5E5C
+[t+0.087862s][T33144] [GUEST_HOST] 'ddi_tievm3530.dll' not present in TOC - skip
+[t+0.087878s][T33144] [GUEST_HOST] 1 victim(s) replaced
+[t+0.087992s][T33144] [GUEST_HOST] [FolderShare] host root 'C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\prototypes\usb-startup\gmarket-speech-collection-test\share' attrs=0x10 gle=0 mount 'DiskB'
+[t+0.247594s][T48620] [BOOT] RefreshRate: guest additions host max=75 Hz -> 75 Hz
+[t+0.252839s][T48620] [PERIPH] [CerfVirtFramebuffer] 800x480 24bpp stride=2400 fb_size=1152000 region=33554432 bytes (offscreen=27333632 bytes)
+[t+0.252899s][T48620] [PERIPH] Register [0x48004D00..0x48004DFF]
+[t+0.252922s][T48620] [PERIPH] Register [0x48004E00..0x48004EFF]
+[t+0.252946s][T48620] [PERIPH] Register [0x48004900..0x480049FF]
+[t+0.252965s][T48620] [PERIPH] [CM_MPU] DPLL1 ARM_FCLK 600000000 Hz (CLKEN 0x00000077 CLKSEL1 0x00092C0C CLKSEL2 0x00000001)
+[t+0.252990s][T48620] [PERIPH] Register [0x48050000..0x48050FFF]
+[t+0.313520s][T33144] [PERIPH] Register [0xF0007000..0xF0009FFF]
+[t+0.313592s][T33144] [PERIPH] Register [0xF000D000..0xF000DFFF]
+[t+0.313623s][T33144] [GUEST_HOST] autorun[0] = '\DiskB\AzeraUsbStartupProbe.exe'[t+0.313643s][T33144] [PERIPH] Register [0xF0031000..0xF0034FFF]
+[t+0.313683s][T33144] [PERIPH] Register [0xF000E000..0xF000EFFF]
+[t+0.313707s][T33144] [PERIPH] Register [0xF000F000..0xF000FFFF]
+[t+0.313725s][T33144] [PERIPH] Register [0xF0004000..0xF0004FFF]
+[t+0.313745s][T33144] [PERIPH] Register [0xF0005000..0xF0005FFF]
+[t+0.313761s][T33144] [PERIPH] Register [0xF0100000..0xF20FFFFF]
+[t+0.313777s][T33144] [PERIPH] Register [0xF0001000..0xF0001FFF]
+[t+0.313949s][T33144] [PERIPH] Register [0xF0002000..0xF0002FFF]
+[t+0.329713s][T33144] [GUEST_HOST] base sentinel stamped -> 0xF0000000 at image offset 0x11284
+[t+0.329753s][T33144] [GUEST_HOST] guest body: serving C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\ce_apps\arm_thumb\cerf_guest.dll (82432 bytes) at PA 0xF0010000
+[t+0.329849s][T33144] [PERIPH] Register [0xF0010000..0xF0025FFF]
+[t+0.329875s][T33144] [PERIPH] Register [0xF000B000..0xF000BFFF]
+[t+0.329892s][T33144] [PERIPH] Register [0xF0030000..0xF0030FFF]
+[t+0.329906s][T33144] [PERIPH] Register [0xF000C000..0xF000CFFF]
+[t+0.329919s][T33144] [PERIPH] Register [0xF0003000..0xF0003FFF]
+[t+0.329933s][T33144] [PERIPH] Register [0xF0006000..0xF0006FFF]
+[t+0.329960s][T33144] [PERIPH] Register [0xF000A000..0xF000AFFF]
+[t+0.330005s][T33144] [PERIPH] Register [0x48098000..0x480980FF]
+[t+0.330747s][T33144] [PERIPH] Register [0x48056000..0x48056FFF]
+[t+0.330776s][T33144] [PERIPH] [Azera-Microphone-Fixture] SYNTHETIC zero ADC input enabled; no host microphone
+[t+0.330825s][T33144] [PERIPH] Register [0x48052800..0x48052FFF]
+[t+0.330839s][T33144] [PERIPH] Register [0x48004F00..0x48004FFF]
+[t+0.330850s][T33144] [PERIPH] Register [0x48004A00..0x48004AFF]
+[t+0.330881s][T33144] [PERIPH] Register [0x48005100..0x480051FF]
+[t+0.330897s][T33144] [PERIPH] Register [0x48005200..0x480052FF]
+[t+0.330911s][T33144] [PERIPH] Register [0x48004000..0x480040FF]
+[t+0.330929s][T33144] [PERIPH] Register [0x48005300..0x480053FF]
+[t+0.330944s][T33144] [PERIPH] Register [0x48004800..0x480048FF]
+[t+0.330970s][T33144] [PERIPH] Register [0x48005000..0x480050FF]
+[t+0.330996s][T33144] [PERIPH] Register [0x48004B00..0x48004BFF]
+[t+0.331015s][T33144] [PERIPH] Register [0x48005400..0x480054FF]
+[t+0.331037s][T33144] [PERIPH] Register [0x48004C00..0x48004CFF]
+[t+0.331056s][T33144] [PERIPH] Register [0x4804FC00..0x4804FFFF]
+[t+0.331080s][T33144] [PERIPH] Register [0x48310000..0x48310FFF]
+[t+0.331095s][T33144] [PERIPH] Register [0x49050000..0x49050FFF]
+[t+0.331112s][T33144] [PERIPH] Register [0x49052000..0x49052FFF]
+[t+0.331127s][T33144] [PERIPH] Register [0x49054000..0x49054FFF]
+[t+0.331161s][T33144] [PERIPH] Register [0x49056000..0x49056FFF]
+[t+0.331174s][T33144] [PERIPH] Register [0x49058000..0x49058FFF]
+[t+0.331190s][T33144] [PERIPH] Register [0x6E000000..0x6E000FFF]
+[t+0.375413s][T33144] [PERIPH] Register [0x08000000..0x08000FFF]
+[t+0.375482s][T33144] [PERIPH] Register [0x48318000..0x48318FFF]
+[t+0.375505s][T33144] [PERIPH] Register [0x49036000..0x49036FFF]
+[t+0.375522s][T33144] [PERIPH] Register [0x48070000..0x48070FFF]
+[t+0.375539s][T33144] [PERIPH] Register [0x48072000..0x48072FFF]
+[t+0.375557s][T33144] [PERIPH] Register [0x48060000..0x48060FFF]
+[t+0.375584s][T33144] [PERIPH] Register [0x4830A000..0x4830AFFF]
+[t+0.375609s][T33144] [PERIPH] Register [0x48200000..0x482003FF]
+[t+0.375622s][T33144] [PERIPH] Register [0x15000000..0x150000FF]
+[t+0.375638s][T33144] [PERIPH] Register [0x48074000..0x48074FFF]
+[t+0.375658s][T33144] [PERIPH] Register [0x49022000..0x49022FFF]
+[t+0.375669s][T33144] [PERIPH] Register [0x49024000..0x49024FFF]
+[t+0.375680s][T33144] [PERIPH] Register [0x49026000..0x49026FFF]
+[t+0.375690s][T33144] [PERIPH] Register [0x48096000..0x48096FFF]
+[t+0.375701s][T33144] [PERIPH] Register [0x5D000000..0x5D000FFF]
+[t+0.375710s][T33144] [PERIPH] Register [0x20000000..0x200001FF]
+[t+0.576433s][T33144] [PERIPH] Register [0x48094000..0x480941FF]
+[t+0.576476s][T33144] [PERIPH] Register [0x4809C000..0x4809CFFF]
+[t+0.576492s][T33144] [PERIPH] Register [0x480B4000..0x480B4FFF]
+[t+0.576507s][T33144] [PERIPH] Register [0x480AD000..0x480ADFFF]
+[t+0.576522s][T33144] [PERIPH] Register [0x480AB000..0x480AB4FF]
+[t+0.576534s][T33144] [PERIPH] Register [0x48306F00..0x48306FFF]
+[t+0.576544s][T33144] [PERIPH] Register [0x48306D00..0x48306DFF]
+[t+0.576553s][T33144] [PERIPH] Register [0x48306A00..0x48306AFF]
+[t+0.576681s][T33144] [PERIPH] Register [0x48306E00..0x48306EFF]
+[t+0.576701s][T33144] [PERIPH] Register [0x48307100..0x483071FF]
+[t+0.576727s][T33144] [PERIPH] Register [0x48307200..0x483072FF]
+[t+0.576742s][T33144] [PERIPH] Register [0x48306000..0x483060FF]
+[t+0.576759s][T33144] [PERIPH] Register [0x48306900..0x483069FF]
+[t+0.576774s][T33144] [PERIPH] Register [0x48307300..0x483073FF]
+[t+0.576787s][T33144] [PERIPH] Register [0x48306800..0x483068FF]
+[t+0.576798s][T33144] [PERIPH] Register [0x48307000..0x483070FF]
+[t+0.576813s][T33144] [PERIPH] Register [0x48306B00..0x48306BFF]
+[t+0.576825s][T33144] [PERIPH] Register [0x48307400..0x483074FF]
+[t+0.576839s][T33144] [PERIPH] Register [0x48306C00..0x48306CFF]
+[t+0.576917s][T33144] [PERIPH] Register [0x6D000000..0x6D000FFF]
+[t+0.576967s][T33144] [PERIPH] Register [0x50000000..0x5000FFFF]
+[t+0.576981s][T33144] [PERIPH] Register [0x6C000000..0x6C000FFF]
+[t+0.576995s][T33144] [PERIPH] Register [0x48320000..0x48320FFF]
+[t+0.577008s][T33144] [PERIPH] Register [0x48002000..0x48002FFF]
+[t+0.577026s][T33144] [PERIPH] Register [0x4806A000..0x4806AFFF]
+[t+0.577046s][T33144] [PERIPH] Register [0x4806C000..0x4806CFFF]
+[t+0.577055s][T33144] [PERIPH] Register [0x49020000..0x49020FFF]
+[t+0.577064s][T33144] [PERIPH] Register [0x18000000..0x180000FF]
+[t+0.577071s][T33144] [PERIPH] Register [0x18200000..0x182000FF]
+[t+0.577078s][T33144] [PERIPH] Register [0x18400000..0x184000FF]
+[t+0.577086s][T33144] [PERIPH] Register [0x48062000..0x48062FFF]
+[t+0.577122s][T33144] [PERIPH] Register [0x48064000..0x480643FF]
+[t+0.577147s][T33144] [PERIPH] Register [0x48064400..0x480647FF]
+[t+0.577174s][T33144] [PERIPH] Register [0x48064800..0x48064BFF]
+[t+0.577206s][T33144] [BOOT] services up; starting jit...
+[t+0.580060s][T16036] [NKDBG] UART3: Windows CE Kernel for ARM (Thumb Enabled) Built on Jul 16 2008 at 12:33:56
+[t+0.580261s][T16036] [NKDBG] UART3: Hyundai Autonet Windows CE Kernel for EVM 3530,Built Nov 17 2011 at 16:07:19
+[t+0.580454s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x1E0 <- 0x771C
+[t+0.580472s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x270 -> 0x00000000
+[t+0.580495s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x270 <- 0x00000002
+[t+0.580505s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x2F4 -> 0x00000001
+[t+0.581096s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x010 <- 0x00000011
+[t+0.581141s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x934 <- 0x00000050
+[t+0.581512s][T16036] [BOARD] Azera timer IRQ37 write off=24 value=00000000 pc=8400C92C
+[t+0.581534s][T16036] [BOARD] Azera timer IRQ37 write off=10 value=00000002 pc=8400C92C
+[t+0.581567s][T16036] [BOARD] Azera timer IRQ37 write off=10 value=00000015 pc=8400C950
+[t+0.581595s][T16036] [BOARD] Azera timer IRQ37 write off=40 value=00000004 pc=8400C950
+[t+0.581621s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=FFFFFFFF pc=8400C950
+[t+0.581636s][T16036] [BOARD] Azera timer IRQ37 write off=1C value=00000001 pc=8400C950
+[t+0.581657s][T16036] [PERIPH] [GPTIMER1] TIER <- 0x1 (MAT=1 OVF=0)
+[t+0.581680s][T16036] [BOARD] Azera timer IRQ37 write off=20 value=00000001 pc=8400C950
+[t+0.581702s][T16036] [BOARD] Azera timer IRQ37 write off=24 value=00000043 pc=8400C950
+[t+0.581801s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00008012 pc=8400C30C
+[t+0.582241s][T16036] [NKDBG] UART3: --- High Performance Frequecy is 32768 khz---
+[t+0.582373s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x010 -> 0x00000011
+[t+0.582384s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x274 -> 0x00000000
+[t+0.582391s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x278 -> 0x00000000
+[t+0.582398s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x27C -> 0x00000000
+[t+0.582404s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x290 -> 0x00000000
+[t+0.582410s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x294 -> 0x00000000
+[t+0.582416s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x298 -> 0x00000000
+[t+0.582422s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x29C -> 0x00000000
+[t+0.582428s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x2A0 -> 0x00000000
+[t+0.582434s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x2A4 -> 0x00000000
+[t+0.582440s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x2B0 -> 0x00000000
+[t+0.582446s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x2D8 -> 0x00000000
+[t+0.582452s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x2DC -> 0x00000000
+[t+0.582458s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x400 -> 0x00000000
+[t+0.582464s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x404 -> 0x00000000
+[t+0.582470s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x420 -> 0x00000000
+[t+0.582476s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x424 -> 0x00000000
+[t+0.582483s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x428 -> 0x00000000
+[t+0.582488s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x42C -> 0x00000000
+[t+0.582495s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x430 -> 0x00000000
+[t+0.582501s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x434 -> 0x00000000
+[t+0.582507s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x438 -> 0x00000000
+[t+0.582513s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x43C -> 0x00000000
+[t+0.582519s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x440 -> 0x00000000
+[t+0.582525s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x444 -> 0x00000000
+[t+0.582531s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x448 -> 0x00000000
+[t+0.582537s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x450 -> 0x00000000
+[t+0.582543s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x454 -> 0x00000000
+[t+0.582549s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x458 -> 0x00000000
+[t+0.582555s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x45C -> 0x00000000
+[t+0.582561s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x520 -> 0x00000000
+[t+0.582568s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x524 -> 0x00000000
+[t+0.582576s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x528 -> 0x00000000
+[t+0.582586s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x52C -> 0x00000000
+[t+0.582592s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x530 -> 0x00000000
+[t+0.582915s][T16036] [NKDBG] UART3: OEMGetExtensionDRAM: returning 0x0b400000 bytes of ram at 0x88800000
+[t+0.620017s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=000005D3 pc=8400C30C
+[t+0.631489s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x910 <- 0x00000000
+[t+0.631554s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x914 <- 0x800192D4
+[t+0.631567s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x918 <- 0x00000000
+[t+0.631574s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x91C <- 0x00000000
+[t+0.631581s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x92C <- 0x80000800
+[t+0.631587s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x930 <- 0xA4000800
+[t+0.631594s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x920 <- 0x00000000
+[t+0.631600s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x924 <- 0x00000000
+[t+0.631606s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x920 <- 0x00000024
+[t+0.631624s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x934 <- 0x00000050
+[t+0.631632s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x938 <- 0x00000003
+[t+0.631640s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x93C <- 0x00000000
+[t+0.631647s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x940 <- 0x00000012
+[t+0.631654s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x944 <- 0x00770000
+[t+0.631661s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x948 <- 0x00000000
+[t+0.631668s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x94C <- 0x00000000
+[t+0.631697s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x950 <- 0x0000D80C
+[t+0.631707s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x954 <- 0x00000000
+[t+0.631714s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x958 <- 0x00000077
+[t+0.631721s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x95C <- 0x00000000
+[t+0.631727s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x960 <- 0x00092C0C
+[t+0.631734s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x964 <- 0x00000001
+[t+0.631740s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x96C <- 0x00000000
+[t+0.631746s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x970 <- 0x00000000
+[t+0.631756s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x924 <- 0x00000064
+[t+0.631784s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x974 <- 0x0010
+[t+0.631792s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x976 <- 0x0000
+[t+0.631799s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x978 <- 0x0000
+[t+0.631805s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x97A <- 0x0000
+[t+0.631812s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x97C <- 0x00000000
+[t+0.631818s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x980 <- 0x00000000
+[t+0.631825s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x984 <- 0x00000000
+[t+0.631831s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x98C <- 0x00000000
+[t+0.631838s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x990 <- 0x0000
+[t+0.631844s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x998 <- 0x00000000
+[t+0.631850s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x99C <- 0x00000000
+[t+0.631857s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x9A0 <- 0x00000000
+[t+0.631863s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x9A8 <- 0x00000000
+[t+0.631869s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x9AC <- 0x0000
+[t+0.631876s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x9B4 <- 0x00000000
+[t+0.631882s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x9B8 <- 0x00000000
+[t+0.631888s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x9BC <- 0x00000000
+[t+0.631895s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x992 <- 0x0000
+[t+0.631901s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x994 <- 0x0000
+[t+0.631907s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x996 <- 0x0000
+[t+0.631913s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x9AE <- 0x0000
+[t+0.631919s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x9B0 <- 0x0000
+[t+0.631925s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x9B2 <- 0x0000
+[t+0.631932s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x9C0 <- 0x0000
+[t+0.631938s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x9C2 <- 0x0000
+[t+0.632077s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x958 <- 0x0000027F
+[t+0.632097s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x95C <- 0x00000001
+[t+0.632154s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x944 <- 0x0077000F
+[t+0.632166s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x948 <- 0x00000001
+[t+0.632191s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x944 <- 0x007F000F
+[t+0.632200s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x948 <- 0x00000009
+[t+0.632279s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x970 <- 0x00000000
+[t+0.632294s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x970 <- 0x00000000
+[t+0.632304s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x970 <- 0x00000030
+[t+0.632314s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x96C <- 0x00000000
+[t+0.632668s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.632829s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=000005D4 pc=8400C30C
+[t+0.632995s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.638068s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00000677 pc=8400C30C
+[t+0.662463s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=0000071B pc=8400C30C
+[t+0.662563s][T16036] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.662586s][T16036] [BOARD] Azera USB trace opcode=E52DE004 r1=00000000 r2=00000000 r3=00000100 r4=00000000
+[t+0.662651s][T16036] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.692913s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0000071B
+[t+0.692949s][T16036] [BOARD] Azera timer event nowNs=56060796 pc=C03955AC cpsr=6000001F
+[t+0.693028s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.693067s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=0000871C pc=8400C30C
+[t+0.693174s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00000C3A pc=8400C30C
+[t+0.720523s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00000C3A
+[t+0.720557s][T16036] [BOARD] Azera timer event nowNs=96069336 pc=C03955AC cpsr=6000001F
+[t+0.720594s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.720625s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00008C3A pc=8400C30C
+[t+0.720664s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00001158 pc=8400C30C
+[t+0.747749s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001158
+[t+0.747791s][T16036] [BOARD] Azera timer event nowNs=136047365 pc=C039559C cpsr=2000001F
+[t+0.747830s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.747853s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00009159 pc=8400C30C
+[t+0.747889s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00001677 pc=8400C30C
+[t+0.775053s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001677
+[t+0.775090s][T16036] [BOARD] Azera timer event nowNs=176055910 pc=C039559C cpsr=6000001F
+[t+0.775127s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.775157s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00009678 pc=8400C30C
+[t+0.775197s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00001B96 pc=8400C30C
+[t+0.806629s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001B96
+[t+0.806677s][T16036] [BOARD] Azera timer event nowNs=216064456 pc=C03955AC cpsr=6000001F
+[t+0.806726s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.806758s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00009B97 pc=8400C30C
+[t+0.806833s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=000020B5 pc=8400C30C
+[t+0.907729s][T16036] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.907795s][T16036] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.932673s][T16036] [NKDBG] UART3: CDP Micom manager(frame num). 2010.01.20
+[t+0.933186s][T16036] [BOARD] Azera OEM init pc=C0937A10 r0=D04A4384 r1=00000000 r2=00000004 r3=00000000 r4=D04A42E0 r5=00000014 lr=C0935DE0 target=00000000
+[t+0.951934s][T16036] [BOARD] Azera OEM init pc=C0937A60 r0=01500003 r1=FFFFFFFF r2=00020000 r3=00000000 r4=D04A4060 r5=C09349B0 lr=C09349FC target=00000000
+[t+0.952038s][T16036] [NKDBG] UART3: START MIM_RcvThread
+[t+0.952073s][T16036] [BOARD] Azera OEM init pc=C0937A60 r0=01530003 r1=FFFFFFFF r2=00020000 r3=00000001 r4=00000001 r5=00000016 lr=C09334EC target=00000000
+[t+0.952118s][T16036] [NKDBG] UART3: START MIM_TransThread
+[t+0.952151s][T16036] [BOARD] Azera OEM init pc=C0937A60 r0=01540003 r1=FFFFFFFF r2=00020000 r3=00000001 r4=D04A4060 r5=D04A41B8 lr=C0933398 target=00000000
+[t+0.967178s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0000221D
+[t+0.967216s][T16036] [BOARD] Azera timer event nowNs=267059326 pc=84022810 cpsr=8000001F
+[t+1.004849s][T16036] [NKDBG] UART3: [DSK_Init] +++
+[t+1.004916s][T16036] [NKDBG] UART3: [CreateDiskObject] +++
+[t+1.004981s][T16036] [NKDBG] UART3: [CreateDiskObject] ---
+[t+1.005363s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x274 -> 0x00000000
+[t+1.005384s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x274 <- 0x01000000
+[t+1.005408s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x2D8 -> 0x00000000
+[t+1.005430s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x2D8 <- 0x00000040
+[t+1.005448s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x520 -> 0x00000000
+[t+1.005473s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x520 <- 0x00000004
+[t+1.005491s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x520 -> 0x00000004
+[t+1.005506s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x520 <- 0x00000404
+[t+1.005528s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x520 -> 0x00000404
+[t+1.005540s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x520 <- 0x00000404
+[t+1.005547s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x520 -> 0x00000404
+[t+1.005553s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x520 <- 0x00000404
+[t+1.005566s][T16036] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000005 lr=D1544248 target=00000000
+[t+1.043022s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0000248C
+[t+1.043055s][T16036] [BOARD] Azera timer event nowNs=286071780 pc=84017B14 cpsr=8000001F
+[t+1.043179s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x520 -> 0x00000404
+[t+1.043194s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x520 <- 0x00000405
+[t+1.043201s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x520 -> 0x00000405
+[t+1.043206s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x520 <- 0x00000505
+[t+1.043213s][T16036] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000005 lr=D1544268 target=00000000
+[t+1.065516s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00002550
+[t+1.065567s][T16036] [BOARD] Azera timer event nowNs=292053231 pc=84017B14 cpsr=8000001F
+[t+1.065707s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x520 -> 0x00000505
+[t+1.065727s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x520 <- 0x00000507
+[t+1.065748s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x520 -> 0x00000507
+[t+1.065760s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x520 <- 0x00000707
+[t+1.065803s][T16036] [BOARD] Azera USB delay trace pc=C00667C8 r0=0000000A lr=D1546260 target=00000000
+[t+1.109210s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000026B9
+[t+1.109249s][T16036] [BOARD] Azera timer event nowNs=303070070 pc=84037320 cpsr=60000013
+[t+1.112706s][T16036] [NKDBG] UART3: [mLD_WaitForCmdEnd] End Cmd failed! nStat = 0x18000
+[t+1.112798s][T16036] [NKDBG] UART3: [SendCmdInternal] Wait for sending command end failed! return = 0x800003ec
+[t+1.112848s][T16036] [NKDBG] UART3: [mCmd_SendOpCond] SendCmdInternal failed return = 0x800003ec
+[t+1.112885s][T16036] [NKDBG] UART3: [mCtrl_ResetCard] CMD1 failed!! nRet = 0x800003ec
+[t+1.112939s][T16036] [NKDBG] UART3: [InitDisk] Card reset failed! nRet = 0x800003ec
+[t+1.112980s][T16036] [NKDBG] UART3: [DSK_Init] InitDisk failed!
+[t+1.113364s][T16036] [NKDBG] UART3: Exception 'Data Abort' (4): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+1.113447s][T16036] [NKDBG] UART3: PC=d15458e0(movidisk.dll+0x000158e0) RA=d15458dc(movidisk.dll+0x000158dc) SP=d02eebcc, BVA=00000000
+[t+1.114230s][T16036] [NKDBG] UART3: Exception 'Raised Exception' (-1): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+1.114302s][T16036] [NKDBG] UART3: PC=c006b578(k.coredll.dll+0x0001b578) RA=840224b4(kernel.dll+0x000064b4) SP=d02ee468, BVA=ffffffff
+[t+1.155903s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00002969
+[t+1.155935s][T16036] [BOARD] Azera timer event nowNs=324066163 pc=840354C0 cpsr=6000001F
+[t+1.196743s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00002BB7
+[t+1.196776s][T16036] [BOARD] Azera timer event nowNs=342071538 pc=84022810 cpsr=8000001F
+[t+1.219140s][T16036] [BOARD] Azera USB delay trace pc=C00667C8 r0=0000000A lr=C0851DD8 target=00000000
+[t+1.274304s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00002D82
+[t+1.274342s][T16036] [BOARD] Azera timer event nowNs=356079110 pc=84022810 cpsr=8000001F
+[t+1.469610s][T16036] [NKDBG] UART3: Duart_LCR[0]
+[t+1.469750s][T16036] [NKDBG] UART3: Duart Mode_2
+[t+1.521457s][T16036] [NKDBG] UART3: Set to DLL[0xd1800000]--> 120 / Read 120
+[t+1.521543s][T16036] [NKDBG] UART3: Set to DLH[0xd1800002]--> 0 / Read 0
+[t+1.571235s][T16036] [NKDBG] UART3: Set to DLL[0xd1830000]--> 120 / Read 120
+[t+1.571301s][T16036] [NKDBG] UART3: Set to DLH[0xd1830002]--> 0 / Read 0
+[t+1.985396s][T16036] [NKDBG] UART3: GPS_DLL_PROCESS_ATTACH
+[t+1.986079s][T16036] [NKDBG] UART3: GPS_Init(Drivers\Active\28, 0x00000000)
+[t+1.986978s][T16036] [NKDBG] UART3: GPS I2COpen OK!! (OMAP_DEVICE_I2C3) '24b0003'
+[t+1.988764s][T16036] [NKDBG] UART3: Timer_Init() : .....................................................
+[t+1.988952s][T16036] [NKDBG] UART3: ##InitGPSTimer() : .......................................................
+[t+1.989076s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2730
+[t+1.989092s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2730
+[t+1.989101s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2730
+[t+1.989115s][T16036] [BOARD] Azera timer IRQ40 write off=18 value=00000000 pc=C07E2430
+[t+1.989122s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+1.989129s][T16036] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+1.989139s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+1.989149s][T16036] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+1.989157s][T16036] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+1.989165s][T16036] [PERIPH] [GPTIMER1] TIER <- 0x2 (MAT=0 OVF=1)
+[t+1.989172s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+1.989195s][T16036] [NKDBG] UART3: Timer_Init finish.
+[t+1.989235s][T16036] [NKDBG] UART3: StartTimerInterruptHandler start. 
+[t+1.989610s][T16036] [NKDBG] UART3: TimerInterruptHandler Ready
+[t+1.989802s][T16036] [NKDBG] UART3: StartGPS200m_Thread start.
+[t+1.989923s][T16036] [NKDBG] UART3: GPS_200msec Ready
+[t+1.990523s][T16036] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 2
+[t+1.990657s][T16036] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 3
+[t+1.990771s][T16036] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 4
+[t+1.990919s][T16036] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 5
+[t+1.991078s][T16036] [NKDBG] UART3: WARN: I2C: Write failed (SA=0x48, register=0x00000000)
+[t+1.991171s][T16036] [NKDBG] UART3: Gyro: i2c Write error ret=(0)
+[t+1.991386s][T16036] [NKDBG] UART3: StartGPSSpeedPulse_Thread start.
+[t+1.991758s][T16036] [NKDBG] UART3: GPSSpeedPulse_Thread Ready
+[t+1.997183s][T16036] [NKDBG] UART3: [HACO_DBG] EPSON_RTC_Init
+[t+2.071950s][T16036] [NKDBG] UART3: DBG_LOG_Init(Drivers\Active\33, 0x00000000)
+[t+2.480237s][T16036] [BOARD] Azera DSP trace validation pc=D1D75520 readable=0 word=00000000 expected=E92D43F0
+[t+2.482175s][T16036] [BOARD] Azera DSP trace validation pc=D1D77730 readable=0 word=00000000 expected=E92D40F0
+[t+2.482265s][T16036] [BOARD] Azera mailbox read off=0C0 count=0 pc=D1D789BC lr=D1D76DB0
+[t+2.482281s][T16036] [BOARD] Azera mailbox read off=0C4 count=0 pc=D1D789BC lr=D1D76DF8
+[t+2.482301s][T16036] [BOARD] Azera mailbox read off=080 count=0 pc=D1D78994 lr=D1D76E3C
+[t+2.482315s][T16036] [BOARD] Azera DSP trace rva=25893C r0=D05C4000 r1=00000000 r2=81A70000 r3=00000000 r4=D2D90000 r5=D1D7A298 r6=00000000 lr=D1D76E58
+[t+2.482323s][T16036] [BOARD] Azera mailbox TX fifo=0 value=81A70000 pc=D1D7893C lr=D1D76E58
+[t+2.482354s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x404 -> 0x00000000
+[t+2.482362s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x404 <- 0x00000000
+[t+2.482369s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x404 -> 0x00000000
+[t+2.482375s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x400 <- 0x83C00000
+[t+2.482387s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x400 -> 0x83C00000
+[t+2.493876s][T16036] [BOARD] Azera IVA TLB slot=0 cam=4809400E ram=48094040
+[t+2.493921s][T16036] [BOARD] Azera IVA TLB slot=1 cam=81A7000D ram=81A701C0
+[t+2.493940s][T16036] [BOARD] Azera IVA TLB slot=2 cam=83C0000C ram=83C00040
+[t+2.493957s][T16036] [BOARD] Azera IVA TLB slot=3 cam=83D0000C ram=83D00040
+[t+2.493973s][T16036] [BOARD] Azera IVA TLB slot=4 cam=83E0000C ram=83E00040
+[t+2.493988s][T16036] [BOARD] Azera IVA TLB slot=5 cam=83F0000C ram=83F00040
+[t+2.494007s][T16036] [BOARD] Azera DSP trace rva=2575E8 r0=00000000 r1=00000006 r2=D2D80000 r3=00000006 r4=D1D7A298 r5=00000000 r6=00000000 lr=D1D777FC
+[t+2.494021s][T16036] [BOARD] Azera DSP trace rva=258A50 r0=00000064 r1=D0836000 r2=00000004 r3=00000000 r4=D1D7A298 r5=D1D7A174 r6=00000000 lr=D1D77638
+[t+2.494117s][T16036] [BOARD] Azera DSP trace rva=258A50 r0=000003E8 r1=C03981DC r2=00000000 r3=00000000 r4=D1D7A298 r5=D1D7A174 r6=00000000 lr=D1D77640
+[t+2.494899s][T16036] [BOARD] Azera DSP trace rva=258A50 r0=00000064 r1=C03981DC r2=00000000 r3=D2DB0000 r4=D1D7A298 r5=D1D7A174 r6=D1D7A2F8 lr=D1D77660
+[t+2.495000s][T16036] [BOARD] Azera DSP trace rva=25767C r0=00000064 r1=C03981DC r2=00000000 r3=00000000 r4=00000000 r5=D1D7A174 r6=D1D7A2F8 lr=D1D77660
+[t+2.495013s][T16036] [BOARD] Azera DSP trace rva=258A50 r0=00000064 r1=C03981DC r2=D0836000 r3=00003F0F r4=00000000 r5=D1D7A174 r6=D1D7A2F8 lr=D1D776A4
+[t+2.495099s][T16036] [BOARD] Azera DSP trace rva=258A50 r0=00002710 r1=C03981DC r2=D2DB0000 r3=ABCD5678 r4=00000000 r5=5A5A7C7C r6=D1D7A2F8 lr=D1D776C4
+[t+2.502853s][T16036] [BOARD] Azera DSP trace rva=2576C4 r0=00002710 r1=C03981DC r2=00000000 r3=00000000 r4=00000000 r5=5A5A7C7C r6=D1D7A2F8 lr=D1D776C4
+[t+2.502881s][T16036] [BOARD] Azera DSP handshake shared=D2DB0000 request=ABCD5678 response=00000000
+[t+2.502908s][T16036] [BOARD] Azera DSP trace rva=258A50 r0=00002710 r1=C03981DC r2=D2DB0000 r3=00000000 r4=00000001 r5=5A5A7C7C r6=D1D7A2F8 lr=D1D776C4
+[t+2.512591s][T16036] [BOARD] Azera DSP trace rva=2576C4 r0=00002710 r1=C03981DC r2=00000000 r3=00000000 r4=00000001 r5=5A5A7C7C r6=D1D7A2F8 lr=D1D776C4
+[t+2.512627s][T16036] [BOARD] Azera DSP handshake shared=D2DB0000 request=ABCD5678 response=00000000
+[t+2.512650s][T16036] [BOARD] Azera DSP trace rva=258A50 r0=00002710 r1=C03981DC r2=D2DB0000 r3=00000000 r4=00000002 r5=5A5A7C7C r6=D1D7A2F8 lr=D1D776C4
+[t+2.520033s][T16036] [BOARD] Azera DSP trace rva=2576C4 r0=00002710 r1=C03981DC r2=00000000 r3=00000000 r4=00000002 r5=5A5A7C7C r6=D1D7A2F8 lr=D1D776C4
+[t+2.520075s][T16036] [BOARD] Azera DSP handshake shared=D2DB0000 request=ABCD5678 response=00000000
+[t+2.520096s][T16036] [BOARD] Azera DSP trace rva=258A50 r0=00002710 r1=C03981DC r2=D2DB0000 r3=00000000 r4=00000003 r5=5A5A7C7C r6=D1D7A2F8 lr=D1D776C4
+[t+2.528449s][T16036] [BOARD] Azera DSP trace rva=2576C4 r0=00002710 r1=C03981DC r2=00000000 r3=00000000 r4=00000003 r5=5A5A7C7C r6=D1D7A2F8 lr=D1D776C4
+[t+2.528490s][T16036] [BOARD] Azera DSP handshake shared=D2DB0000 request=ABCD5678 response=00000000
+[t+2.535934s][T16036] [BOARD] Azera DSP trace rva=2576C4 r0=00002710 r1=C03981DC r2=00000000 r3=00000000 r4=00000004 r5=5A5A7C7C r6=D1D7A2F8 lr=D1D776C4
+[t+2.535963s][T16036] [BOARD] Azera DSP handshake shared=D2DB0000 request=ABCD5678 response=00000000
+[t+2.543911s][T16036] [BOARD] Azera DSP trace rva=2576C4 r0=00002710 r1=C03981DC r2=00000000 r3=00000000 r4=00000005 r5=5A5A7C7C r6=D1D7A2F8 lr=D1D776C4
+[t+2.543945s][T16036] [BOARD] Azera DSP handshake shared=D2DB0000 request=ABCD5678 response=00000000
+[t+2.552598s][T16036] [BOARD] Azera DSP trace rva=2576C4 r0=00002710 r1=C03981DC r2=00000000 r3=00000000 r4=00000006 r5=5A5A7C7C r6=D1D7A2F8 lr=D1D776C4
+[t+2.552630s][T16036] [BOARD] Azera DSP handshake shared=D2DB0000 request=ABCD5678 response=00000000
+[t+2.559986s][T16036] [BOARD] Azera DSP trace rva=2576C4 r0=00002710 r1=C03981DC r2=00000000 r3=00000000 r4=00000007 r5=5A5A7C7C r6=D1D7A2F8 lr=D1D776C4
+[t+2.560021s][T16036] [BOARD] Azera DSP handshake shared=D2DB0000 request=ABCD5678 response=00000000
+[t+2.924689s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0000AF2B
+[t+2.924762s][T16036] [BOARD] Azera timer event nowNs=1369049073 pc=C039559C cpsr=6000001F
+[t+3.513726s][T16036] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+3.513790s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x404 -> 0x00000000
+[t+3.513801s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x404 <- 0x00000000
+[t+3.513808s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x404 -> 0x00000000
+[t+3.513814s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x400 <- 0x83C00000
+[t+3.513820s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x400 -> 0x83C00000
+[t+3.521683s][T16036] [BOARD] Azera IVA TLB slot=0 cam=4809400E ram=48094040
+[t+3.521713s][T16036] [BOARD] Azera IVA TLB slot=1 cam=81A7000D ram=81A701C0
+[t+3.521741s][T16036] [BOARD] Azera IVA TLB slot=2 cam=83C0000C ram=83C00040
+[t+3.521758s][T16036] [BOARD] Azera IVA TLB slot=3 cam=83D0000C ram=83D00040
+[t+3.521765s][T16036] [BOARD] Azera IVA TLB slot=4 cam=83E0000C ram=83E00040
+[t+3.521773s][T16036] [BOARD] Azera IVA TLB slot=5 cam=83F0000C ram=83F00040
+[t+3.521782s][T16036] [BOARD] Azera DSP trace rva=2575E8 r0=00000000 r1=00000006 r2=D2D80000 r3=00000006 r4=D1D7A298 r5=00000001 r6=00000000 lr=D1D777FC
+[t+3.522668s][T16036] [BOARD] Azera DSP trace rva=25767C r0=00000064 r1=C03981DC r2=00000000 r3=00000000 r4=00000000 r5=D1D7A174 r6=D1D7A2F8 lr=D1D77660
+[t+3.924882s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00012F2B
+[t+3.924910s][T16036] [BOARD] Azera timer event nowNs=2369049076 pc=C03955AC cpsr=6000001F
+[t+4.564874s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.564915s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00020118 pc=8400C30C
+[t+4.564948s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=000182A1 pc=8400C30C
+[t+4.576649s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.576687s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=000202A1 pc=8400C30C
+[t+4.576731s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00018F6D pc=8400C30C
+[t+4.576915s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=000187BF pc=8400C30C
+[t+4.576970s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00018636 pc=8400C30C
+[t+4.604937s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.604990s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00020636 pc=8400C30C
+[t+4.605045s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00018B54 pc=8400C30C
+[t+4.635728s][T16036] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+4.635778s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x404 -> 0x00000000
+[t+4.635786s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x404 <- 0x00000000
+[t+4.635791s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x404 -> 0x00000000
+[t+4.635795s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x400 <- 0x83C00000
+[t+4.635800s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x400 -> 0x83C00000
+[t+4.644672s][T16036] [BOARD] Azera IVA TLB slot=0 cam=4809400E ram=48094040
+[t+4.644701s][T16036] [BOARD] Azera IVA TLB slot=1 cam=81A7000D ram=81A701C0
+[t+4.644723s][T16036] [BOARD] Azera IVA TLB slot=2 cam=83C0000C ram=83C00040
+[t+4.644734s][T16036] [BOARD] Azera IVA TLB slot=3 cam=83D0000C ram=83D00040
+[t+4.644741s][T16036] [BOARD] Azera IVA TLB slot=4 cam=83E0000C ram=83E00040
+[t+4.644749s][T16036] [BOARD] Azera IVA TLB slot=5 cam=83F0000C ram=83F00040
+[t+4.644759s][T16036] [BOARD] Azera DSP trace rva=2575E8 r0=00000000 r1=00000006 r2=D2D80000 r3=00000006 r4=D1D7A298 r5=00000002 r6=00000000 lr=D1D777FC
+[t+4.645647s][T16036] [BOARD] Azera DSP trace rva=25767C r0=00000064 r1=C03981DC r2=00000000 r3=00000000 r4=00000000 r5=D1D7A174 r6=D1D7A2F8 lr=D1D77660
+[t+4.649054s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.649087s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00020B55 pc=8400C30C
+[t+4.649125s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00018F8E pc=8400C30C
+[t+4.677976s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.678020s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00020F8E pc=8400C30C
+[t+4.678088s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00019C5A pc=8400C30C
+[t+4.678294s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=000194AC pc=8400C30C
+[t+4.678356s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00019073 pc=8400C30C
+[t+4.684877s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.684909s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00021074 pc=8400C30C
+[t+4.684939s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00019592 pc=8400C30C
+[t+4.724763s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.724796s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00021593 pc=8400C30C
+[t+4.724827s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00019AB1 pc=8400C30C
+[t+4.764688s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.764721s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00021AB1 pc=8400C30C
+[t+4.764751s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00019C7B pc=8400C30C
+[t+4.778619s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.778673s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00021C7C pc=8400C30C
+[t+4.778744s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00019D61 pc=8400C30C
+[t+4.785774s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.785808s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00021D61 pc=8400C30C
+[t+4.785844s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00019FCF pc=8400C30C
+[t+4.804787s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.804829s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00021FD0 pc=8400C30C
+[t+4.804863s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=0001A4EE pc=8400C30C
+[t+4.844737s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.844773s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=000224EF pc=8400C30C
+[t+4.844805s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=0001A969 pc=8400C30C
+[t+4.879608s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.879646s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=0002296A pc=8400C30C
+[t+4.879699s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=0001B636 pc=8400C30C
+[t+4.879929s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=0001AE88 pc=8400C30C
+[t+4.879990s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=0001AA0D pc=8400C30C
+[t+4.884488s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.884509s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00022A0D pc=8400C30C
+[t+4.884535s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=0001AF2B pc=8400C30C
+[t+4.924752s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.924784s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=00022F2C pc=8400C30C
+[t+4.924816s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=0001B44A pc=8400C30C
+[t+4.964665s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0001B44A
+[t+4.964693s][T16036] [BOARD] Azera timer event nowNs=3409057621 pc=C03955AC cpsr=6000001F
+[t+4.964766s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+4.964793s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=0002344B pc=8400C30C
+[t+4.964823s][T16036] [BOARD] Azera timer IRQ37 write off=38 value=0001B657 pc=8400C30C
+[t+4.980776s][T16036] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+5.758017s][T16036] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+5.758078s][T16036] [NKDBG] UART3:  RDRV_DSP_InitShuttle:: ARM11 timed out waiting for DSP alive
+[t+5.760762s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x274 -> 0x01000000
+[t+5.760788s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x274 <- 0x01000004
+[t+5.778775s][T16036] [BOARD] Azera ISP1582 write reg=0C value=10 pc=C08A23D4 lr=C08A2284
+[t+5.778821s][T16036] [BOARD] Azera ISP1582 write reg=0D value=00 pc=C08A23D4 lr=C08A2284
+[t+5.778912s][T16036] [BOARD] Azera USB delay trace pc=C08A26DC r0=00000001 lr=C08A26D8 target=C00667C8
+[t+5.778928s][T16036] [BOARD] Azera USB trace opcode=EB002FB2 r1=00000000 r2=00A20003 r3=FFFFCBAC r4=00000001
+[t+5.778935s][T16036] [BOARD] Azera USB delay trace pc=C08AE5AC r0=00000001 lr=C08A26E0 target=C00667C8
+[t+5.778940s][T16036] [BOARD] Azera USB trace opcode=E59FC004 r1=00000000 r2=00A20003 r3=FFFFCBAC r4=00000001
+[t+5.786551s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x2E8 -> 0x00000000
+[t+5.786587s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x2E8 <- 0x00200000
+[t+5.786702s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x2E8 -> 0x00200000
+[t+5.786723s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x2E8 <- 0x00200000
+[t+5.786800s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x2E8 -> 0x00200000
+[t+5.786823s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x2E8 <- 0x00200000
+[t+5.786874s][T16036] [PERIPH] [SYSC_PADCONF] R32 0x2E8 -> 0x00200000
+[t+5.786893s][T16036] [PERIPH] [SYSC_PADCONF] W32 0x2E8 <- 0x00200000
+[t+5.786970s][T16036] [BOARD] Azera MUSB EP0 FIFO flush completed
+[t+5.786987s][T16036] [BOARD] Azera USB delay trace pc=C0893B2C r0=D05DB100 lr=D05DB000 target=00000000
+[t+5.787001s][T16036] [BOARD] Azera USB trace opcode=00000000 r1=00000000 r2=00000001 r3=00000100 r4=00000000
+[t+5.787083s][T16036] [BOARD] Azera USB delay trace pc=C08A26E0 r0=00000000 lr=C08A26E0 target=00000000
+[t+5.787097s][T16036] [BOARD] Azera USB trace opcode=00000000 r1=93B8130C r2=0000EFFF r3=00000040 r4=00000001
+[t+5.787112s][T16036] [BOARD] Azera USB delay trace pc=C08AE5AC r0=00000005 lr=C08A2700 target=C00667C8
+[t+5.799760s][T16036] [BOARD] Azera USB delay trace pc=C08A2700 r0=00000000 lr=C08A2700 target=C00667C8
+[t+5.799791s][T16036] [BOARD] Azera USB trace opcode=E5953004 r1=93B8130C r2=0000EFFF r3=00000040 r4=00000001
+[t+5.799835s][T16036] [BOARD] Azera ISP1582 read reg=70 pc=C08A1DF8 lr=00000073
+[t+5.799847s][T16036] [BOARD] Azera ISP1582 read reg=71 pc=C08A1DF8 lr=00000073
+[t+5.799855s][T16036] [BOARD] Azera ISP1582 read reg=72 pc=C08A1DF8 lr=00000073
+[t+5.799862s][T16036] [BOARD] Azera ISP1582 read reg=73 pc=C08A1DF8 lr=00000073
+[t+5.799880s][T16036] [BOARD] Azera ISP1582 write reg=78 value=34 pc=C08A23D4 lr=C08A2284
+[t+5.799887s][T16036] [BOARD] Azera ISP1582 write reg=79 value=12 pc=C08A23D4 lr=C08A2284
+[t+5.799898s][T16036] [BOARD] Azera ISP1582 write reg=10 value=56 pc=C08A23D4 lr=C08A2284
+[t+5.799905s][T16036] [BOARD] Azera ISP1582 write reg=11 value=00 pc=C08A23D4 lr=C08A2284
+[t+5.799919s][T16036] [BOARD] Azera ISP1582 write reg=14 value=F1 pc=C08A1E54 lr=0000003F
+[t+5.799926s][T16036] [BOARD] Azera ISP1582 write reg=15 value=FD pc=C08A1E54 lr=0000003F
+[t+5.799933s][T16036] [BOARD] Azera ISP1582 write reg=16 value=3F pc=C08A1E54 lr=0000003F
+[t+5.799939s][T16036] [BOARD] Azera ISP1582 write reg=17 value=00 pc=C08A1E54 lr=0000003F
+[t+5.799953s][T16036] [BOARD] Azera ISP1582 read reg=78 pc=C08A21C0 lr=C08A1EC4
+[t+5.799960s][T16036] [BOARD] Azera ISP1582 read reg=79 pc=C08A21C0 lr=C08A1EC4
+[t+5.799997s][T16036] [NKDBG] UART3: CHW::Initialize Scratch Read OK ##### 
+[t+5.800023s][T16036] [BOARD] Azera ISP1582 read reg=14 pc=C08A1DF8 lr=00000017
+[t+5.800031s][T16036] [BOARD] Azera ISP1582 read reg=15 pc=C08A1DF8 lr=00000017
+[t+5.800038s][T16036] [BOARD] Azera ISP1582 read reg=16 pc=C08A1DF8 lr=00000017
+[t+5.800044s][T16036] [BOARD] Azera ISP1582 read reg=17 pc=C08A1DF8 lr=00000017
+[t+5.800248s][T16036] [BOARD] Azera ISP1582 read reg=18 pc=C08A1DF8 lr=0000001B
+[t+5.800261s][T16036] [BOARD] Azera ISP1582 read reg=19 pc=C08A1DF8 lr=0000001B
+[t+5.800268s][T16036] [BOARD] Azera ISP1582 read reg=1A pc=C08A1DF8 lr=0000001B
+[t+5.800274s][T16036] [BOARD] Azera ISP1582 read reg=1B pc=C08A1DF8 lr=0000001B
+[t+5.800286s][T16036] [BOARD] Azera ISP1582 write reg=18 value=00 pc=C08A1E54 lr=00000000
+[t+5.800294s][T16036] [BOARD] Azera ISP1582 write reg=19 value=00 pc=C08A1E54 lr=00000000
+[t+5.800301s][T16036] [BOARD] Azera ISP1582 write reg=1A value=00 pc=C08A1E54 lr=00000000
+[t+5.800313s][T16036] [BOARD] Azera ISP1582 write reg=1B value=00 pc=C08A1E54 lr=00000000
+[t+5.806163s][T16036] [BOARD] Azera ISP1582 write reg=2C value=00 pc=C08A23D4 lr=C08A2284
+[t+5.806205s][T16036] [BOARD] Azera ISP1582 write reg=2D value=00 pc=C08A23D4 lr=C08A2284
+[t+5.806308s][T16036] [BOARD] Azera ISP1582 read reg=28 pc=C08A1FC8 lr=C08A1EC4
+[t+5.806327s][T16036] [BOARD] Azera ISP1582 read reg=29 pc=C08A1FC8 lr=C08A1EC4
+[t+5.806337s][T16036] [BOARD] Azera ISP1582 write reg=28 value=10 pc=C08A23D4 lr=C08A2284
+[t+5.806345s][T16036] [BOARD] Azera ISP1582 write reg=29 value=00 pc=C08A23D4 lr=C08A2284
+[t+5.806360s][T16036] [BOARD] Azera ISP1582 write reg=08 value=00 pc=C08A23D4 lr=C08A2284
+[t+5.806367s][T16036] [BOARD] Azera ISP1582 write reg=09 value=FF pc=C08A23D4 lr=C08A2284
+[t+5.806375s][T16036] [BOARD] Azera ISP1582 write reg=04 value=40 pc=C08A23D4 lr=C08A2284
+[t+5.806382s][T16036] [BOARD] Azera ISP1582 write reg=05 value=00 pc=C08A23D4 lr=C08A2284
+[t+5.806451s][T16036] [BOARD] Azera USB delay trace pc=C08AE5AC r0=00000001 lr=C08A2D34 target=C00667C8
+[t+5.812002s][T16036] [BOARD] Azera ISP1582 write reg=00 value=80 pc=C08A23D4 lr=C08A2284
+[t+5.812026s][T16036] [BOARD] Azera ISP1582 write reg=01 value=00 pc=C08A23D4 lr=C08A2284
+[t+5.824516s][T16036] [NKDBG] UART3: Camera::DllEntry: DLL_PROCESS_ATTACH
+[t+5.824731s][T16036] [NKDBG] UART3: +Camera::Init: context is 'Drivers\Active\48'
+[t+5.825371s][T16036] [NKDBG] UART3: +I2COpen(OMAP_DEVICE_I2C2) '3340007'
+[t+5.825546s][T16036] [NKDBG] UART3: Camera::Init: IST priority is 64
+[t+5.825806s][T16036] [NKDBG] UART3: Camera::WaitForGWES: waiting for GWES
+[t+5.825891s][T16036] [NKDBG] UART3: -Camera::Init: status is 0
+[t+5.831673s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x5D8 <- 0x0101
+[t+5.831708s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x5E4 <- 0x0101
+[t+5.831771s][T16036] [PERIPH] [SYSC_PADCONF] W16 0x5E6 <- 0x0101
+[t+5.832037s][T16036] [BOARD] Azera OEM init pc=C0937A10 r0=D04A42A0 r1=00000001 r2=00000000 r3=00000002 r4=D04A4060 r5=D33A1CE0 lr=C0934BD0 target=00000000
+[t+5.832090s][T16036] [BOARD] Azera OEM init pc=C0937A10 r0=D04A4384 r1=D04A4240 r2=00000000 r3=00000000 r4=D04A42E0 r5=00000008 lr=C09378E0 target=00000000
+[t+5.832112s][T16036] [BOARD] Azera OEM init pc=C0937A10 r0=D04A4384 r1=00009600 r2=D04A42EC r3=D04C000C r4=D04A42E0 r5=00009600 lr=C09365AC target=00000000
+[t+5.832153s][T16036] [BOARD] Azera OEM init pc=C0937A10 r0=D04A4384 r1=00000008 r2=00A20002 r3=00000001 r4=00000001 r5=D04A42E0 lr=C093665C target=00000000
+[t+5.832176s][T16036] [BOARD] Azera OEM init pc=C0937A10 r0=D04A4384 r1=00000000 r2=00A20002 r3=00000001 r4=00000001 r5=D04A42E0 lr=C093680C target=00000000
+[t+5.832193s][T16036] [BOARD] Azera OEM init pc=C0937A10 r0=D04A4384 r1=00000000 r2=00A20002 r3=00000001 r4=00000001 r5=00000000 lr=C093672C target=00000000
+[t+5.832210s][T16036] [BOARD] Azera OEM init pc=C0937A10 r0=D04A4384 r1=00A20002 r2=D04C0008 r3=00000087 r4=D04A42E0 r5=00000008 lr=C0935DE0 target=00000000
+[t+5.861666s][T16036] [NKDBG] UART3: Normal touch
+[t+5.866529s][T16036] [BOARD] Azera OEM init pc=C0937A60 r0=01560003 r1=FFFFFFFF r2=00000000 r3=00000000 r4=D04A4060 r5=FFFFFFFF lr=C0932FF0 target=00000000
+[t+5.884744s][T16036] [NKDBG] UART3: AVNSysInit+
+[t+6.009813s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00023643
+[t+6.009850s][T16036] [BOARD] Azera timer event nowNs=4424468995 pc=A401877C cpsr=60000193
+[t+6.874950s][T16036] [NKDBG] UART3: ++++++++++++++++++++Calib file Create error2!!! 3
+[t+6.875542s][T16036] [NKDBG] UART3: AVNSysInit[1020]-
+[t+6.890588s][T16036] [GUEST] [guest-stub] stub: DrvEnableDriver iEngineVersion 0x00040001
+[t+6.890672s][T16036] [GUEST_HOST] guest additions: driver body fetched, guest is alive - switching host input to the guest additions sources
+[t+6.890697s][T16036] [GUEST] [guest-stub] stub: body size 0x00014200
+[t+6.890782s][T16036] [GUEST] [guest-stub] map: image base 0xD3850000
+[t+6.897163s][T16036] [GUEST] [guest-stub] stub: handed carrier name to body
+[t+6.897298s][T16036] [GUEST] [guest] cerf_guest: DrvEnableDriver iEngineVersion 0x00040001
+[t+6.897759s][T16036] [GUEST] [guest] cerf_guest: GPE::SetMode allocating primary
+[t+6.899021s][T16036] [GUEST] [guest] cerf_guest: display power advertise ok 0x00000001
+[t+6.949583s][T16036] [NKDBG] UART3: Camera::WaitForGWES: done waiting for GWES
+[t+6.949651s][T16036] [NKDBG] UART3: Camera::CameraIst: entering event loop
+[t+6.960126s][T16036] [BOARD] Azera OEM init pc=C00669A8 r0=00000041 r1=00000001 r2=00000000 r3=00000001 r4=00000000 r5=D385C3B8 lr=D385C3CC target=00000000
+[t+6.960199s][T16036] [BOARD] Azera OEM init pc=C00669D4 r0=00000001 r1=FFFFFFFF r2=00010000 r3=00000001 r4=00000041 r5=D385C3B8 lr=C00669D4 target=00000000
+[t+6.960601s][T16036] [GUEST] [guest] cerf_guest: kbpump keybd_event 0xC0065494
+[t+6.960838s][T16036] [GUEST] [guest] cerf_guest: rszpump CDS proc 0xC0063680
+[t+6.961046s][T16036] [GUEST] [guest] cerf_guest: cwpump thread start
+[t+6.961070s][T16036] [GUEST] [guest] cerf_guest: cwpump SH_WMGR 0x00000051
+[t+6.961247s][T16036] [GUEST] [guest] cerf_guest: driver-in-driver starting
+[t+6.961917s][T16036] [GUEST] [guest-stub] stub: CDD_Init (device.exe carrier)
+[t+6.962084s][T16036] [GUEST] [guest] cerf_guest: CFSV(AFS) apiset handle 0x047E0003
+[t+6.962110s][T16036] [GUEST] [guest] cerf_guest: CFSF(file) apiset handle 0x047F0003
+[t+6.962126s][T16036] [GUEST] [guest] cerf_guest: CFSS(find) apiset handle 0x04800003
+[t+6.962169s][T16036] [GUEST] [guest] cerf_guest: RegisterAPISet HT_FILE ok 0x00000001
+[t+6.962198s][T16036] [GUEST] [guest] cerf_guest: RegisterAPISet HT_FIND ok 0x00000001
+[t+6.962301s][T16036] [GUEST] [guest] cerf_guest: RegisterAPISet HT_AFSVOLUME ok 0x00000001
+[t+6.962326s][T16036] [GUEST] [guest] cerf_guest: RegisterDirectMethods AFS ok 0x00000001
+[t+6.962345s][T16036] [GUEST] [guest] cerf_guest: RegisterDirectMethods file ok 0x00000001
+[t+6.962479s][T16036] [GUEST] [guest] cerf_guest: notify skipped (not CE5)
+[t+6.962592s][T16036] [GUEST] [guest] cerf_guest: foldershare AFS init complete
+[t+6.963073s][T16036] [GUEST] [guest] cerf_guest: driver-in-driver ActivateDeviceEx handle 0xD4050940
+[t+6.969360s][T16036] [GUEST] [guest] cerf_guest: shellwatch gwes ordinal 0x0000001E
+[t+6.969418s][T16036] [GUEST] [guest] cerf_guest: shellwatch poll targets 0x00000003
+[t+6.970722s][T16036] [NKDBG] UART3: TouchLogThread Start 
+[t+6.993752s][T16036] [GUEST] [guest] cerf_guest: foldershare mount-thread running
+[t+6.994119s][T16036] [GUEST] [guest] cerf_guest: foldershare mounted iAFS 0x0000000C
+[t+7.000087s][T16036] [NKDBG] UART3: CheckForceformat  
+[t+7.000478s][T16036] [NKDBG] UART3: OpenStore fail!!! (err:4319)
+[t+7.001022s][T16036] [NKDBG] UART3: ChkMode:AVN_Force_Update!!!!
+[t+7.206187s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0002B6DA
+[t+7.206235s][T16036] [BOARD] Azera timer event nowNs=5429077165 pc=40CDBB64 cpsr=20000010
+[t+7.507021s][T16036] [GUEST] [guest] cerf_guest: shellwatch shell is up - firing OnShellIsUp
+[t+9.146751s][T16036] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+9.146782s][T16036] [BOARD] Azera timer event nowNs=6422790536 pc=FFFFCBD4 cpsr=80000013
+[t+9.146863s][T16036] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+9.146878s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+9.146885s][T16036] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+9.146891s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+9.146897s][T16036] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+9.146902s][T16036] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+9.146961s][T16036] [PERIPH] [GPTIMER1] TIER <- 0x2 (MAT=0 OVF=1)
+[t+9.146981s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+9.147675s][T16036] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+9.161212s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000336FB
+[t+9.161240s][T16036] [BOARD] Azera timer event nowNs=6430084230 pc=8401FF44 cpsr=60000093
+[t+10.831511s][T16036] [NKDBG] UART3: AVNRecovery.exe copy error 2
+[t+10.831711s][T16036] [NKDBG] UART3: AVNRecovery.exe copy error 3
+[t+11.002382s][T16036] [NKDBG] UART3: Run \Windows\explorer.exe
+[t+11.046452s][T16036] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000002 r2=0013FF00 r3=00000041 r4=000720C0 r5=00000001 lr=000205A8 target=00000000
+[t+11.046494s][T16036] [BOARD] Azera OEM init pc=40028C38 r0=0013FD10 r1=00000041 r2=00000000 r3=00000041 r4=00000002 r5=00000001 lr=40028C38 target=00000000
+[t+11.046544s][T16036] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D32AFE60 r2=0013FF00 r3=00000001 r4=00000002 r5=00000001 lr=840224C0 target=00000000
+[t+11.046561s][T16036] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D32AFE60 r2=00000041 r3=00000041 r4=000720C0 r5=00000001 lr=000205A8 target=00000000
+[t+11.272473s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0003B71B
+[t+11.272506s][T16036] [BOARD] Azera timer event nowNs=7431060798 pc=840224C0 cpsr=6000011F
+[t+11.711424s][T16036] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000003 r2=0013FF00 r3=00000001 r4=000720C0 r5=00000001 lr=0002070C target=00000000
+[t+11.711463s][T16036] [BOARD] Azera OEM init pc=40028C38 r0=0013FD10 r1=00000041 r2=00000000 r3=00000001 r4=00000003 r5=00000001 lr=40028C38 target=00000000
+[t+11.711515s][T16036] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D32AFE60 r2=0013FF00 r3=00000001 r4=00000003 r5=00000001 lr=840224C0 target=00000000
+[t+11.711539s][T16036] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D32AFE60 r2=00000041 r3=00000041 r4=000720C0 r5=00000001 lr=0002070C target=00000000
+[t+11.980230s][T16036] [NKDBG] UART3: Soft_Reset
+[t+11.980315s][T16036] [NKDBG] UART3: ISP1504_reset 2
+[t+13.843456s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0004373C
+[t+13.843497s][T16036] [BOARD] Azera timer event nowNs=8432067871 pc=84027780 cpsr=80000013
+[t+16.002664s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0004B75D
+[t+16.002702s][T16036] [BOARD] Azera timer event nowNs=9433074968 pc=840277CC cpsr=80000013
+[t+17.240026s][T16036] [GUEST_HOST] Azera legacy autorun queued entry=0 ticket=1
+[t+17.308128s][T16036] [GUEST] [guest] cerf_guest: tmpump run result 0x00000001
+[t+17.308172s][T16036] [GUEST_HOST] [TaskMgr] cmd 4 (ticket 1) succeeded (err=0)
+[t+19.434243s][T16036] [BOARD] Azera read-only map path C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\prototypes\usb-startup\gmarket-speech-collection-test\readonly-ASR\ASR_DB\RealSpeakSolov4\speech\components\ps_vf_samanthaslow_dri40s_vssq5_f22.dat attrs=00000020
+[t+19.435221s][T16036] [BOARD] Azera read-only map path C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\prototypes\usb-startup\gmarket-speech-collection-test\readonly-ASR\ASR_DB\RealSpeakSolov4\speech\components\ps_vf_samanthaslow_dri40s_vssq5_f22.dat attrs=00000020
+[t+19.764996s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0005377E
+[t+19.765032s][T16036] [BOARD] Azera timer event nowNs=10434082031 pc=40DC99BC cpsr=40000010
+[t+20.858010s][T16036] [GUEST_HOST] Azera legacy autorun result ticket=1 ok=1 error=0
+[t+21.069028s][T16036] [PERIPH] [SDMA] enable ch11 sync=33 src=81ADB100 dst=49022008 cen=4160 cfn=1 es=4 ccr=040810C1 csdp=00000002 cicr=0000000E link=0000800B
+[t+21.069069s][T16036] [PERIPH] [OMAP3530-Audio] claim ch11 src=0x81ADB100 page=16640 x1 es=4
+[t+21.075764s][T16036] [NKDBG] UART3: +AK5701ControlInit
+[t+21.076541s][T16036] [NKDBG] UART3: -AK5701ControlInit
+[t+21.181474s][T16036] [NKDBG] UART3: Differential
+[t+21.181610s][T16036] [NKDBG] UART3: AK5701MicInputInit[15]
+[t+21.787959s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0005B77E
+[t+21.787994s][T16036] [BOARD] Azera timer event nowNs=11434082050 pc=FFFFCBD4 cpsr=80000013
+[t+23.205585s][T16268] [PERIPH] [OMAP3530-Audio] waveOut opened 8000 Hz x 2 ch x 16 bit
+[t+23.212519s][T16036] [GUEST_HOST] Azera guest process pid=00400002 name=NK.EXE threads=97
+[t+23.212554s][T16036] [GUEST_HOST] Azera guest process pid=01770002 name=udevice.exe threads=5
+[t+23.212570s][T16036] [GUEST_HOST] Azera guest process pid=01A20002 name=udevice.exe threads=1
+[t+23.212581s][T16036] [GUEST_HOST] Azera guest process pid=031D0002 name=udevice.exe threads=1
+[t+23.212644s][T16036] [GUEST_HOST] Azera guest process pid=04770002 name=servicesd.exe threads=6
+[t+23.212664s][T16036] [GUEST_HOST] Azera guest process pid=04CC0002 name=explorer.exe threads=4
+[t+23.212674s][T16036] [GUEST_HOST] Azera guest process pid=05350002 name=AzeraUsbStartupProbe.exe threads=3
+[t+23.589189s][T16036] [NKDBG] UART3: Soft_Reset
+[t+23.589263s][T16036] [NKDBG] UART3: ISP1504_reset 2
+[t+23.698816s][T16036] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+23.698852s][T16036] [BOARD] Azera timer event nowNs=12252868656 pc=8400C348 cpsr=60000093
+[t+23.698905s][T16036] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+23.698916s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+23.698922s][T16036] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+23.698928s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+23.698974s][T16036] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+23.698992s][T16036] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+23.698999s][T16036] [PERIPH] [GPTIMER1] TIER <- 0x2 (MAT=0 OVF=1)
+[t+23.699005s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+23.699644s][T16036] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+24.053062s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0006379E
+[t+24.053103s][T16036] [BOARD] Azera timer event nowNs=12435058595 pc=84022EB0 cpsr=60000093
+[t+25.153266s][T16036] [GUEST_HOST] Azera guest window hwnd=70022480 pid=04CC0002 visible=0 title=
+[t+25.153301s][T16036] [GUEST_HOST] Azera guest window hwnd=700222A0 pid=04CC0002 visible=1 title=
+[t+25.153309s][T16036] [GUEST_HOST] Azera guest window hwnd=700225A0 pid=04CC0002 visible=0 title=Task Manager
+[t+25.153316s][T16036] [GUEST_HOST] Azera guest window hwnd=70022B60 pid=04CC0002 visible=0 title=Default Ime
+[t+25.153321s][T16036] [GUEST_HOST] Azera guest window hwnd=70021EC0 pid=01770002 visible=0 title=Input Panel
+[t+25.153327s][T16036] [GUEST_HOST] Azera guest window hwnd=700217C0 pid=04CC0002 visible=0 title=
+[t+25.153332s][T16036] [GUEST_HOST] Azera guest window hwnd=70021640 pid=04CC0002 visible=1 title=
+[t+25.153337s][T16036] [GUEST_HOST] Azera guest window hwnd=70020CE0 pid=01770002 visible=0 title=WinCENotify
+[t+25.153343s][T16036] [GUEST_HOST] Azera guest window hwnd=700207E0 pid=00400002 visible=0 title=CursorWindow
+[t+25.990689s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0006B7BF
+[t+25.990722s][T16036] [BOARD] Azera timer event nowNs=13436065675 pc=FFFFCBD4 cpsr=80000013
+[t+27.892726s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000737E0
+[t+27.892762s][T16036] [BOARD] Azera timer event nowNs=14437072756 pc=840276CC cpsr=80000013
+[t+29.798680s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0007B800
+[t+29.798714s][T16036] [BOARD] Azera timer event nowNs=15438049318 pc=840278B4 cpsr=80000013
+[t+31.718957s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00083821
+[t+31.718997s][T16036] [BOARD] Azera timer event nowNs=16439056396 pc=8400C348 cpsr=60000093
+[t+32.258260s][T16036] [NKDBG] UART3: Soft_Reset
+[t+32.258324s][T16036] [NKDBG] UART3: ISP1504_reset 2
+[t+33.649047s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0008B842
+[t+33.649083s][T16036] [BOARD] Azera timer event nowNs=17440063476 pc=84027880 cpsr=80000013
+[t+34.872374s][T16036] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+34.872413s][T16036] [BOARD] Azera timer event nowNs=18082946780 pc=840276E0 cpsr=80000013
+[t+34.872468s][T16036] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+34.872494s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+34.872511s][T16036] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+34.872520s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+34.872526s][T16036] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+34.872531s][T16036] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+34.872536s][T16036] [PERIPH] [GPTIMER1] TIER <- 0x2 (MAT=0 OVF=1)
+[t+34.872542s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+34.872929s][T16036] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+35.557759s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00093863
+[t+35.557796s][T16036] [BOARD] Azera timer event nowNs=18441070566 pc=FFFFCBD4 cpsr=80000013
+[t+37.451106s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0009B8A4
+[t+37.451145s][T16036] [BOARD] Azera timer event nowNs=19443054200 pc=840278B4 cpsr=80000013
+[t+39.392342s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000A38C6
+[t+39.392396s][T16036] [BOARD] Azera timer event nowNs=20444091800 pc=84027880 cpsr=80000013
+[t+39.886124s][T16036] [PERIPH] [SDMA] enable ch9 sync=32 src=48074000 dst=81AE0000 cen=4160 cfn=1 es=4 ccr=050840C0 csdp=00000002 cicr=0000000E link=00008009
+[t+39.931622s][T43056] [PERIPH] [Azera-Microphone-Fixture] delivered zero ADC half
+[t+40.032451s][T43056] [PERIPH] [Azera-Microphone-Fixture] delivered zero ADC half
+[t+40.134466s][T43056] [PERIPH] [Azera-Microphone-Fixture] delivered zero ADC half
+[t+40.236480s][T43056] [PERIPH] [Azera-Microphone-Fixture] delivered zero ADC half
+[t+40.337024s][T43056] [PERIPH] [Azera-Microphone-Fixture] delivered zero ADC half
+[t+40.437131s][T43056] [PERIPH] [Azera-Microphone-Fixture] delivered zero ADC half
+[t+40.537624s][T43056] [PERIPH] [Azera-Microphone-Fixture] delivered zero ADC half
+[t+40.637703s][T43056] [PERIPH] [Azera-Microphone-Fixture] delivered zero ADC half
+[t+40.737752s][T43056] [PERIPH] [Azera-Microphone-Fixture] delivered zero ADC half
+[t+40.838292s][T43056] [PERIPH] [Azera-Microphone-Fixture] delivered zero ADC half
+[t+41.056909s][T16036] [BOARD] Azera read-only map path C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\prototypes\usb-startup\gmarket-speech-collection-test\readonly-ASR\ASR_DB\RealSpeakSolov4\speech\components\ps_vf_samantha_dri_40plus_vssq5_f22.dat attrs=00000020
+[t+41.057886s][T16036] [BOARD] Azera read-only map path C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\prototypes\usb-startup\gmarket-speech-collection-test\readonly-ASR\ASR_DB\RealSpeakSolov4\speech\components\ps_vf_samantha_dri_40plus_vssq5_f22.dat attrs=00000020
+[t+41.279424s][T16036] [PERIPH] [SDMA] enable ch11 sync=33 src=81ADB100 dst=49022008 cen=4160 cfn=1 es=4 ccr=040810C1 csdp=00000002 cicr=0000000E link=0000800B
+[t+41.279461s][T16036] [PERIPH] [OMAP3530-Audio] claim ch11 src=0x81ADB100 page=16640 x1 es=4
+[t+41.787269s][T16036] [NKDBG] UART3: Soft_Reset
+[t+41.787346s][T16036] [NKDBG] UART3: ISP1504_reset 2
+[t+42.203309s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000AB8E6
+[t+42.203348s][T16036] [BOARD] Azera timer event nowNs=21445068366 pc=840276E0 cpsr=80000113
+[t+44.309559s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000B3907
+[t+44.309597s][T16036] [BOARD] Azera timer event nowNs=22446075440 pc=84027780 cpsr=80000113
+[t+46.447407s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000BB907
+[t+46.447470s][T16036] [BOARD] Azera timer event nowNs=23446075441 pc=84027880 cpsr=80000013
+[t+47.400932s][T16036] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+47.400969s][T16036] [BOARD] Azera timer event nowNs=23913024906 pc=840276B4 cpsr=80000113
+[t+47.401049s][T16036] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+47.401067s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+47.401078s][T16036] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+47.401093s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+47.401111s][T16036] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+47.401124s][T16036] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+47.401137s][T16036] [PERIPH] [GPTIMER1] TIER <- 0x2 (MAT=0 OVF=1)
+[t+47.401149s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+47.401844s][T16036] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+48.503932s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000C3948
+[t+48.503971s][T16036] [BOARD] Azera timer event nowNs=24448059090 pc=8400BE7C cpsr=80000013
+[t+50.567015s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000CB949
+[t+50.567053s][T16036] [BOARD] Azera timer event nowNs=25448089600 pc=8401FF14 cpsr=60000193
+[t+51.222528s][T16036] [NKDBG] UART3: Soft_Reset
+[t+51.222590s][T16036] [NKDBG] UART3: ISP1504_reset 2
+[t+52.648640s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000D398A
+[t+52.648672s][T16036] [BOARD] Azera timer event nowNs=26450073251 pc=8400BE7C cpsr=80000113
+[t+54.707641s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000DB9AA
+[t+54.707679s][T16036] [BOARD] Azera timer event nowNs=27451049808 pc=8401FF24 cpsr=60000193
+[t+56.765564s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000E39CC
+[t+56.765603s][T16036] [BOARD] Azera timer event nowNs=28452087405 pc=84022998 cpsr=60000193
+[t+58.833802s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000EB9EC
+[t+58.833839s][T16036] [BOARD] Azera timer event nowNs=29453063966 pc=40F78E64 cpsr=80000010
+[t+58.900320s][T16036] [BOARD] Azera read-only map path C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\prototypes\usb-startup\gmarket-speech-collection-test\readonly-ASR\ASR_DB\RealSpeakSolov4\speech\components\ps_vf_samanthaslow_dri40s_vssq5_f22.dat attrs=00000020
+[t+58.901273s][T16036] [BOARD] Azera read-only map path C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\prototypes\usb-startup\gmarket-speech-collection-test\readonly-ASR\ASR_DB\RealSpeakSolov4\speech\components\ps_vf_samanthaslow_dri40s_vssq5_f22.dat attrs=00000020
+[t+59.459226s][T16036] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+59.459265s][T16036] [BOARD] Azera timer event nowNs=29743103030 pc=8400C348 cpsr=60000093
+[t+59.459297s][T16036] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+59.459307s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+59.459313s][T16036] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+59.459319s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+59.459328s][T16036] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+59.459333s][T16036] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+59.459339s][T16036] [PERIPH] [GPTIMER1] TIER <- 0x2 (MAT=0 OVF=1)
+[t+59.459360s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+59.459761s][T16036] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+60.597441s][T16036] [NKDBG] UART3: Soft_Reset
+[t+60.597492s][T16036] [NKDBG] UART3: ISP1504_reset 2
+[t+60.934878s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000F3A0D
+[t+60.934911s][T16036] [BOARD] Azera timer event nowNs=30454071048 pc=84022998 cpsr=60000193
+[t+62.996098s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000FBA2E
+[t+62.996133s][T16036] [BOARD] Azera timer event nowNs=31455078131 pc=840277CC cpsr=80000113
+[t+65.050096s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00103A4F
+[t+65.050131s][T16036] [BOARD] Azera timer event nowNs=32456085206 pc=8400C348 cpsr=60000193
+[t+67.232835s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0010BA6F
+[t+67.232870s][T16036] [BOARD] Azera timer event nowNs=33457061775 pc=84022EB0 cpsr=60000193
+[t+69.348834s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00113A90
+[t+69.348876s][T16036] [BOARD] Azera timer event nowNs=34458068848 pc=84022998 cpsr=60000193
+[t+70.119217s][T16036] [NKDBG] UART3: Soft_Reset
+[t+70.119273s][T16036] [NKDBG] UART3: ISP1504_reset 2
+[t+71.465063s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0011BAD1
+[t+71.465099s][T16036] [BOARD] Azera timer event nowNs=35460052495 pc=84022EB0 cpsr=60000193
+[t+71.698626s][T16036] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+71.698667s][T16036] [BOARD] Azera timer event nowNs=35573181155 pc=84027780 cpsr=80000113
+[t+71.698771s][T16036] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+71.698796s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+71.698813s][T16036] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+71.698829s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+71.698848s][T16036] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+71.698863s][T16036] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+71.698881s][T16036] [PERIPH] [GPTIMER1] TIER <- 0x2 (MAT=0 OVF=1)
+[t+71.698897s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+71.699330s][T16036] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+73.547715s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00123AF2
+[t+73.547752s][T16036] [BOARD] Azera timer event nowNs=36461059593 pc=FFFFCBD4 cpsr=80000013
+[t+75.679017s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0012BB13
+[t+75.679060s][T16036] [BOARD] Azera timer event nowNs=37462066651 pc=8402767C cpsr=80000113
+[t+77.165179s][T16036] [BOARD] Azera read-only map path C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\prototypes\usb-startup\gmarket-speech-collection-test\readonly-ASR\ASR_DB\RealSpeakSolov4\speech\components\ps_vf_samantha_dri_40plus_vssq5_f22.dat attrs=00000020
+[t+77.166160s][T16036] [BOARD] Azera read-only map path C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\prototypes\usb-startup\gmarket-speech-collection-test\readonly-ASR\ASR_DB\RealSpeakSolov4\speech\components\ps_vf_samantha_dri_40plus_vssq5_f22.dat attrs=00000020
+[t+77.817460s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00133B33
+[t+77.817495s][T16036] [BOARD] Azera timer event nowNs=38463043213 pc=8400C348 cpsr=60000093
+[t+79.534372s][T16036] [NKDBG] UART3: Soft_Reset
+[t+79.534468s][T16036] [NKDBG] UART3: ISP1504_reset 2
+[t+79.775646s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0013BB75
+[t+79.775682s][T16036] [BOARD] Azera timer event nowNs=39465057373 pc=FFFFCBD4 cpsr=80000113
+[t+81.694378s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00143B96
+[t+81.694413s][T16036] [BOARD] Azera timer event nowNs=40466064458 pc=8401FED4 cpsr=80000113
+[t+82.218731s][T16036] [BOARD] Azera read-only map path C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\prototypes\usb-startup\gmarket-speech-collection-test\readonly-ASR\ASR_DB\RealSpeakSolov4\speech\components\ps_vf_samanthaslow_dri40s_vssq5_f22.dat attrs=00000020
+[t+82.219745s][T16036] [BOARD] Azera read-only map path C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\prototypes\usb-startup\gmarket-speech-collection-test\readonly-ASR\ASR_DB\RealSpeakSolov4\speech\components\ps_vf_samanthaslow_dri40s_vssq5_f22.dat attrs=00000020
+[t+83.531813s][T16036] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+83.531848s][T16036] [BOARD] Azera timer event nowNs=41403259281 pc=FFFFCBD4 cpsr=80000113
+[t+83.531893s][T16036] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+83.531906s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+83.531916s][T16036] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+83.531938s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+83.531960s][T16036] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+83.531973s][T16036] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+83.531981s][T16036] [PERIPH] [GPTIMER1] TIER <- 0x2 (MAT=0 OVF=1)
+[t+83.532003s][T16036] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+83.532679s][T16036] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+83.656796s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0014BBB6
+[t+83.656832s][T16036] [BOARD] Azera timer event nowNs=41467041021 pc=840276CC cpsr=80000113
+[t+85.573699s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00153BD7
+[t+85.573742s][T16036] [BOARD] Azera timer event nowNs=42468048103 pc=FFFFCBD4 cpsr=80000113
+[t+87.497805s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0015BBF8
+[t+87.497843s][T16036] [BOARD] Azera timer event nowNs=43469055180 pc=FFFFCBD4 cpsr=80000113
+[t+88.253931s][T16036] [NKDBG] UART3: Soft_Reset
+[t+88.253993s][T16036] [NKDBG] UART3: ISP1504_reset 2
+[t+89.427136s][T16036] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00163C19
+[t+89.427175s][T16036] [BOARD] Azera timer event nowNs=44470062258 pc=8401FED4 cpsr=80000113

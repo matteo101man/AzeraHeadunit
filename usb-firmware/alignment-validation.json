@@ -1,0 +1,23 @@
+{
+  "method": "Actual ARM code with strict read alignment checks; actual returned config-sector fixture; simulated prefix-output write failure",
+  "cases": [
+    {
+      "version": "v1",
+      "unaligned_reads": [
+        {
+          "address": "0x2d211",
+          "bytes": 4,
+          "pc": "0x11a20"
+        }
+      ],
+      "exited": false,
+      "passed": true
+    },
+    {
+      "version": "v3",
+      "unaligned_reads": [],
+      "exited": true,
+      "passed": true
+    }
+  ]
+}

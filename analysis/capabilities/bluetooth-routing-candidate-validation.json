@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "method": "Original ARM exports, intercepted lCommSendData only; no car or MICOM emulation",
+  "original": "My Device\\DiskA\\application\\AV\\LibSystem.dll",
+  "sha256": "0e7b0cd8293136bab90457843aa1f763a01a69471efcc45641b5beb9f9da3f2b",
+  "cases": [
+    {
+      "export": "lSystemRequestDispChange",
+      "argument": 4,
+      "packets": [
+        {
+          "device": 212,
+          "function": 129,
+          "payload": "0304"
+        }
+      ]
+    },
+    {
+      "export": "lSystemRequestDispChange",
+      "argument": 32,
+      "packets": [
+        {
+          "device": 212,
+          "function": 129,
+          "payload": "0320"
+        }
+      ]
+    },
+    {
+      "export": "lSystemSendUserChoice",
+      "argument": 2,
+      "packets": [
+        {
+          "device": 212,
+          "function": 98,
+          "payload": "01"
+        }
+      ]
+    },
+    {
+      "export": "lSystemSendUserChoice",
+      "argument": 3,
+      "packets": [
+        {
+          "device": 212,
+          "function": 98,
+          "payload": "02"
+        }
+      ]
+    },
+    {
+      "export": "lSystemSendUserChoice",
+      "argument": 32,
+      "packets": [
+        {
+          "device": 212,
+          "function": 98,
+          "payload": "00"
+        }
+      ]
+    }
+  ],
+  "audioRoutingVerified": false
+}

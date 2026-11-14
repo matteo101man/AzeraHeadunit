@@ -1,0 +1,70 @@
+{
+  "builder": {
+    "controllerPresent": true,
+    "executedOriginalFunctions": [
+      "0x77eb8",
+      "0x90d3c"
+    ],
+    "queuedPackets": [
+      "c90101"
+    ],
+    "audioAuthorityInjected": false,
+    "phoneConnectionInjected": false,
+    "uiFlagAfter": 0
+  },
+  "PComh": {
+    "executedOriginalFunctions": [
+      "0x126ec",
+      "0x120f4"
+    ],
+    "forwardedCopyDataPacket": "c90101"
+  },
+  "UComH": [
+    {
+      "micomHandlePresent": true,
+      "firmwareUpgradeActive": false,
+      "executedOriginalFunctions": [
+        "0x21c0c",
+        "0x1a214"
+      ],
+      "writeFilePackets": [
+        "c90101"
+      ]
+    },
+    {
+      "micomHandlePresent": false,
+      "firmwareUpgradeActive": false,
+      "executedOriginalFunctions": [
+        "0x21c0c",
+        "0x1a214"
+      ],
+      "writeFilePackets": []
+    },
+    {
+      "micomHandlePresent": true,
+      "firmwareUpgradeActive": true,
+      "executedOriginalFunctions": [
+        "0x21c0c",
+        "0x1a214"
+      ],
+      "writeFilePackets": []
+    }
+  ],
+  "originalHashes": {
+    "btNeoP.exe": "865589bf8d8014dbbde9c07253a125d4d368293c718197a70a4660971d31536b",
+    "HGaPcomH.exe": "8ce3f5f891eb45665ac440cd0dd0b2a6956e4b2e363327498e2f669add14bc59",
+    "UComH_New.exe": "095aab6b9489ad367dc5ce612396f54862954aff3426f156c3e0c144faa6443e"
+  },
+  "audioAuthorityInjected": false,
+  "phoneConnectionInjected": false,
+  "physicalAudioRoutingVerified": false,
+  "proved": "Original btNeo mode-start builder creates C9 01 01; original PComH dispatch forwards unchanged to UComH; original UComH writes unchanged to its MICOM handle, and blocks when unavailable/upgrading.",
+  "boundaryFixtures": [
+    "async queue submission",
+    "HWND SendMessage",
+    "allocation/free",
+    "memcpy/memset/strlen",
+    "stack-cookie check",
+    "MICOM WriteFile endpoint"
+  ]
+}

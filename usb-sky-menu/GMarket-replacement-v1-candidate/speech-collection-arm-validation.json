@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "caseCount": 14,
+  "cases": [
+    "start schedules collection without owner SDK calls",
+    "duplicate launch and active clear refused",
+    "worker done cannot substitute for terminal thread",
+    "terminal collection joined and closed exactly once",
+    "joined poll cannot replay or reclose",
+    "clear erases result storage after join",
+    "unjoined Run prevents collection",
+    "stale result prevents collection",
+    "known launch failure can retry",
+    "retry creates one worker",
+    "uncertain kernel operation retains token 2",
+    "uncertain kernel operation retains token 3",
+    "SDK uncertainty remains unknown after thread join",
+    "known SDK failure preserved after join"
+  ],
+  "sourceFilesSHA256": {
+    "runtime/speech-collection.c": "b3c63c41c486d6a595e11c0167dbbceb491e4ba9c3c6501ecf1c0401465e01c9",
+    "runtime/speech-collection.h": "3da962a1fd904f23ba869873951a7f867278b1e8efacff15c0480915fbf22353",
+    "runtime/speech-worker.h": "04524d4c31cd7643e32715bca0c444405a95e2a666d69001a29a5203ea196cbc",
+    "runtime/speech-turn.h": "99c601c82f46be0624991a9e2f8841a205a1ba622162eb61e02c69833e75a8c1",
+    "runtime/speech-frame.h": "ab121a7181e3180c68d05155fe03a4abc425e294172fd5d7bf885308cc377196",
+    "runtime/speech-result.h": "18cae15c5f55fa40a6bc95316c5daca96cc7e334da56757c964a3fbfbc0ec9e3",
+    "runtime/speech-history.h": "bcc610243e2787503344c1415488c89fe410cc6379fdeb5ce24a92f0fced559a",
+    "runtime/speech-flow.h": "bea1fca9f8a732397ae426a9d7234f30fd404b1a7a2bc3a8c871f24d62d0e83d",
+    "runtime/speech-session.h": "2e9d63a8ca45c98d862a6838a992f328fa273f1bd831d4a47f758c0cabb5cb14",
+    "runtime/speech-library.h": "8062b88006fd0e0e82a5f700b599d58f0d855ad98364f0b018db23c76f24cb71",
+    "runtime/speech-engine.h": "76acb5e1e3b1ad1ab684858b175badce1afa559c36411d89271093a846ad35f1",
+    "runtime/speech-assets.h": "6d20276ddb7d6d3442696c20202ee9a69894ce181ad1208fdf86129d198f9b26",
+    "runtime/protocol.h": "58cdfff917065f10193697cfefb02e6f1e813b1b4cbe53ff7c4fcfbe93c36c6d"
+  },
+  "producerSHA256": "f69dc751d19e3bc9b7902643c761aaace8d3930f46c5e96946bdf95c48ca21ae",
+  "scope": "Production ARM asynchronous collection with deterministic thread and turn fixtures. Native SDK coverage separate.",
+  "physicalHardwareTested": false,
+  "controllerIntegrated": false
+}

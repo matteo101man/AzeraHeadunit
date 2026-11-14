@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "caseCount": 13,
+  "cases": [
+    "CE CreateThread passes exact entry argument and defaults",
+    "null entry never reaches CreateThread",
+    "launch failure preserves null no-worker contract",
+    "timeout is busy and all waits nonblocking",
+    "live thread close refused before CloseHandle",
+    "terminal wait confirmed",
+    "terminal handle rechecked then closed",
+    "failed CloseHandle uncertain",
+    "unexpected wait status retains handle 128",
+    "unexpected wait status retains handle 4294967295",
+    "unexpected wait status retains handle 1",
+    "unexpected wait status retains handle 13",
+    "null handle rejected without kernel wait"
+  ],
+  "sourceFilesSHA256": {
+    "runtime/speech-worker-ce.c": "5dc4e63e97da7a4b312fb433ccbea2bb46c875000d89e5452124e90317b37eee",
+    "runtime/speech-worker-ce.h": "af212b1d3ed4be965357c1d59f9fe614dc619a1e3c9204da88758419161814dc",
+    "runtime/speech-worker.h": "04524d4c31cd7643e32715bca0c444405a95e2a666d69001a29a5203ea196cbc",
+    "runtime/speech-session.h": "2e9d63a8ca45c98d862a6838a992f328fa273f1bd831d4a47f758c0cabb5cb14",
+    "runtime/speech-library.h": "8062b88006fd0e0e82a5f700b599d58f0d855ad98364f0b018db23c76f24cb71",
+    "runtime/speech-engine.h": "76acb5e1e3b1ad1ab684858b175badce1afa559c36411d89271093a846ad35f1",
+    "runtime/speech-assets.h": "6d20276ddb7d6d3442696c20202ee9a69894ce181ad1208fdf86129d198f9b26",
+    "runtime/protocol.h": "58cdfff917065f10193697cfefb02e6f1e813b1b4cbe53ff7c4fcfbe93c36c6d"
+  },
+  "producerSHA256": "df7b8dc5b22c247cfadb68d04e388f89aceef7d45e474e1b858d6258b0dc1eae",
+  "scope": "Production ARM CE adapter with deterministic kernel API fixtures. Native thread checks are separate.",
+  "nativeThreadTested": false,
+  "physicalHardwareTested": false,
+  "controllerIntegrated": false
+}

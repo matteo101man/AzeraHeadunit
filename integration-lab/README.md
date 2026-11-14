@@ -1,0 +1,172 @@
+# Replacement continuation — November 13, 2026
+
+**November 14 wired receiver update:** [native receiver information](STATUS-carplay-receiver-info.md)
+passes twelve RTSP requests over three shared iAP2/NCM USB reconnects, with exact
+reference response bytes and independent capability decoding. The
+[pairing TLV8 codec](STATUS-carplay-tlv8.md) now passes production ARM reference
+checks. Pairing crypto/state, encrypted control, media and normal-app integration
+remain unfinished; these are private emulator proofs rather than phone acceptance.
+
+The [pairing primitive backend](STATUS-carplay-crypto.md) now also passes ARM
+independent-reference tests and an original-ROM CE execution probe. This closes
+the primitive implementation gap; entropy/identity integration, pairing state
+and encrypted control remain the next dependencies.
+
+**Latest iPhone work:** [the iOS runtime and ARM USB checkpoint](STATUS-ios.md).
+The guarded VM now boots, and the actual ARM driver confirms lockdown QueryType
+against its live USB device. Full pairing/TLS, the installed app and original-ROM
+CE integration remain pending.
+
+**Latest continuation:** read [the file-transfer and Android checkpoint](STATUS-file-transfer.md).
+The [network service checkpoint](STATUS-network.md) adds original-ROM app →
+service → CE PPP → combined USB-driver execution with an emulated radio/device.
+It supersedes the implementation/download status in the earlier checkpoint below.
+The headunit inbox, Swift and Java senders, built Android APK, and authenticated
+virtual BLE file-transfer tests are now implemented. Android and the original CE
+ROM now pass a coupled transfer through the production inbox and real CE files.
+Static-page redraw pacing also passes ARM routing and coupled regression checks.
+Full replacement acceptance,
+Wi-Fi integration and physical car acceptance remain unfinished.
+
+## Earlier checkpoint — before the streaming transfer batch
+
+The active product is `usb-sky-menu/source-replacement`, not the older
+HGAMedia-hosted `source-local` plugin. The October 9 standalone handoff and
+October 13 iPhone USB README are the recovered continuation points. Existing
+factory backups, phone pair material and sealed ZIPs remain preserved.
+
+## Current changes and evidence
+
+- Centered bottom navigation: equal 24 px margins, five 144 x 48 px targets,
+  visible gaps that do not activate adjacent buttons. Source-grid gaps also
+  reject taps. `validate-touch-layout.py` checks 425,984 coordinate pairs.
+- Sources > USB opens a native read-only USB/SSD browser. Enumeration and file
+  reads run on a joined worker, never in painting/tap handlers. Four 48 px rows,
+  folder/up/refresh/previous/next controls, size display and a 64-byte hex preview.
+  Paths stay under `\DiskB`; dot entries and reparse entries are skipped.
+  Current limit: first 64 accepted entries / 256 enumerations per directory.
+  This is a first file browser, not a complete media player or transfer manager.
+- `validate-storage-ui.py` executes the actual integrated ARM translation unit
+  with declared CE filesystem/thread peers. Covers paths, pagination, limits,
+  detach/read/enumeration failures, pending jobs and failed handle cleanup.
+- `run-native.py --brightness-peer` now also navigates through the enlarged
+  footer to USB, enumerates the real disposable CE guest share, selects the
+  actual GMarket executable and verifies its 64-byte preview begins with MZ.
+  The final native result is `checks 000001FF`; physical SSD hardware is absent.
+  The normal clock/settings/IPC/singleton/shutdown tests still pass.
+- Current development executable SHA256:
+  `64ed8cb99fab991e8c6d67b7481f1a344cf53cc1170f495d483822b13e7d6b42`.
+  Its 90 imports resolve against recovered original ROM exports.
+
+Do not use an older green package report as evidence for this new executable.
+The maintenance manager embeds the earlier app and the old sealed ZIP is an
+earlier release. A full current-build regression/manager rebuild/strict package
+seal is still needed. Startup takeover and live hardware transport stay disabled.
+
+## Connectivity and hardware feasibility
+
+**iPhone.** Existing direct USB code physically negotiated mux v2 and reached
+lockdown StartSession; final TLS/detach/video acceptance remains pending. Reuse
+`iphone-usb` rather than restarting this work. The existing ESP32 BLE companion
+is an alternative custom data path. Neither constitutes CarPlay acceptance.
+
+**Android.** Android BLE central support can use the same bridge UUIDs and
+bounded framing. An Android companion and integration remain required.
+Android Auto requires a compatible receiver; adding an APK alone does not
+implement that receiver. Official SDK tools are being installed to
+`D:\AzeraEmulators`; `bootstrap-android.py` verified the official repository
+archive length/checksum and installed the command tools. Platform tools also
+downloaded. The emulator package is downloading in exec session **93804**;
+follow that process to terminal before running another SDK mutation.
+The new sdkmanager adapter incorrectly split the semicolon-separated system
+image identifier into four missing packages. The image still needs installation
+using the new `android.exe` CLI directly, after checking its argument syntax.
+Do not claim emulator setup yet. Set ANDROID_USER_HOME to
+`D:\AzeraEmulators\user`, ANDROID_AVD_HOME to `D:\AzeraEmulators\avd`,
+JAVA_HOME to `C:\Program Files\Microsoft\jdk-21.0.12.101-hotspot` and
+the SDK root to `D:\AzeraEmulators\sdk` in each new shell invocation.
+Emulator transport simulations must be reported separately from physical BLE,
+USB role negotiation and actual car audio.
+
+**ESP32 Wi-Fi.** Feasible with the existing native-USB ESP32-S3 foundation.
+The board supplies Wi-Fi, not a cellular connection; internet needs an upstream
+access point/hotspot. Existing bridge is BLE text/ping only and provides no CE
+internet interface. Prefer first a bounded application service over the existing
+USB client, with Wi-Fi work on the ESP32 and copied results on CE. A later true
+CE network interface requires an implemented/tested CE miniport or compatible
+RNDIS/ECM host stack, not just new USB descriptors. ESP-IDF documents USB device
+network classes, but this does not prove the Azera has their host driver.
+Wi-Fi/BLE share 2.4 GHz radio scheduling. Keep network buffers/queues bounded.
+An S3's single OTG controller cannot be both the car-facing USB device and the
+SSD-facing host simultaneously; direct SSD access uses the headunit host, with
+a tested powered hub if simultaneous peripherals are needed.
+
+**SSD.** Captured platform registry specifically contains USBHDProfile named
+USB Hard Disk Drive, mount folder DiskB and FATFS configuration:
+`Azera-platform-backup/Run00000001/report.txt:1217`. The active-driver capture
+also records DSK2 using Mass_Storage_Class/6. This is stronger than assuming
+support from CE version alone. It does not prove a particular SATA/NVMe bridge,
+large/GPT/4Kn disk, exFAT/NTFS volume, USB hub or power budget. FAT storage is the
+first compatibility target; do not format any user disk automatically. The new
+browser uses the existing filesystem APIs and does not replace disk drivers.
+
+**Bluetooth data/files.** Both platforms expose BLE GATT APIs, making an app
+protocol through ESP32 practical. The existing 192-byte text protocol is not yet
+a file-transfer protocol. Still required: streaming chunks, transfer identity,
+offset/length/integrity, cancel/disconnect cleanup, explicit receive destination,
+capacity checks, atomic completion and a transfer UI. Do not present arbitrary
+iPhone file access, AirDrop interoperability or factory OBEX interoperability as
+implemented. The factory Bluetooth audio/call service remains a separate backend.
+
+## iPhone emulator findings and transferable design
+
+The existing D:-backed VM boots using its guarded RTX 3090 launcher. A first
+request returned the guest control service's HTTP error (service reachable);
+later boots were not confirmed healthy by `check-ios.py` (connection resets,
+then a timeout). Both attempts triggered the existing two-sample <5 GiB Windows
+free-memory guard and shut down cleanly. The second attempt had no concurrent
+native CE test: serializing alone did not resolve pressure. The next emulator
+step must measure the VM's working set and use a smaller supported profile,
+preserving the guard. Avoid a third unchanged launch.
+Do not alter Apple Account/auth services for this task.
+
+Existing iOS lab research documents GPU shared-memory coherency fixes and
+bounded memory pools, but no verified UI FPS improvement. Those GPU patches are
+for the host VM, not drop-in CE optimizations. Transfer the principles instead:
+stable ownership of async buffers, single-writer snapshots, bounded queues,
+reduced allocations, cached simple artwork and measurement before speed claims.
+For interaction use clear page hierarchy, persistent large navigation and
+explicit connection/transfer states. Avoid requiring multitouch gestures on the
+old resistive-style input path; the exact physical panel capability still needs
+driver evidence. Keep the existing native GDI implementation and 800 x 480 panel
+coordinates rather than assuming the car can run UIKit or a modern web stack.
+
+## Remaining scope and next execution order
+
+1. Finish SDK download/install and create a small Android test device. Check
+   hypervisor support without changing Windows boot configuration. Test it
+   separately from iOS until measured memory permits overlap.
+2. Obtain a stable credential-free iOS control/transport probe, inspect the
+   actual virtual USB/Bluetooth/network topology, then link a companion through
+   supported paths. VM control reachability is not phone transport acceptance.
+3. Extend the ESP32/CE protocol for bounded file transfer and Wi-Fi app services;
+   implement both phone companions and the native connection/transfer pages.
+4. Complete the SSD browser beyond the first bounded batch, add safe media
+   selection/playback and test empty, large, corrupt and disconnected volumes.
+5. Improve native touch activation/cancel behavior and redraw scheduling, with
+   actual ARM and original-ROM UI regression and latency/memory measurements.
+6. Continue the original replacement feature inventory: managed Bluetooth,
+   audio/call/voice arbitration, radio, camera, power/ignition, physical controls,
+   media and diagnostics. Prior contract excludes navigation from replacement
+   acceptance. Do not shrink completion to the newly added browser alone.
+7. Rebuild manager, rerun affected full regression and strict package seal.
+   Physical car acceptance and recovery remain explicitly pending for later.
+
+Primary references checked November 13:
+
+- [ESP32-S3 USB device stack](https://docs.espressif.com/projects/esp-usb/en/latest/esp32s3/usb_device.html)
+- [ESP32-S3 Wi-Fi/BLE coexistence](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/coexist.html)
+- [Android BLE central APIs](https://developer.android.com/develop/connectivity/bluetooth/ble/ble-overview)
+- [Apple BLE data sample](https://developer.apple.com/documentation/corebluetooth/transferring-data-between-bluetooth-low-energy-devices)
+- [Android Auto platform](https://developer.android.com/training/cars/platforms/android-auto)
+- [Android emulator command line](https://developer.android.com/studio/run/emulator-commandline)

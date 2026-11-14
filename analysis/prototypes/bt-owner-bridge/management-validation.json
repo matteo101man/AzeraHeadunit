@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "identity-matched saved connect executes original operation4 and PBSC tuple",
+      "commands": [
+        {
+          "command": "0x1b",
+          "logical_count": 3,
+          "stack_words": [
+            18,
+            52,
+            1,
+            1
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "stale saved identity rejected",
+      "passed": true
+    },
+    {
+      "case": "slot equal to count rejected",
+      "passed": true
+    },
+    {
+      "case": "connected phone cannot be silently replaced",
+      "passed": true
+    },
+    {
+      "case": "no saved phone: original discoverability enable request",
+      "commands": [
+        {
+          "command": "0x12",
+          "logical_count": 1,
+          "stack_words": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "active discoverability: original cancel request",
+      "commands": [
+        {
+          "command": "0x12",
+          "logical_count": 1,
+          "stack_words": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "cancel without active pairing state rejected",
+      "passed": true
+    }
+  ],
+  "executed_original": [
+    "0x6d59c",
+    "0x69408",
+    "0x65e14",
+    "0x864fc",
+    "0x862d0"
+  ],
+  "limitations": [
+    "connection/service/pairing flags are synthetic owner fixtures",
+    "OS locks and terminal module submission intercepted",
+    "module acknowledgement, PIN handling, profile negotiation and completion not emulated",
+    "disconnect/delete and calls are intentionally not assigned unverified private operation selectors"
+  ]
+}

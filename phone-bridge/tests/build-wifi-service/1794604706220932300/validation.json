@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "sourceSHA256": {
+    "phone-bridge\\tests\\wifi_service_test.c": "ac7f23c00177713a1701bc5b9bdcead11224c9eef876869176221154bea3bdec",
+    "phone-bridge\\tests\\wifi_service_fixture.h": "d4d37829e8c953b02d66937a9894ab1c1a7d2264fdddc75bd83dc4da54604235",
+    "phone-bridge\\tests\\wifi_service_test.py": "275fb968106e9606ca62bcc4b3dce62fd3f542b56c034d59eab981dd9feccdb2",
+    "phone-bridge\\firmware\\main\\wifi_service.c": "0a01a430af137400f5400dadbdc07a1fd8ab6e0c2d77c5cb4f9a54ce2dbf82fc",
+    "phone-bridge\\firmware\\main\\wifi_service.h": "2da7efcd16057c4d555ac7c7c72f1aa8165c588b407c8febe6c9fde662324df0",
+    "phone-bridge\\shared\\wifi_control.h": "c33caa281839919b1a735c856196a0c75522648ba973238d14427d6c768913b4",
+    "phone-bridge\\shared\\bridge_protocol.h": "de2d74e72f5ac027d19851528321f84c7436f4bdf6de86d70c343b8fc36a7844"
+  },
+  "checks": [
+    "radio off at boot",
+    "exact retries and ID collision",
+    "bounded busy rejection",
+    "bounded scan results and CRC",
+    "RAM-only WPA2/PMF configuration",
+    "connecting command rejection",
+    "got-IP status",
+    "radio stop and config erasure",
+    "late IP rejection after stop",
+    "20-second join deadline",
+    "no automatic reconnect",
+    "scan failure",
+    "stop-event timeout prevents reinitialization"
+  ],
+  "scope": "Actual production C worker executes as host DLL; RTOS queues, clock, event delivery and ESP Wi-Fi APIs are fixtures. No Xtensa execution, RF, physical USB or CE integration."
+}

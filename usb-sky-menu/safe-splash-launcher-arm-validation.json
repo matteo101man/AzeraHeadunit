@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "method": "Execute loader ARM startup worker and lazy Homebrew paths with fault-injected CE APIs.",
+  "sha256": "6369df7b63763b42f4dd58365eb6940a85a5d674116308de28b6fa85b40d17cd",
+  "cases": [
+    {
+      "case": "First valid media frame starts one actual ARM worker; repeated callback has no USB reads/writes, processlaunch, sleeps or scene loads",
+      "passed": true
+    },
+    {
+      "case": "Actual background worker launches exact USB helper once, closes child process/thread handles, logs and never retries",
+      "passed": true
+    },
+    {
+      "case": "Invalid frame, missingcore/threadAPI/threadlaunch/helper/optout/processAPI/processlaunch/logfault fail open without OEM actions or retry",
+      "passed": true
+    },
+    {
+      "case": "Homebrew remains lazy and verified; explicit launcher tap loads once and forwards callbacks independently of startuphelper",
+      "passed": true
+    }
+  ],
+  "physicalDeviceTested": false
+}

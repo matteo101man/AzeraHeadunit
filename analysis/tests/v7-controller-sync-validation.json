@@ -1,0 +1,323 @@
+{
+  "method": "Actual v7controller source compiled to ARMv4T and executed in Unicorn with changing OEM-cache getters",
+  "physicalDeviceTested": false,
+  "cases": [
+    {
+      "name": "OEM FM cache",
+      "actual": [
+        1,
+        10170,
+        12
+      ],
+      "frequencyText": "101.70 MHz",
+      "volumeText": "Volume 12",
+      "sourceText": "FM",
+      "passed": true
+    },
+    {
+      "name": "reported seek operation state 0",
+      "seekActive": false,
+      "direction": -1,
+      "passed": true
+    },
+    {
+      "name": "reported seek operation state 1",
+      "seekActive": false,
+      "direction": -1,
+      "passed": true
+    },
+    {
+      "name": "reported seek operation state 4",
+      "seekActive": true,
+      "direction": -1,
+      "passed": true
+    },
+    {
+      "name": "reported seek operation state 5",
+      "seekActive": true,
+      "direction": -1,
+      "passed": true
+    },
+    {
+      "name": "reported seek operation state 6",
+      "seekActive": false,
+      "direction": -1,
+      "passed": true
+    },
+    {
+      "name": "reported seek operation state 7",
+      "seekActive": false,
+      "direction": -1,
+      "passed": true
+    },
+    {
+      "name": "reported seek operation state 8",
+      "seekActive": false,
+      "direction": -1,
+      "passed": true
+    },
+    {
+      "name": "old radio seeking cache is ignored on satellite",
+      "passed": true
+    },
+    {
+      "name": "physical volume and station cache change",
+      "actual": [
+        1,
+        9950,
+        23
+      ],
+      "frequencyText": "99.50 MHz",
+      "volumeText": "Volume 23",
+      "sourceText": "FM",
+      "passed": true
+    },
+    {
+      "name": "physical AM switch",
+      "actual": [
+        0,
+        880,
+        23
+      ],
+      "frequencyText": "880 kHz",
+      "volumeText": "Volume 23",
+      "sourceText": "AM",
+      "passed": true
+    },
+    {
+      "name": "unknown source clears old radio frequency",
+      "actual": [
+        -1,
+        -1,
+        23
+      ],
+      "frequencyText": "Station unavailable",
+      "volumeText": "Volume 23",
+      "sourceText": "Source unavailable",
+      "passed": true
+    },
+    {
+      "name": "physical satellite switch",
+      "actual": [
+        2,
+        -1,
+        23
+      ],
+      "frequencyText": "Station unavailable",
+      "volumeText": "Volume 23",
+      "sourceText": "Satellite",
+      "passed": true
+    },
+    {
+      "name": "physical CD media switch",
+      "actual": [
+        3,
+        -1,
+        23
+      ],
+      "frequencyText": "Station unavailable",
+      "volumeText": "Volume 23",
+      "sourceText": "Media",
+      "passed": true
+    },
+    {
+      "name": "physical USB media switch 0x13",
+      "actual": [
+        3,
+        -1,
+        23
+      ],
+      "frequencyText": "Station unavailable",
+      "volumeText": "Volume 23",
+      "sourceText": "Media",
+      "passed": true
+    },
+    {
+      "name": "physical USB media switch 0x14",
+      "actual": [
+        3,
+        -1,
+        23
+      ],
+      "frequencyText": "Station unavailable",
+      "volumeText": "Volume 23",
+      "sourceText": "Media",
+      "passed": true
+    },
+    {
+      "name": "physical USB media switch 0x15",
+      "actual": [
+        3,
+        -1,
+        23
+      ],
+      "frequencyText": "Station unavailable",
+      "volumeText": "Volume 23",
+      "sourceText": "Media",
+      "passed": true
+    },
+    {
+      "name": "physical USB media switch 0x16",
+      "actual": [
+        3,
+        -1,
+        23
+      ],
+      "frequencyText": "Station unavailable",
+      "volumeText": "Volume 23",
+      "sourceText": "Media",
+      "passed": true
+    },
+    {
+      "name": "band acknowledgement mismatch clears frequency",
+      "actual": [
+        1,
+        -1,
+        23
+      ],
+      "frequencyText": "Station unavailable",
+      "volumeText": "Volume 23",
+      "sourceText": "FM",
+      "passed": true
+    },
+    {
+      "name": "uninitialized frequency is unavailable",
+      "actual": [
+        1,
+        -1,
+        23
+      ],
+      "frequencyText": "Station unavailable",
+      "volumeText": "Volume 23",
+      "sourceText": "FM",
+      "passed": true
+    },
+    {
+      "name": "unreceived sound status is unavailable",
+      "actual": [
+        1,
+        -1,
+        -1
+      ],
+      "frequencyText": "Station unavailable",
+      "volumeText": "Volume unavailable",
+      "sourceText": "FM",
+      "passed": true
+    },
+    {
+      "name": "invalid volume is unavailable",
+      "actual": [
+        1,
+        -1,
+        -1
+      ],
+      "frequencyText": "Station unavailable",
+      "volumeText": "Volume unavailable",
+      "sourceText": "FM",
+      "passed": true
+    },
+    {
+      "name": "volume zero remains real",
+      "actual": [
+        1,
+        -1,
+        0
+      ],
+      "frequencyText": "Station unavailable",
+      "volumeText": "Volume 0",
+      "sourceText": "FM",
+      "passed": true
+    },
+    {
+      "name": "opening preserves physical mute",
+      "passed": true
+    },
+    {
+      "name": "opening preserves indistinguishable physical off or mute",
+      "passed": true
+    },
+    {
+      "name": "default audio on once and polling never sends audio",
+      "passed": true
+    },
+    {
+      "name": "default audio once for native source 0x6",
+      "passed": true
+    },
+    {
+      "name": "default audio once for native source 0xa",
+      "passed": true
+    },
+    {
+      "name": "default audio once for native source 0x13",
+      "passed": true
+    },
+    {
+      "name": "default audio once for native source 0x14",
+      "passed": true
+    },
+    {
+      "name": "default audio once for native source 0x15",
+      "passed": true
+    },
+    {
+      "name": "default audio once for native source 0x16",
+      "passed": true
+    },
+    {
+      "name": "default audio not sent for unclassified source 0x0",
+      "passed": true
+    },
+    {
+      "name": "default audio not sent for unclassified source 0x12",
+      "passed": true
+    },
+    {
+      "name": "default audio not sent for unclassified source 0xff",
+      "passed": true
+    },
+    {
+      "name": "Original OEM LibRadio.dll cached getter ABI",
+      "actual": {
+        "lRadioGetBand": 129,
+        "lRadioGetRadioStatusData": 7405696
+      },
+      "passed": true
+    },
+    {
+      "name": "Original OEM LibSound.dll cached getter ABI",
+      "actual": {
+        "lSoundGetSoundAuthority": 1,
+        "lSoundGetVolumeValue": 23,
+        "lSoundGetMuteValue": 4294967295,
+        "lSoundGetBasicStatusReceived": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "original OEM operation label state 4",
+      "labelIndex": 3,
+      "passed": true
+    },
+    {
+      "name": "original OEM operation label state 5",
+      "labelIndex": 3,
+      "passed": true
+    },
+    {
+      "name": "original OEM operation label state 6",
+      "labelIndex": 12,
+      "passed": true
+    },
+    {
+      "name": "original OEM operation label state 7",
+      "labelIndex": 1,
+      "passed": true
+    },
+    {
+      "name": "original OEM operation label state 8",
+      "labelIndex": 4,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "physicalMicrophoneTested": false,
+  "realSongPCM": false,
+  "method": "Compile and execute beat.c as ARMv4T with a controlled waveIn driver.\n\nTests real capture ownership, query flags/format/header ABI, sample-derived\nonsets, silence/DC rejection, busy guards and cleanup failures. No host or\nvehicle microphone is opened; driver calls are Unicorn fixtures.",
+  "cases": [
+    {
+      "case": "PCM beats, silence/DC rejection, refractory, decay, bounded logs and VUI release",
+      "passed": true
+    },
+    {
+      "case": "query_fail graceful ownership-safe failure and retry cooldown",
+      "passed": true
+    },
+    {
+      "case": "allocated graceful ownership-safe failure and retry cooldown",
+      "passed": true
+    },
+    {
+      "case": "prepare_fail graceful ownership-safe failure and retry cooldown",
+      "passed": true
+    },
+    {
+      "case": "add_fail graceful ownership-safe failure and retry cooldown",
+      "passed": true
+    },
+    {
+      "case": "start_fail graceful ownership-safe failure and retry cooldown",
+      "passed": true
+    },
+    {
+      "case": "sound_ready unknown/busy blocks and releases own stream",
+      "passed": true
+    },
+    {
+      "case": "tmu_ready unknown/busy blocks and releases own stream",
+      "passed": true
+    },
+    {
+      "case": "voice unknown/busy blocks and releases own stream",
+      "passed": true
+    },
+    {
+      "case": "callbusy unknown/busy blocks and releases own stream",
+      "passed": true
+    },
+    {
+      "case": "missing API suppresses capture",
+      "passed": true
+    },
+    {
+      "case": "requeue failure clears animation and releases own stream",
+      "passed": true
+    },
+    {
+      "case": "failed close retains only own buffers, suppresses activity/new stream, retries release",
+      "passed": true
+    },
+    {
+      "case": "reset/unprepare failure retains driver buffers and retries only own release",
+      "passed": true
+    },
+    {
+      "case": "post-menu cleanup retries retained own release every five seconds and never reopens",
+      "passed": true
+    }
+  ]
+}

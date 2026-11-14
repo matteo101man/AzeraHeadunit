@@ -1,0 +1,99 @@
+"""Bounded original phone-dialogue Run attempt; checkpoint is not completion."""
+from pathlib import Path
+import hashlib,json,shutil,sys,time,re
+import native_host
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];sys.path.insert(0,str(ROOT/'analysis/collector-tools'))
+import pefile
+OUT=HERE.parent/'GMarket-replacement-v1-candidate'
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+producer=digest(Path(__file__));report_file=OUT/'speech-run-native-validation.json';console_file=OUT/'speech-run-native-console.txt'
+archive=OUT/'speech-run-native-runs'/str(time.time_ns())
+if report_file.exists() or console_file.exists():
+ archive.mkdir(parents=True,exist_ok=True)
+ for p in (report_file,console_file):
+  if p.exists():shutil.copyfile(p,archive/p.name)
+binary=OUT/'GMarketSpeechRunTest.exe';expected=digest(binary)
+build=json.loads((OUT/'speech-run-test-build-validation.json').read_text());assert build['sha256']==expected
+hashes=build['sourceFilesSHA256'];assert all(digest(HERE/n)==v for n,v in hashes.items())
+sys.path.insert(0,str(ROOT/'analysis/emulator-tools'));import test_azera_boot as boot
+boot_hash=digest(Path(boot.__file__))
+host=native_host.prepare(boot,'speech-run-native-host');host_binary=boot.HOST/'cerf.exe';host_hash=digest(host_binary)
+share=ROOT/'analysis/prototypes/usb-startup/gmarket-speech-run-test/share';share.mkdir(parents=True,exist_ok=True)
+shutil.copyfile(binary,share/'AzeraUsbStartupProbe.exe')
+(share/'GM-ENGINE-EMULATOR-ONLY.marker').write_text('Private original-ROM root/PPL dependency probe. Never deploy to a headunit.\n')
+factory=ROOT/'My Device/DiskA/application/ASR/Nuance/SpeechPAK';rom=ROOT/'analysis/firmware/os-extracted/fs/Windows'
+files={p.name.lower():p for p in factory.iterdir() if p.is_file()};romfiles={p.name.lower():p for p in rom.iterdir() if p.is_file()}
+fixtures={};dependencies={};todo=['speechpak_hyundai_api.dll','vocon3200g2penu.dll'];seen=set()
+external_root=share.parent/'readonly-ASR';external_fixtures={};mapped_headers={}
+for name in ('ps_vf_samantha_dri_40plus_vssq5_f22.dat','ps_vf_samanthaslow_dri40s_vssq5_f22.dat'):
+ source=ROOT/'RealSpeakSolov4/speech/components'/name
+ destination=external_root/'ASR_DB/RealSpeakSolov4/speech/components'/name
+ destination.parent.mkdir(parents=True,exist_ok=True)
+ source_hash=digest(source)
+ if not destination.is_file() or digest(destination)!=source_hash:shutil.copyfile(source,destination)
+ external_fixtures[name]={'source':str(source),'copy':str(destination),'sha256':source_hash,'bytes':source.stat().st_size}
+while todo:
+ name=todo.pop().lower()
+ if name in seen:continue
+ seen.add(name);source=files.get(name) or romfiles.get(name);assert source,name
+ pe=pefile.PE(str(source));imports=[d.dll.decode().lower() for d in getattr(pe,'DIRECTORY_ENTRY_IMPORT',[])];dependencies[name]=imports
+ if source.parent==factory:
+  fixtures[source.relative_to(factory).as_posix()]={'sha256':digest(source),'bytes':source.stat().st_size};shutil.copyfile(source,share/source.name);todo.extend(imports)
+(share/'fixtures').mkdir(exist_ok=True)
+for name in ('utf8lew2config.bin','utf8leprompts.bin'):
+ source=factory/'data/enu/speechpak/cnc'/name;key=source.relative_to(factory).as_posix()
+ fixtures[key]={'sha256':digest(source),'bytes':source.stat().st_size,'stagedPath':'fixtures/'+name};shutil.copyfile(source,share/'fixtures'/name)
+for path in ('data/ENU/models/acmod3200_car_enu_f16_compact_lew2.dat','data/ENU/models/ddg2p_enu_vadvde_ttsasr_large_char_lew2.dat','data/enu/speechpak/vad/spawords.dcb'):
+ source=factory/path;fixtures[path]={'sha256':digest(source),'bytes':source.stat().st_size,'stagedPath':'fixtures/'+source.name};shutil.copyfile(source,share/'fixtures'/source.name)
+resource_manifest=OUT/'speech-ppl-fixtures.json';resource_hash=digest(resource_manifest)
+resources=json.loads(resource_manifest.read_text());assert resources['producerSHA256']==digest(HERE/'prepare-speech-ppl-fixtures.py');assert resources['headerSHA256']==digest(HERE/'speech-ppl-fixtures.h')
+for path,info in resources['files'].items():
+ source=factory/path;assert digest(source)==info['sha256'] and source.stat().st_size==info['bytes']
+ destination=share/'resources'/path;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,destination)
+ fixtures[path]={**info,'stagedPath':'resources/'+path}
+ if source.suffix.lower()=='.hdr':
+  original=source.read_bytes();mapped=original.replace(b'DATA.FILE:\\DiskA2\\ASR_DB\\',b'DATA.FILE:\\DiskB\\__maps_DiskA2\\ASR_DB\\')
+  if mapped!=original:
+   destination.write_bytes(mapped);fixtures[path]['stagedSHA256']=digest(destination)
+   mapped_headers[path]={'originalSHA256':info['sha256'],'stagedSHA256':digest(destination)}
+grammar_manifest=OUT/'speech-dialogue-fixtures.json';grammar_hash=digest(grammar_manifest);grammar=json.loads(grammar_manifest.read_text())
+assert grammar['producerSHA256']==digest(HERE/'prepare-speech-dialogue-fixtures.py') and grammar['headerSHA256']==digest(HERE/'speech-dialogue-fixtures.h')
+for path,info in grammar['files'].items():
+ source=factory/path;assert digest(source)==info['sha256'];destination=share/'grammar'/path;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,destination)
+ fixtures[path]={**info,'stagedPath':'grammar/'+path}
+result_file=share/'run-result.txt';progress_file=share/'run-progress.txt'
+phonebook_source=ROOT/'My Device/DiskA3/ASR/PhoneBook.asr';phonebook_hash=digest(phonebook_source)
+shutil.copyfile(phonebook_source,share/'fixtures/PhoneBook.asr')
+for p in (result_file,progress_file):
+ if p.exists():p.rename(share/f'{p.stem}.previous-{time.time_ns()}.txt')
+result=boot.run(tag='gmarket-speech-run-worker',guest_additions=True,application=False,seconds=45,
+ micom_preview=False,usb_startup_test_root=share,usb_startup_positive_control=True,stop_on_private_exception=True,
+ private_completion_marker=(result_file,'run native'),readonly_asr_root=external_root)
+console=ROOT/'analysis/emulator-tools/azera-gmarket-speech-run-worker-console.txt'
+full_log=ROOT/'analysis/emulator-tools/azera-gmarket-speech-run-worker-boot.log';text=full_log.read_text(errors='replace')
+exceptions=[l for l in text.splitlines() if "Exception '" in l and "'AzeraUsbStartupProbe.exe'" in l]
+outcome=result_file.read_text(encoding='utf-16') if result_file.exists() else 'NO COMPLETION'
+progress=progress_file.read_text(encoding='utf-16') if progress_file.exists() else 'NO PROGRESS'
+stable=(digest(Path(__file__))==producer and digest(binary)==expected and digest(share/'AzeraUsbStartupProbe.exe')==expected
+ and digest(host_binary)==host_hash and all(digest(HERE/n)==v for n,v in hashes.items())
+ and all(digest(factory/n)==v['sha256'] and digest(share/v.get('stagedPath',Path(n).name))==v.get('stagedSHA256',v['sha256']) for n,v in fixtures.items())
+ and all(digest(Path(v['source']))==v['sha256']==digest(Path(v['copy'])) for v in external_fixtures.values())
+ and digest(Path(boot.__file__))==boot_hash and digest(resource_manifest)==resource_hash
+ and digest(HERE/'prepare-speech-ppl-fixtures.py')==resources['producerSHA256']
+ and digest(grammar_manifest)==grammar_hash and digest(HERE/'prepare-speech-dialogue-fixtures.py')==grammar['producerSHA256']
+ and digest(phonebook_source)==phonebook_hash==digest(share/'fixtures/PhoneBook.asr'))
+passed=bool(re.fullmatch(r'PASS run native T227 S0 E0 K0 R1 N1 P1 A0 I0 O0 F0 B[0-9]+ Z4096 G0 V0 Q0 J[0-9]+ U[0-9]+ H0 D0 L0',outcome)) and stable and result['stoppedOnPrivateCompletion'] and not result['fatalReported'] and not exceptions
+checkpoint=stable and progress.startswith('PROGRESS run native T215 S54 E0 K2 R1 N1 P1')
+report={'passed':passed,'outcome':outcome,'progress':progress,'nativeHost':host,'emulatorSHA256':host_hash,
+ 'scope':'Guarded full maintained engine begin/step creation sequence, original ENU config/prompts/models/grammars, RealSpeak resources, read-only voice-font copies and private phonebook fixture. All service/audio/generic/stream/VAD/VDE/CNC tables supplied. Attempts owned DialogMainMenu Run after constructor/name checkpoint. Cleanup evidence only if the entire probe passes; an incomplete call forbids cleanup or dialogue execution success claims. Synthetic audio grant; Attempts real DialogMainMenu Run with no-ADC microphone control; no recognized phrase, command dispatch, controller integration or physical proof.',
+ 'nativeDialogueDeviceEvidence':passed,'nativeRootCreationEvidence':passed,'dialogueRunReturnedSuccessfully':passed,'nativeNameFunctionInvoked':checkpoint,'nativeDialogueHandleEvidence':checkpoint,'priorConstructorAndNameCheckpoint':checkpoint,'nativePlainPromptHandleEvidence':passed,'nativeConfiguredPromptHandleEvidence':passed,'partialRootNameGuardEvidence':passed,
+ 'physicalHardwareTested':False,'controllerIntegrated':False,'speechEngineInitialized':checkpoint,'syntheticSoundUseGrant':True,
+ 'sourceFilesSHA256':hashes,'producerSHA256':producer,'probeSHA256':expected,'fixtureFiles':fixtures,'dependencies':dependencies,
+ 'externalVoiceFonts':external_fixtures,'mappedHeaders':mapped_headers,'bootHarnessSHA256':boot_hash,
+ 'resourceManifestSHA256':resource_hash,'resourceProducerSHA256':resources['producerSHA256'],
+ 'grammarManifestSHA256':grammar_hash,'grammarProducerSHA256':grammar['producerSHA256'],
+ 'phonebookFixture':{'source':str(phonebook_source),'sha256':phonebook_hash,'bytes':phonebook_source.stat().st_size,'contentsLogged':False},
+ 'stableBytesVerified':stable,'privateExceptions':exceptions,'boot':result}
+shutil.copyfile(full_log,console_file);report_file.write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps({k:report[k] for k in ('passed','outcome','progress','scope')},indent=2))
+if not passed:raise SystemExit(1)

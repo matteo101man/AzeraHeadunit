@@ -1,0 +1,24 @@
+name: AzeraBridgeLab
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  AzeraBridgeLab:
+    type: application
+    platform: iOS
+    sources:
+      - path: AzeraBridgeLab.swift
+      - path: AzeraFileSender.swift
+      - path: AzeraBridgeWire.swift
+      - path: AzeraMicrophoneWire.swift
+      - path: AzeraMicrophoneCapture.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.azera.BridgeLab
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "Connect to your Azera bridge to transfer selected files and view connection status."
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Preview microphone levels and provide audio for explicitly selected headunit microphone sessions."
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic

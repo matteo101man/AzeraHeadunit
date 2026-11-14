@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "scope": "actual ARM instructions, mocked CE APIs; not physical/native validation",
+  "cases": [
+    {
+      "case": "full install verifies recovery and payloads before hook activation",
+      "passed": true
+    },
+    {
+      "case": "exact physically captured GMarket loader upgrades through verified installation",
+      "passed": true
+    },
+    {
+      "case": "one-byte changed captured loader is refused without deployment",
+      "passed": true
+    },
+    {
+      "case": "exact previously deployed revision-6 loader upgrades to USB-default logging without quarantine",
+      "passed": true
+    },
+    {
+      "case": "damaged revision-6 loader is refused without deployment",
+      "passed": true
+    },
+    {
+      "case": "USB-free quarantine and repair",
+      "passed": true
+    },
+    {
+      "case": "USB-free uninstall retains recovery and can reinstall",
+      "passed": true
+    },
+    {
+      "case": "all live OEM/helper processes block maintenance",
+      "passed": true
+    },
+    {
+      "case": "incomplete process/storage state fails closed",
+      "passed": true
+    },
+    {
+      "case": "unknown active hook is preserved without writes",
+      "passed": true
+    },
+    {
+      "case": "interrupted/faulted deployment: short",
+      "passed": true
+    },
+    {
+      "case": "interrupted/faulted deployment: flush",
+      "passed": true
+    },
+    {
+      "case": "interrupted/faulted deployment: close",
+      "passed": true
+    },
+    {
+      "case": "interrupted/faulted deployment: readback",
+      "passed": true
+    },
+    {
+      "case": "interrupted/faulted deployment: rename",
+      "passed": true
+    },
+    {
+      "case": "post-activation failure: active-readback",
+      "passed": true
+    },
+    {
+      "case": "post-activation failure: quarantine-fail",
+      "passed": true
+    },
+    {
+      "case": "offline repair preserves damaged asset then restores embedded bytes",
+      "passed": true
+    },
+    {
+      "case": "uninstall preserves changed assets",
+      "passed": true
+    },
+    {
+      "case": "global logging on/off persists and reads back",
+      "passed": true
+    },
+    {
+      "case": "scene USB logging off without USB despite legacy enable flag",
+      "passed": true
+    },
+    {
+      "case": "scene USB logging on by default without enable flag",
+      "passed": true
+    },
+    {
+      "case": "manual logging OFF overrides connected USB",
+      "passed": true
+    },
+    {
+      "case": "runtime writer aborts without creating or writing a log when USB is removed before worker runs",
+      "passed": true
+    },
+    {
+      "case": "active runtime writer stops and closes its file after USB removal without another write",
+      "passed": true
+    },
+    {
+      "case": "voice off performs no diagnostic APIs",
+      "passed": true
+    },
+    {
+      "case": "splash off performs no diagnostic APIs",
+      "passed": true
+    }
+  ],
+  "runtimeLogging": {
+    "defaultOnWithUSB": true,
+    "offWithoutUSB": true,
+    "manualOffOverridesUSB": true,
+    "unplugStopsWrites": true,
+    "activationAtComponentStartup": true
+  },
+  "managerSHA256": "d064fdefc2319ca3c8d87d4df4296ce5454ca012f960b66b1620f0cdc7b0e04a"
+}

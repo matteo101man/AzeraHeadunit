@@ -1,0 +1,10 @@
+EXACT PREVIOUS VERSION REMOVAL TOOLS
+On the CE desktop use the removal tool matching your installed version.
+Choose NO, then YES to remove the exact old plugin. If the bytes differ, it
+refuses to remove anything; try the next version tool. Do not choose install
+YES in these old tools. The v3 tool is an exact copy of the previous package's
+AzeraMenuInstall.exe. Existing v1/v2 tools are preserved byte for byte. RemovePrevious-v4-radio.exe
+removes the exact earlier radio-only v4 candidate; it is also an original copy.
+
+After removal, run AzeraSkyMenu-v4/AzeraMenuInstall.exe and choose YES.
+To remove v4 later, use the v4 installer and choose NO, then YES.

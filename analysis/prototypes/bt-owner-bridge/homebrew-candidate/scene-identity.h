@@ -1,0 +1,2 @@
+#define SCENE_SIZE 323584u
+#define SCENE_CRC 0x083a0c56u

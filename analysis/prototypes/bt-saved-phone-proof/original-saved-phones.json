@@ -1,0 +1,71 @@
+{
+  "cases": {
+    "actualBackup": {
+      "size": 760,
+      "originalReadCalls": [
+        760
+      ],
+      "originalGetterRecordsVerified": 1,
+      "count": 1,
+      "nameByteLengths": [
+        17
+      ]
+    },
+    "empty": {
+      "size": 760,
+      "originalReadCalls": [
+        760
+      ],
+      "originalGetterRecordsVerified": 0,
+      "count": 0,
+      "nameByteLengths": []
+    },
+    "utf8": {
+      "size": 760,
+      "originalReadCalls": [
+        760
+      ],
+      "originalGetterRecordsVerified": 1,
+      "count": 1,
+      "nameByteLengths": [
+        16
+      ]
+    },
+    "short": {
+      "size": 759,
+      "originalReadCalls": [],
+      "rejectedByOriginalSizeGate": true
+    },
+    "long": {
+      "size": 761,
+      "originalReadCalls": [],
+      "rejectedByOriginalSizeGate": true
+    },
+    "count6": {
+      "boundedParserRejected": true
+    },
+    "unterminated": {
+      "boundedParserRejected": true
+    },
+    "badUtf8": {
+      "boundedParserRejected": true
+    }
+  },
+  "binarySHA256": "865589bf8d8014dbbde9c07253a125d4d368293c718197a70a4660971d31536b",
+  "boundaryFixtures": [
+    "file-object initialization/close",
+    "fopen",
+    "fseek",
+    "ftell",
+    "fread using actual file bytes",
+    "memcpy"
+  ],
+  "executedOriginal": [
+    "loader 0x6EED0 through 0x6EF68",
+    "size query 0x8E898",
+    "read wrapper 0x8EC2C",
+    "profile getter 0x65480"
+  ],
+  "liveConnectionProved": false,
+  "deviceNamesRedacted": true
+}

@@ -1,0 +1,162 @@
+{
+  "method": "Execute original Navigation caution map initialization, HMI command lookup and acceptance.",
+  "physicalDeviceTested": false,
+  "nativeCrossProcessDeliveryTested": false,
+  "originalHashes": {
+    "My Device\\DiskA\\application\\NAVI\\HMA2Navi.exe": "dc6c767ced7612a45d0e3f17aefbdf5ececeb3709b75be23ca03a68c955b1947",
+    "My Device\\DiskA\\Shared\\HMI.dll": "2405471d9507af991de136cf60c5141419fd4656c509c1af13b62d801d2279d3",
+    "My Device\\DiskA\\Shared\\ewclass.dll": "faaa12b51e41a377c4174e54dbbf41a40d3433c92ede620df9503b9dc6de2e5e"
+  },
+  "cases": [
+    {
+      "case": "Native Agree",
+      "command": [
+        273,
+        5,
+        1055
+      ],
+      "visible": 1,
+      "hmiLookupMatched": true,
+      "originalAcceptanceReached": true,
+      "trace": [
+        {
+          "function": "0x1c034",
+          "r0": 7340288,
+          "r1": 0,
+          "r2": 1
+        },
+        {
+          "function": "0x1f82c",
+          "r0": 7340288,
+          "r1": 200,
+          "r2": 1
+        },
+        {
+          "function": "0x1aecc",
+          "r0": 1,
+          "r1": 200,
+          "r2": 1
+        },
+        {
+          "function": "0x1b2f0",
+          "r0": 0,
+          "r1": 200,
+          "r2": 1
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "Hidden caution safe",
+      "command": [
+        273,
+        5,
+        1055
+      ],
+      "visible": 0,
+      "hmiLookupMatched": true,
+      "originalAcceptanceReached": false,
+      "trace": [],
+      "passed": true
+    },
+    {
+      "case": "Packed WM_COMMAND wrong",
+      "command": [
+        273,
+        69140485,
+        0
+      ],
+      "visible": 1,
+      "hmiLookupMatched": false,
+      "originalAcceptanceReached": false,
+      "trace": [],
+      "passed": true
+    },
+    {
+      "case": "BN_CLICKED wrong",
+      "command": [
+        273,
+        5,
+        0
+      ],
+      "visible": 1,
+      "hmiLookupMatched": false,
+      "originalAcceptanceReached": false,
+      "trace": [],
+      "passed": true
+    },
+    {
+      "case": "Other command ID wrong",
+      "command": [
+        273,
+        99,
+        1055
+      ],
+      "visible": 1,
+      "hmiLookupMatched": false,
+      "originalAcceptanceReached": false,
+      "trace": [],
+      "passed": true
+    },
+    {
+      "case": "Other notification wrong",
+      "command": [
+        273,
+        5,
+        1056
+      ],
+      "visible": 1,
+      "hmiLookupMatched": false,
+      "originalAcceptanceReached": false,
+      "trace": [],
+      "passed": true
+    },
+    {
+      "case": "Enabled real button",
+      "buttonMessage": [
+        513,
+        1,
+        2359385
+      ],
+      "normalParentNotifications": [
+        [
+          4660,
+          273,
+          5,
+          1055
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "case": "Public disabled button",
+      "buttonMessage": [
+        513,
+        1,
+        2359385
+      ],
+      "normalParentNotifications": [],
+      "passed": true
+    },
+    {
+      "case": "Private disabled button",
+      "buttonMessage": [
+        513,
+        1,
+        2359385
+      ],
+      "normalParentNotifications": [],
+      "passed": true
+    },
+    {
+      "case": "Hidden real button",
+      "buttonMessage": [
+        513,
+        1,
+        2359385
+      ],
+      "normalParentNotifications": [],
+      "passed": true
+    }
+  ]
+}

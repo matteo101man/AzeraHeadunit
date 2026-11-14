@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Azera Workbench</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div><span class="eyebrow">AZERA / DESKTOP DEVELOPMENT</span><h1>Your head unit, on your desk.</h1><p>Original Hyundai resources and a native ARM homebrew app preview.</p><p><a href="/firmware.html?mode=homebrew">Run animated homebrew in Windows CE</a> · <a href="/firmware.html?mode=firmware">Run original Hyundai firmware</a></p></div><span class="badge">800 × 480</span></header>
+<main>
+<aside>
+ <nav><button id="screensTab" class="active">Hyundai screens</button><button id="assetsTab">Artwork</button><button id="editorTab">App project</button></nav>
+ <section id="catalogPanel"><label for="group">System</label><select id="group"><option value="NAVI">Navigation</option><option value="AV">Radio & media</option><option value="BT">Bluetooth</option></select><label for="search">Find a screen or image</label><input id="search" placeholder="Search…"><div id="list"></div></section>
+ <section id="editorPanel" hidden><p>Edit your screens, then build to run the compiled ARM app in the preview.</p>
+ <label for="projectScreen">App screen</label><select id="projectScreen"></select><label for="projectControl">Control</label><select id="projectControl"></select><label for="controlText">Text</label><textarea id="controlText" class="short" aria-label="Control text"></textarea>
+ <div class="coordinates"><label>X<input id="controlX" type="number" min="0" max="799"></label><label>Y<input id="controlY" type="number" min="0" max="479"></label><label>Width<input id="controlW" type="number" min="1" max="800"></label><label>Height<input id="controlH" type="number" min="1" max="480"></label></div>
+ <label for="controlAction">Button destination</label><select id="controlAction"></select><div class="row"><button id="addButton">+ Button</button><button id="addLabel">+ Label</button><button id="removeControl">Remove</button></div>
+ <div class="row"><button id="addScreen">+ Screen</button><button id="build" class="primary">Build & preview</button></div>
+ <details><summary>Project JSON</summary><textarea id="project" spellcheck="false" aria-label="Homebrew project JSON"></textarea></details><div class="row"><button id="download">Export project</button><a href="/api/source" target="_blank">Generated C</a></div><p class="hint">Buttons link to another screen or close the app. Builds are saved on this computer.</p></section>
+</aside>
+<article>
+ <div class="toolbar"><div><h2 id="screenTitle">Loading resources…</h2><p id="screenInfo"></p></div><div class="row"><button id="previous" aria-label="Previous screen">←</button><button id="next" aria-label="Next screen">→</button></div></div>
+ <div class="display-wrap"><div id="display"><div id="firmware"></div><div id="native"></div></div></div>
+ <div class="runtime-bar"><label><input id="overlay" type="checkbox"> Homebrew overlay</label><select id="runtimeMode"><option value="project">Your app project</option><option value="installed">Existing menu plugin</option></select><button id="reset">Restart ARM app</button><button id="capture">Save screenshot</button><label><input id="placeholders" type="checkbox"> Template placeholders</label></div>
+
+ <p id="notice" role="status">Loading…</p>
+ <details><summary>What is being emulated?</summary><p>The overlay on this page executes the compiled ARM DLL with simulated Windows CE calls. The Hyundai resource browser decodes original GCF resources. Use the native preview links above to boot the original Windows CE firmware and run the animated homebrew executable or the original Hyundai applications.</p><p>The native preview has verified Radio, Sound and Caution / Agree screens with simulated car hardware. Navigation initialization exits because NA_LE.haftlt is missing; other OEM menus are still being investigated. Real radio reception, GPS, vehicle networking and audio are not simulated.</p></details>
+ <details><summary>ARM runtime log <span id="calls"></span></summary><pre id="runtimeLog">Start the overlay to run the app.</pre></details>
+ <details><summary>Screen naming evidence</summary><p>Screen names are the exact identifiers recovered from the firmware resources. Runtime menu titles are not substituted where their binding is unknown. Displayed names do not change firmware IDs or compiled app code.</p><p id="firmwareName" class="hint"></p></details>
+ <div id="assetGrid" hidden></div>
+</article>
+</main><script src="app.js"></script>
+<link rel="stylesheet" href="responsive.css"></body></html>
+

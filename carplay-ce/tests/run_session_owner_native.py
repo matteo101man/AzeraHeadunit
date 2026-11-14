@@ -1,0 +1,75 @@
+"""Native routed start messages and actual TCP endpoint across three USB epochs."""
+from pathlib import Path
+import hashlib,json,os,re,shutil,struct,subprocess,sys,time
+HERE=Path(__file__).resolve().parents[1];ROOT=HERE.parent;TOOLS=ROOT/'analysis/emulator-tools';HOST=TOOLS/'carplay-host';BUILD=HERE/'build/session-owner-tests';BUILD.mkdir(parents=True,exist_ok=True)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();pins={}
+def pin(p):pins[str(p.relative_to(ROOT))]=sha(p)
+def checked(path):
+ data=json.loads(path.read_text());assert data.get('passed',data.get('built',False));pin(path)
+ for name,digest in data.get('sourceSHA256',{}).items():assert sha(ROOT/name)==digest; pins[name]=digest
+ return data
+host_meta=json.loads((HOST/'build-validation.json').read_text());assert host_meta['passed'] and sha(HOST/'cerf.exe')==host_meta['privateHostSHA256']
+assert all(sha(TOOLS/name)==digest for name,digest in host_meta['inputSHA256'].items())
+rom_meta=checked(HERE/'build/hcd-abort-fix/build.json');rom=HERE/'build/hcd-abort-fix/emulator-only-abort-fix.nb0';assert sha(rom)==rom_meta['privateROM_SHA256']
+ip6=checked(HERE/'build/ip6/build.json');archive=Path(ip6['archive']);assert sha(archive)==ip6['archiveSHA256'];pin(archive)
+iap=checked(HERE/'build/session-owner-peer/build.json');iap_exe=HERE/'build/session-owner-peer/session-owner-peer.exe';assert sha(iap_exe)==iap['executableSHA256'];pin(iap_exe)
+mfi=checked(HERE/'build/mfi-tests/reference-build.json');mfi_exe=HERE/'build/mfi-tests/mfi-reference.exe';assert sha(mfi_exe)==mfi['executableSHA256'];pin(mfi_exe)
+fixture=ROOT/'analysis/prototypes/usb-startup'/('session-owner-'+str(time.time_ns()));share=fixture/'share';share.mkdir(parents=True)
+def expand(p):
+ pin(p);return re.sub(r'^#include "([^"\n]+)"',lambda m:expand(p.parent/m[1] if (p.parent/m[1]).is_file() else HERE/m[1]),p.read_text(),flags=re.M)
+helpers_path=HERE/'tests/ce-ip6-native.c';pin(helpers_path);helpers=helpers_path.read_text().split('static int datagrams(')[0];helpers=re.sub(r'^#include "([^"\n]+)"',lambda m:expand(HERE/m[1]),helpers,flags=re.M)
+sys.path.insert(0,str(ROOT/'analysis/collector-tools'));import pefile
+available={e.name for e in pefile.PE(str(ROOT/'analysis/firmware/os-extracted/fs/Windows/coredll.dll')).DIRECTORY_ENTRY_EXPORT.symbols if e.name}
+def make(source,template,output,dll=False):
+ pin(template);folder=fixture/('dll' if dll else 'exe');folder.mkdir();(folder/'collector.c').write_text(source)
+ code=template.read_text();code=re.sub(r'^ROOT=.*$',lambda _:f'ROOT=Path({ROOT.as_posix()!r})',code,flags=re.M);code=re.sub(r'^OUT=.*$',lambda _:f'OUT=Path({share.as_posix()!r});OUT.mkdir(exist_ok=True)',code,flags=re.M)
+ code=code.replace("SRC/'plugin.c'","SRC/'collector.c'").replace("exe=OUT/'AzeraCollector.exe'",f'exe=OUT/{output!r}').replace("exe=OUT/'MatMessage.dll'",f'exe=OUT/{output!r}')
+ code=code.replace('.data : { *(.data*) }','.data : { LONG(0); *(.data*) }').replace("vs=max(vs,bss['sh_addr']+bss['sh_size']-sec['sh_addr'])","vs=max(vs,bss['sh_addr']+bss['sh_size']-sec['sh_addr']) if bss else vs")
+ code=re.sub(r'^assert not .*pe\.get_warnings.*$',"assert not [w for w in pe.get_warnings() if w.startswith('Invalid') or w.startswith('Corrupt')],pe.get_warnings()",code,flags=re.M)
+ code=re.sub(r'^\(SRC\.parent/[^\n]*\)\.write_text.*$',lambda _:"(SRC/'packer-validation.json').write_text(json.dumps(report,indent=2)+'\\n')",code,flags=re.M)
+ if dll:
+  assert "'imports.o','-target'" in code;code=code.replace("'imports.o','-target'","'imports.o',"+repr(str(archive))+",'-target'");code=code.replace('MatM_WndProc','USBDeviceAttach').replace('MatMessage.dll',output)
+ (folder/'build.py').write_text(code);r=subprocess.run([sys.executable,str(folder/'build.py')],capture_output=True);assert r.returncode==0,r.stderr.decode(errors='replace')[-6000:]
+ pe=pefile.PE(str(share/output));assert all(i.name in available for d in pe.DIRECTORY_ENTRY_IMPORT for i in d.imports)
+ if dll:assert [e.name for e in pe.DIRECTORY_ENTRY_EXPORT.symbols]==[b'USBDeviceAttach']
+ pin(share/output)
+make(expand(HERE/'tests/ce-session-owner-client.c').replace('/* @NETWORK_HELPERS@ */',helpers),ROOT/'usb-sky-menu/source-safe-loader/build-plugin.py','AzeraReceiverOwnerLab.dll',True)
+make(expand(HERE/'tests/ce-session-owner-native.c'),ROOT/'usb-sky-menu/source-local/base/build-exe.py','AzeraUsbStartupProbe.exe')
+(share/'RECEIVER-OWNER.marker').write_text('Private protocol/provider fixture, production owner lifecycle. No real credentials.\n')
+private=fixture/'private.nb0';shutil.copyfile(rom,private)
+linux_source=HERE/'tests/linux-session-peer.py';linux=fixture/'linux-session-peer.py';shutil.copyfile(linux_source,linux)
+router_source=HERE/'tests/session_owner_peers.py';router=fixture/'session_owner_peers.py';shutil.copyfile(router_source,router)
+def wsl(p):
+ s=p.resolve().as_posix();return '/mnt/'+s[0].lower()+s[2:]
+settings=fixture/'peers.json';settings.write_text(json.dumps(dict(iap=str(iap_exe),mfi=str(mfi_exe),linuxWSL=wsl(linux),shareWSL=wsl(share)),indent=2)+'\n')
+for p in [Path(__file__),rom,private,linux_source,linux,router_source,router,settings,TOOLS/'test_azera_boot.py',HOST/'cerf.exe',HOST/'build-validation.json',ROOT/'analysis/firmware/original-os.nb0']:pin(p)
+sys.path.insert(0,str(TOOLS));import test_azera_boot as boot
+boot.HOST=HOST;boot.DEVICE=HOST/'devices/azera-test';sys.path.insert(0,str(ROOT/'usb-sky-menu/source-replacement'));import native_host
+host=native_host.prepare(boot,'session-owner-native-host');pin(Path(native_host.__file__))
+assert 'AZERA_CP_USB_CONTROL' not in os.environ;os.environ['AZERA_CP_USB_CONTROL']=str(share/'usb-control.bin');peers=None;result={}
+try:
+ with (fixture/'peers.log').open('wb') as log:
+  peers=subprocess.Popen([sys.executable,str(router),str(share),str(settings)],stdout=log,stderr=log);deadline=time.monotonic()+20
+  while not (share/'receiver-peers-ready.json').is_file():
+   if peers.poll() is not None or time.monotonic()>deadline:raise RuntimeError('Receiver peers failed: '+str(fixture/'peers.log'))
+   time.sleep(.05)
+  result=boot.run(tag='session-owner',guest_additions=True,application=False,seconds=360,usb_startup_test_root=share,usb_startup_positive_control=True,private_rom_image=private,private_completion_marker=(share/'receiver-owner-result.txt','native receiver owner probe complete'))
+finally:
+ os.environ.pop('AZERA_CP_USB_CONTROL',None)
+ if peers is not None:
+  (share/'receiver-peers-stop').touch()
+  try:peers.wait(timeout=35)
+  except subprocess.TimeoutExpired:peers.terminate();peers.wait(timeout=5)
+def words(name):
+ p=share/name;raw=p.read_bytes() if p.is_file() else b'';return list(struct.unpack('<32I',raw)) if len(raw)==128 else [0]*32
+info=words('receiver-owner-info.bin');ready=[words('receiver-ready-'+str(i)+'.bin') for i in range(1,4)];closed=[words('receiver-closed-'+str(i)+'.bin') for i in range(1,4)];final=words('receiver-final.bin')
+peer_path=share/'receiver-peers-result.json';peer_result=json.loads(peer_path.read_text()) if peer_path.exists() else None
+log=TOOLS/'azera-session-owner-boot.log';lines=log.read_text(errors='replace').splitlines();start=next((i for i,s in enumerate(lines) if 'Azera legacy autorun queued entry=0' in s),None);exceptions=[s for s in lines[start:] if "Exception '" in s] if start is not None else ['Missing dispatch boundary']
+stable=all(sha(ROOT/name)==digest for name,digest in pins.items());peers_ok=peer_result is not None and peer_result['passed'] and peer_result['processesClosed']
+if peers_ok:
+ for p in peer_result['sessions']:peers_ok=peers_ok and p['state']==3 and all(p[k]==1 for k in ['deliberatelyDroppedData','deliberatelyDroppedAck','identifications','certificates','responses','sessionStarts']) and p['otherEchoes']==3
+ provider=peer_result['provider'];network=peer_result['linux'];peers_ok=peers_ok and provider is not None and provider['requests']==6 and provider['certificates']==provider['signatures']==3 and provider['requestBytes']==396 and provider['responseBytes']==18402 and provider['failures']==0 and provider['fixtureOnly'] and network is not None and network['error'] is None and network['tcpConnections']==network['tcpClosed']==network['requests']==6 and network['tcpReceived']==396 and network['tcpSent']==18402 and [i['ifname'] for i in network['interfacesAfterStop']]==['lo']
+ if peers_ok:peers_ok=network['endpointThreadClosed'] and not network['endpointErrors'] and network['endpointClients']==dict(connections=3,closed=3,sent=1539,received=1539,epochs=[1,2,3])
+passed=info[:2]==[0x4e575a41,1] and all(info[i]==1 for i in range(2,15)) and final[:7]==[0x46575a41,1,3,1,1,1,1] and peers_ok and stable and not exceptions and result.get('stoppedOnPrivateCompletion') and not result.get('fatalReported') and result.get('romSha256')==rom_meta['privateROM_SHA256']
+report=dict(passed=bool(passed),run=str(fixture),results=info,ready=ready,closed=closed,final=final,peers=peer_result,boot=result,host=host,sourceSHA256=pins,stableBytesVerified=stable,postDispatchExceptions=exceptions,originalROMImportsVerified=True,productionOwnerAndReceiverCombined=True,providerEthernetOverUSB=False,projectionEthernetOverUSB=False,USBProtocolEpochs=3,fixtureCredentialsOnly=True,accessoryAuthenticationEstablished=False,nativeCarPlaySessionEstablished=False,nativeStartMessageAndAdvertisedEndpointVerified=True,normalAppIntegrated=False,physicalPhoneTested=False,scope='Three actual CE USB/iAP2/CSM fixture-auth epochs with routed start requests independently decoded by unchanged Rust schema. Linux connects to each advertised bound listener and verifies a 513-byte echo before pending-read unplug; production owner retires all protocol/listener/network/USB state. Provider/projection Ethernet are separate TAP, no real credentials or media session.')
+shutil.copyfile(log,fixture/'boot.log');(fixture/'validation.json').write_text(json.dumps(report,indent=2)+'\n');(BUILD/'native-validation.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items() if k not in ['boot','host','sourceSHA256','peers','ready','closed']},indent=2));assert passed

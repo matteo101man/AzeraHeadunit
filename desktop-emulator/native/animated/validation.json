@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "deviceTested": false,
+  "fullFirmwareBoot": false,
+  "sha256": "a4be7090692f0df881adb3b34c91ab9885b925e17052a19916be743eee600d2b",
+  "cases": [
+    "ARM CE DLL imports all exist in recovered device COREDLL",
+    "Real ARM touch callbacks select all five highlights without creating windows or menu actions",
+    "Real ARM timer callbacks change RADIO letter positions and font sizes",
+    "200 timer frames warm a bounded cache; steady-state frames allocate no GDI objects and draw no text or triangles",
+    "Close kills timer and frees all GDI resources; reopen restores FM highlight",
+    "No device-control imports; virtual original files remain unchanged"
+  ],
+  "limitations": [
+    "Desktop supplies virtual WM_TIMER messages",
+    "Unicorn supplies CE GDI API fixtures; firmware-native rendering tested separately",
+    "Native USB package produced separately; physical headunit trial pending"
+  ]
+}

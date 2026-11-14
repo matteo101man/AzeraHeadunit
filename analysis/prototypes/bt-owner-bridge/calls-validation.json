@@ -1,0 +1,241 @@
+{
+  "passed": true,
+  "bridge_sha256": "0600d98b76f0f13820383ecf3003728c09bc5b7832f7af3caf866104759fa9be",
+  "cases": [
+    {
+      "case": "factory call dispatch and serializer",
+      "state": 4,
+      "operation": 10,
+      "argument": 0,
+      "wire": [
+        "ATA"
+      ],
+      "passed": true
+    },
+    {
+      "case": "factory call dispatch and serializer",
+      "state": 5,
+      "operation": 10,
+      "argument": 0,
+      "wire": [
+        "ATA"
+      ],
+      "passed": true
+    },
+    {
+      "case": "factory call dispatch and serializer",
+      "state": 0,
+      "operation": 11,
+      "argument": 0,
+      "wire": [
+        "AT+CHUP"
+      ],
+      "passed": true
+    },
+    {
+      "case": "factory call dispatch and serializer",
+      "state": 4,
+      "operation": 11,
+      "argument": 0,
+      "wire": [
+        "AT+CHUP"
+      ],
+      "passed": true
+    },
+    {
+      "case": "factory call dispatch and serializer",
+      "state": 8,
+      "operation": 11,
+      "argument": 0,
+      "wire": [
+        "AT+CHUP"
+      ],
+      "passed": true
+    },
+    {
+      "case": "factory call dispatch and serializer",
+      "state": 0,
+      "operation": 12,
+      "argument": 53,
+      "wire": [
+        "AT+VTS=5"
+      ],
+      "passed": true
+    },
+    {
+      "case": "factory call dispatch and serializer",
+      "state": 0,
+      "operation": 13,
+      "argument": 1,
+      "wire": [
+        "AT*PMMU=0"
+      ],
+      "passed": true
+    },
+    {
+      "case": "factory call dispatch and serializer",
+      "state": 0,
+      "operation": 13,
+      "argument": 0,
+      "wire": [
+        "AT*PMMU=1"
+      ],
+      "passed": true
+    },
+    {
+      "case": "factory call dispatch and serializer",
+      "state": 0,
+      "operation": 14,
+      "argument": 1,
+      "wire": [
+        "AT*PATR=1"
+      ],
+      "passed": true
+    },
+    {
+      "case": "factory call dispatch and serializer",
+      "state": 0,
+      "operation": 14,
+      "argument": 0,
+      "wire": [
+        "AT*PATR=0"
+      ],
+      "passed": true
+    },
+    {
+      "case": "inline number executes original dial, ATD and outgoing state",
+      "wire": [
+        "ATD+12125550123;"
+      ],
+      "passed": true
+    },
+    {
+      "case": "invalid call state/argument blocked",
+      "state": 255,
+      "operation": 10,
+      "passed": true
+    },
+    {
+      "case": "invalid call state/argument blocked",
+      "state": 0,
+      "operation": 10,
+      "passed": true
+    },
+    {
+      "case": "invalid call state/argument blocked",
+      "state": 255,
+      "operation": 11,
+      "passed": true
+    },
+    {
+      "case": "invalid call state/argument blocked",
+      "state": 4,
+      "operation": 12,
+      "passed": true
+    },
+    {
+      "case": "invalid call state/argument blocked",
+      "state": 0,
+      "operation": 12,
+      "passed": true
+    },
+    {
+      "case": "invalid call state/argument blocked",
+      "state": 0,
+      "operation": 13,
+      "passed": true
+    },
+    {
+      "case": "invalid call state/argument blocked",
+      "state": 4,
+      "operation": 14,
+      "passed": true
+    },
+    {
+      "case": "malformed/short/overlong inline dial rejected",
+      "number": "b''",
+      "passed": true
+    },
+    {
+      "case": "malformed/short/overlong inline dial rejected",
+      "number": "b'12'",
+      "passed": true
+    },
+    {
+      "case": "malformed/short/overlong inline dial rejected",
+      "number": "b'+12'",
+      "passed": true
+    },
+    {
+      "case": "malformed/short/overlong inline dial rejected",
+      "number": "b'1;ATH'",
+      "passed": true
+    },
+    {
+      "case": "malformed/short/overlong inline dial rejected",
+      "number": "b'123\\x00garbage'",
+      "passed": true
+    },
+    {
+      "case": "malformed/short/overlong inline dial rejected",
+      "number": "b'111111111111111111111111111111111'",
+      "passed": true
+    },
+    {
+      "case": "dial cannot replace an existing/incoming call",
+      "state": 0,
+      "passed": true
+    },
+    {
+      "case": "dial cannot replace an existing/incoming call",
+      "state": 4,
+      "passed": true
+    },
+    {
+      "case": "dial cannot replace an existing/incoming call",
+      "state": 8,
+      "passed": true
+    },
+    {
+      "case": "dial rejects phone identity changed since UI snapshot",
+      "passed": true
+    },
+    {
+      "case": "answer ambiguous retry cannot duplicate request",
+      "passed": true
+    },
+    {
+      "case": "voice activity blocks call mutations",
+      "passed": true
+    },
+    {
+      "case": "disconnected service blocks call mutations",
+      "passed": true
+    },
+    {
+      "case": "uninitialized factory call dependency rejected",
+      "offset": "0x2cc0",
+      "passed": true
+    },
+    {
+      "case": "uninitialized factory call dependency rejected",
+      "offset": "0x2ce4",
+      "passed": true
+    },
+    {
+      "case": "uninitialized factory call dependency rejected",
+      "offset": "0x2cd4",
+      "passed": true
+    },
+    {
+      "case": "actual ATA/PMMU/CHUP commands drive simulated duplex audio, mute and termination",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Call/connection flags supplied as fixtures.",
+    "OS, call-info, clock, recent-call database and secondary UI effects intercepted.",
+    "Actual original call dispatch, command lookup, varargs queue and AT formatter executed.",
+    "No physical phone acknowledgement or speaker/microphone audio verified."
+  ]
+}

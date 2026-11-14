@@ -1,0 +1,31 @@
+# Original radio adapter evidence
+
+Analysis scope only. `verify-original-radio.py` executes original LibRadio and LibSound ARM code in Unicorn with explicit import/backup/logging/memory/auxiliary-format boundaries. Current report has87 checks. It neither starts CE nor changes production readiness. Station-name encoding, complete constructors, original hardware and full audio/display arbitration are outside the fixture.
+
+## Startup and authority
+
+`lRadioInit` at101000 is simply `mov pc,lr`. Do not equate calling this export with initialization. `lRadioRequestModeStart` at101020/101804 serializes `8F 01 01`. `lRadioModeStart` at101068/1033B0 is the substantive local transition. With a first-start backup sentinel state+10=-1 it obtains backup data, marks backup dirty, calls SoundAuthority with its source mode (original constructor mode1: constructor1014FC writes state+C=1), stores selected band state+18, resets operation/status fields, sets local active state+14=1, then sends `band 01 60` followed by `band 03 64 00 00`. Return is the mode/source identifier from state+C; it is not MCU acknowledgment. Repeated start additionally copies retained preset arrays into current arrays. Mode70 skips60; supported standalone bands should be restricted to71/81/82.
+
+`lRadioRequestBasicStatusIfGetNot` at10102C/103564 sends `band 02 49 band` if state+38 (basic status complete) is0 and `band 02 4A band` if state+3C (preset status complete) is0. Both set suppress flags only through subsequent parsers; successful query submission grants no response validity. Current worker's system/sound startup queries are a separate UCom registration sequence and do not execute this radio transition.
+
+`LibSound:lSoundSetSoundAuthority` at101004 dispatches to1014AC. That method accepts unsigned identifiers0..22hex, writes state+8, preserves previous nonzero authority at state+C, and returns the identifier; greater values return-1. It does not send packets, block, arbitrate with a driver or obtain a hardware lease. It is an original library-local selector. A standalone equivalent must make a local exclusive mode decision through its own coordinator and revoke on genuine lifecycle/source/interruption events; it must not treat this setter or E0:14 source observation as a proven external lease.
+
+`lRadioModeEnd` at101078/10179C saves dirty backup through SetBackupData/SaveBackupData, clears dirty state+10, and clears active state+14. Argument0 calls SoundAuthority(0); a nonzero argument deliberately preserves SoundAuthority for handoff. The fixture proves both release data effects and no outgoing radio packet on mode end. A standalone preset-store path need not modify factory backup; MCU readback and standalone-owned persistence are distinct concerns.
+
+LibSystem mode dispatch10224C calls lRadioModeStart when decoded mode=1, passing band via its argument r2. Radio source detection must precede mode start; do not call it merely because any radio59 packet arrives. Existing core requires a complete E0 power-on event `E0 05 14 71 xx xx xx`. The old parked peer's shortened E0:{14,71} cannot establish that source observation.
+
+## Presets and response parsing
+
+HGAMedia handlers5D970 and62548 expose slots1..6. Store refuses0 and dispatches slots<=6; recall uses slots1..6 (0 has another UI action). LibRadio serializers themselves do not validate the slot and silently truncate to one byte; the87-check report includes0,1,6,7,255,256,-1. New typed contracts must enforce1..6 before enqueue/encode.
+
+Store: `band 02 29 slot`; recall: `band 02 2A slot`. Tune up/down: `band 02 24/25 00`; seek up/down: `band 01 27/28`. Status query: `band 02 49 band`; preset query: `band 02 4A band`; all-preset query: `band 02 48 band`.
+
+Radio receive dispatcher104448 selects operation59 -> basic parser1035B4, operation5A -> preset parser103D1C, operation58 -> all-preset parser1018E4. The preset parser reads payload band at0, six channel bytes at1..6, FM half-step extension bits at7, eight8-byte station-name fields starting8, and six masks at38hex..3Dhex. Full original parser accesses72 payload bytes, so an application frame with operation included must contain at least73 data bytes (75 total application bytes). It ignores its declared length argument: our fixture deliberately provides72 safe bytes while declaring1/16/73 and gets the same decoded six frequencies. This is an OEM overread hazard to fix, not behavior to copy.
+
+For AM each frequency is `(53+channel)*10` kHz. For FM each is `(1750+channel*4+((extension>>slotIndex)&1))*5` hundredths of MHz. Six frequencies are stored at bandBank*168 in the current preset array. Matching active band sets preset-complete flag state+3C=1; selected operation state+19=8 suppresses its UI notification. A bounded standalone decoder should either fully validate75-byte input, or explicitly implement a documented smaller frequency-only response format only after recovering evidence that such packets are legitimate. Do not accept arbitrarily shortened packets as six valid presets.
+
+## Concrete next writable batch
+
+Build a dedicated radio adapter state machine rather than raising global hardware/initialization readiness. Required evidence: exclusive MIM owner and original bootstrap/status submissions complete; complete genuine radio source event; local mode coordinator grants radio ownership; recovered mode-start writes complete; fresh matching basic and preset status received; no active revoke/interruption/disconnect; each new command rechecks its observed bank and capabilities before issuing one original MIM write outside the queue mutex. Keep global full-HGA readiness false until its wider requirements are met.
+
+Native fixtures should test original MIM WriteFile for request-mode/start/query/tune/seek/preset packets, queued UART responses through original ReadFile and production parser, each missing startup response, malformed and stale responses, source-off/reverse/call/voice revocation, short or failed writes, ACK-only timeout, no automatic retry, and clean close/reopen. An MCU reply with changed frequency or preset content is an observation, never proof of correlation to a particular command; show submitted/observed/unknown separately. A synthetic radio peer can test this slice without establishing physical tuner reception or audible routing.

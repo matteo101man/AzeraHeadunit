@@ -1,0 +1,38 @@
+{
+  "scope": "Original ARM paths with allocation/base-init/output callback mocked; no acoustic model, native DLL or hardware proof.",
+  "cases": [
+    {
+      "case": "Zero output rate returns before vtable; caller attempts NULL cleanup",
+      "passed": true,
+      "cleanup_target": 0
+    },
+    {
+      "case": "Positive output rate invokes Open and returns valid output interface",
+      "passed": true,
+      "rate": 22050
+    },
+    {
+      "case": "Original PPL fallback-rate branch invokes actual PAK setter",
+      "passed": true,
+      "engine_output_rate": 22000
+    },
+    {
+      "case": "Actual factory ARM calls empty PPL then prompts PPL before CNC",
+      "passed": true,
+      "calls": [
+        [
+          536871680,
+          0,
+          0,
+          536872704
+        ],
+        [
+          536871680,
+          536872448,
+          123,
+          536871172
+        ]
+      ]
+    }
+  ]
+}

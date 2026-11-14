@@ -1,0 +1,48 @@
+{
+  "method": "Actual ARM machine code executed in Unicorn; mocked CE APIs and filesystem",
+  "physical_device_tested": false,
+  "cases": [
+    {
+      "mode": "normal",
+      "base": "0x10000",
+      "passed": true,
+      "writes": 9,
+      "reads": 4
+    },
+    {
+      "mode": "normal",
+      "base": "0x200000",
+      "passed": true,
+      "writes": 9,
+      "reads": 4
+    },
+    {
+      "mode": "existing",
+      "base": "0x10000",
+      "passed": true,
+      "writes": 8,
+      "reads": 4
+    },
+    {
+      "mode": "wrongdrive",
+      "base": "0x10000",
+      "passed": true,
+      "writes": 0,
+      "reads": 0
+    },
+    {
+      "mode": "diskfull",
+      "base": "0x10000",
+      "passed": true,
+      "writes": 6,
+      "reads": 1
+    },
+    {
+      "mode": "cancel",
+      "base": "0x10000",
+      "passed": true,
+      "writes": 6,
+      "reads": 1
+    }
+  ]
+}

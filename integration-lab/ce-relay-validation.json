@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "cases": [
+    "32-frame backpressure admits no extra serial; valid CE acknowledgement frees exactly one slot and its files",
+    "Truncated/corrupt acknowledgements do not free buffers; wrong epoch/serial cannot acknowledge another record",
+    "Disconnect changes epoch, drops only owned pending transport files, and refuses stale CE output",
+    "CE output stays stable until the matching phone ACK; duplicate ACKs are idempotent",
+    "Batching retains all 24 exact 20-byte frames and stays within the 32-frame transport budget"
+  ],
+  "scope": "Virtual USB transport only; application success still requires the real CE inbox and Android confirmation",
+  "sourceSHA256": "0f7b3a08a27e3f4bd79b4842f439ce19816dc4879cb9846bf61a580b05364ceb"
+}

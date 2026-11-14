@@ -1,0 +1,167 @@
+/* Emulator-only root/PPL dependency probe. No recognizer or dialogue dispatch. */
+#include "runtime/speech-assets-ce.c"
+#include "runtime/speech-engine.c"
+#include "runtime/speech-library.c"
+#include "runtime/speech-name.c"
+#include "runtime/speech-session.c"
+#include "runtime/speech-store-ce.c"
+#include "runtime/speech-services.c"
+#include "runtime/pcm-ce.c"
+#include "runtime/speech-output.c"
+#include "runtime/pcm-in-ce.c"
+#include "runtime/speech-input.c"
+#include "runtime/owners.c"
+#include "runtime/speech-events.c"
+#include "runtime/speech-dialogue.c"
+#include "runtime/speech-prompts.c"
+#include "runtime/speech-vde.c"
+#include "runtime/speech-vad.c"
+#include "runtime/speech-vad-store-ce.c"
+#include "speech-ppl-fixtures.h"
+#include "speech-dialogue-fixtures.h"
+#define RW(s) ((const unsigned short*)L##s)
+extern GM_U32 GetFileAttributesW(const unsigned short*);
+extern void*CreateMutexW(void*,int,const unsigned short*);
+extern int CopyFileW(const unsigned short*,const unsigned short*,int);
+extern GM_U32 GetTickCount(void);
+extern void Sleep(GM_U32);
+extern void ExitThread(GM_U32);
+extern void*CreateThread(void*,GM_U32,GM_U32(*)(void*),void*,GM_U32,GM_U32*);
+extern GM_U32 WaitForSingleObject(void*,GM_U32);
+extern int ReleaseMutex(void*);
+static void*session_gate;static volatile GM_U32 run_result=GM_UNKNOWN;static GM_U32 stop_result=GM_UNKNOWN;
+static GM_U32 gate_enter(void*c){return WaitForSingleObject(c,10000)==0?GM_OK:GM_BUSY;}
+static void gate_leave(void*c){ReleaseMutex(c);}
+
+
+extern int GetSystemMemoryDivision(GM_U32*,GM_U32*,GM_U32*);
+extern GM_U32 SetSystemMemoryDivision(GM_U32);
+static GM_SPEECH_ENGINE engine;static GM_SPEECH_ASSETS assets;
+static GM_SPEECH_SESSION session;
+static GM_U32 run_worker(void*c){(void)c;run_result=gm_speech_session_run(&session);return run_result;}
+static GM_SPEECH_LIBRARY library;static GM_SPEECH_NAME name;
+static GM_SPEECH_SERVICES services;static GM_SPEECH_INPUT input;static GM_SPEECH_OUTPUT output;static GM_SPEECH_USE grant;
+static GM_U32 checks,stage,created,named,prompts,file_error,storage_pages,ram_pages,page_size;
+static GM_SPEECH_VAD vad;static GM_SPEECH_EVENTS events;static GM_SPEECH_DIALOGUE policy;static GM_SPEECH_PROMPTS generic;static GM_SPEECH_VDE vde;
+static GM_SPEECH_PROMPT_RECORD notices[8];static char policy_events[8][512];static GM_SPEECH_VDE_COMMAND rejected;
+static GM_U32 notice_count,event_count,command_count;
+static GM_U32 borrow_name(void*c,const char**out){(void)c;return gm_speech_name_borrow(&name,out);}
+static GM_U32 notice(void*c,GM_U32 message,GM_U32 subtype,const GM_SPEECH_PROMPT_RECORD*r){(void)c;(void)message;(void)subtype;if(notice_count==8)return GM_UNAVAILABLE;notices[notice_count++]=*r;return GM_OK;}
+static GM_U32 event(void*c,const char*text){GM_U32 i;(void)c;if(event_count==8)return GM_UNAVAILABLE;for(i=0;i<512;i++){policy_events[event_count][i]=text[i];if(!text[i]){event_count++;return GM_OK;}}return GM_UNAVAILABLE;}
+static GM_U32 command(void*c,const GM_SPEECH_VDE_COMMAND*r){(void)c;command_count++;rejected=*r;return GM_UNAVAILABLE;}
+
+static void number(unsigned short*t,GM_U32*n,GM_U32 v){unsigned short d[12];GM_U32 k=0;do{d[k++]='0'+v%10;v/=10;}while(v);while(k)t[(*n)++]=d[--k];}
+static void status(const unsigned short*path,const unsigned short*prefix){unsigned short t[512];GM_U32 n=0,w=0;void*f;
+ t[n++]=0xfeff;while(*prefix)t[n++]=*prefix++;t[n++]=' ';t[n++]='T';number(t,&n,checks);t[n++]=' ';t[n++]='S';number(t,&n,stage);t[n++]=' ';t[n++]='E';number(t,&n,engine.error);t[n++]=' ';t[n++]='K';number(t,&n,engine.phase);
+ t[n++]=' ';t[n++]='R';number(t,&n,created);t[n++]=' ';t[n++]='N';number(t,&n,named);t[n++]=' ';t[n++]='P';number(t,&n,prompts);t[n++]=' ';t[n++]='A';number(t,&n,assets.error);t[n++]=' ';t[n++]='I';number(t,&n,input.capture.error);t[n++]=' ';t[n++]='O';number(t,&n,output.error);
+ t[n++]=' ';t[n++]='F';number(t,&n,file_error);
+ t[n++]=' ';t[n++]='B';number(t,&n,storage_pages);t[n++]=' ';t[n++]='Z';number(t,&n,page_size);
+ t[n++]=' ';t[n++]='G';number(t,&n,generic.error);t[n++]=' ';t[n++]='V';number(t,&n,vad.error);t[n++]=' ';t[n++]='Q';number(t,&n,events.error);
+ t[n++]=' ';t[n++]='J';number(t,&n,notice_count);t[n++]=' ';t[n++]='U';number(t,&n,event_count);t[n++]=' ';t[n++]='H';number(t,&n,command_count);
+ t[n++]=' ';t[n++]='D';number(t,&n,services.error);t[n++]=' ';t[n++]='L';number(t,&n,session.error);t[n++]=' ';t[n++]='C';number(t,&n,stop_result);t[n++]=' ';t[n++]='X';number(t,&n,run_result);t[n++]=' ';t[n++]='M';number(t,&n,session.phase);t[n++]=' ';t[n++]='W';number(t,&n,session.run_active);t[n++]=' ';t[n++]='Z';number(t,&n,session.stop_active);
+ f=CreateFileW(path,0x40000000u,0,0,2,0x80,0);if(f!=(void*)0xffffffffu){WriteFile(f,t,n*2,&w,0);FlushFileBuffers(f);CloseHandle(f);}
+}
+#define CHECK(s,c) do{stage=(s);if(!(c))goto failed;checks++;}while(0)
+static int dirs(const unsigned short*p){unsigned short s[260];GM_U32 i;for(i=0;p[i]&&i<259;i++){s[i]=p[i];if(i&&s[i]=='\\'){s[i]=0;if(GetFileAttributesW(s)==0xffffffffu&&!CreateDirectoryW(s,0))return 0;s[i]='\\';}}return p[i]==0;}
+static int models(void){
+ const unsigned short*src[3]={RW("\\DiskB\\fixtures\\acmod3200_car_enu_f16_compact_lew2.dat"),RW("\\DiskB\\fixtures\\ddg2p_enu_vadvde_ttsasr_large_char_lew2.dat"),RW("\\DiskB\\fixtures\\spawords.dcb")};
+ const unsigned short*dst[3]={RW("\\DiskA\\Application\\ASR\\Nuance\\SpeechPAK\\data\\ENU\\models\\acmod3200_car_enu_f16_compact_lew2.dat"),RW("\\DiskA\\Application\\ASR\\Nuance\\SpeechPAK\\data\\ENU\\models\\ddg2p_enu_vadvde_ttsasr_large_char_lew2.dat"),RW("\\DiskA\\Application\\ASR\\Nuance\\SpeechPAK\\data\\enu\\speechpak\\vad\\spawords.dcb")};
+ GM_U32 i;for(i=0;i<3;i++){stage=70+i*2;if(!dirs(dst[i])){file_error=GetLastError();return 0;}stage++;if(!CopyFileW(src[i],dst[i],1)){file_error=GetLastError();return 0;}}return 1;
+}
+static int storage(void){GM_U32 target;
+ if(!GetSystemMemoryDivision(&storage_pages,&ram_pages,&page_size)||page_size!=4096)return 0;
+ target=20u*1024u*1024u/page_size;
+ if(storage_pages<target){if(ram_pages<target-storage_pages+8192||SetSystemMemoryDivision(target)!=0)return 0;}
+ if(!GetSystemMemoryDivision(&storage_pages,&ram_pages,&page_size))return 0;return storage_pages>=target;
+}
+void CollectorEntry(void){GM_U32 i;const char*borrowed=0;void*voice,*audio,*microphone;
+ if(GetFileAttributesW(RW("\\DiskB\\GM-ENGINE-EMULATOR-ONLY.marker"))==0xffffffffu){ExitThread(8);return;}
+ CHECK(1,GetFileAttributesW(RW("\\DiskA"))==0xffffffffu&&GetFileAttributesW(RW("\\DiskA3"))==0xffffffffu&&gm_factory_owners_absent());
+ voice=CreateMutexW(0,0,RW("Voice_Handler"));CHECK(2,voice&&GetLastError()!=183);
+ audio=CreateMutexW(0,0,RW("GMarketReplacement-v1-audio"));CHECK(3,audio&&GetLastError()!=183);
+ microphone=CreateMutexW(0,0,RW("GMarketReplacement-v1-microphone"));CHECK(4,microphone&&GetLastError()!=183);
+ CHECK(4,storage());
+ CHECK(5,dirs(gm_speech_asset_path(1,1))&&CopyFileW(RW("\\DiskB\\fixtures\\utf8lew2config.bin"),gm_speech_asset_path(1,1),1));
+ CHECK(6,dirs(gm_speech_asset_path(1,2))&&CopyFileW(RW("\\DiskB\\fixtures\\utf8leprompts.bin"),gm_speech_asset_path(1,2),1));
+ CHECK(7,CreateDirectoryW(RW("\\DiskA3"),0)&&CreateDirectoryW(RW("\\DiskA3\\GMarket-replacement-v1"),0)&&gm_speech_store_ce_begin()==GM_OK);
+ CHECK(7,models());
+ for(i=0;i<GM_PPL_FIXTURE_COUNT;i++){stage=80+i;CHECK(stage,dirs(gm_ppl_destinations[i])&&CopyFileW(gm_ppl_sources[i],gm_ppl_destinations[i],1));}
+ CHECK(40,dirs(gm_speech_asset_path(1,0))&&CopyFileW(RW("\\DiskB\\fixtures\\PhoneBook.asr"),gm_speech_asset_path(1,0),1));
+ gm_speech_assets_init(&assets);CHECK(8,gm_speech_assets_load(&assets,&gm_speech_assets_ce_api,1)==GM_OK);
+ gm_speech_session_init(&session);gm_speech_engine_init(&engine);gm_speech_library_init(&library);gm_speech_name_init(&name);
+ CHECK(9,gm_speech_library_open(&library,&engine,RW("\\DiskB\\speechpak_hyundai_api.dll"))==GM_OK);
+ CHECK(10,gm_speech_name_open(&name,&library,RW("\\DiskB\\speechpak_hyundai_api.dll"),1)==GM_OK);
+ CHECK(43,gm_speech_session_open(&session,&library,RW("\\DiskB\\speechpak_hyundai_api.dll"),1)==GM_OK);
+ session_gate=CreateMutexW(0,0,0);CHECK(55,session_gate!=0);
+ CHECK(56,gm_speech_session_control(&session,session_gate,gate_enter,gate_leave)==GM_OK);
+ CHECK(44,gm_speech_name_dialogue_source(&name,&session,gm_speech_session_current,1)==GM_OK);
+ gm_speech_services_init(&services);CHECK(11,gm_speech_services_begin(&services,&assets,&gm_speech_services_ce_api)==GM_OK);
+ CHECK(12,gm_speech_services_table(&services,engine.callbacks.service)==GM_OK);
+ gm_speech_input_init(&input);CHECK(13,gm_speech_input_bind(&input,&gm_input_ce_api,1,GetTickCount)==GM_OK);
+ CHECK(41,gm_speech_input_sdk_attach(&input,&engine)==GM_OK);
+ gm_speech_output_init(&output);grant.phase=GM_SPEECH_GRANTED;grant.epoch=1;
+ CHECK(14,gm_speech_output_bind(&output,&gm_pcm_ce_api,&grant,GetTickCount,Sleep)==GM_OK);
+ for(i=0;i<9;i++){engine.callbacks.audio_in[i]=input.table[i];engine.callbacks.audio_out[i]=output.table[i];}
+ for(i=0;i<GM_DIALOGUE_FIXTURE_COUNT;i++){stage=200+i;CHECK(stage,dirs(gm_dialogue_destinations[i])&&CopyFileW(gm_dialogue_sources[i],gm_dialogue_destinations[i],1));}
+ gm_speech_events_init(&events);CHECK(26,gm_speech_events_bind(&events,1)==GM_OK);
+ gm_speech_dialogue_init(&policy);CHECK(27,gm_speech_dialogue_bind(&policy,event,0,1,1)==GM_OK);
+ {GM_SPEECH_PROMPT_API a={0,borrow_name,notice};gm_speech_prompts_init(&generic);CHECK(28,gm_speech_prompts_bind(&generic,&policy,&a,1)==GM_OK);}
+ {GM_SPEECH_VDE_API a={0,command};gm_speech_vde_init(&vde);CHECK(29,gm_speech_vde_bind(&vde,&a,1)==GM_OK);}
+ for(i=0;i<4;i++)engine.callbacks.generic[i]=generic.table[i];
+ for(i=0;i<6;i++)engine.callbacks.stream[i]=events.table[i];
+ for(i=0;i<7;i++)engine.callbacks.vde[i]=vde.table[i];
+ gm_speech_vad_init(&vad);CHECK(37,gm_speech_vad_bind(&vad,&assets,&gm_speech_vad_ce_api,1)==GM_OK);
+ for(i=0;i<10;i++)engine.callbacks.vad[i]=vad.table[i];
+ engine.callbacks.cnc[0]=12;engine.callbacks.cnc[1]=(GM_U32)&engine;engine.callbacks.cnc[2]=0;
+ CHECK(15,gm_speech_engine_begin(&engine,&assets,&library.api,&engine.callbacks,0)==GM_ACCEPTED);
+ /* Full maintained creation sequence; no manual step skipping. */
+ stage=16;status(RW("\\DiskB\\stop-progress.txt"),RW("PROGRESS stop native"));
+ CHECK(16,gm_speech_engine_step(&engine)==GM_ACCEPTED&&engine.root);created=1;
+ stage=17;status(RW("\\DiskB\\stop-progress.txt"),RW("PROGRESS stop native"));
+ CHECK(17,gm_speech_name_borrow(&name,&borrowed)==GM_UNAVAILABLE&&!borrowed);named=0;
+ stage=18;status(RW("\\DiskB\\stop-progress.txt"),RW("PROGRESS stop native"));
+ CHECK(18,gm_speech_engine_step(&engine)==GM_ACCEPTED&&engine.plain);
+ CHECK(19,gm_speech_engine_step(&engine)==GM_ACCEPTED&&engine.ppl);prompts=1;
+ stage=38;status(RW("\\DiskB\\stop-progress.txt"),RW("PROGRESS stop native"));
+ CHECK(38,gm_speech_engine_step(&engine)==GM_ACCEPTED&&engine.vad);
+ stage=30;status(RW("\\DiskB\\stop-progress.txt"),RW("PROGRESS stop native"));
+ CHECK(30,gm_speech_engine_step(&engine)==GM_ACCEPTED&&engine.vde);
+ CHECK(31,gm_speech_engine_step(&engine)==GM_ACCEPTED&&engine.cnc);
+ CHECK(32,gm_speech_engine_step(&engine)==GM_ACCEPTED);
+ CHECK(33,gm_speech_engine_step(&engine)==GM_OK&&engine.phase==GM_ENGINE_READY);
+ /* No SDK-created dialogue handle exists yet; never pass the root. */
+ CHECK(35,gm_speech_name_borrow(&name,&borrowed)==GM_UNAVAILABLE&&!borrowed);named=0;
+ CHECK(45,gm_speech_session_phone_main(&session)==GM_OK&&session.handle);
+ CHECK(46,gm_speech_name_borrow(&name,&borrowed)==GM_OK&&borrowed);named=1;
+ {const char expected[]="DialogMainMenu";GM_U32 q;for(q=0;q<sizeof expected&&borrowed[q]==expected[q];q++){}CHECK(47,q==sizeof expected);}
+ CHECK(50,gm_speech_session_engine_close(&session)==GM_BUSY);
+ CHECK(48,gm_speech_session_close(&session)==GM_BUSY);
+ CHECK(49,gm_speech_session_phone_main(&session)==GM_BUSY);
+ {void*thread;GM_U32 start=GetTickCount();
+ thread=CreateThread(0,0,run_worker,0,0,0);CHECK(57,thread!=0);
+ while(!session.run_active&&(GM_U32)(GetTickCount()-start)<3000)Sleep(10);
+ CHECK(58,session.run_active&&gm_speech_session_engine_close(&session)==GM_BUSY);
+ Sleep(2000);stage=59;status(RW("\\DiskB\\stop-progress.txt"),RW("PROGRESS stop native"));
+ stop_result=gm_speech_session_stop(&session,1);CHECK(59,stop_result==GM_OK);
+ stage=60;status(RW("\\DiskB\\stop-progress.txt"),RW("PROGRESS stop native"));
+ CHECK(60,WaitForSingleObject(thread,10000)==0);
+ CHECK(61,(run_result==GM_OK||run_result==GM_ACCEPTED)&&!session.run_error&&!session.stop_error&&!session.run_active&&!session.stop_active&&session.phase==GM_SESSION_LIVE);
+ CHECK(62,CloseHandle(thread));}
+ CHECK(36,command_count==0&&!generic.failed&&!vde.failed&&!events.failed);
+ CHECK(20,gm_speech_library_close(&library)==GM_BUSY&&gm_speech_assets_clear(&assets)==GM_BUSY);
+ gm_speech_prompts_revoke(&generic);gm_speech_dialogue_revoke(&policy);gm_speech_events_revoke(&events);gm_speech_vde_revoke(&vde);gm_speech_vad_revoke(&vad);
+ gm_speech_name_revoke(&name);gm_speech_input_revoke(&input);gm_speech_output_revoke(&output);
+ CHECK(21,gm_input_close(&input.capture)==GM_OK&&gm_pcm_close(&output.playback)==GM_OK);
+ gm_speech_session_revoke(&session);
+ CHECK(51,gm_speech_session_close_dialogue(&session)==GM_OK&&!session.handle);
+ {GM_U32 token=1;CHECK(52,gm_speech_session_current(&session,&token)==GM_UNAVAILABLE&&!token);}
+ CHECK(22,gm_speech_session_engine_close(&session)==GM_OK&&engine.phase==GM_ENGINE_EMPTY&&!assets.pinned);
+ CHECK(42,gm_speech_input_sdk_release(&input)==GM_OK);
+ CHECK(39,gm_speech_vad_clear(&vad)==GM_OK);
+ CHECK(53,gm_speech_session_close(&session)==GM_OK);
+ CHECK(23,gm_speech_name_close(&name)==GM_OK&&gm_speech_library_close(&library)==GM_OK);
+ CHECK(63,CloseHandle(session_gate));
+ CHECK(24,gm_speech_services_clear(&services)==GM_OK&&gm_speech_assets_clear(&assets)==GM_OK&&gm_factory_owners_absent());
+ stage=0;status(RW("\\DiskB\\stop-result.txt"),RW("PASS stop native"));CloseHandle(microphone);CloseHandle(audio);CloseHandle(voice);ExitThread(0);return;
+failed:status(RW("\\DiskB\\stop-result.txt"),RW("FAIL stop native"));ExitThread(8);
+}

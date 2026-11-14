@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "compiledARMDLL": true,
+  "cases": [
+    "connect-off-reconnect-close",
+    "preparation-and-dial-failures-preserve-unowned-state",
+    "cancel-blocked-dial-and-join",
+    "generation-change-drains-before-redial",
+    "mapping-failure-closes-partial-resources",
+    "lost-or-stale-bridge-drops-carrier",
+    "contended-bridge-mutex-does-not-fabricate-disconnection",
+    "permanently-locked-bridge-cannot-retain-connected-status",
+    "another-service-owner-is-preserved",
+    "offline-bridge-waits-without-creating-provider",
+    "close-blocked-dial-joins-before-releasing-provider",
+    "bridge-fault-is-sticky-until-explicit-retry",
+    "cleanup-failures-are-reported"
+  ],
+  "driverSHA256": "1c6aa90eced8d65b73d4035fd9829dc0928d20809f8a48321a2d189b105ca5f3",
+  "sourceSHA256": {
+    "phone-bridge\\network\\test-ce-service.py": "b44b300472420e16473911488164044e02f44fe454b8d6c2f4f78176badcb08d",
+    "phone-bridge\\network\\ce\\service.c": "367b9e14b9aaaaf16cbcd9a3ef5b74c262e9e25f156dcc4da8ba96b684d8dcfd",
+    "phone-bridge\\network\\service-api.h": "fb18342e7a6183640a8f25f2ac2ad25d8822fc22f87eef55999680fc9ed004e0",
+    "phone-bridge\\network\\net_mailbox.h": "71b81307a271dd4a01747bc83707905d3e01798672fcbb1d7e9a36d1999be13e",
+    "phone-bridge\\ce\\ce_abi.h": "2078b437273a1400a459018a9ca208cadb20f848347676c3649d2c395db60715"
+  },
+  "scope": "Actual ARM DLL with cooperative CE/RAS boundary fixtures; not original-ROM failure injection or physical timing"
+}

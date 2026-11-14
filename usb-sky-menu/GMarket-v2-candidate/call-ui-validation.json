@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "scene_sha256": "3ae7142570af11e7a88a960ff9e2bac38ce8f64315408c4ad612c2d95f444e27",
+  "cases": [
+    "Actual dialer keys and Call touch send fixed inline number through original ATD; typing alone never calls",
+    "Delete clears trailing inline payload bytes and dials edited number",
+    "Actual call-page touch executes ATA",
+    "Actual call-page touch executes AT+CHUP",
+    "Actual call-page touch executes AT*PMMU=0",
+    "Actual call-page touch executes AT*PATR=1",
+    "Actual call-page touch executes AT+VTS=2",
+    "Selected-phone contacts query private snapshot; selection normalizes number, requires explicit Call and executes original ATD",
+    "Contact pagination reaches final row and suppresses Next",
+    "Contact read rejects journal without calling or writing factory data",
+    "Contact read rejects missing-api without calling or writing factory data",
+    "Contact read rejects malformed-name without calling or writing factory data",
+    "Contact read rejects phone-changed without calling or writing factory data",
+    "Contact selected for prior phone cannot dial after selected-phone identity changes",
+    "Recovered original phonebook schema and 360 contact records verified read-only; original hash unchanged"
+  ],
+  "limitations": [
+    "CE file copying and SQLite APIs are boundary fixtures; generated SQL executes host SQLite.",
+    "Call/connection/profile states synthetic; no phone pairing, codec or physical call audio confirmed."
+  ]
+}

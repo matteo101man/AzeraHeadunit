@@ -1,0 +1,51 @@
+{
+  "original_dll_sha256": "5780ea70e9ec6c25bc838ab142a90c10e4034c91107aff0619e58a646ba872d0",
+  "scope": "Original ARM wrapper ABI only, no recognizer/model execution, microphone, IPC or wake event",
+  "cases": [
+    {
+      "case": "AddWordsToSlot",
+      "args": [
+        "developer",
+        "slot UTF8",
+        "char-pointer array",
+        "pointer count"
+      ],
+      "passed": true
+    },
+    {
+      "case": "DlgRun",
+      "args": [
+        "wrapped dialog handle"
+      ],
+      "internal_args": [
+        "developer object",
+        "dialog context"
+      ],
+      "passed": true
+    },
+    {
+      "case": "ResBorrowUserChoice",
+      "args": [
+        "result",
+        "output borrowed string pointer"
+      ],
+      "passed": true
+    },
+    {
+      "case": "ResBorrowSlotStringValue",
+      "args": [
+        "result",
+        "slot UTF8",
+        "output borrowed char-pointer array",
+        "output value count"
+      ],
+      "passed": true
+    },
+    {
+      "case": "CreateSpeechPAK constructor forwarding and deliberate failure cleanup",
+      "passed": true,
+      "public_argument_count": 11,
+      "scope": "Constructor internal engine replaced by deliberate error; no model initialized"
+    }
+  ]
+}

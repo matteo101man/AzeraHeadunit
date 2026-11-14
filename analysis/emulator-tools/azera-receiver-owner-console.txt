@@ -1,0 +1,796 @@
+[t+0.000000s][T74204] [CERF] run timeout set: 360 s
+[t+0.000170s][T74204] [CERF] == CE Runtime Foundation 7.0 ==
+[t+0.000189s][T74204] [CERF] main.cpp compiled at: Nov 14 2026 02:15:45
+[t+0.000374s][T74204] [CERF] Host OS: Windows NT 10.0.19045; registry: Windows 10 Pro, Professional, 22H2, build 19045.6466
+[t+0.000423s][T74204] [CERF] Host CPU: Intel(R) Core(TM) i9-10900KF CPU @ 3.70GHz; 20 logical processors; native x64; cerf.exe runs under WOW64
+[t+0.000440s][T74204] [CERF] Host memory: 32670 MB physical, 11804 MB available; cerf.exe address space 2047 MB
+[t+0.000543s][T74204] [CERF] Host locale: en-US; ANSI code page 932; OEM code page 932
+[t+0.000637s][T74204] [CERF] Process: elevated no; compatibility layers (none)
+[t+0.000654s][T74204] [CERF] Process executable: C:\Users\Matteo\Desktop\AzeraHeadunit\usb-sky-menu\source-replacement\build\receiver-owner-native-host\cerf.exe
+[t+0.000678s][T74204] [CERF] Process working directory: C:\Users\Matteo\Desktop\AzeraHeadunit\usb-sky-menu\source-replacement\build\receiver-owner-native-host
+[t+0.000702s][T74204] [CERF] Process command line: C:\Users\Matteo\Desktop\AzeraHeadunit\usb-sky-menu\source-replacement\build\receiver-owner-native-host\cerf.exe --device=azera-test --board-id=omap_3530_evm --rom-primary=original-os.nb0 --disable-network --boot=cold --no-focus --timeout=360 --log=BOOT,BOARD,NKDBG,CAUTION,GUEST_HOST,GUEST --flush-outputs --log-file=azera-boot.log
+[t+0.018930s][T74204] [BOARD] board: OMAP 3530 EVM (SoC TI OMAP 3530)
+[t+0.020420s][T74204] [BOARD] OmapEvm3530BspArgs: BSP_ARGS at PA 0x80000000 signature=0x53475241 coldBoot=1
+[t+0.043743s][T74204] [BOOT] RomParser: C:\Users\Matteo\Desktop\AzeraHeadunit\usb-sky-menu\source-replacement\build\receiver-owner-native-host\devices\azera-test\original-os.nb0 - 21977108 bytes (21.0 MB)
+[t+0.043781s][T74204] [BOOT] RomParser original-os.nb0: NB0 flat 21462 KB
+[t+0.058051s][T74204] [BOOT] RomParser original-os.nb0: 1 ECEC marker(s) in flat
+[t+0.058137s][T74204] [BOOT] RomParser original-os.nb0: XIP[0] ECEC @ 0x40  load_offset=0x84001000  romhdr_va=0x854F47EC  physfirst=0x84001000..physlast=0x854F6814  nummods=189  numfiles=75
+[t+0.058208s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[0] nk.exe                           loadVA=0x84001000 size=121856 e32=0x84307F88 o32=0x84A68F6C attrs=0x7
+[t+0.058225s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[1] kernel.dll                       loadVA=0x84032000 size=246784 e32=0x84D46F78 o32=0x845A5FB0 attrs=0x7
+[t+0.058290s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[2] osaxst0.dll                      loadVA=0x84075000 size=40960 e32=0x84391F84 o32=0x8401AFB8 attrs=0x7
+[t+0.058313s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[3] hd.dll                           loadVA=0x84085000 size=5120 e32=0x84597F70 o32=0x845C3FB4 attrs=0x7
+[t+0.058330s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[4] coredll.dll                      loadVA=0x8408B000 size=587776 e32=0x84479F84 o32=0x842FFF9C attrs=0x1007
+[t+0.058346s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[5] oalioctl.dll                     loadVA=0x8411F000 size=4096 e32=0x8447BF6C o32=0x8429EFB8 attrs=0x7
+[t+0.058361s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[6] k.coredll.dll                    loadVA=0x84125000 size=584704 e32=0x84CB9F64 o32=0x8474AF94 attrs=0x7
+[t+0.058384s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[7] filesys.dll                      loadVA=0x841B8000 size=262144 e32=0x84CACF80 o32=0x84255F70 attrs=0x7
+[t+0.058399s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[8] romfsd.dll                       loadVA=0x84205000 size=10240 e32=0x842B6F74 o32=0x84794FA8 attrs=0x7
+[t+0.058413s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[9] gwes.dll                         loadVA=0x8420C000 size=740352 e32=0x84A8BF88 o32=0x846FBF80 attrs=0x1007
+[t+0.058426s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[10] mgtt_o.dll                       loadVA=0x842CA000 size=209920 e32=0x84748F8C o32=0x845F0FB4 attrs=0x7
+[t+0.058437s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[11] device.dll                       loadVA=0x84302000 size=4096 e32=0x8446C6AC o32=0x843EFFB4 attrs=0x7
+[t+0.058490s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[12] udevice.exe                      loadVA=0x84308000 size=14336 e32=0x8446C71C o32=0x84A47FB0 attrs=0x7
+[t+0.058507s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[13] devmgr.dll                       loadVA=0x8430F000 size=63488 e32=0x8446C78C o32=0x845C8FB0 attrs=0x1007
+[t+0.058521s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[14] regenum.dll                      loadVA=0x84322000 size=7168 e32=0x8446C7FC o32=0x84C9FFB0 attrs=0x7
+[t+0.058534s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[15] busenum.dll                      loadVA=0x84329000 size=14336 e32=0x8446C86C o32=0x8458EFAC attrs=0x7
+[t+0.058544s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[16] pm.dll                           loadVA=0x84331000 size=48128 e32=0x8446C8DC o32=0x84A70F98 attrs=0x1007
+[t+0.058553s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[17] servicesEnum.dll                 loadVA=0x84340000 size=14848 e32=0x8446C94C o32=0x84601FA4 attrs=0x7
+[t+0.058561s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[18] servicesd.exe                    loadVA=0x84348000 size=28160 e32=0x8446C9BC o32=0x84A74FB0 attrs=0x7
+[t+0.058571s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[19] services.exe                     loadVA=0x84353000 size=11264 e32=0x8446CA2C o32=0x8446CA9C attrs=0x5
+[t+0.058579s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[20] servicesStart.exe                loadVA=0x8435A000 size=4096 e32=0x8446CAFC o32=0x8446CB6C attrs=0x7
+[t+0.058589s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[21] notify.dll                       loadVA=0x8435F000 size=37888 e32=0x8446CBB4 o32=0x8446CC24 attrs=0x807
+[t+0.058598s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[22] exfat.dll                        loadVA=0x8436D000 size=90112 e32=0x8446CC84 o32=0x8446CCF4 attrs=0x7
+[t+0.058608s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[23] diskcache.dll                    loadVA=0x84386000 size=11776 e32=0x8446CD3C o32=0x8446CDAC attrs=0x7
+[t+0.058617s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[24] fatutil.dll                      loadVA=0x8438E000 size=34816 e32=0x8446CDF4 o32=0x8446CE64 attrs=0x7
+[t+0.058627s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[25] k.fatutil.dll                    loadVA=0x8439C000 size=34816 e32=0x8446CEDC o32=0x8446CF4C attrs=0x7
+[t+0.058636s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[26] shell.exe                        loadVA=0x843AA000 size=55808 e32=0x844756AC o32=0x8446CFAC attrs=0x1
+[t+0.058646s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[27] shellcelog.dll                   loadVA=0x843BC000 size=10752 e32=0x8447571C o32=0x8447578C attrs=0x7
+[t+0.058656s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[28] toolhelp.dll                     loadVA=0x843C3000 size=7168 e32=0x844757D4 o32=0x84475844 attrs=0x1007
+[t+0.058664s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[29] k.toolhelp.dll                   loadVA=0x843CA000 size=7168 e32=0x844758A4 o32=0x84475914 attrs=0x7
+[t+0.058672s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[30] zlib.dll                         loadVA=0x843D1000 size=38912 e32=0x8447595C o32=0x844759CC attrs=0x1007
+[t+0.058680s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[31] console.dll                      loadVA=0x843DF000 size=38912 e32=0x84475A14 o32=0x84475A84 attrs=0x7
+[t+0.058688s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[32] cmd.exe                          loadVA=0x843ED000 size=70144 e32=0x84475AE4 o32=0x84475B54 attrs=0x1
+[t+0.058696s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[33] commctrl.dll                     loadVA=0x84402000 size=388096 e32=0x84475BB4 o32=0x84475C24 attrs=0x1007
+[t+0.058704s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[34] commdlg.dll                      loadVA=0x84465000 size=88576 e32=0x84475C84 o32=0x84475CF4 attrs=0x1007
+[t+0.058718s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[35] softkb.dll                       loadVA=0x84480000 size=19968 e32=0x84475D54 o32=0x84475DC4 attrs=0x7
+[t+0.058732s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[36] largekb.dll                      loadVA=0x8448A000 size=103424 e32=0x84475E24 o32=0x84475E94 attrs=0x7
+[t+0.058743s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[37] connmc.exe                       loadVA=0x844A8000 size=130560 e32=0x84475EF4 o32=0x84475F64 attrs=0x1
+[t+0.058753s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[38] rnaapp.exe                       loadVA=0x844CC000 size=36352 e32=0x849E76A0 o32=0x849E7710 attrs=0x3
+[t+0.058762s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[39] fsdmgr.dll                       loadVA=0x844DA000 size=131584 e32=0x849E7770 o32=0x849E77E0 attrs=0x1007
+[t+0.058772s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[40] mspart.dll                       loadVA=0x844FE000 size=21504 e32=0x849E7828 o32=0x849E7898 attrs=0x7
+[t+0.058781s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[41] waveapi.dll                      loadVA=0x84508000 size=119296 e32=0x849E78E0 o32=0x849E7950 attrs=0x7
+[t+0.058791s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[42] audevman.dll                     loadVA=0x8452A000 size=29184 e32=0x849E79C8 o32=0x849E7A38 attrs=0x1007
+[t+0.058800s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[43] ceddk.dll                        loadVA=0x84535000 size=31232 e32=0x849E7A80 o32=0x849E7AF0 attrs=0x1007
+[t+0.058810s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[44] k.ceddk.dll                      loadVA=0x84541000 size=31232 e32=0x849E7B50 o32=0x849E7BC0 attrs=0x7
+[t+0.058819s][T74204] [BOOT] RomParser original-os.nb0:   xip[0] mod[45] netmui.dll                       loadVA=0x8454D000 size=4608 e32=0x849E7C08 o32=0x849E7C78 attrs=0x7
+[LOG] Category BOOT suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+0.064229s][T74204] [GUEST_HOST] CE version=6.0; e32_rom layout=CE5+
+[t+0.065173s][T74204] [GUEST_HOST] orig ddi.dll e32 @KVA 0x845D2AC8 imageflags=0x2122 objcnt=3 subsysver=6.00 o32 @KVA 0x845D2B38
+[t+0.065188s][T74204] [GUEST_HOST]   ORIG o32[0] vsize=0x2FD32 rva=0x01000 psize=0x2FE00 dataptr=0x84CF1000 realaddr=0xC08E1000 flags=0x60000020
+[t+0.065204s][T74204] [GUEST_HOST]   ORIG o32[1] vsize=0x11D4C rva=0x31000 psize=0x0360D dataptr=0x84E2EC48 realaddr=0xC0911000 flags=0xC0002040
+[t+0.065217s][T74204] [GUEST_HOST]   ORIG o32[2] vsize=0x01358 rva=0x43000 psize=0x00A2B dataptr=0x84D235CC realaddr=0xC0923000 flags=0x40002040
+[t+0.065232s][T74204] [GUEST_HOST] ddi.dll host = SQUAT: victim section VA 0x84CF1000 PA 0x80CF1000 size 0x2FE00 holds footprint 0x60D0
+[t+0.065249s][T74204] [GUEST_HOST] ddi.dll reloc code_delta=0x74CF1000 patched=72 unhandled=0
+[t+0.065266s][T74204] [GUEST_HOST] base sentinel stamped -> 0xF0000000 at image offset 0x1B54
+[t+0.065284s][T74204] [GUEST_HOST]   o32[0] vsize=0x012D9 rva=0x01000 psize=0x01400 dataptr=0x84CF2000 realaddr=0x84CF2000 flags=0x60000020
+[t+0.065294s][T74204] [GUEST_HOST]   o32[1] vsize=0x00524 rva=0x03000 psize=0x00400 dataptr=0x84CF4000 realaddr=0x84CF4000 flags=0xD0000040
+[t+0.065304s][T74204] [GUEST_HOST]   o32[2] vsize=0x000A8 rva=0x04000 psize=0x00200 dataptr=0x84CF5000 realaddr=0x84CF5000 flags=0x40000040
+[t+0.065313s][T74204] [GUEST_HOST]   o32[3] vsize=0x000BA rva=0x05000 psize=0x00200 dataptr=0x84CF6000 realaddr=0x84CF6000 flags=0x42000040
+[t+0.065327s][T74204] [GUEST_HOST] ddi.dll stub injected (squat, in-place): idx=176 entry_kva=0x854F5E40 host VA=0x84CF1000 PA=0x80CF1000 used=0x60D0 avail=0x2FE00 e32=0x84CF7000 o32=0x84CF7070 sections=4 vbase=0x84CF1000 run_base=0x84CF1000
+[t+0.065421s][T74204] [GUEST_HOST] 'ddi_tievm3530.dll' not present in TOC - skip
+[t+0.065435s][T74204] [GUEST_HOST] 1 victim(s) replaced
+[t+0.065497s][T74204] [GUEST_HOST] [FolderShare] host root 'C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\prototypes\usb-startup\receiver-owner-1794668337727989600\share' attrs=0x10 gle=0 mount 'DiskB'
+[t+0.224667s][T74204] [GUEST_HOST] autorun[0] = '\DiskB\AzeraUsbStartupProbe.exe'[t+0.235904s][T74204] [GUEST_HOST] base sentinel stamped -> 0xF0000000 at image offset 0x11284
+[t+0.235934s][T74204] [GUEST_HOST] guest body: serving C:\Users\Matteo\Desktop\AzeraHeadunit\usb-sky-menu\source-replacement\build\receiver-owner-native-host\ce_apps\arm_thumb\cerf_guest.dll (82432 bytes) at PA 0xF0010000
+[t+0.465873s][T74204] [BOARD] CP_USB_LAB isolated synthetic Apple peer; awaiting explicit attach
+[t+0.468160s][T52040] [NKDBG] UART3: Windows CE Kernel for ARM (Thumb Enabled) Built on Jul 16 2008 at 12:33:56
+[t+0.468338s][T52040] [NKDBG] UART3: Hyundai Autonet Windows CE Kernel for EVM 3530,Built Nov 17 2011 at 16:07:19
+[t+0.469466s][T52040] [BOARD] Azera timer IRQ37 write off=24 value=00000000 pc=8400C92C
+[t+0.469496s][T52040] [BOARD] Azera timer IRQ37 write off=10 value=00000002 pc=8400C92C
+[t+0.469525s][T52040] [BOARD] Azera timer IRQ37 write off=10 value=00000015 pc=8400C950
+[t+0.469538s][T52040] [BOARD] Azera timer IRQ37 write off=40 value=00000004 pc=8400C950
+[t+0.469548s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=FFFFFFFF pc=8400C950
+[t+0.469558s][T52040] [BOARD] Azera timer IRQ37 write off=1C value=00000001 pc=8400C950
+[t+0.469568s][T52040] [BOARD] Azera timer IRQ37 write off=20 value=00000001 pc=8400C950
+[t+0.469578s][T52040] [BOARD] Azera timer IRQ37 write off=24 value=00000043 pc=8400C950
+[t+0.469659s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=00008012 pc=8400C30C
+[t+0.470063s][T52040] [NKDBG] UART3: --- High Performance Frequecy is 32768 khz---
+[t+0.470426s][T52040] [NKDBG] UART3: OEMGetExtensionDRAM: returning 0x0b400000 bytes of ram at 0x88800000
+[t+0.509085s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=000005D3 pc=8400C30C
+[t+0.519866s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.520017s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=000005D4 pc=8400C30C
+[t+0.520158s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.524855s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=00000677 pc=8400C30C
+[t+0.544210s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=0000071B pc=8400C30C
+[t+0.544274s][T52040] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.544289s][T52040] [BOARD] Azera USB trace opcode=E52DE004 r1=00000000 r2=00000000 r3=00000100 r4=00000000
+[t+0.544341s][T52040] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.573787s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0000071B
+[t+0.573819s][T52040] [BOARD] Azera timer event nowNs=56060796 pc=C03955AC cpsr=6000001F
+[t+0.573893s][T52040] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.573933s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=0000871C pc=8400C30C
+[t+0.574042s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=00000C3A pc=8400C30C
+[t+0.600420s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00000C3A
+[t+0.600449s][T52040] [BOARD] Azera timer event nowNs=96069336 pc=C03955AC cpsr=6000001F
+[t+0.600467s][T52040] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.600482s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=00008C3A pc=8400C30C
+[t+0.600513s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=00001158 pc=8400C30C
+[t+0.626990s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001158
+[t+0.627019s][T52040] [BOARD] Azera timer event nowNs=136047365 pc=C039559C cpsr=2000001F
+[t+0.627054s][T52040] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.627086s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=00009159 pc=8400C30C
+[t+0.627124s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=00001677 pc=8400C30C
+[t+0.653872s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001677
+[t+0.653903s][T52040] [BOARD] Azera timer event nowNs=176055910 pc=C039559C cpsr=6000001F
+[t+0.653933s][T52040] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.653954s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=00009678 pc=8400C30C
+[t+0.653989s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=00001B96 pc=8400C30C
+[t+0.680835s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001B96
+[t+0.680867s][T52040] [BOARD] Azera timer event nowNs=216064456 pc=C03955AC cpsr=6000001F
+[t+0.680901s][T52040] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.680932s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=00009B97 pc=8400C30C
+[t+0.680968s][T52040] [BOARD] Azera timer IRQ37 write off=38 value=000020B5 pc=8400C30C
+[t+0.759891s][T52040] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.759949s][T52040] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.781572s][T52040] [NKDBG] UART3: CDP Micom manager(frame num). 2010.01.20
+[t+0.782003s][T52040] [BOARD] Azera OEM init pc=C0937A10 r0=D04A4384 r1=00000000 r2=00000004 r3=00000000 r4=D04A42E0 r5=00000014 lr=C0935DE0 target=00000000
+[t+0.797259s][T52040] [BOARD] Azera OEM init pc=C0937A60 r0=01500003 r1=FFFFFFFF r2=00020000 r3=00000000 r4=D04A4060 r5=C09349B0 lr=C09349FC target=00000000
+[t+0.797353s][T52040] [NKDBG] UART3: START MIM_RcvThread
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+0.797447s][T52040] [NKDBG] UART3: START MIM_TransThread
+[t+0.843997s][T52040] [NKDBG] UART3: [DSK_Init] +++
+[t+0.844059s][T52040] [NKDBG] UART3: [CreateDiskObject] +++
+[t+0.844115s][T52040] [NKDBG] UART3: [CreateDiskObject] ---
+[t+0.940209s][T52040] [NKDBG] UART3: [mLD_WaitForCmdEnd] End Cmd failed! nStat = 0x18000
+[t+0.940282s][T52040] [NKDBG] UART3: [SendCmdInternal] Wait for sending command end failed! return = 0x800003ec
+[t+0.940328s][T52040] [NKDBG] UART3: [mCmd_SendOpCond] SendCmdInternal failed return = 0x800003ec
+[t+0.940367s][T52040] [NKDBG] UART3: [mCtrl_ResetCard] CMD1 failed!! nRet = 0x800003ec
+[t+0.940404s][T52040] [NKDBG] UART3: [InitDisk] Card reset failed! nRet = 0x800003ec
+[t+0.940435s][T52040] [NKDBG] UART3: [DSK_Init] InitDisk failed!
+[t+0.940738s][T52040] [NKDBG] UART3: Exception 'Data Abort' (4): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+0.940809s][T52040] [NKDBG] UART3: PC=d15458e0(movidisk.dll+0x000158e0) RA=d15458dc(movidisk.dll+0x000158dc) SP=d02eebcc, BVA=00000000
+[t+0.941430s][T52040] [NKDBG] UART3: Exception 'Raised Exception' (-1): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+0.941498s][T52040] [NKDBG] UART3: PC=c006b578(k.coredll.dll+0x0001b578) RA=840224b4(kernel.dll+0x000064b4) SP=d02ee468, BVA=ffffffff
+[t+1.207405s][T52040] [NKDBG] UART3: Duart_LCR[0]
+[t+1.207495s][T52040] [NKDBG] UART3: Duart Mode_2
+[t+1.235854s][T52040] [NKDBG] UART3: Set to DLL[0xd1800000]--> 120 / Read 120
+[t+1.235917s][T52040] [NKDBG] UART3: Set to DLH[0xd1800002]--> 0 / Read 0
+[t+1.262792s][T52040] [NKDBG] UART3: Set to DLL[0xd1830000]--> 120 / Read 120
+[t+1.262855s][T52040] [NKDBG] UART3: Set to DLH[0xd1830002]--> 0 / Read 0
+[t+1.555520s][T52040] [NKDBG] UART3: GPS_DLL_PROCESS_ATTACH
+[t+1.555915s][T52040] [NKDBG] UART3: GPS_Init(Drivers\Active\28, 0x00000000)
+[t+1.556544s][T52040] [NKDBG] UART3: GPS I2COpen OK!! (OMAP_DEVICE_I2C3) '24b0003'
+[t+1.557977s][T52040] [NKDBG] UART3: Timer_Init() : .....................................................
+[t+1.558064s][T52040] [NKDBG] UART3: ##InitGPSTimer() : .......................................................
+[t+1.558225s][T52040] [NKDBG] UART3: Timer_Init finish.
+[t+1.558255s][T52040] [NKDBG] UART3: StartTimerInterruptHandler start. 
+[t+1.558395s][T52040] [NKDBG] UART3: TimerInterruptHandler Ready
+[t+1.558508s][T52040] [NKDBG] UART3: StartGPS200m_Thread start.
+[t+1.558604s][T52040] [NKDBG] UART3: GPS_200msec Ready
+[t+1.558914s][T52040] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 2
+[t+1.559000s][T52040] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 3
+[t+1.559088s][T52040] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 4
+[t+1.559167s][T52040] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 5
+[t+1.559253s][T52040] [NKDBG] UART3: WARN: I2C: Write failed (SA=0x48, register=0x00000000)
+[t+1.559302s][T52040] [NKDBG] UART3: Gyro: i2c Write error ret=(0)
+[t+1.559364s][T52040] [NKDBG] UART3: StartGPSSpeedPulse_Thread start.
+[t+1.559464s][T52040] [NKDBG] UART3: GPSSpeedPulse_Thread Ready
+[t+1.561461s][T52040] [NKDBG] UART3: [HACO_DBG] EPSON_RTC_Init
+[t+1.612635s][T52040] [NKDBG] UART3: DBG_LOG_Init(Drivers\Active\33, 0x00000000)
+[t+2.937538s][T52040] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+4.059538s][T52040] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+5.181328s][T52040] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+5.181395s][T52040] [NKDBG] UART3:  RDRV_DSP_InitShuttle:: ARM11 timed out waiting for DSP alive
+[t+5.236239s][T52040] [NKDBG] UART3: CHW::Initialize Scratch Read OK ##### 
+[t+5.261034s][T52040] [NKDBG] UART3: Camera::DllEntry: DLL_PROCESS_ATTACH
+[t+5.261254s][T52040] [NKDBG] UART3: +Camera::Init: context is 'Drivers\Active\48'
+[t+5.261925s][T52040] [NKDBG] UART3: +I2COpen(OMAP_DEVICE_I2C2) '3340007'
+[t+5.262100s][T52040] [NKDBG] UART3: Camera::Init: IST priority is 64
+[t+5.262372s][T52040] [NKDBG] UART3: Camera::WaitForGWES: waiting for GWES
+[t+5.262453s][T52040] [NKDBG] UART3: -Camera::Init: status is 0
+[t+5.298853s][T52040] [NKDBG] UART3: Normal touch
+[t+5.322638s][T52040] [NKDBG] UART3: AVNSysInit+
+[t+6.304398s][T52040] [NKDBG] UART3: ++++++++++++++++++++Calib file Create error2!!! 3
+[t+6.305107s][T52040] [NKDBG] UART3: AVNSysInit[1020]-
+[t+6.322713s][T52040] [GUEST] [guest-stub] stub: DrvEnableDriver iEngineVersion 0x00040001
+[t+6.322803s][T52040] [GUEST_HOST] guest additions: driver body fetched, guest is alive - switching host input to the guest additions sources
+[t+6.322833s][T52040] [GUEST] [guest-stub] stub: body size 0x00014200
+[t+6.322947s][T52040] [GUEST] [guest-stub] map: image base 0xD3850000
+[t+6.330458s][T52040] [GUEST] [guest-stub] stub: handed carrier name to body
+[t+6.330594s][T52040] [GUEST] [guest] cerf_guest: DrvEnableDriver iEngineVersion 0x00040001
+[t+6.331039s][T52040] [GUEST] [guest] cerf_guest: GPE::SetMode allocating primary
+[t+6.332699s][T52040] [GUEST] [guest] cerf_guest: display power advertise ok 0x00000001
+[t+6.383337s][T52040] [NKDBG] UART3: Camera::WaitForGWES: done waiting for GWES
+[t+6.383407s][T52040] [NKDBG] UART3: Camera::CameraIst: entering event loop
+[t+6.392775s][T52040] [BOARD] Azera OEM init pc=C00669A8 r0=00000041 r1=00000001 r2=00000000 r3=00000001 r4=00000000 r5=D385C3B8 lr=D385C3CC target=00000000
+[t+6.392840s][T52040] [BOARD] Azera OEM init pc=C00669D4 r0=00000001 r1=FFFFFFFF r2=00010000 r3=00000001 r4=00000041 r5=D385C3B8 lr=C00669D4 target=00000000
+[t+6.393245s][T52040] [GUEST] [guest] cerf_guest: kbpump keybd_event 0xC0065494
+[t+6.393485s][T52040] [GUEST] [guest] cerf_guest: rszpump CDS proc 0xC0063680
+[t+6.393710s][T52040] [GUEST] [guest] cerf_guest: cwpump thread start
+[t+6.393736s][T52040] [GUEST] [guest] cerf_guest: cwpump SH_WMGR 0x00000051
+[t+6.393913s][T52040] [GUEST] [guest] cerf_guest: driver-in-driver starting
+[t+6.394588s][T52040] [GUEST] [guest-stub] stub: CDD_Init (device.exe carrier)
+[t+6.394751s][T52040] [GUEST] [guest] cerf_guest: CFSV(AFS) apiset handle 0x047E0003
+[t+6.394777s][T52040] [GUEST] [guest] cerf_guest: CFSF(file) apiset handle 0x047F0003
+[t+6.394795s][T52040] [GUEST] [guest] cerf_guest: CFSS(find) apiset handle 0x04800003
+[t+6.394835s][T52040] [GUEST] [guest] cerf_guest: RegisterAPISet HT_FILE ok 0x00000001
+[t+6.394864s][T52040] [GUEST] [guest] cerf_guest: RegisterAPISet HT_FIND ok 0x00000001
+[t+6.394969s][T52040] [GUEST] [guest] cerf_guest: RegisterAPISet HT_AFSVOLUME ok 0x00000001
+[t+6.394995s][T52040] [GUEST] [guest] cerf_guest: RegisterDirectMethods AFS ok 0x00000001
+[t+6.395015s][T52040] [GUEST] [guest] cerf_guest: RegisterDirectMethods file ok 0x00000001
+[t+6.395151s][T52040] [GUEST] [guest] cerf_guest: notify skipped (not CE5)
+[t+6.395247s][T52040] [GUEST] [guest] cerf_guest: foldershare AFS init complete
+[t+6.395692s][T52040] [GUEST] [guest] cerf_guest: driver-in-driver ActivateDeviceEx handle 0xD4050940
+[t+6.401099s][T52040] [GUEST] [guest] cerf_guest: shellwatch gwes ordinal 0x0000001E
+[t+6.401137s][T52040] [GUEST] [guest] cerf_guest: shellwatch poll targets 0x00000003
+[t+6.402335s][T52040] [NKDBG] UART3: TouchLogThread Start 
+[t+6.423683s][T52040] [GUEST] [guest] cerf_guest: foldershare mount-thread running
+[t+6.423946s][T52040] [GUEST] [guest] cerf_guest: foldershare mounted iAFS 0x0000000C
+[t+6.429659s][T52040] [NKDBG] UART3: CheckForceformat  
+[t+6.430026s][T52040] [NKDBG] UART3: OpenStore fail!!! (err:4319)
+[t+6.430568s][T52040] [NKDBG] UART3: ChkMode:AVN_Force_Update!!!!
+[t+6.625580s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0002B6DA
+[t+6.625617s][T52040] [BOARD] Azera timer event nowNs=5429077165 pc=40CDBB64 cpsr=20000010
+[t+6.928165s][T52040] [GUEST] [guest] cerf_guest: shellwatch shell is up - firing OnShellIsUp
+[t+8.581186s][T52040] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+8.581219s][T52040] [BOARD] Azera timer event nowNs=6422790536 pc=FFFFCBD4 cpsr=80000013
+[t+8.581318s][T52040] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+8.581337s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+8.581353s][T52040] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+8.581365s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+8.581379s][T52040] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+8.581392s][T52040] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+8.581405s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+8.582134s][T52040] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+8.596211s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000336FB
+[t+8.596241s][T52040] [BOARD] Azera timer event nowNs=6430084230 pc=8401FF44 cpsr=60000093
+[t+10.295991s][T52040] [NKDBG] UART3: AVNRecovery.exe copy error 2
+[t+10.296187s][T52040] [NKDBG] UART3: AVNRecovery.exe copy error 3
+[t+10.442877s][T52040] [NKDBG] UART3: Run \Windows\explorer.exe
+[t+10.489179s][T52040] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000002 r2=0013FF00 r3=00000041 r4=000720C0 r5=00000001 lr=000205A8 target=00000000
+[t+10.489223s][T52040] [BOARD] Azera OEM init pc=40028C38 r0=0013FD10 r1=00000041 r2=00000000 r3=00000041 r4=00000002 r5=00000001 lr=40028C38 target=00000000
+[t+10.489269s][T52040] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D32AFE60 r2=0013FF00 r3=00000001 r4=00000002 r5=00000001 lr=840224C0 target=00000000
+[t+10.489287s][T52040] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D32AFE60 r2=00000041 r3=00000041 r4=000720C0 r5=00000001 lr=000205A8 target=00000000
+[t+10.689023s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0003B71B
+[t+10.689054s][T52040] [BOARD] Azera timer event nowNs=7431060798 pc=840224C0 cpsr=6000011F
+[t+11.041633s][T52040] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000003 r2=0013FF00 r3=00000001 r4=000720C0 r5=00000001 lr=0002070C target=00000000
+[t+11.041680s][T52040] [BOARD] Azera OEM init pc=40028C38 r0=0013FD10 r1=00000041 r2=00000000 r3=00000001 r4=00000003 r5=00000001 lr=40028C38 target=00000000
+[t+11.041728s][T52040] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D32AFE60 r2=0013FF00 r3=00000001 r4=00000003 r5=00000001 lr=840224C0 target=00000000
+[t+11.041748s][T52040] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D32AFE60 r2=00000041 r3=00000041 r4=000720C0 r5=00000001 lr=0002070C target=00000000
+[t+12.945187s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0004373C
+[t+12.945219s][T52040] [BOARD] Azera timer event nowNs=8432067871 pc=84027780 cpsr=80000013
+[t+15.078943s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0004B75D
+[t+15.078981s][T52040] [BOARD] Azera timer event nowNs=9433074968 pc=840277CC cpsr=80000013
+[t+16.285837s][T52040] [GUEST_HOST] Azera legacy autorun queued entry=0 ticket=1
+[t+16.333112s][T52040] [GUEST] [guest] cerf_guest: tmpump run result 0x00000001
+[t+16.333156s][T52040] [GUEST_HOST] [TaskMgr] cmd 4 (ticket 1) succeeded (err=0)
+[t+16.520811s][T52040] [BOARD] CP_USB_LAB synthetic USB connected
+[t+16.520839s][T52040] [BOARD] CP_USB_LAB control seq=1 verb=10
+[t+16.521045s][T52040] [BOARD] CP_USB_LAB MUSB port reset asserted
+[t+16.888828s][T52040] [BOARD] CP_USB_LAB MUSB port reset asserted
+[t+17.069755s][T52040] [BOARD] CP_USB_LAB MUSB port reset asserted
+[t+17.263447s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0005377E
+[t+17.263480s][T52040] [BOARD] Azera timer event nowNs=10434082040 pc=FFFFCBD4 cpsr=80000113
+[t+17.318084s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=256 index=0 length=8
+[t+17.318826s][T52040] [BOARD] CP_USB_LAB EP0 setup type=0 request=5 value=1 index=0 length=0
+[t+17.343070s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=256 index=0 length=8
+[t+17.343549s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=256 index=0 length=18
+[t+17.343877s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=512 index=0 length=9
+[t+17.344196s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=512 index=0 length=39
+[t+17.344642s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+17.344762s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=513 index=0 length=9
+[t+17.345069s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=513 index=0 length=149
+[t+17.345485s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x01
+[t+17.345538s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x01
+[t+17.345567s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x01
+[t+17.345609s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x03
+[t+17.345669s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=514 index=0 length=9
+[t+17.345969s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=514 index=0 length=62
+[t+17.346241s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+17.346299s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+17.346360s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=515 index=0 length=9
+[t+17.346651s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=515 index=0 length=117
+[t+17.346997s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+17.347035s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+17.347068s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+17.347094s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+17.347122s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+17.347178s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=516 index=0 length=9
+[t+17.347476s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=516 index=0 length=62
+[t+17.347745s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+17.347783s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+17.347841s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=517 index=0 length=9
+[t+17.348127s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=517 index=0 length=139
+[t+17.348545s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+17.348583s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+17.348615s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x02
+[t+17.348651s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x0a
+[t+17.348677s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x0a
+[t+17.349607s][T52040] [BOARD] CP_USB_LAB EP0 setup type=0 request=9 value=6 index=0 length=0
+[t+17.349731s][T52040] [BOARD] CP_USB_LAB synthetic SET_CONFIGURATION=6
+[t+17.349983s][T52040] [BOARD] CP_USB_LAB EP0 setup type=0 request=3 value=3 index=0 length=0
+[t+17.350001s][T52040] [BOARD] CP_USB_LAB EP0 STALL
+[t+17.350250s][T52040] [BOARD] CP_USB_LAB EP0 setup type=0 request=3 value=4 index=0 length=0
+[t+17.350268s][T52040] [BOARD] CP_USB_LAB EP0 STALL
+[t+17.360883s][T52040] [NKDBG] UART3: !!!!!EXT_USB_PortChange(No MassStroage) !!!!!
+[t+17.416833s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+17.417047s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+17.417247s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=3
+[t+17.417440s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+18.491370s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+18.611684s][T52040] [GUEST_HOST] Azera legacy autorun result ticket=1 ok=1 error=0
+[t+19.462445s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+19.662261s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0005B79F
+[t+19.662294s][T52040] [BOARD] Azera timer event nowNs=11435089111 pc=8400C348 cpsr=60000093
+[t+20.433646s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+20.433882s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+20.434184s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=3
+[t+21.053009s][T52040] [GUEST_HOST] Azera guest process pid=00400002 name=NK.EXE threads=97
+[t+21.053041s][T52040] [GUEST_HOST] Azera guest process pid=01770002 name=udevice.exe threads=5
+[t+21.053062s][T52040] [GUEST_HOST] Azera guest process pid=01A20002 name=udevice.exe threads=1
+[t+21.053073s][T52040] [GUEST_HOST] Azera guest process pid=031D0002 name=udevice.exe threads=1
+[t+21.053081s][T52040] [GUEST_HOST] Azera guest process pid=04770002 name=servicesd.exe threads=6
+[t+21.053088s][T52040] [GUEST_HOST] Azera guest process pid=04CC0002 name=explorer.exe threads=4
+[t+21.053097s][T52040] [GUEST_HOST] Azera guest process pid=05330002 name=AzeraUsbStartupProbe.exe threads=1
+[t+21.417567s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+21.667016s][T52040] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+21.667045s][T52040] [BOARD] Azera timer event nowNs=12252868661 pc=840277CC cpsr=80000113
+[t+21.667107s][T52040] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+21.667124s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+21.667138s][T52040] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+21.667148s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+21.667156s][T52040] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+21.667164s][T52040] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+21.667173s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+21.667828s][T52040] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+22.112510s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000637BF
+[t+22.112542s][T52040] [BOARD] Azera timer event nowNs=12436065678 pc=8401FF10 cpsr=80000013
+[t+22.389547s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+22.468985s][T52040] [BOARD] CP_USB_LAB write off=11A size=1 value=00000064 pc=C08C5310
+[t+22.469022s][T52040] [BOARD] CP_USB_LAB write off=110 size=1 value=00000000 pc=C08C5310
+[t+22.469046s][T52040] [BOARD] CP_USB_LAB write off=111 size=1 value=00000002 pc=C08C5310
+[t+22.469060s][T52040] [BOARD] CP_USB_LAB write off=11B size=1 value=00000000 pc=C08C5310
+[t+22.469075s][T52040] [BOARD] CP_USB_LAB read off=112 size=1 value=00000000 pc=C08C5310
+[t+22.469087s][T52040] [BOARD] CP_USB_LAB read off=113 size=1 value=00000000 pc=C08C5310
+[t+22.469100s][T52040] [BOARD] CP_USB_LAB write off=112 size=1 value=00000000 pc=C08C5310
+[t+22.469111s][T52040] [BOARD] CP_USB_LAB write off=113 size=1 value=00000000 pc=C08C5310
+[t+22.469124s][T52040] [BOARD] CP_USB_LAB read off=112 size=1 value=00000000 pc=C08C5384
+[t+22.469134s][T52040] [BOARD] CP_USB_LAB read off=113 size=1 value=00000000 pc=C08C5384
+[t+22.469143s][T52040] [BOARD] CP_USB_LAB write off=112 size=1 value=00000000 pc=C08C5384
+[t+22.469152s][T52040] [BOARD] CP_USB_LAB write off=113 size=1 value=00000094 pc=C08C5384
+[t+22.469163s][T52040] [BOARD] CP_USB_LAB read off=112 size=1 value=00000000 pc=C08C53D8
+[t+22.469173s][T52040] [BOARD] CP_USB_LAB read off=113 size=1 value=00000094 pc=C08C53D8
+[t+22.469202s][T52040] [BOARD] CP_USB_LAB read off=112 size=1 value=00000000 pc=C08C6888
+[t+22.469212s][T52040] [BOARD] CP_USB_LAB read off=113 size=1 value=00000094 pc=C08C6888
+[t+22.469221s][T52040] [BOARD] CP_USB_LAB write off=112 size=1 value=00000000 pc=C08C6888
+[t+22.469230s][T52040] [BOARD] CP_USB_LAB write off=113 size=1 value=00000094 pc=C08C6888
+[t+22.469254s][T52040] [BOARD] CP_USB_LAB read off=112 size=1 value=00000000 pc=C08C4FEC
+[t+22.469264s][T52040] [BOARD] CP_USB_LAB read off=113 size=1 value=00000094 pc=C08C4FEC
+[t+22.469320s][T52040] [BOARD] CP_USB_LAB read off=112 size=1 value=00000000 pc=C08C5CC0
+[t+22.469333s][T52040] [BOARD] CP_USB_LAB read off=113 size=1 value=00000094 pc=C08C5CC0
+[t+22.469349s][T52040] [BOARD] CP_USB_LAB write off=112 size=1 value=00000000 pc=C08C5CC0
+[t+22.469364s][T52040] [BOARD] CP_USB_LAB write off=113 size=1 value=00000020 pc=C08C5CC0
+[t+22.469377s][T52040] [BOARD] CP_USB_LAB read off=112 size=1 value=00000000 pc=C08C5CC0
+[t+22.469389s][T52040] [BOARD] CP_USB_LAB read off=113 size=1 value=00000020 pc=C08C5CC0
+[t+22.469407s][T52040] [BOARD] CP_USB_LAB write off=112 size=1 value=00000000 pc=C08C5D90
+[t+22.469420s][T52040] [BOARD] CP_USB_LAB write off=113 size=1 value=00000030 pc=C08C5D90
+[t+22.469441s][T52040] [BOARD] CP_USB_LAB write off=204 size=4 value=00000000 pc=C08C5BE4
+[t+22.469456s][T52040] [BOARD] CP_USB_LAB write off=208 size=4 value=00000000 pc=C08C5C00
+[t+22.469466s][T52040] [BOARD] CP_USB_LAB write off=20C size=4 value=00000000 pc=C08C5C00
+[t+22.469478s][T52040] [BOARD] CP_USB_LAB write off=208 size=4 value=81B02000 pc=C08C5C3C
+[t+22.469488s][T52040] [BOARD] CP_USB_LAB write off=20C size=4 value=00000006 pc=C08C5C3C
+[t+22.469497s][T52040] [BOARD] CP_USB_LAB write off=204 size=4 value=0000061B pc=C08C5C3C
+[t+22.469513s][T52040] [BOARD] CP_USB_LAB DMA complete channel=0 error=0 remaining=0
+[t+22.469572s][T52040] [BOARD] CP_USB_LAB read off=200 size=4 value=00000001 pc=C08922B8
+[t+22.469838s][T52040] [BOARD] CP_USB_LAB read off=112 size=1 value=00000002 pc=C08C5EB8
+[t+22.469855s][T52040] [BOARD] CP_USB_LAB read off=113 size=1 value=00000030 pc=C08C5EB8
+[t+22.469870s][T52040] [BOARD] CP_USB_LAB read off=112 size=1 value=00000002 pc=C08C5EB8
+[t+22.469883s][T52040] [BOARD] CP_USB_LAB read off=113 size=1 value=00000030 pc=C08C5EB8
+[t+22.469896s][T52040] [BOARD] CP_USB_LAB write off=112 size=1 value=00000003 pc=C08C5EB8
+[t+22.470757s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=6
+[t+22.470776s][T52040] [BOARD] CP_USB_LAB loopback OUT local=1 remote=4 bytes=6
+[t+22.470806s][T52040] [BOARD] CP_USB_LAB write off=113 size=1 value=00000030 pc=C08C5EF8
+[t+22.470931s][T52040] [BOARD] CP_USB_LAB read off=112 size=1 value=00000000 pc=C08C55E0
+[t+22.470948s][T52040] [BOARD] CP_USB_LAB read off=113 size=1 value=00000030 pc=C08C55E0
+[t+22.470988s][T52040] [BOARD] CP_USB_LAB read off=112 size=1 value=00000000 pc=C08C4CE0
+[t+22.471002s][T52040] [BOARD] CP_USB_LAB read off=113 size=1 value=00000030 pc=C08C4CE0
+[t+22.471041s][T52040] [BOARD] CP_USB_LAB write off=204 size=4 value=00000000 pc=C08C5B84
+[t+22.471054s][T52040] [BOARD] CP_USB_LAB write off=208 size=4 value=00000000 pc=C08C5B84
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+23.497759s][T52040] [GUEST_HOST] Azera guest window hwnd=70022480 pid=04CC0002 visible=0 title=
+[t+23.497792s][T52040] [GUEST_HOST] Azera guest window hwnd=700222A0 pid=04CC0002 visible=1 title=
+[t+23.497814s][T52040] [GUEST_HOST] Azera guest window hwnd=700225A0 pid=04CC0002 visible=0 title=Task Manager
+[t+23.497828s][T52040] [GUEST_HOST] Azera guest window hwnd=70022B60 pid=04CC0002 visible=0 title=Default Ime
+[t+23.497843s][T52040] [GUEST_HOST] Azera guest window hwnd=70021EC0 pid=01770002 visible=0 title=Input Panel
+[t+23.497856s][T52040] [GUEST_HOST] Azera guest window hwnd=700217C0 pid=04CC0002 visible=0 title=
+[t+23.497868s][T52040] [GUEST_HOST] Azera guest window hwnd=70021640 pid=04CC0002 visible=1 title=
+[t+23.497879s][T52040] [GUEST_HOST] Azera guest window hwnd=70020CE0 pid=01770002 visible=0 title=WinCENotify
+[t+23.497889s][T52040] [GUEST_HOST] Azera guest window hwnd=700207E0 pid=00400002 visible=0 title=CursorWindow
+[t+29.242636s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0007B821
+[t+29.242672s][T52040] [BOARD] Azera timer event nowNs=15439056411 pc=FFFFCBD4 cpsr=80000013
+[t+31.507778s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00083842
+[t+31.507811s][T52040] [BOARD] Azera timer event nowNs=16440063478 pc=8400C348 cpsr=60000093
+[t+32.461672s][T52040] [BOARD] CP_USB_LAB DMA complete channel=1 error=0 remaining=0
+[t+32.462778s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=184
+[t+32.462802s][T52040] [BOARD] CP_USB_LAB loopback OUT local=1 remote=4 bytes=184
+[t+32.541200s][T52040] [BOARD] CP_USB_LAB loopback IN local=1 remote=5 bytes=1
+[t+32.541383s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+32.541577s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+32.541757s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=7
+[t+32.541933s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+32.542116s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=64
+[t+32.542289s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=80
+[t+32.542530s][T52040] [BOARD] CP_USB_LAB DMA complete channel=2 error=0 remaining=0
+[t+32.561107s][T52040] [BOARD] CP_USB_LAB loopback IN local=1 remote=5 bytes=2
+[t+32.561342s][T52040] [BOARD] CP_USB_LAB DMA complete channel=3 error=0 remaining=0
+[t+32.576047s][T52040] [BOARD] CP_USB_LAB loopback IN local=1 remote=5 bytes=7
+[t+32.576242s][T52040] [BOARD] CP_USB_LAB DMA complete channel=4 error=0 remaining=0
+[t+32.590749s][T52040] [BOARD] CP_USB_LAB loopback IN local=1 remote=5 bytes=19
+[t+32.590944s][T52040] [BOARD] CP_USB_LAB DMA complete channel=5 error=0 remaining=0
+[t+32.605523s][T52040] [BOARD] CP_USB_LAB loopback IN local=1 remote=5 bytes=64
+[t+32.605710s][T52040] [BOARD] CP_USB_LAB DMA complete channel=6 error=0 remaining=0
+[t+32.620519s][T52040] [BOARD] CP_USB_LAB loopback IN local=1 remote=5 bytes=80
+[t+32.620707s][T52040] [BOARD] CP_USB_LAB DMA complete channel=7 error=0 remaining=0
+[t+32.640240s][T52040] [BOARD] CP_USB_LAB DMA complete channel=0 error=0 remaining=0
+[t+32.641416s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=9
+[t+32.641449s][T52040] [BOARD] CP_USB_LAB loopback OUT local=1 remote=4 bytes=9
+[t+33.004127s][T52040] [BOARD] CP_USB_LAB DMA complete channel=1 error=0 remaining=0
+[t+33.005142s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=148
+[t+33.005163s][T52040] [BOARD] CP_USB_LAB loopback OUT local=1 remote=4 bytes=148
+[t+33.050101s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+33.050302s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+33.050485s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=7
+[t+33.050660s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+33.050832s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=64
+[t+33.051012s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=257
+[t+33.051180s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+33.051351s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+33.063018s][T52040] [BOARD] CP_USB_LAB loopback IN local=1 remote=5 bytes=1
+[t+33.063192s][T52040] [BOARD] CP_USB_LAB DMA complete channel=2 error=0 remaining=0
+[t+33.077479s][T52040] [BOARD] CP_USB_LAB loopback IN local=1 remote=5 bytes=2
+[t+33.077648s][T52040] [BOARD] CP_USB_LAB DMA complete channel=3 error=0 remaining=0
+[t+33.093361s][T52040] [BOARD] CP_USB_LAB loopback IN local=1 remote=5 bytes=7
+[t+33.093534s][T52040] [BOARD] CP_USB_LAB DMA complete channel=4 error=0 remaining=0
+[t+33.107870s][T52040] [BOARD] CP_USB_LAB loopback IN local=1 remote=5 bytes=19
+[t+33.108113s][T52040] [BOARD] CP_USB_LAB DMA complete channel=5 error=0 remaining=0
+[t+33.125238s][T52040] [BOARD] CP_USB_LAB loopback IN local=1 remote=5 bytes=64
+[t+33.125453s][T52040] [BOARD] CP_USB_LAB DMA complete channel=6 error=0 remaining=0
+[t+33.142944s][T52040] [BOARD] CP_USB_LAB loopback IN local=1 remote=5 bytes=257
+[t+33.143156s][T52040] [BOARD] CP_USB_LAB DMA complete channel=7 error=0 remaining=0
+[t+33.162481s][T52040] [BOARD] CP_USB_LAB DMA complete channel=0 error=0 remaining=0
+[t+33.163679s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=9
+[t+33.163703s][T52040] [BOARD] CP_USB_LAB loopback OUT local=1 remote=4 bytes=9
+[t+33.164069s][T52040] [BOARD] CP_USB_LAB DMA complete channel=1 error=0 remaining=0
+[t+33.165113s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=76
+[t+33.165140s][T52040] [BOARD] CP_USB_LAB loopback OUT local=1 remote=4 bytes=76
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+34.484622s][T52040] [NKDBG] UART3: AbortQueue
+[t+34.484763s][T52040] [NKDBG] UART3: EXT_USB_Off
+[t+34.572764s][T52040] [NKDBG] UART3: Vbus OFF
+[t+35.054246s][T52040] [NKDBG] UART3: ####### FAIL to write reg 0x5 
+[t+35.365300s][T52040] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+38.342891s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0009B8A4
+[t+38.342926s][T52040] [BOARD] Azera timer event nowNs=19443054201 pc=840229A4 cpsr=80000113
+[t+38.803647s][T52040] [NKDBG] UART3: ####### FAIL to write reg 0x6 
+[t+38.803692s][T52040] [NKDBG] UART3: Vbus ON
+[t+39.027294s][T52040] [BOARD] CP_USB_LAB MUSB port reset asserted
+[t+39.393670s][T52040] [BOARD] CP_USB_LAB MUSB port reset asserted
+[t+39.575467s][T52040] [BOARD] CP_USB_LAB MUSB port reset asserted
+[t+39.828357s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=256 index=0 length=8
+[t+39.828770s][T52040] [BOARD] CP_USB_LAB EP0 setup type=0 request=5 value=1 index=0 length=0
+[t+39.853773s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=256 index=0 length=8
+[t+39.854157s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=256 index=0 length=18
+[t+39.854456s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=512 index=0 length=9
+[t+39.854740s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=512 index=0 length=39
+[t+39.855025s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+39.855094s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=513 index=0 length=9
+[t+39.855381s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=513 index=0 length=149
+[t+39.855783s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x01
+[t+39.855823s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x01
+[t+39.855850s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x01
+[t+39.855884s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x03
+[t+39.855939s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=514 index=0 length=9
+[t+39.856235s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=514 index=0 length=62
+[t+39.856506s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+39.856545s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+39.856601s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=515 index=0 length=9
+[t+39.856889s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=515 index=0 length=117
+[t+39.857236s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+39.857276s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+39.857308s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+39.857336s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+39.857365s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+39.857424s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=516 index=0 length=9
+[t+39.857721s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=516 index=0 length=62
+[t+39.857996s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+39.858033s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+39.858090s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=517 index=0 length=9
+[t+39.858392s][T52040] [BOARD] CP_USB_LAB EP0 setup type=128 request=6 value=517 index=0 length=139
+[t+39.858803s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+39.858852s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+39.858897s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x02
+[t+39.858935s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x0a
+[t+39.858962s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x0a
+[t+39.859589s][T52040] [BOARD] CP_USB_LAB EP0 setup type=0 request=9 value=6 index=0 length=0
+[t+39.859704s][T52040] [BOARD] CP_USB_LAB synthetic SET_CONFIGURATION=6
+[t+39.859896s][T52040] [BOARD] CP_USB_LAB EP0 setup type=0 request=3 value=3 index=0 length=0
+[t+39.859913s][T52040] [BOARD] CP_USB_LAB EP0 STALL
+[t+39.860148s][T52040] [BOARD] CP_USB_LAB EP0 setup type=0 request=3 value=4 index=0 length=0
+[t+39.860166s][T52040] [BOARD] CP_USB_LAB EP0 STALL
+[t+39.862104s][T52040] [NKDBG] UART3: !!!!!EXT_USB_PortChange(No MassStroage) !!!!!
+[t+39.915469s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+39.915665s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+39.915831s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=3
+[t+39.915998s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+39.916166s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+39.916332s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+40.141098s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+40.141297s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+40.141475s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=3
+[t+40.612225s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000A38A5
+[t+40.612257s][T52040] [BOARD] Azera timer event nowNs=20443084731 pc=8400BE7C cpsr=80000013
+[t+41.114537s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+42.116333s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+42.564701s][T52040] [BOARD] CP_USB_LAB DMA complete channel=1 error=0 remaining=0
+[t+42.565799s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=6
+[t+42.565824s][T52040] [BOARD] CP_USB_LAB loopback OUT local=1 remote=4 bytes=6
+[t+42.566241s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=1
+[t+42.566372s][T52040] [BOARD] CP_USB_LAB DMA complete channel=2 error=0 remaining=0
+[t+42.566681s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=2
+[t+42.566787s][T52040] [BOARD] CP_USB_LAB DMA complete channel=3 error=0 remaining=0
+[t+42.567065s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=3
+[t+42.567168s][T52040] [BOARD] CP_USB_LAB DMA complete channel=4 error=0 remaining=0
+[t+42.567462s][T52040] [BOARD] CP_USB_LAB DMA complete channel=5 error=0 remaining=0
+[t+42.568693s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=29
+[t+42.568715s][T52040] [BOARD] CP_USB_LAB loopback OUT local=1 remote=4 bytes=29
+[t+42.569018s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=6
+[t+42.569135s][T52040] [BOARD] CP_USB_LAB DMA complete channel=6 error=0 remaining=0
+[t+42.569428s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=6
+[t+42.569535s][T52040] [BOARD] CP_USB_LAB DMA complete channel=7 error=0 remaining=0
+[t+42.569813s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=6
+[t+42.569916s][T52040] [BOARD] CP_USB_LAB DMA complete channel=0 error=0 remaining=0
+[t+42.570192s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=1
+[t+42.570295s][T52040] [BOARD] CP_USB_LAB DMA complete channel=1 error=0 remaining=0
+[t+42.570569s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=2
+[t+42.570672s][T52040] [BOARD] CP_USB_LAB DMA complete channel=2 error=0 remaining=0
+[t+42.570947s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=3
+[t+42.571049s][T52040] [BOARD] CP_USB_LAB DMA complete channel=3 error=0 remaining=0
+[t+42.571345s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=6
+[t+42.571450s][T52040] [BOARD] CP_USB_LAB DMA complete channel=4 error=0 remaining=0
+[t+42.571726s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=6
+[t+42.571827s][T52040] [BOARD] CP_USB_LAB DMA complete channel=5 error=0 remaining=0
+[t+42.605938s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=29
+[t+42.606133s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+42.606305s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+42.606473s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+42.611287s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=29
+[t+42.611455s][T52040] [BOARD] CP_USB_LAB DMA complete channel=6 error=0 remaining=0
+[t+42.611804s][T52040] [BOARD] CP_USB_LAB DMA complete channel=7 error=0 remaining=0
+[t+42.612788s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=9
+[t+42.612809s][T52040] [BOARD] CP_USB_LAB loopback OUT local=1 remote=4 bytes=9
+[t+42.613076s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=1
+[t+42.613195s][T52040] [BOARD] CP_USB_LAB DMA complete channel=0 error=0 remaining=0
+[t+42.613489s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=2
+[t+42.613599s][T52040] [BOARD] CP_USB_LAB DMA complete channel=1 error=0 remaining=0
+[t+42.613888s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=6
+[t+42.614000s][T52040] [BOARD] CP_USB_LAB DMA complete channel=2 error=0 remaining=0
+[t+43.056544s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000AB8C5
+[t+43.056573s][T52040] [BOARD] Azera timer event nowNs=21444061280 pc=8402788C cpsr=80000013
+[t+43.070412s][T52040] [BOARD] CP_USB_LAB loopback IN local=2 remote=5 bytes=19
+[t+43.070557s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+43.070738s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=10
+[t+43.070966s][T52040] [BOARD] CP_USB_LAB DMA complete channel=3 error=0 remaining=0
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+48.883416s][T52040] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+48.883446s][T52040] [BOARD] Azera timer event nowNs=23913024906 pc=840276CC cpsr=80000113
+[t+48.883490s][T52040] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+48.883519s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+48.883541s][T52040] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+48.883550s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+48.883567s][T52040] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+48.883577s][T52040] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+48.883583s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+48.884019s][T52040] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+50.125404s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000C3948
+[t+50.125439s][T52040] [BOARD] Azera timer event nowNs=24448059085 pc=8402779C cpsr=80000013
+[t+52.411493s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000CB969
+[t+52.411532s][T52040] [BOARD] Azera timer event nowNs=25449066171 pc=840277CC cpsr=80000013
+[t+52.562821s][T52040] [BOARD] CP_USB_LAB DMA complete channel=2 error=0 remaining=0
+[t+52.563997s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=184
+[t+52.644495s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+52.644702s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+52.644877s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=7
+[t+52.645047s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+52.645213s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=64
+[t+52.645378s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=80
+[t+52.743663s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=9
+[t+53.050395s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=148
+[t+53.143436s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+53.143640s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+53.143816s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=7
+[t+53.143993s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+53.144176s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=64
+[t+53.144371s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=257
+[t+53.144537s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+53.144703s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+53.250244s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=9
+[t+53.251478s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=76
+[t+53.267124s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=10
+[t+53.272655s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=7
+[t+53.272844s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+53.273023s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=64
+[t+53.273200s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=257
+[t+53.273383s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+53.273549s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+53.273716s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=7
+[t+53.273881s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+53.399617s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=64
+[t+53.399847s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=257
+[t+53.400034s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+53.400206s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+53.400376s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=7
+[t+53.400547s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+53.400717s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=63
+[t+53.400886s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=9
+[t+53.511476s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+53.512410s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+53.513498s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=10
+[t+54.106199s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+54.106401s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+54.106586s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+54.445846s][T52040] [BOARD] CP_USB_LAB synthetic USB disconnected
+[t+54.445874s][T52040] [BOARD] CP_USB_LAB control seq=4 verb=2
+[t+54.445969s][T52040] [BOARD] Azera USB delay trace pc=C0893B2C r0=D05DB100 lr=D05DB000 target=C00667C8
+[t+54.584549s][T52040] [NKDBG] UART3: AbortQueue
+[t+54.584683s][T52040] [NKDBG] UART3: EXT_USB_Off
+[t+54.674211s][T52040] [BOARD] Azera USB delay trace pc=C0893B2C r0=D05DB100 lr=D05DB000 target=00000000
+[t+54.674275s][T52040] [NKDBG] UART3: Vbus OFF
+[t+54.792377s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000D398A
+[t+54.792406s][T52040] [BOARD] Azera timer event nowNs=26450073260 pc=840277CC cpsr=80000013
+[t+55.152852s][T52040] [NKDBG] UART3: ####### FAIL to write reg 0x5 
+[t+56.240535s][T52040] [BOARD] CP_USB_LAB synthetic USB connected
+[t+56.240566s][T52040] [BOARD] CP_USB_LAB control seq=5 verb=10
+[t+57.024340s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000DB9AB
+[t+57.024367s][T52040] [BOARD] Azera timer event nowNs=27451080330 pc=FFFFCBD4 cpsr=80000013
+[t+58.918901s][T52040] [NKDBG] UART3: ####### FAIL to write reg 0x6 
+[t+58.918946s][T52040] [NKDBG] UART3: Vbus ON
+[t+59.250703s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000E39CC
+[t+59.250733s][T52040] [BOARD] Azera timer event nowNs=28452087403 pc=840229A4 cpsr=80000113
+[t+59.968198s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+59.968951s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x01
+[t+59.968996s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x01
+[t+59.969024s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x01
+[t+59.969059s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x03
+[t+59.969641s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+59.969684s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+59.970325s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+59.970363s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+59.970396s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+59.970422s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+59.970451s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+59.971033s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+59.971072s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+59.971783s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x06
+[t+59.971823s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0xff
+[t+59.971857s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x02
+[t+59.971891s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x0a
+[t+59.971921s][T52040] [NKDBG] UART3: \x08InterfaceClass = 0x0a
+[t+59.974964s][T52040] [NKDBG] UART3: !!!!!EXT_USB_PortChange(No MassStroage) !!!!!
+[t+60.029309s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+60.029513s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+60.029681s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=3
+[t+60.029895s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+60.030103s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+60.030287s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+60.136521s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+60.136723s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+60.136903s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=3
+[t+61.234248s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+61.603813s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000EB9EC
+[t+61.603847s][T52040] [BOARD] Azera timer event nowNs=29453063983 pc=FFFFCBD4 cpsr=80000013
+[t+62.217261s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+62.323143s][T52040] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+62.323177s][T52040] [BOARD] Azera timer event nowNs=29743103031 pc=8400BE7C cpsr=80000013
+[t+62.323255s][T52040] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+62.323273s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+62.323288s][T52040] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+62.323305s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+62.323321s][T52040] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+62.323333s][T52040] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+62.323347s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+62.323813s][T52040] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+62.662276s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=6
+[t+62.664966s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=29
+[t+62.702247s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=29
+[t+62.702448s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+62.702653s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+62.702832s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+62.710814s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=9
+[t+63.170013s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+63.170223s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=10
+[t+63.209973s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=9
+[t+63.285264s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=22
+[t+63.362540s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=184
+[t+64.164669s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000F3A0D
+[t+64.164705s][T52040] [BOARD] Azera timer event nowNs=30454071058 pc=8400BE7C cpsr=80000013
+[t+64.409550s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+64.410555s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+64.411368s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+64.412155s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+64.412922s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+64.413857s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+64.414693s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+64.415473s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+64.416671s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=0
+[t+64.417825s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+64.418632s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+64.419477s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+64.420717s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=398
+[t+66.505424s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000FBA2D
+[t+66.505459s][T52040] [BOARD] Azera timer event nowNs=31455047611 pc=840276B4 cpsr=80000013
+[t+68.798414s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00103A4F
+[t+68.798446s][T52040] [BOARD] Azera timer event nowNs=32456085215 pc=8400C348 cpsr=60000093
+[t+71.056960s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0010BA6F
+[t+71.056995s][T52040] [BOARD] Azera timer event nowNs=33457061768 pc=8401FF44 cpsr=60000093
+[t+72.660117s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=184
+[t+72.735762s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+72.735975s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+72.736178s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=7
+[t+72.736355s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+72.736526s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=64
+[t+72.736694s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=80
+[t+72.835391s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=9
+[t+73.191025s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=148
+[t+73.231229s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+73.231436s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+73.231616s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=7
+[t+73.231787s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+73.231967s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=64
+[t+73.232142s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=257
+[t+73.232307s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+73.232479s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+73.336048s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=9
+[t+73.337697s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=76
+[t+73.353214s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=10
+[t+73.358896s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=7
+[t+73.359090s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+73.359272s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=64
+[t+73.359454s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=257
+[t+73.359623s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+73.359789s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+73.359956s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=7
+[t+73.360128s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+73.378163s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00113A6F
+[t+73.378196s][T52040] [BOARD] Azera timer event nowNs=34457061781 pc=FFFFCBD4 cpsr=80000013
+[t+73.483482s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=64
+[t+73.483699s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=257
+[t+73.483873s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+73.484043s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+73.484215s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=7
+[t+73.484385s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=19
+[t+73.484553s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=63
+[t+73.484724s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=9
+[t+73.596648s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+73.597503s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=512
+[t+73.598616s][T52040] [BOARD] CP_USB_LAB iAP2 to reference bytes=10
+[t+74.173321s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=1
+[t+74.173527s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=2
+[t+74.173707s][T52040] [BOARD] CP_USB_LAB iAP2 from reference bytes=6
+[t+74.519347s][T52040] [BOARD] CP_USB_LAB synthetic USB disconnected
+[t+74.519376s][T52040] [BOARD] CP_USB_LAB control seq=6 verb=2
+[t+74.519478s][T52040] [BOARD] Azera USB delay trace pc=C0893B2C r0=D05DB100 lr=D05DB000 target=C00667C8
+[t+74.655728s][T52040] [NKDBG] UART3: AbortQueue
+[t+74.655851s][T52040] [NKDBG] UART3: EXT_USB_Off
+[t+74.752644s][T52040] [BOARD] Azera USB delay trace pc=C0893B2C r0=D05DB100 lr=D05DB000 target=00000000
+[t+74.752708s][T52040] [NKDBG] UART3: Vbus OFF
+[t+75.233986s][T52040] [NKDBG] UART3: ####### FAIL to write reg 0x5 
+[t+75.694418s][T52040] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0011BAB1
+[t+75.694448s][T52040] [BOARD] Azera timer event nowNs=35459075928 pc=84022998 cpsr=60000093
+[t+75.929462s][T52040] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+75.929492s][T52040] [BOARD] Azera timer event nowNs=35573181156 pc=8402779C cpsr=80000013
+[t+75.929531s][T52040] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+75.929545s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+75.929556s][T52040] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+75.929579s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+75.929596s][T52040] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+75.929604s][T52040] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+75.929610s][T52040] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+75.930044s][T52040] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)

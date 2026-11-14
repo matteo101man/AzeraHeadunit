@@ -1,0 +1,161 @@
+{
+  "binary_sha256": "865589bf8d8014dbbde9c07253a125d4d368293c718197a70a4660971d31536b",
+  "original_functions": [
+    "0x2ee24",
+    "0x69770",
+    "0x65480",
+    "0x66734",
+    "0x72a64"
+  ],
+  "cases": [
+    {
+      "case": "factory play/pause toggle",
+      "owner_play_state": 255,
+      "key": 5,
+      "commands": [
+        {
+          "id": "0x33",
+          "logical_arguments": 2,
+          "first_stack_words": [
+            5,
+            1
+          ]
+        },
+        {
+          "id": "0x33",
+          "logical_arguments": 2,
+          "first_stack_words": [
+            5,
+            0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "factory play/pause toggle",
+      "owner_play_state": 2,
+      "key": 5,
+      "commands": [
+        {
+          "id": "0x33",
+          "logical_arguments": 2,
+          "first_stack_words": [
+            5,
+            1
+          ]
+        },
+        {
+          "id": "0x33",
+          "logical_arguments": 2,
+          "first_stack_words": [
+            5,
+            0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "factory play/pause toggle",
+      "owner_play_state": 1,
+      "key": 6,
+      "commands": [
+        {
+          "id": "0x33",
+          "logical_arguments": 2,
+          "first_stack_words": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "0x33",
+          "logical_arguments": 2,
+          "first_stack_words": [
+            6,
+            0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "factory play/pause toggle",
+      "owner_play_state": 0,
+      "key": 6,
+      "commands": [
+        {
+          "id": "0x33",
+          "logical_arguments": 2,
+          "first_stack_words": [
+            6,
+            1
+          ]
+        },
+        {
+          "id": "0x33",
+          "logical_arguments": 2,
+          "first_stack_words": [
+            6,
+            0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "factory playback rejected by original gate",
+      "zero_field": "0xd14",
+      "passed": true
+    },
+    {
+      "case": "factory playback rejected by original gate",
+      "zero_field": "0xd17",
+      "passed": true
+    },
+    {
+      "case": "factory playback rejected by original gate",
+      "zero_field": "0xa01",
+      "passed": true
+    },
+    {
+      "case": "original service notification changes selected profile flag",
+      "service": 3,
+      "status": 0,
+      "profile_offset": "0x41",
+      "value": 1,
+      "passed": true
+    },
+    {
+      "case": "original service notification changes selected profile flag",
+      "service": 3,
+      "status": 3,
+      "profile_offset": "0x41",
+      "value": 0,
+      "passed": true
+    },
+    {
+      "case": "original service notification changes selected profile flag",
+      "service": 5,
+      "status": 0,
+      "profile_offset": "0x43",
+      "value": 1,
+      "passed": true
+    },
+    {
+      "case": "original service notification changes selected profile flag",
+      "service": 5,
+      "status": 3,
+      "profile_offset": "0x43",
+      "value": 0,
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Owner state and service callbacks supplied as synthetic fixtures.",
+    "OS locks, allocation/memory routines, secondary UI/service side effects and terminal module submission are intercepted.",
+    "No proof of physical profile negotiation, command acknowledgement or speaker audio.",
+    "Service ids remain numerical here; human profile names require separate protocol evidence."
+  ]
+}

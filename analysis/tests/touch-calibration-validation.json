@@ -1,0 +1,89 @@
+{
+  "method": "Execute original Touch_Calib save routine with in-memory CE API fixtures.\nNo real registry, touch API, filesystem or headunit writes are performed.",
+  "sha256": "b245e4105b451cfc2bdafa20559402edbe5bbb6931568952a57ae70aa95e0ce9",
+  "physicalHeadunitTested": false,
+  "cases": [
+    {
+      "TouchCalibrateReturn": 0,
+      "saveRoutineReturn": 1,
+      "unchangedRegistryStillSaved": true,
+      "operations": [
+        {
+          "op": "TouchCalibrate",
+          "return": 0
+        },
+        {
+          "op": "RegQueryValueExW",
+          "value": "unchanged fixture CalibrationData",
+          "return": 0
+        },
+        {
+          "op": "WriteFile",
+          "path": "\\DISKA3\\System\\calib.bak",
+          "bytes": 4
+        },
+        {
+          "op": "WriteFile",
+          "path": "\\DISKA3\\System\\calib.bak",
+          "bytes": 82
+        },
+        {
+          "op": "WriteFile",
+          "path": "\\DISKA3\\System\\calib.cgf",
+          "bytes": 4
+        },
+        {
+          "op": "WriteFile",
+          "path": "\\DISKA3\\System\\calib.cgf",
+          "bytes": 82
+        },
+        {
+          "op": "DeleteFileW",
+          "path": "\\DISKA3\\System\\calib.bak"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "TouchCalibrateReturn": 1,
+      "saveRoutineReturn": 1,
+      "unchangedRegistryStillSaved": true,
+      "operations": [
+        {
+          "op": "TouchCalibrate",
+          "return": 1
+        },
+        {
+          "op": "RegQueryValueExW",
+          "value": "unchanged fixture CalibrationData",
+          "return": 0
+        },
+        {
+          "op": "WriteFile",
+          "path": "\\DISKA3\\System\\calib.bak",
+          "bytes": 4
+        },
+        {
+          "op": "WriteFile",
+          "path": "\\DISKA3\\System\\calib.bak",
+          "bytes": 82
+        },
+        {
+          "op": "WriteFile",
+          "path": "\\DISKA3\\System\\calib.cgf",
+          "bytes": 4
+        },
+        {
+          "op": "WriteFile",
+          "path": "\\DISKA3\\System\\calib.cgf",
+          "bytes": 82
+        },
+        {
+          "op": "DeleteFileW",
+          "path": "\\DISKA3\\System\\calib.bak"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,1444 @@
+# LibComm.dll SHA256 1a5eeb3b5b3c444f9f30a86855094d48d1214d6857e09166729fa60b75ef325f; preferred image base 0x100000; ARM mode
+# Export entrypoints are often branch wrappers; follow their targets. Literal pools may decode as instructions.
+00101000: andseq   r1, r0, r4, lsr #31
+00101004: andseq   r3, r0, r0, lsl r2
+00101008: push     {r4, r5, r6, r7, r8, lr}
+0010100c: sub      sp, sp, #0x114
+00101010: mov      r6, r3
+00101014: mov      r5, r2
+00101018: mov      r8, r1
+0010101c: ldr      lr, [pc, #0xe0] ; literal 0x101104=0x10407c 
+00101020: ldr      lr, [lr]
+00101024: str      lr, [sp, #0x110]
+00101028: cmp      r8, #0xd0
+0010102c: cmpeq    r5, #0x46
+00101030: ldreq    r1, [pc, #0xc8] ; literal 0x101100=0x103034 
+00101034: ldr      r7, [sp, #0x12c]
+00101038: moveq    r0, #0
+0010103c: beq      #0x101054
+00101040: ldr      r3, [r0, #0x7c]
+00101044: movs     r4, r3
+00101048: bne      #0x10105c
+0010104c: ldr      r0, [pc, #0xa8] ; literal 0x1010fc=0x103028 
+00101050: mov      r1, #0
+00101054: bl       #0x101da4
+00101058: mov      r4, r0
+0010105c: cmp      r4, #0
+00101060: beq      #0x1010e8
+00101064: mov      r3, #0x100
+00101068: orr      r2, r3, #3
+0010106c: mov      r1, #0
+00101070: add      r0, sp, #0xc
+00101074: bl       #0x102034
+00101078: add      r3, r6, #1
+0010107c: and      r3, r3, #0xff
+00101080: strb     r3, [sp, #0xd]
+00101084: strb     r8, [sp, #0xc]
+00101088: strb     r5, [sp, #0xe]
+0010108c: cmp      r6, #0
+00101090: ble      #0x1010a8
+00101094: mov      r2, r6
+00101098: mov      r1, r7
+0010109c: add      r0, sp, #0xf
+001010a0: bl       #0x102024
+001010a4: ldrb     r3, [sp, #0xd]
+001010a8: mov      r1, #0
+001010ac: add      r3, r3, #2
+001010b0: add      r2, sp, #0xc
+001010b4: str      r1, [sp]
+001010b8: str      r3, [sp, #4]
+001010bc: str      r2, [sp, #8]
+001010c0: add      r3, sp, #0
+001010c4: mov      r2, #0
+001010c8: mov      r1, #0x4a
+001010cc: mov      r0, r4
+001010d0: bl       #0x101d94
+001010d4: ldr      r0, [sp, #0x110]
+001010d8: bl       #0x102044
+001010dc: mov      r0, #1
+001010e0: add      sp, sp, #0x114
+001010e4: pop      {r4, r5, r6, r7, r8, pc}
+001010e8: ldr      r0, [sp, #0x110]
+001010ec: bl       #0x102044
+001010f0: mov      r0, #0
+001010f4: add      sp, sp, #0x114
+001010f8: pop      {r4, r5, r6, r7, r8, pc}
+001010fc: andseq   r3, r0, r8, lsr #32
+00101100: andseq   r3, r0, r4, lsr r0
+00101104: andseq   r4, r0, ip, ror r0
+00101108: push     {r4, r5, r6, r7, lr}
+0010110c: mov      r7, r1
+00101110: mov      r6, r0
+00101114: ldr      r3, [r7, #4]
+00101118: cmp      r3, #3
+0010111c: mvnlo    r0, #0
+00101120: poplo    {r4, r5, r6, r7, pc}
+00101124: ldr      r2, [r6, #0x68]
+00101128: ldr      r5, [r6, #0x60]
+0010112c: mov      r1, #0x100
+00101130: add      r3, r2, r2, lsl #7
+00101134: add      r4, r2, r3, lsl #1
+00101138: add      r0, r4, r5
+0010113c: orr      r2, r1, #3
+00101140: mov      r1, #0
+00101144: bl       #0x102034
+00101148: ldr      r2, [r7, #4]
+0010114c: ldr      r1, [r7, #8]
+00101150: add      r0, r4, r5
+00101154: bl       #0x102024
+00101158: ldr      r2, [r6, #0x68]
+0010115c: ldrb     r1, [r4, r5]
+00101160: ldr      lr, [r6, #0x64]
+00101164: lsl      r3, r2, #8
+00101168: lsl      r3, r3, #0x10
+0010116c: add      r2, r2, #1
+00101170: orr      r0, r1, r3, lsr #16
+00101174: str      r2, [r6, #0x68]
+00101178: cmp      r2, lr
+0010117c: movge    r3, #0
+00101180: strge    r3, [r6, #0x68]
+00101184: pop      {r4, r5, r6, r7, pc}
+00101188: cmp      r1, #0
+0010118c: bmi      #0x1011ac
+00101190: ldr      r3, [r0, #0x64]
+00101194: cmp      r1, r3
+00101198: ldrlt    r2, [r0, #0x60]
+0010119c: addlt    r3, r1, r1, lsl #7
+001011a0: addlt    r3, r1, r3, lsl #1
+001011a4: addlt    r0, r3, r2
+001011a8: movlt    pc, lr
+001011ac: mov      r0, #0
+001011b0: mov      pc, lr
+001011b4: andseq   r1, r0, r4, lsr #31
+001011b8: andseq   r3, r0, r4, lsl r2
+001011bc: push     {r4, r5, r6, r7, r8, sb, lr}
+001011c0: sub      sp, sp, #0x114
+001011c4: mov      r8, r3
+001011c8: mov      r6, r2
+001011cc: mov      r4, r1
+001011d0: ldr      lr, [pc, #0x120] ; literal 0x1012f8=0x10407c 
+001011d4: ldr      lr, [lr]
+001011d8: str      lr, [sp, #0x110]
+001011dc: cmp      r4, #0x42
+001011e0: cmpne    r4, #0xc9
+001011e4: ldrne    r7, [r0, #0x7c]
+001011e8: ldr      r5, [sp, #0x130]
+001011ec: bne      #0x101200
+001011f0: ldr      r0, [pc, #0xfc] ; literal 0x1012f4=0x103130 
+001011f4: mov      r1, #0
+001011f8: bl       #0x101da4
+001011fc: mov      r7, r0
+00101200: cmp      r7, #0
+00101204: beq      #0x1012d4
+00101208: mov      r3, #0x100
+0010120c: orr      r2, r3, #3
+00101210: mov      r1, #0
+00101214: add      r0, sp, #0xc
+00101218: bl       #0x102034
+0010121c: add      r3, r8, #1
+00101220: and      r2, r3, #0xff
+00101224: and      r0, r4, #0xff
+00101228: strb     r2, [sp, #0xd]
+0010122c: strb     r0, [sp, #0xc]
+00101230: strb     r6, [sp, #0xe]
+00101234: cmp      r8, #0
+00101238: ble      #0x101254
+0010123c: mov      r2, r8
+00101240: mov      r1, r5
+00101244: add      r0, sp, #0xf
+00101248: bl       #0x102024
+0010124c: ldrb     r2, [sp, #0xd]
+00101250: ldrb     r0, [sp, #0xc]
+00101254: ldr      r3, [pc, #0x90] ; literal 0x1012ec=0x10320c 
+00101258: ldr      r1, [pc, #0x90] ; literal 0x1012f0=0x103050 
+0010125c: mov      sb, #0
+00101260: ldr      r6, [r3]
+00101264: add      r4, r2, #2
+00101268: add      r5, sp, #0xc
+0010126c: mov      r2, r0
+00101270: mov      r3, r8
+00101274: mov      r0, #0x28
+00101278: str      sb, [sp]
+0010127c: str      r4, [sp, #4]
+00101280: str      r5, [sp, #8]
+00101284: mov      lr, pc
+00101288: mov      pc, r6
+0010128c: add      r3, sp, #0
+00101290: mov      r2, #0
+00101294: mov      r1, #0x4a
+00101298: mov      r0, r7
+0010129c: bl       #0x101d94
+001012a0: ldr      r3, [pc, #0x44] ; literal 0x1012ec=0x10320c 
+001012a4: ldrb     r2, [sp, #0xc]
+001012a8: ldr      r1, [pc, #0x38] ; literal 0x1012e8=0x1030c0 
+001012ac: ldr      r4, [r3]
+001012b0: mov      r3, r8
+001012b4: mov      r0, #0x28
+001012b8: mov      lr, pc
+001012bc: mov      pc, r4
+001012c0: ldr      r0, [sp, #0x110]
+001012c4: bl       #0x102044
+001012c8: mov      r0, #1
+001012cc: add      sp, sp, #0x114
+001012d0: pop      {r4, r5, r6, r7, r8, sb, pc}
+001012d4: ldr      r0, [sp, #0x110]
+001012d8: bl       #0x102044
+001012dc: mov      r0, #0
+001012e0: add      sp, sp, #0x114
+001012e4: pop      {r4, r5, r6, r7, r8, sb, pc}
+001012e8: andseq   r3, r0, r0, asr #1
+001012ec: andseq   r3, r0, ip, lsl #4
+001012f0: andseq   r3, r0, r0, asr r0
+001012f4: andseq   r3, r0, r0, lsr r1
+001012f8: andseq   r4, r0, ip, ror r0
+001012fc: andseq   r1, r0, r4, lsr #31
+00101300: andseq   r3, r0, r8, lsl r2
+00101304: push     {r4, r5, r6, r7, r8, lr}
+00101308: ldr      ip, [pc, #0xe4] ; literal 0x1013f4=0xffffe1ec 
+0010130c: add      sp, sp, ip
+00101310: mov      r7, r3
+00101314: mov      r5, r2
+00101318: mov      r8, r1
+0010131c: mov      r4, r0
+00101320: ldr      lr, [pc, #0xc8] ; literal 0x1013f0=0x10407c 
+00101324: ldr      lr, [lr]
+00101328: add      ip, sp, #0x1000
+0010132c: str      lr, [ip, #0xe10]
+00101330: ldr      lr, [r4, #0x80]
+00101334: movs     r6, lr
+00101338: bne      #0x101370
+0010133c: ldr      r0, [pc, #0xa8] ; literal 0x1013ec=0x10313c 
+00101340: mov      r1, #0
+00101344: bl       #0x101da4
+00101348: cmp      r0, #0
+0010134c: strne    r0, [r4, #0x80]
+00101350: ldr      lr, [r4, #0x80]
+00101354: movs     r6, lr
+00101358: bne      #0x101370
+0010135c: add      r0, sp, #0x1000
+00101360: ldr      r0, [r0, #0xe10]
+00101364: bl       #0x102044
+00101368: mov      r0, #0
+0010136c: b        #0x1013dc
+00101370: mov      r3, #0x1e00
+00101374: orr      r2, r3, #2
+00101378: mov      r1, #0
+0010137c: add      r0, sp, #0xc
+00101380: bl       #0x102034
+00101384: cmp      r5, #0
+00101388: movgt    r2, r5
+0010138c: movgt    r1, r7
+00101390: addgt    r0, sp, #0xe
+00101394: strb     r8, [sp, #0xc]
+00101398: strb     r5, [sp, #0xd]
+0010139c: blgt     #0x102024
+001013a0: ldr      r3, [r4, #0x78]
+001013a4: add      lr, r5, #2
+001013a8: add      r4, sp, #0xc
+001013ac: str      r3, [sp]
+001013b0: add      r3, sp, #0
+001013b4: mov      r2, #0
+001013b8: mov      r1, #0x4a
+001013bc: mov      r0, r6
+001013c0: str      lr, [sp, #4]
+001013c4: str      r4, [sp, #8]
+001013c8: bl       #0x101d94
+001013cc: add      r0, sp, #0x1000
+001013d0: ldr      r0, [r0, #0xe10]
+001013d4: bl       #0x102044
+001013d8: mov      r0, #1
+001013dc: mov      ip, #0x1e00
+001013e0: orr      ip, ip, #0x14
+001013e4: add      sp, sp, ip
+001013e8: pop      {r4, r5, r6, r7, r8, pc}
+001013ec: andseq   r3, r0, ip, lsr r1
+001013f0: andseq   r4, r0, ip, ror r0
+001013f4: .byte    0xec, 0xe1, 0xff, 0xff
+001013f8: push     {r4, r5, r6, r7, r8, lr}
+001013fc: mov      r8, r1
+00101400: mov      r7, r0
+00101404: ldr      r3, [r8, #4]
+00101408: cmp      r3, #2
+0010140c: mvnlo    r0, #0
+00101410: poplo    {r4, r5, r6, r7, r8, pc}
+00101414: ldr      r6, [r7, #0x74]
+00101418: ldr      r5, [r7, #0x6c]
+0010141c: mov      r3, #0x1e00
+00101420: orr      r4, r3, #2
+00101424: mov      r2, r4
+00101428: mla      r0, r6, r4, r5
+0010142c: mov      r1, #0
+00101430: bl       #0x102034
+00101434: ldr      r2, [r8, #4]
+00101438: ldr      r1, [r8, #8]
+0010143c: mla      r0, r6, r4, r5
+00101440: bl       #0x102024
+00101444: ldr      r1, [r7, #0x74]
+00101448: ldr      r2, [r7, #0x70]
+0010144c: add      r3, r1, #1
+00101450: str      r3, [r7, #0x74]
+00101454: cmp      r3, r2
+00101458: lsl      r0, r1, #0x10
+0010145c: lsr      r0, r0, #0x10
+00101460: movge    r3, #0
+00101464: strge    r3, [r7, #0x74]
+00101468: pop      {r4, r5, r6, r7, r8, pc}
+0010146c: cmp      r1, #0
+00101470: bmi      #0x101490
+00101474: ldr      r3, [r0, #0x70]
+00101478: cmp      r1, r3
+0010147c: ldrlt    r2, [r0, #0x6c]
+00101480: movlt    r3, #0x1e00
+00101484: orrlt    r3, r3, #2
+00101488: mlalt    r0, r1, r3, r2
+0010148c: movlt    pc, lr
+00101490: mov      r0, #0
+00101494: mov      pc, lr
+00101498: cmp      r1, #0x30
+0010149c: bhi      #0x1014d8
+001014a0: ldr      r3, [r0, #0x5c]
+001014a4: cmp      r2, #0
+001014a8: movgt    r2, #1
+001014ac: strgt    r2, [r3, r1, lsl #2]
+001014b0: bgt      #0x1014cc
+001014b4: moveq    r2, #0
+001014b8: streq    r2, [r3, r1, lsl #2]
+001014bc: lslne    r2, r1, #2
+001014c0: ldrne    r3, [r2, r3]!
+001014c4: eorne    r3, r3, #1
+001014c8: strne    r3, [r2]
+001014cc: ldr      r3, [r0, #0x5c]
+001014d0: ldr      r0, [r3, r1, lsl #2]
+001014d4: mov      pc, lr
+001014d8: mov      r0, #0
+001014dc: mov      pc, lr
+001014e0: ldr      r3, [r0, #0x5c]
+001014e4: cmp      r3, #0
+001014e8: beq      #0x1014f8
+001014ec: cmp      r1, #0x30
+001014f0: ldrls    r0, [r3, r1, lsl #2]
+001014f4: movls    pc, lr
+001014f8: mov      r0, #0
+001014fc: mov      pc, lr
+00101500: push     {r4, r5, lr}
+00101504: mov      r5, r1
+00101508: mov      r4, r0
+0010150c: add      r0, r4, #4
+00101510: bl       #0x101dc4
+00101514: ldr      r3, [r4, #0x1c]
+00101518: cmp      r3, #0
+0010151c: movls    r5, #0
+00101520: bls      #0x101558
+00101524: ldr      r1, [r4, #0x18]
+00101528: mov      r2, #0x108
+0010152c: mov      r0, r5
+00101530: bl       #0x102024
+00101534: ldr      r3, [r4, #0x1c]
+00101538: ldr      r0, [r4, #0x18]
+0010153c: sub      lr, r3, #1
+00101540: add      r3, lr, lr, lsl #5
+00101544: lsl      r2, r3, #3
+00101548: add      r1, r0, #0x108
+0010154c: str      lr, [r4, #0x1c]
+00101550: bl       #0x10209c
+00101554: mov      r5, #1
+00101558: add      r0, r4, #4
+0010155c: bl       #0x101db4
+00101560: mov      r0, r5
+00101564: pop      {r4, r5, pc}
+00101568: push     {r4, r5, lr}
+0010156c: mov      r5, r1
+00101570: mov      r4, r0
+00101574: add      r0, r4, #4
+00101578: bl       #0x101dc4
+0010157c: ldr      r2, [r4, #0x24]
+00101580: ldr      r3, [r4, #0x1c]
+00101584: cmp      r3, r2
+00101588: bne      #0x1015b8
+0010158c: mov      r3, #0xa50
+00101590: ldr      r0, [r4, #0x18]
+00101594: mul      r1, r2, r3
+00101598: bl       #0x1020ac
+0010159c: cmp      r0, #0
+001015a0: moveq    r0, #0
+001015a4: popeq    {r4, r5, pc}
+001015a8: ldr      r3, [r4, #0x24]
+001015ac: str      r0, [r4, #0x18]
+001015b0: add      r3, r3, #0xa
+001015b4: str      r3, [r4, #0x24]
+001015b8: ldr      r3, [r4, #0x1c]
+001015bc: ldr      r1, [r4, #0x18]
+001015c0: mov      r2, #0x108
+001015c4: add      r3, r3, r3, lsl #5
+001015c8: add      r0, r1, r3, lsl #3
+001015cc: mov      r1, r5
+001015d0: bl       #0x102024
+001015d4: ldr      r3, [r4, #0x1c]
+001015d8: add      r0, r4, #4
+001015dc: add      r3, r3, #1
+001015e0: str      r3, [r4, #0x1c]
+001015e4: bl       #0x101db4
+001015e8: mov      r0, #1
+001015ec: pop      {r4, r5, pc}
+001015f0: push     {r4, lr}
+001015f4: mov      r4, r0
+001015f8: ldr      r3, [r4, #0x24]
+001015fc: mov      r0, #1
+00101600: add      r3, r3, r3, lsl #5
+00101604: lsl      r1, r3, #3
+00101608: bl       #0x1020bc
+0010160c: cmp      r0, #0
+00101610: str      r0, [r4, #0x18]
+00101614: bne      #0x101628
+00101618: ldr      r0, [pc, #0x10] ; literal 0x101630=0x103158 
+0010161c: bl       #0x101dd4
+00101620: mvn      r0, #0
+00101624: pop      {r4, pc}
+00101628: mov      r0, #0
+0010162c: pop      {r4, pc}
+00101630: andseq   r3, r0, r8, asr r1
+00101634: push     {r4, lr}
+00101638: mov      r4, r0
+0010163c: add      r0, r4, #4
+00101640: bl       #0x101dc4
+00101644: ldr      r3, [r4, #0x1c]
+00101648: ldr      r0, [r4, #0x18]
+0010164c: mov      r1, #0
+00101650: add      r3, r3, r3, lsl #5
+00101654: lsl      r2, r3, #3
+00101658: bl       #0x102034
+0010165c: mov      r3, #0
+00101660: str      r3, [r4, #0x1c]
+00101664: str      r3, [r4, #0x20]
+00101668: add      r0, r4, #4
+0010166c: pop      {r4, lr}
+00101670: b        #0x101db4
+00101674: andseq   r1, r0, r4, lsr #31
+00101678: andseq   r3, r0, ip, lsl r2
+0010167c: push     {r4, r5, r6, lr}
+00101680: sub      sp, sp, #0x110
+00101684: mov      r4, r0
+00101688: ldr      r3, [pc, #0xf4] ; literal 0x101784=0x10407c 
+0010168c: ldr      r3, [r3]
+00101690: str      r3, [sp, #0x10c]
+00101694: add      r0, r4, #0x10
+00101698: mov      r5, #0
+0010169c: bl       #0x101dc4
+001016a0: mov      r3, #1
+001016a4: add      r0, r4, #0x10
+001016a8: strb     r3, [r4, #0x24]
+001016ac: bl       #0x101db4
+001016b0: mov      r2, #0x108
+001016b4: mov      r1, #0
+001016b8: add      r0, sp, #4
+001016bc: bl       #0x102034
+001016c0: add      r1, sp, #4
+001016c4: add      r0, r4, #0x30
+001016c8: bl       #0x101500
+001016cc: cmp      r0, #1
+001016d0: bne      #0x101748
+001016d4: ldrb     r6, [sp, #0xe]
+001016d8: cmp      r6, #1
+001016dc: blo      #0x101704
+001016e0: mov      r1, r6
+001016e4: mov      r0, #1
+001016e8: bl       #0x1020bc
+001016ec: movs     r5, r0
+001016f0: beq      #0x101774
+001016f4: mov      r2, r6
+001016f8: add      r1, sp, #0xf
+001016fc: mov      r0, r5
+00101700: bl       #0x102024
+00101704: ldr      r3, [sp, #4]
+00101708: mov      r0, r4
+0010170c: cmp      r3, #1
+00101710: bne      #0x101728
+00101714: ldrb     r1, [sp, #0xd]
+00101718: mov      r3, r5
+0010171c: mov      r2, r6
+00101720: bl       #0x101304
+00101724: b        #0x10173c
+00101728: ldrb     r2, [sp, #0xd]
+0010172c: ldrb     r1, [sp, #0xc]
+00101730: mov      r3, r6
+00101734: str      r5, [sp]
+00101738: bl       #0x101008
+0010173c: cmp      r5, #0
+00101740: movne    r0, r5
+00101744: blne     #0x1020cc
+00101748: add      r0, r4, #0x10
+0010174c: bl       #0x101dc4
+00101750: ldr      r3, [r4, #0x4c]
+00101754: mov      r2, #0
+00101758: strb     r2, [r4, #0x24]
+0010175c: cmp      r3, #1
+00101760: ldrhs    r0, [r4, #0x28]
+00101764: movhs    r1, #3
+00101768: blhs     #0x101d84
+0010176c: add      r0, r4, #0x10
+00101770: bl       #0x101db4
+00101774: ldr      r0, [sp, #0x10c]
+00101778: bl       #0x102044
+0010177c: add      sp, sp, #0x110
+00101780: pop      {r4, r5, r6, pc}
+00101784: andseq   r4, r0, ip, ror r0
+00101788: andseq   r1, r0, r4, lsr #31
+0010178c: andseq   r3, r0, r0, lsr #4
+00101790: push     {r4, r5, r6, r7, lr}
+00101794: sub      sp, sp, #0x10c
+00101798: mov      r5, r3
+0010179c: mov      r6, r2
+001017a0: mov      r7, r1
+001017a4: mov      r4, r0
+001017a8: ldr      lr, [pc, #0xb0] ; literal 0x101860=0x10407c 
+001017ac: ldr      lr, [lr]
+001017b0: str      lr, [sp, #0x108]
+001017b4: mov      r2, #0x108
+001017b8: mov      r1, #0
+001017bc: add      r0, sp, #0
+001017c0: bl       #0x102034
+001017c4: mov      r3, #0xc
+001017c8: str      r3, [sp, #4]
+001017cc: cmp      r5, #0
+001017d0: beq      #0x1017e4
+001017d4: mov      r0, r5
+001017d8: bl       #0x1020dc
+001017dc: add      lr, r0, #0xc
+001017e0: str      lr, [sp, #4]
+001017e4: ldr      r3, [sp, #0x120]
+001017e8: ldr      r2, [sp, #0x124]
+001017ec: strb     r7, [sp, #9]
+001017f0: strb     r3, [sp, #8]
+001017f4: str      r2, [sp]
+001017f8: strb     r6, [sp, #0xa]
+001017fc: cmp      r5, #0
+00101800: beq      #0x101820
+00101804: add      r0, sp, #8
+00101808: bl       #0x1020dc
+0010180c: add      r3, sp, #8
+00101810: add      r0, r0, r3
+00101814: mov      r2, r6
+00101818: mov      r1, r5
+0010181c: bl       #0x102024
+00101820: add      r1, sp, #0
+00101824: add      r0, r4, #0x30
+00101828: bl       #0x101568
+0010182c: add      r0, r4, #0x10
+00101830: bl       #0x101dc4
+00101834: ldrb     r3, [r4, #0x24]
+00101838: cmp      r3, #0
+0010183c: ldreq    r0, [r4, #0x28]
+00101840: moveq    r1, #3
+00101844: bleq     #0x101d84
+00101848: add      r0, r4, #0x10
+0010184c: bl       #0x101db4
+00101850: ldr      r0, [sp, #0x108]
+00101854: bl       #0x102044
+00101858: add      sp, sp, #0x10c
+0010185c: pop      {r4, r5, r6, r7, pc}
+00101860: andseq   r4, r0, ip, ror r0
+00101864: push     {r4, lr}
+00101868: movs     r4, r0
+0010186c: moveq    r0, #0
+00101870: popeq    {r4, pc}
+00101874: ldr      r0, [r4, #0x28]
+00101878: mvn      r1, #0
+0010187c: bl       #0x101de4
+00101880: mov      r0, r4
+00101884: bl       #0x10167c
+00101888: b        #0x101874
+0010188c: push     {r4, lr}
+00101890: mov      r4, r0
+00101894: ldr      r3, [pc, #0x2c] ; literal 0x1018c8=0x10319c 
+00101898: str      r3, [r0], #4
+0010189c: bl       #0x101df4
+001018a0: mov      r3, #0x14
+001018a4: str      r3, [r4, #0x24]
+001018a8: mov      r3, #0
+001018ac: mov      r0, r4
+001018b0: str      r3, [r4, #0x20]
+001018b4: str      r3, [r4, #0x1c]
+001018b8: str      r3, [r4, #0x18]
+001018bc: bl       #0x1015f0
+001018c0: mov      r0, r4
+001018c4: pop      {r4, pc}
+001018c8: mulseq   r0, ip, r1
+001018cc: push     {r4, lr}
+001018d0: mov      r4, r0
+001018d4: ldr      r3, [pc, #0x10] ; literal 0x1018ec=0x10319c 
+001018d8: str      r3, [r0], #4
+001018dc: bl       #0x101e04
+001018e0: mov      r0, r4
+001018e4: pop      {r4, lr}
+001018e8: b        #0x101634
+001018ec: mulseq   r0, ip, r1
+001018f0: push     {r4, r5, lr}
+001018f4: mov      r4, r1
+001018f8: mov      r5, r0
+001018fc: ldr      r3, [pc, #0x20] ; literal 0x101924=0x10319c 
+00101900: str      r3, [r0], #4
+00101904: bl       #0x101e04
+00101908: mov      r0, r5
+0010190c: bl       #0x101634
+00101910: tst      r4, #1
+00101914: movne    r0, r5
+00101918: blne     #0x1020ec
+0010191c: mov      r0, r5
+00101920: pop      {r4, r5, pc}
+00101924: mulseq   r0, ip, r1
+00101928: andseq   r2, r0, ip, lsl #2
+0010192c: andseq   r3, r0, r8, lsr #3
+00101930: mov      ip, sp
+00101934: push     {r0, r1, r2, r3}
+00101938: push     {r4, r5, r6, fp, ip, lr}
+0010193c: add      fp, sp, #0x18
+00101940: sub      sp, sp, #8
+00101944: mov      r4, r0
+00101948: str      r4, [fp]
+0010194c: ldr      r3, [pc, #0x104] ; literal 0x101a58=0x1031d4 
+00101950: str      r3, [r0], #0x30
+00101954: bl       #0x10188c
+00101958: mov      r3, #0x5000
+0010195c: mov      r2, #0x26
+00101960: mov      r6, #0
+00101964: mov      r5, #0x50
+00101968: orr      r0, r3, #0xf0
+0010196c: str      r2, [r4, #4]
+00101970: str      r6, [r4, #0x7c]
+00101974: str      r6, [r4, #0x80]
+00101978: str      r6, [r4, #0x5c]
+0010197c: str      r5, [r4, #0x64]
+00101980: str      r6, [r4, #0x68]
+00101984: bl       #0x1020fc
+00101988: mov      r2, #0x96000
+0010198c: mov      r3, r0
+00101990: orr      r0, r2, #0xa0
+00101994: str      r3, [r4, #0x60]
+00101998: str      r5, [r4, #0x70]
+0010199c: str      r6, [r4, #0x74]
+001019a0: bl       #0x1020fc
+001019a4: mov      r3, r0
+001019a8: mov      r0, #0xc4
+001019ac: str      r3, [r4, #0x6c]
+001019b0: bl       #0x1020fc
+001019b4: mov      r3, r0
+001019b8: mov      r2, #0xc4
+001019bc: mov      r1, #0
+001019c0: str      r3, [r4, #0x5c]
+001019c4: bl       #0x102034
+001019c8: ldr      r3, [r4, #0x5c]
+001019cc: mov      r2, #1
+001019d0: add      r0, r4, #0x10
+001019d4: str      r2, [r3, #0xa0]
+001019d8: ldr      r3, [r4, #0x5c]
+001019dc: str      r2, [r3, #0x94]
+001019e0: bl       #0x101df4
+001019e4: mov      r3, #0
+001019e8: mov      r2, #1
+001019ec: mov      r1, #0
+001019f0: mov      r0, #0
+001019f4: bl       #0x101e24
+001019f8: cmp      r0, #0
+001019fc: ldrne    r2, [pc, #0x50] ; literal 0x101a54=0x101864 
+00101a00: str      r0, [r4, #0x28]
+00101a04: addne    lr, r4, #0x2c
+00101a08: movne    r3, r4
+00101a0c: movne    r1, #0x800
+00101a10: movne    r0, #0
+00101a14: strne    lr, [sp, #4]
+00101a18: strne    r6, [sp]
+00101a1c: blne     #0x101e14
+00101a20: strb     r6, [r4, #0x24]
+00101a24: mov      r0, r4
+00101a28: sub      sp, fp, #0x18
+00101a2c: ldm      sp, {r4, r5, r6, fp, sp, pc}
+00101a30: str      lr, [sp, #-4]!
+00101a34: sub      fp, fp, #0x10
+00101a38: sub      sp, sp, #8
+00101a3c: ldr      r3, [fp]
+00101a40: add      r0, r3, #0x30
+00101a44: bl       #0x1018cc
+00101a48: add      sp, sp, #8
+00101a4c: add      fp, fp, #0x10
+00101a50: ldm      sp!, {pc}
+00101a54: andseq   r1, r0, r4, ror #16
+00101a58: ldrsbeq  r3, [r0], -r4
+00101a5c: andseq   r2, r0, ip, lsl #2
+00101a60: andseq   r3, r0, r0, ror #3
+00101a64: mov      ip, sp
+00101a68: push     {r0, r1, r2, r3}
+00101a6c: push     {r4, r5, fp, ip, lr}
+00101a70: add      fp, sp, #0x14
+00101a74: mov      r4, r0
+00101a78: str      r4, [fp]
+00101a7c: ldr      r3, [pc, #0x68] ; literal 0x101aec=0x1031d4 
+00101a80: str      r3, [r4]
+00101a84: ldr      r0, [r4, #0x5c]
+00101a88: bl       #0x1020ec
+00101a8c: ldr      r0, [r4, #0x6c]
+00101a90: mov      r5, #0
+00101a94: str      r5, [r4, #0x5c]
+00101a98: bl       #0x1020ec
+00101a9c: ldr      r0, [r4, #0x60]
+00101aa0: str      r5, [r4, #0x70]
+00101aa4: bl       #0x1020ec
+00101aa8: str      r5, [r4, #0x64]
+00101aac: ldr      r3, [pc, #0x34] ; literal 0x101ae8=0x10319c 
+00101ab0: str      r3, [r4, #0x30]!
+00101ab4: add      r0, r4, #4
+00101ab8: bl       #0x101e04
+00101abc: mov      r0, r4
+00101ac0: bl       #0x101634
+00101ac4: sub      sp, fp, #0x14
+00101ac8: ldm      sp, {r4, r5, fp, sp, pc}
+00101acc: str      lr, [sp, #-4]!
+00101ad0: sub      fp, fp, #0x10
+00101ad4: ldr      r3, [fp]
+00101ad8: add      r0, r3, #0x30
+00101adc: bl       #0x1018cc
+00101ae0: add      fp, fp, #0x10
+00101ae4: ldm      sp!, {pc}
+00101ae8: mulseq   r0, ip, r1
+00101aec: ldrsbeq  r3, [r0], -r4
+00101af0: push     {r4, lr}
+00101af4: sub      sp, sp, #0x10
+00101af8: mov      r2, #0
+00101afc: strb     r2, [sp, #9]
+00101b00: mov      lr, #0
+00101b04: mov      r4, #0x30
+00101b08: strb     r1, [sp, #8]
+00101b0c: mov      r2, #1
+00101b10: add      r3, sp, #8
+00101b14: mov      r1, #0xa3
+00101b18: str      lr, [sp, #4]
+00101b1c: str      r4, [sp]
+00101b20: bl       #0x101790
+00101b24: add      sp, sp, #0x10
+00101b28: pop      {r4, pc}
+00101b2c: push     {r4, r5, lr}
+00101b30: mov      r4, r1
+00101b34: mov      r5, r0
+00101b38: bl       #0x101a64
+00101b3c: tst      r4, #1
+00101b40: movne    r0, r5
+00101b44: blne     #0x1020ec
+00101b48: mov      r0, r5
+00101b4c: pop      {r4, r5, pc}
+
+# export lCommInit
+00101b50: mov      pc, lr
+
+# export lCommSetBaseHandle
+00101b54: ldr      r3, [pc, #4] ; literal 0x101b60=0x104084 
+00101b58: str      r0, [r3, #0x78]
+00101b5c: mov      pc, lr
+00101b60: andseq   r4, r0, r4, lsl #1
+
+# export lCommSetEmulHandle
+00101b64: ldr      r3, [pc, #4] ; literal 0x101b70=0x104084 
+00101b68: str      r0, [r3, #0x7c]
+00101b6c: mov      pc, lr
+00101b70: andseq   r4, r0, r4, lsl #1
+
+# export lCommSetTDMBHandle
+00101b74: ldr      r3, [pc, #4] ; literal 0x101b80=0x104084 
+00101b78: str      r0, [r3, #0x80]
+00101b7c: mov      pc, lr
+00101b80: andseq   r4, r0, r4, lsl #1
+
+# export lCommSendData
+00101b84: push     {r4, lr}
+00101b88: sub      sp, sp, #8
+00101b8c: mov      lr, r0
+00101b90: ldr      r0, [pc, #0x14] ; literal 0x101bac=0x104084 
+00101b94: mov      r4, #0
+00101b98: str      r4, [sp, #4]
+00101b9c: str      lr, [sp]
+00101ba0: bl       #0x101790
+00101ba4: add      sp, sp, #8
+00101ba8: pop      {r4, pc}
+00101bac: andseq   r4, r0, r4, lsl #1
+
+# export lCommSendDataDirect
+00101bb0: str      lr, [sp, #-4]!
+00101bb4: sub      sp, sp, #4
+00101bb8: mov      lr, r3
+00101bbc: mov      r3, r2
+00101bc0: mov      r2, r1
+00101bc4: mov      r1, r0
+00101bc8: ldr      r0, [pc, #0xc] ; literal 0x101bdc=0x104084 
+00101bcc: str      lr, [sp]
+00101bd0: bl       #0x101008
+00101bd4: add      sp, sp, #4
+00101bd8: pop      {pc}
+00101bdc: andseq   r4, r0, r4, lsl #1
+
+# export lCommTMUSendData
+00101be0: str      lr, [sp, #-4]!
+00101be4: sub      sp, sp, #4
+00101be8: mov      lr, r3
+00101bec: mov      r3, r2
+00101bf0: mov      r2, r1
+00101bf4: mov      r1, r0
+00101bf8: ldr      r0, [pc, #0xc] ; literal 0x101c0c=0x104084 
+00101bfc: str      lr, [sp]
+00101c00: bl       #0x1011bc
+00101c04: add      sp, sp, #4
+00101c08: pop      {pc}
+00101c0c: andseq   r4, r0, r4, lsl #1
+
+# export lCommReceiveData
+00101c10: mov      r1, r0
+00101c14: ldr      r0, [pc] ; literal 0x101c1c=0x104084 
+00101c18: b        #0x101108
+00101c1c: andseq   r4, r0, r4, lsl #1
+
+# export lCommGetProtocol
+00101c20: mov      r1, r0
+00101c24: ldr      r0, [pc] ; literal 0x101c2c=0x104084 
+00101c28: b        #0x101188
+00101c2c: andseq   r4, r0, r4, lsl #1
+
+# export lCommTDMBSendData
+00101c30: push     {r4, lr}
+00101c34: sub      sp, sp, #8
+00101c38: mov      r3, r2
+00101c3c: mov      r2, r1
+00101c40: mov      r1, r0
+00101c44: ldr      r0, [pc, #0x18] ; literal 0x101c64=0x104084 
+00101c48: mov      lr, #1
+00101c4c: mov      r4, #0xb8
+00101c50: str      lr, [sp, #4]
+00101c54: str      r4, [sp]
+00101c58: bl       #0x101790
+00101c5c: add      sp, sp, #8
+00101c60: pop      {r4, pc}
+00101c64: andseq   r4, r0, r4, lsl #1
+
+# export lCommTDMBSendDataDirect
+00101c68: mov      r3, r2
+00101c6c: mov      r2, r1
+00101c70: mov      r1, r0
+00101c74: ldr      r0, [pc] ; literal 0x101c7c=0x104084 
+00101c78: b        #0x101304
+00101c7c: andseq   r4, r0, r4, lsl #1
+
+# export lCommTDMBReceiveData
+00101c80: mov      r1, r0
+00101c84: ldr      r0, [pc] ; literal 0x101c8c=0x104084 
+00101c88: b        #0x1013f8
+00101c8c: andseq   r4, r0, r4, lsl #1
+
+# export lCommTDMBGetProtocol
+00101c90: mov      r1, r0
+00101c94: ldr      r0, [pc] ; literal 0x101c9c=0x104084 
+00101c98: b        #0x10146c
+00101c9c: andseq   r4, r0, r4, lsl #1
+
+# export lCommSetDebugMsgStatus
+00101ca0: mov      r2, r1
+00101ca4: mov      r1, r0
+00101ca8: ldr      r0, [pc] ; literal 0x101cb0=0x104084 
+00101cac: b        #0x101498
+00101cb0: andseq   r4, r0, r4, lsl #1
+
+# export lCommGetDebugMsgStatus
+00101cb4: mov      r1, r0
+00101cb8: ldr      r0, [pc] ; literal 0x101cc0=0x104084 
+00101cbc: b        #0x1014e0
+00101cc0: andseq   r4, r0, r4, lsl #1
+00101cc4: andseq   r1, r0, r4, lsr #31
+00101cc8: andseq   r3, r0, r4, lsr #4
+
+# export lCommRetailMsg
+00101ccc: mov      ip, sp
+00101cd0: push     {r0, r1, r2, r3}
+00101cd4: push     {r4, ip, lr}
+00101cd8: ldr      ip, [pc, #0x90] ; literal 0x101d70=0xfffff7fc 
+00101cdc: add      sp, sp, ip
+00101ce0: movs     r4, r0
+00101ce4: ldr      r3, [pc, #0x80] ; literal 0x101d6c=0x10407c 
+00101ce8: ldr      r3, [r3]
+00101cec: str      r3, [sp, #0x800]
+00101cf0: beq      #0x101d50
+00101cf4: ldr      r0, [pc, #0x6c] ; literal 0x101d68=0x104084 
+00101cf8: mov      r1, #0
+00101cfc: bl       #0x1014e0
+00101d00: cmp      r0, #0
+00101d04: bne      #0x101d1c
+00101d08: ldr      r0, [pc, #0x58] ; literal 0x101d68=0x104084 
+00101d0c: mov      r1, r4
+00101d10: bl       #0x1014e0
+00101d14: cmp      r0, #0
+00101d18: beq      #0x101d50
+00101d1c: ldr      r2, [sp, #0x814]
+00101d20: mov      r3, #0x300
+00101d24: orr      r1, r3, #0xff
+00101d28: mov      r3, #0x800
+00101d2c: orr      r3, r3, #0x18
+00101d30: add      r3, sp, r3
+00101d34: add      r0, sp, #0
+00101d38: bl       #0x10211c
+00101d3c: mov      r3, #0
+00101d40: add      r0, sp, #0
+00101d44: add      ip, sp, #0x700
+00101d48: strh     r3, [ip, #0xfe]
+00101d4c: bl       #0x101dd4
+00101d50: ldr      r0, [sp, #0x800]
+00101d54: bl       #0x102044
+00101d58: mov      ip, #0x800
+00101d5c: orr      ip, ip, #4
+00101d60: add      sp, sp, ip
+00101d64: ldm      sp, {r4, sp, pc}
+00101d68: andseq   r4, r0, r4, lsl #1
+00101d6c: andseq   r4, r0, ip, ror r0
+00101d70: .byte    0xfc, 0xf7, 0xff, 0xff
+
+# export lCommSendHKStop
+00101d74: mov      r1, r0
+00101d78: ldr      r0, [pc] ; literal 0x101d80=0x104084 
+00101d7c: b        #0x101af0
+00101d80: andseq   r4, r0, r4, lsl #1
+00101d84: ldr      ip, [pc, #4] ; literal 0x101d90=0x104000 COREDLL.dll:#494
+00101d88: ldr      ip, [ip]
+00101d8c: bx       ip
+00101d90: andseq   r4, r0, r0
+00101d94: ldr      ip, [pc, #4] ; literal 0x101da0=0x104004 COREDLL.dll:#868
+00101d98: ldr      ip, [ip]
+00101d9c: bx       ip
+00101da0: andseq   r4, r0, r4
+00101da4: ldr      ip, [pc, #4] ; literal 0x101db0=0x104008 COREDLL.dll:#286
+00101da8: ldr      ip, [ip]
+00101dac: bx       ip
+00101db0: andseq   r4, r0, r8
+00101db4: ldr      ip, [pc, #4] ; literal 0x101dc0=0x10400c COREDLL.dll:#5
+00101db8: ldr      ip, [ip]
+00101dbc: bx       ip
+00101dc0: andseq   r4, r0, ip
+00101dc4: ldr      ip, [pc, #4] ; literal 0x101dd0=0x104010 COREDLL.dll:#4
+00101dc8: ldr      ip, [ip]
+00101dcc: bx       ip
+00101dd0: andseq   r4, r0, r0, lsl r0
+00101dd4: ldr      ip, [pc, #4] ; literal 0x101de0=0x104014 COREDLL.dll:#541
+00101dd8: ldr      ip, [ip]
+00101ddc: bx       ip
+00101de0: andseq   r4, r0, r4, lsl r0
+00101de4: ldr      ip, [pc, #4] ; literal 0x101df0=0x104018 COREDLL.dll:#497
+00101de8: ldr      ip, [ip]
+00101dec: bx       ip
+00101df0: andseq   r4, r0, r8, lsl r0
+00101df4: ldr      ip, [pc, #4] ; literal 0x101e00=0x10401c COREDLL.dll:#2
+00101df8: ldr      ip, [ip]
+00101dfc: bx       ip
+00101e00: andseq   r4, r0, ip, lsl r0
+00101e04: ldr      ip, [pc, #4] ; literal 0x101e10=0x104020 COREDLL.dll:#3
+00101e08: ldr      ip, [ip]
+00101e0c: bx       ip
+00101e10: andseq   r4, r0, r0, lsr #32
+00101e14: ldr      ip, [pc, #4] ; literal 0x101e20=0x104024 COREDLL.dll:#492
+00101e18: ldr      ip, [ip]
+00101e1c: bx       ip
+00101e20: andseq   r4, r0, r4, lsr #32
+00101e24: ldr      ip, [pc, #4] ; literal 0x101e30=0x104028 COREDLL.dll:#495
+00101e28: ldr      ip, [ip]
+00101e2c: bx       ip
+00101e30: andseq   r4, r0, r8, lsr #32
+00101e34: mulseq   r0, r0, r3
+00101e38: andseq   r3, r0, r8, lsr #4
+00101e3c: mov      ip, sp
+00101e40: push     {r4, r5, r6, r7, r8, fp, ip, lr}
+00101e44: add      fp, sp, #0x20
+00101e48: sub      sp, sp, #8
+00101e4c: mov      r7, r2
+00101e50: mov      r6, r1
+00101e54: mov      r8, r0
+00101e58: mov      r4, #1
+00101e5c: cmp      r6, #1
+00101e60: ldr      r5, [pc, #0xcc] ; literal 0x101f34=0x104114 
+00101e64: bne      #0x101e9c
+00101e68: ldr      r3, [r5]
+00101e6c: cmp      r3, #0
+00101e70: beq      #0x101e90
+00101e74: mov      r2, r7
+00101e78: mov      r1, #1
+00101e7c: mov      r0, r8
+00101e80: mov      lr, pc
+00101e84: bx       r3
+00101e88: mov      r4, r0
+00101e8c: str      r4, [fp, #-0x28]
+00101e90: cmp      r4, #0
+00101e94: beq      #0x101ebc
+00101e98: bl       #0x10235c
+00101e9c: cmp      r4, #0
+00101ea0: beq      #0x101ebc
+00101ea4: mov      r2, r7
+00101ea8: mov      r1, r6
+00101eac: mov      r0, r8
+00101eb0: bl       #0x102310
+00101eb4: mov      r4, r0
+00101eb8: str      r4, [fp, #-0x28]
+00101ebc: cmp      r6, #0
+00101ec0: bne      #0x101ef8
+00101ec4: bl       #0x1022f4
+00101ec8: cmp      r4, #0
+00101ecc: beq      #0x101ef8
+00101ed0: ldr      r3, [r5]
+00101ed4: cmp      r3, #0
+00101ed8: beq      #0x101ef8
+00101edc: mov      r2, r7
+00101ee0: mov      r1, #0
+00101ee4: mov      r0, r8
+00101ee8: mov      lr, pc
+00101eec: bx       r3
+00101ef0: mov      r4, r0
+00101ef4: str      r4, [fp, #-0x28]
+00101ef8: b        #0x101f0c
+00101efc: mov      r4, #0
+00101f00: str      r4, [fp, #-0x28]
+00101f04: b        #0x101f0c
+00101f08: ldr      r4, [fp, #-0x24]
+00101f0c: mov      r0, r4
+00101f10: sub      sp, fp, #0x20
+00101f14: ldm      sp, {r4, r5, r6, r7, r8, fp, sp, lr}
+00101f18: bx       lr
+00101f1c: str      lr, [sp, #-4]!
+00101f20: ldr      r3, [r0]
+00101f24: mov      r1, r0
+00101f28: ldr      r0, [r3]
+00101f2c: bl       #0x10221c
+00101f30: pop      {pc}
+00101f34: andseq   r4, r0, r4, lsl r1
+00101f38: push     {r4, r5, r6, lr}
+00101f3c: mov      r5, r2
+00101f40: mov      r4, r1
+00101f44: mov      r6, r0
+00101f48: cmp      r4, #1
+00101f4c: bleq     #0x101fc8
+00101f50: mov      r2, r5
+00101f54: mov      r1, r4
+00101f58: mov      r0, r6
+00101f5c: bl       #0x101e3c
+00101f60: pop      {r4, r5, r6, lr}
+00101f64: bx       lr
+00101f68: str      lr, [sp, #-4]!
+00101f6c: ldr      r3, [r2]
+00101f70: tst      r3, #1
+00101f74: bic      lr, r3, #3
+00101f78: ldrne    r3, [r2, #4]
+00101f7c: ldrne    r2, [r2, #8]
+00101f80: addne    r1, r3, r0
+00101f84: rsbne    r3, r2, #0
+00101f88: andne    r3, r3, r1
+00101f8c: subne    r3, r3, r1
+00101f90: addne    r0, r3, r0
+00101f94: ldr      r0, [r0, lr]
+00101f98: bl       #0x102044
+00101f9c: pop      {lr}
+00101fa0: bx       lr
+00101fa4: str      lr, [sp, #-4]!
+00101fa8: mov      r0, r1
+00101fac: ldr      r2, [r3, #4]
+00101fb0: mov      r1, r3
+00101fb4: ldr      r2, [r2, #0xc]
+00101fb8: bl       #0x101f68
+00101fbc: mov      r0, #1
+00101fc0: pop      {lr}
+00101fc4: bx       lr
+00101fc8: push     {r4, r5, lr}
+00101fcc: ldr      r5, [pc, #0x4c] ; literal 0x102020=0x10407c 
+00101fd0: mov      r3, #0xb000
+00101fd4: orr      r4, r3, #0x64
+00101fd8: ldr      r3, [r5]
+00101fdc: cmp      r3, #0
+00101fe0: cmpne    r3, r4
+00101fe4: mvnne    r3, r3
+00101fe8: bne      #0x10200c
+00101fec: bl       #0x1023a0
+00101ff0: mov      r3, #0xff00
+00101ff4: orr      r3, r3, #0xff
+00101ff8: and      r3, r0, r3
+00101ffc: eors     r1, r3, r0, lsr #16
+00102000: moveq    r1, r4
+00102004: mvn      r3, r1
+00102008: str      r1, [r5]
+0010200c: ldr      r2, [pc, #8] ; literal 0x10201c=0x104080 
+00102010: str      r3, [r2]
+00102014: pop      {r4, r5, lr}
+00102018: bx       lr
+0010201c: andseq   r4, r0, r0, lsl #1
+00102020: andseq   r4, r0, ip, ror r0
+00102024: ldr      ip, [pc, #4] ; literal 0x102030=0x10402c COREDLL.dll:#1044
+00102028: ldr      ip, [ip]
+0010202c: bx       ip
+00102030: andseq   r4, r0, ip, lsr #32
+00102034: ldr      ip, [pc, #4] ; literal 0x102040=0x104030 COREDLL.dll:#1047
+00102038: ldr      ip, [ip]
+0010203c: bx       ip
+00102040: andseq   r4, r0, r0, lsr r0
+00102044: ldr      ip, [pc, #0x44] ; literal 0x102090=0x10407c 
+00102048: ldr      ip, [ip]
+0010204c: cmp      r0, ip
+00102050: lsrseq   ip, r0, #0x10
+00102054: bxeq     lr
+00102058: str      lr, [sp, #-4]!
+0010205c: sub      sp, sp, #0xc
+00102060: ldr      ip, [pc, #0x2c] ; literal 0x102094=0x104080 
+00102064: ldr      ip, [ip]
+00102068: str      ip, [sp, #8]
+0010206c: ldr      ip, [pc, #0x1c] ; literal 0x102090=0x10407c 
+00102070: ldr      ip, [ip]
+00102074: str      ip, [sp, #4]
+00102078: ldr      ip, [pc, #0x18] ; literal 0x102098=0xb064 
+0010207c: str      ip, [sp]
+00102080: bl       #0x1023b0
+00102084: add      sp, sp, #0xc
+00102088: pop      {lr}
+0010208c: bx       lr
+00102090: andseq   r4, r0, ip, ror r0
+00102094: andseq   r4, r0, r0, lsl #1
+00102098: andeq    fp, r0, r4, rrx
+0010209c: ldr      ip, [pc, #4] ; literal 0x1020a8=0x104034 COREDLL.dll:#1046
+001020a0: ldr      ip, [ip]
+001020a4: bx       ip
+001020a8: andseq   r4, r0, r4, lsr r0
+001020ac: ldr      ip, [pc, #4] ; literal 0x1020b8=0x104038 COREDLL.dll:#1054
+001020b0: ldr      ip, [ip]
+001020b4: bx       ip
+001020b8: andseq   r4, r0, r8, lsr r0
+001020bc: ldr      ip, [pc, #4] ; literal 0x1020c8=0x10403c COREDLL.dll:#1346
+001020c0: ldr      ip, [ip]
+001020c4: bx       ip
+001020c8: andseq   r4, r0, ip, lsr r0
+001020cc: ldr      ip, [pc, #4] ; literal 0x1020d8=0x104040 COREDLL.dll:#1018
+001020d0: ldr      ip, [ip]
+001020d4: bx       ip
+001020d8: andseq   r4, r0, r0, asr #32
+001020dc: ldr      ip, [pc, #4] ; literal 0x1020e8=0x104044 COREDLL.dll:#1068
+001020e0: ldr      ip, [ip]
+001020e4: bx       ip
+001020e8: andseq   r4, r0, r4, asr #32
+001020ec: ldr      ip, [pc, #4] ; literal 0x1020f8=0x104048 COREDLL.dll:#1094
+001020f0: ldr      ip, [ip]
+001020f4: bx       ip
+001020f8: andseq   r4, r0, r8, asr #32
+001020fc: ldr      ip, [pc, #4] ; literal 0x102108=0x10404c COREDLL.dll:#1095
+00102100: ldr      ip, [ip]
+00102104: bx       ip
+00102108: andseq   r4, r0, ip, asr #32
+0010210c: ldr      ip, [pc, #4] ; literal 0x102118=0x104050 COREDLL.dll:#2512
+00102110: ldr      ip, [ip]
+00102114: bx       ip
+00102118: andseq   r4, r0, r0, asr r0
+0010211c: ldr      ip, [pc, #4] ; literal 0x102128=0x104054 COREDLL.dll:#1132
+00102120: ldr      ip, [ip]
+00102124: bx       ip
+00102128: andseq   r4, r0, r4, asr r0
+0010212c: push     {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+00102130: mov      r5, r0
+00102134: ldr      sb, [pc, #0xbc] ; literal 0x1021f8=0x104110 
+00102138: ldr      sl, [pc, #0xb4] ; literal 0x1021f4=0x10410c 
+0010213c: mov      r4, #0
+00102140: ldr      r6, [sb]
+00102144: ldr      r7, [sl]
+00102148: sub      fp, r7, r6
+0010214c: movs     r3, fp
+00102150: bpl      #0x10215c
+00102154: mov      r5, #0
+00102158: b        #0x1021e8
+0010215c: add      r8, r3, #4
+00102160: cmp      r6, #0
+00102164: beq      #0x102174
+00102168: mov      r0, r6
+0010216c: bl       #0x1023d0
+00102170: mov      r4, r0
+00102174: cmp      r4, r8
+00102178: bhs      #0x1021dc
+0010217c: cmp      r6, #0
+00102180: bne      #0x102190
+00102184: mov      r0, #0x10
+00102188: bl       #0x1023c0
+0010218c: b        #0x1021c8
+00102190: cmp      r4, #0x200
+00102194: lsl      r1, r4, #1
+00102198: addhi    r1, r4, #0x200
+0010219c: cmp      r1, r4
+001021a0: bls      #0x1021b4
+001021a4: mov      r0, r6
+001021a8: bl       #0x1020ac
+001021ac: cmp      r0, #0
+001021b0: bne      #0x1021d0
+001021b4: cmp      r8, r4
+001021b8: bls      #0x102154
+001021bc: mov      r1, r8
+001021c0: mov      r0, r6
+001021c4: bl       #0x1020ac
+001021c8: cmp      r0, #0
+001021cc: beq      #0x102154
+001021d0: asr      r3, fp, #2
+001021d4: add      r7, r0, r3, lsl #2
+001021d8: mov      r6, r0
+001021dc: str      r5, [r7], #4
+001021e0: str      r6, [sb]
+001021e4: str      r7, [sl]
+001021e8: mov      r0, r5
+001021ec: pop      {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+001021f0: bx       lr
+001021f4: andseq   r4, r0, ip, lsl #2
+001021f8: andseq   r4, r0, r0, lsl r1
+001021fc: str      lr, [sp, #-4]!
+00102200: bl       #0x10212c
+00102204: cmp      r0, #0
+00102208: movne    r0, #0
+0010220c: popne    {lr}
+00102210: mvneq    r0, #0
+00102214: popeq    {lr}
+00102218: bx       lr
+0010221c: ldr      ip, [pc, #4] ; literal 0x102228=0x104058 COREDLL.dll:#1645
+00102220: ldr      ip, [ip]
+00102224: bx       ip
+00102228: andseq   r4, r0, r8, asr r0
+0010222c: push     {r4, r5, r6, r7, lr}
+00102230: mov      r6, r2
+00102234: cmp      r1, #0
+00102238: mov      r7, r0
+0010223c: ldr      r3, [pc, #0xac] ; literal 0x1022f0=0x104108 
+00102240: strb     r6, [r3]
+00102244: bne      #0x1022b4
+00102248: ldr      r5, [pc, #0x9c] ; literal 0x1022ec=0x104110 
+0010224c: ldr      r0, [r5]
+00102250: cmp      r0, #0
+00102254: beq      #0x1022a8
+00102258: ldr      r4, [pc, #0x88] ; literal 0x1022e8=0x10410c 
+0010225c: ldr      r3, [r4]
+00102260: sub      r1, r3, #4
+00102264: b        #0x102288
+00102268: ldr      r3, [r1]
+0010226c: cmp      r3, #0
+00102270: beq      #0x102284
+00102274: mov      lr, pc
+00102278: bx       r3
+0010227c: ldr      r0, [r5]
+00102280: ldr      r1, [r4]
+00102284: sub      r1, r1, #4
+00102288: cmp      r1, r0
+0010228c: str      r1, [r4]
+00102290: bhs      #0x102268
+00102294: bl       #0x1020cc
+00102298: mov      r3, #0
+0010229c: mov      r2, #0
+001022a0: str      r3, [r4]
+001022a4: str      r2, [r5]
+001022a8: ldr      r1, [pc, #0x34] ; literal 0x1022e4=0x103018 
+001022ac: ldr      r0, [pc, #0x2c] ; literal 0x1022e0=0x103014 
+001022b0: bl       #0x102328
+001022b4: ldr      r1, [pc, #0x20] ; literal 0x1022dc=0x103020 
+001022b8: ldr      r0, [pc, #0x18] ; literal 0x1022d8=0x10301c 
+001022bc: bl       #0x102328
+001022c0: cmp      r6, #0
+001022c4: moveq    r1, r7
+001022c8: moveq    r0, #0x42
+001022cc: bleq     #0x1023e0
+001022d0: pop      {r4, r5, r6, r7, lr}
+001022d4: bx       lr
+001022d8: andseq   r3, r0, ip, lsl r0
+001022dc: andseq   r3, r0, r0, lsr #32
+001022e0: andseq   r3, r0, r4, lsl r0
+001022e4: andseq   r3, r0, r8, lsl r0
+001022e8: andseq   r4, r0, ip, lsl #2
+001022ec: andseq   r4, r0, r0, lsl r1
+001022f0: andseq   r4, r0, r8, lsl #2
+001022f4: str      lr, [sp, #-4]!
+001022f8: mov      r2, #1
+001022fc: mov      r1, #0
+00102300: mov      r0, #0
+00102304: bl       #0x10222c
+00102308: pop      {lr}
+0010230c: bx       lr
+00102310: str      lr, [sp, #-4]!
+00102314: cmp      r1, #1
+00102318: bleq     #0x1023f0
+0010231c: mov      r0, #1
+00102320: pop      {lr}
+00102324: bx       lr
+00102328: push     {r4, r5, lr}
+0010232c: mov      r5, r1
+00102330: mov      r4, r0
+00102334: b        #0x10234c
+00102338: ldr      r3, [r4]
+0010233c: cmp      r3, #0
+00102340: movne    lr, pc
+00102344: bxne     r3
+00102348: add      r4, r4, #4
+0010234c: cmp      r4, r5
+00102350: blo      #0x102338
+00102354: pop      {r4, r5, lr}
+00102358: bx       lr
+0010235c: str      lr, [sp, #-4]!
+00102360: ldr      r1, [pc, #0x24] ; literal 0x10238c=0x103010 
+00102364: ldr      r0, [pc, #0x1c] ; literal 0x102388=0x10300c 
+00102368: bl       #0x102328
+0010236c: ldr      r1, [pc, #0x10] ; literal 0x102384=0x103008 
+00102370: ldr      r0, [pc, #8] ; literal 0x102380=0x103000 
+00102374: bl       #0x102328
+00102378: pop      {lr}
+0010237c: bx       lr
+00102380: andseq   r3, r0, r0
+00102384: andseq   r3, r0, r8
+00102388: andseq   r3, r0, ip
+0010238c: andseq   r3, r0, r0, lsl r0
+00102390: ldr      ip, [pc, #4] ; literal 0x10239c=0x10405c COREDLL.dll:#87
+00102394: ldr      ip, [ip]
+00102398: bx       ip
+0010239c: andseq   r4, r0, ip, asr r0
+001023a0: ldr      ip, [pc, #4] ; literal 0x1023ac=0x104060 COREDLL.dll:#2696
+001023a4: ldr      ip, [ip]
+001023a8: bx       ip
+001023ac: andseq   r4, r0, r0, rrx
+001023b0: ldr      ip, [pc, #4] ; literal 0x1023bc=0x104064 COREDLL.dll:#1876
+001023b4: ldr      ip, [ip]
+001023b8: bx       ip
+001023bc: andseq   r4, r0, r4, rrx
+001023c0: ldr      ip, [pc, #4] ; literal 0x1023cc=0x104068 COREDLL.dll:#1041
+001023c4: ldr      ip, [ip]
+001023c8: bx       ip
+001023cc: andseq   r4, r0, r8, rrx
+001023d0: ldr      ip, [pc, #4] ; literal 0x1023dc=0x10406c COREDLL.dll:#1049
+001023d4: ldr      ip, [ip]
+001023d8: bx       ip
+001023dc: andseq   r4, r0, ip, rrx
+001023e0: ldr      ip, [pc, #4] ; literal 0x1023ec=0x104070 COREDLL.dll:#544
+001023e4: ldr      ip, [ip]
+001023e8: bx       ip
+001023ec: andseq   r4, r0, r0, ror r0
+001023f0: ldr      ip, [pc, #4] ; literal 0x1023fc=0x104074 COREDLL.dll:#1232
+001023f4: ldr      ip, [ip]
+001023f8: bx       ip
+001023fc: andseq   r4, r0, r4, ror r0
+00102400: str      lr, [sp, #-4]!
+00102404: ldr      r0, [pc, #0x10] ; literal 0x10241c=0x104084 
+00102408: bl       #0x101930
+0010240c: ldr      r0, [pc, #4] ; literal 0x102418=0x102420 
+00102410: pop      {lr}
+00102414: b        #0x1021fc
+00102418: andseq   r2, r0, r0, lsr #8
+0010241c: andseq   r4, r0, r4, lsl #1
+00102420: ldr      r0, [pc] ; literal 0x102428=0x104084 
+00102424: b        #0x101a64
+00102428: andseq   r4, r0, r4, lsl #1
+0010242c: andeq    r0, r0, r0
+00102430: andeq    r0, r0, r0
+00102434: andeq    r0, r0, r0
+00102438: andeq    r0, r0, r0
+0010243c: andeq    r0, r0, r0
+00102440: andeq    r0, r0, r0
+00102444: andeq    r0, r0, r0
+00102448: andeq    r0, r0, r0
+0010244c: andeq    r0, r0, r0
+00102450: andeq    r0, r0, r0
+00102454: andeq    r0, r0, r0
+00102458: andeq    r0, r0, r0
+0010245c: andeq    r0, r0, r0
+00102460: andeq    r0, r0, r0
+00102464: andeq    r0, r0, r0
+00102468: andeq    r0, r0, r0
+0010246c: andeq    r0, r0, r0
+00102470: andeq    r0, r0, r0
+00102474: andeq    r0, r0, r0
+00102478: andeq    r0, r0, r0
+0010247c: andeq    r0, r0, r0
+00102480: andeq    r0, r0, r0
+00102484: andeq    r0, r0, r0
+00102488: andeq    r0, r0, r0
+0010248c: andeq    r0, r0, r0
+00102490: andeq    r0, r0, r0
+00102494: andeq    r0, r0, r0
+00102498: andeq    r0, r0, r0
+0010249c: andeq    r0, r0, r0
+001024a0: andeq    r0, r0, r0
+001024a4: andeq    r0, r0, r0
+001024a8: andeq    r0, r0, r0
+001024ac: andeq    r0, r0, r0
+001024b0: andeq    r0, r0, r0
+001024b4: andeq    r0, r0, r0
+001024b8: andeq    r0, r0, r0
+001024bc: andeq    r0, r0, r0
+001024c0: andeq    r0, r0, r0
+001024c4: andeq    r0, r0, r0
+001024c8: andeq    r0, r0, r0
+001024cc: andeq    r0, r0, r0
+001024d0: andeq    r0, r0, r0
+001024d4: andeq    r0, r0, r0
+001024d8: andeq    r0, r0, r0
+001024dc: andeq    r0, r0, r0
+001024e0: andeq    r0, r0, r0
+001024e4: andeq    r0, r0, r0
+001024e8: andeq    r0, r0, r0
+001024ec: andeq    r0, r0, r0
+001024f0: andeq    r0, r0, r0
+001024f4: andeq    r0, r0, r0
+001024f8: andeq    r0, r0, r0
+001024fc: andeq    r0, r0, r0
+00102500: andeq    r0, r0, r0
+00102504: andeq    r0, r0, r0
+00102508: andeq    r0, r0, r0
+0010250c: andeq    r0, r0, r0
+00102510: andeq    r0, r0, r0
+00102514: andeq    r0, r0, r0
+00102518: andeq    r0, r0, r0
+0010251c: andeq    r0, r0, r0
+00102520: andeq    r0, r0, r0
+00102524: andeq    r0, r0, r0
+00102528: andeq    r0, r0, r0
+0010252c: andeq    r0, r0, r0
+00102530: andeq    r0, r0, r0
+00102534: andeq    r0, r0, r0
+00102538: andeq    r0, r0, r0
+0010253c: andeq    r0, r0, r0
+00102540: andeq    r0, r0, r0
+00102544: andeq    r0, r0, r0
+00102548: andeq    r0, r0, r0
+0010254c: andeq    r0, r0, r0
+00102550: andeq    r0, r0, r0
+00102554: andeq    r0, r0, r0
+00102558: andeq    r0, r0, r0
+0010255c: andeq    r0, r0, r0
+00102560: andeq    r0, r0, r0
+00102564: andeq    r0, r0, r0
+00102568: andeq    r0, r0, r0
+0010256c: andeq    r0, r0, r0
+00102570: andeq    r0, r0, r0
+00102574: andeq    r0, r0, r0
+00102578: andeq    r0, r0, r0
+0010257c: andeq    r0, r0, r0
+00102580: andeq    r0, r0, r0
+00102584: andeq    r0, r0, r0
+00102588: andeq    r0, r0, r0
+0010258c: andeq    r0, r0, r0
+00102590: andeq    r0, r0, r0
+00102594: andeq    r0, r0, r0
+00102598: andeq    r0, r0, r0
+0010259c: andeq    r0, r0, r0
+001025a0: andeq    r0, r0, r0
+001025a4: andeq    r0, r0, r0
+001025a8: andeq    r0, r0, r0
+001025ac: andeq    r0, r0, r0
+001025b0: andeq    r0, r0, r0
+001025b4: andeq    r0, r0, r0
+001025b8: andeq    r0, r0, r0
+001025bc: andeq    r0, r0, r0
+001025c0: andeq    r0, r0, r0
+001025c4: andeq    r0, r0, r0
+001025c8: andeq    r0, r0, r0
+001025cc: andeq    r0, r0, r0
+001025d0: andeq    r0, r0, r0
+001025d4: andeq    r0, r0, r0
+001025d8: andeq    r0, r0, r0
+001025dc: andeq    r0, r0, r0
+001025e0: andeq    r0, r0, r0
+001025e4: andeq    r0, r0, r0
+001025e8: andeq    r0, r0, r0
+001025ec: andeq    r0, r0, r0
+001025f0: andeq    r0, r0, r0
+001025f4: andeq    r0, r0, r0
+001025f8: andeq    r0, r0, r0
+001025fc: andeq    r0, r0, r0

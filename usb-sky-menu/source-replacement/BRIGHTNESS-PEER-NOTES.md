@@ -1,0 +1,22 @@
+# Private brightness peer
+
+The opt-in `CERF_AZERA_BRIGHTNESS_PEER` build adds a synthetic channel-3 display peer to CERF's McSPI1 controller. It is excluded from the normal host build. Original driver evidence and addresses are recorded in `BRIGHTNESS-PEER-PLAN.md`.
+
+The peer starts at brightness 128. A `30000000 | byte` transfer stores the byte; setter RX data is zero because the original handler ignores it. `10000000` queues `20000000 | brightness`; the original driver's background worker obtains that word through a later `80000000` transfer and delivers the getter's event. An eight-word bounded queue stores pending responses. Unknown commands return zero without claiming support for additional display protocols.
+
+Each enabled channel-3 transfer produces sticky RX3_FULL IRQSTATUS bit 14. IRQ 65 is asserted while that bit is both pending and enabled; guest W1C writes recompute the line. Channel 0 retains its existing touch and DMA behavior. Cross-peripheral GPIO and INTC work occurs after releasing the McSPI mutex.
+
+GPIO 118 is GPIO4 bit 22, corresponding to original hardware IRQ 246. The fixture derives assertion polarity from the actual guest's LEVELDETECT0/1 and RISINGDETECT/FALLINGDETECT registers. It requires unambiguous detection polarity and an input-enabled OE bit. It logs that configuration rather than inventing a panel polarity. On first selecting a polarity, it establishes the idle input level before asserting a pending response, allowing edge detection to observe the transition. Unsupported or ambiguous configuration leaves the queued reply pending and reports the missing configuration.
+
+Brightness, response queue/head/count, reply-suppression mode, and remembered signal states are serialized in McSPI's peripheral state. `PostRestore` reapplies the derived GPIO level and computed SPI interrupt after peripheral restoration. McSPI soft reset clears controller registers and completion state but preserves external peer brightness and pending responses. Cold construction supplies the synthetic initial brightness; there is no physical persistence claim.
+
+Set host environment `CERF_BRIGHTNESS_SUPPRESS_REPLY=1` to enable the getter-timeout fixture. It retains normal SPI completion but suppresses brightness response generation, allowing the original getter's 1,000 ms response-event timeout to be tested. The variable must be absent/empty or exactly 1; other values fail initialization. No missing-SPI-completion fixture is implemented because the original SPI transfer waits INFINITE.
+
+Build with `analysis/emulator-tools/build-brightness-cerf.ps1`. The script uses separate brightness-host and brightness-obj directories, adds the private define alongside CERF_AZERA_OAT, and verifies the normal host executable SHA256 remains unchanged. It produces `brightness-host/brightness-build-validation.json` with producer/source/executable hashes. A successful build alone does not prove the original driver or UI works.
+
+Native execution belongs to the root runner and must hold the shared native-host lease. The next proof is the real original-ROM GetDC/ExtEscape setter/getter/readback/restore probe against this private peer, followed by the suppressed-reply run. Pin host and probe hashes and preserve boot logs, selected driver transport branch, TX/RX, GPIO configuration, and private exceptions. Neither a build nor synthetic readback establishes physical panel dimming, factory illumination integration, saved preferences, or complete HGA parity.
+
+Root native verification now passes the actual original-ROM getter, six setter/readback levels (0,1,64,128,254,255), and restoration to the fixture's initial 128. The suppressed-reply run preserves SPI completion and produces signed ExtEscape return -1, error1460, untouched output sentinel, and 1001ms elapsed. Original getter disassembly and coredll forwarding confirm the negative return; checking `!return` would incorrectly treat -1 as success.
+
+The standalone page also passes edit without a hardware write, Cancel/reload, Apply/readback, restoration, and clean shutdown in the integrated original-ROM test (completed suite mask0x7F). These are programmatic WM taps with a synthetic controller peer. The private bootstrap's declared eight-byte initialization wrapper preserves all 31 original dispatch pointers and uses original kernel-context APIs for fixture mounting/launch; no brightness handler is replaced. Physical panel dimming, automatic illumination, LCD-off, and persistence remain unverified.
+

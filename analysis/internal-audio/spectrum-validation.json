@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "method": "Actual original codec ARM output -> read-only scene observer -> ARM FFT/poses.\n\nCE wave driver and decoder PCM data are explicit boundary fixtures. This does\nnot establish Bluetooth PCM, physical playback or headunit timing.\n",
+  "scene_sha256": "0dc9cf502646587a2980b6fcfaada33e6afecebd6a1f07df10d6b40c870248e6",
+  "codec_sha256": "c12b131c530494b81b8f50f13ec337111d40633da087cf554ef29785226419f7",
+  "cases": [
+    {
+      "case": "Original ARM creates PCM stereo 44100Hz16-bit device0 and queues four 0x4800-byte headers in order",
+      "passed": true
+    },
+    {
+      "case": "ARM observer copies exact current internal original playback samples; opposite stereo phase retains bass response",
+      "passed": true
+    },
+    {
+      "case": "Snapshot crossing queued header boundary preserves exact PCM order",
+      "passed": true
+    },
+    {
+      "case": "Six frequency bands discriminate 110/300/900/2800/6000/10000Hz using compiled Hann FFT",
+      "passed": true
+    },
+    {
+      "case": "PCM mono/stereo at five rates; stereo channels analyzed independently",
+      "passed": true
+    },
+    {
+      "case": "Midrange onset drives an eased guitar stroke; bass does not drive body motion",
+      "passed": true
+    },
+    {
+      "case": "Fixed-length forearm pivots across strings; independent 1.8-second neck-pivot nod loops without translating the body",
+      "passed": true
+    },
+    {
+      "case": "Time-based eased downstroke/return stays bounded, completes at rest and retriggers without a positional jump",
+      "passed": true
+    },
+    {
+      "case": "Silence/DC offset cause no spectrum strum; stale PCM clears the guitar stroke after300ms",
+      "passed": true
+    },
+    {
+      "case": "Read failure, queue flags, cursor error, teardown race, changed codec, invalid format and absent module all fail closed",
+      "passed": true
+    },
+    {
+      "case": "Stationary playback cursor (pause) clears spectrum strumming without changing microphone/audio routes",
+      "passed": true
+    },
+    {
+      "case": "Radio, satellite, AUX, Bluetooth and unknown source authority cannot be mislabeled as decoder audio",
+      "passed": true
+    },
+    {
+      "case": "Hidden and non-foreground Homebrew perform no codec sample reads or FFT updates",
+      "passed": true
+    },
+    {
+      "case": "No OEM memory write or import hook; snapshot storage is Homebrew owned",
+      "passed": true
+    },
+    {
+      "case": "Original driver Input Mux setter accepts LineInput/Microphone/CD labels but performs zero writes: no loopback route",
+      "passed": true
+    }
+  ],
+  "physical_audio_tested": false,
+  "bluetooth_pcm_available": false,
+  "deployed": false
+}

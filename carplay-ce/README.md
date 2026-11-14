@@ -1,0 +1,347 @@
+# Windows CE CarPlay receiver port, in progress
+
+Based on LIVI by Lasse Heitgres (https://github.com/f-io/LIVI)
+
+This component translates portable parts of the public receiver to bounded C
+for the headunit's actual CE ARM target. It is GPL-3.0-or-later; retain LICENSE,
+NOTICE, attribution in documentation and appropriate legal notices when linking
+or distributing it. The current normal headunit app does not link this component.
+Its exported legal-notice string is available for the eventual About screen.
+
+The pinned upstream is f-io/LIVI commit
+dc1a302909f754c86be7c3e56bf36871f6aa382b,
+`native/crates/iap2-usbmux/src/ntb.rs`. The source and hashes are preserved under
+`analysis/carplay-research/`. No upstream binary or authentication identity is
+copied. This is a receiver implementation task, not an established CarPlay session.
+
+`ntb.c` ports the USB network-transfer-block builder and parser. The builder
+retains the original single-frame layout and512-byte boundary padding. The CE
+parser also validates actual block/header/table lengths, all datagram extents,
+nonoverlap, termination and bounded table chains. Malformed later tables reject
+the whole block instead of leaking partially accepted frames. CRC-mode NDPs are
+explicitly unsupported until their negotiation/implementation is added. There
+is no allocation, OS import, Linux TAP/sysfs dependency or floating-point code.
+The borrowed frame offsets require retaining the USB receive buffer until used.
+
+Limits are32 datagrams/16 NDP tables per block and NTB16's65535-byte block
+length, plus the optional zero padding byte. Oversized input fails explicitly;
+it is not silently truncated. USB/NTB reassembly and negotiated alignment/MTU
+limits belong in the upcoming transport adapter.
+
+Remaining work includes CE USB configuration/claim/re-enumeration/bulk ownership,
+NCM/IP attachment, iAP2 sessions, a valid accessory authentication provider,
+video decoding, audio/microphone/touch routing and coupled iPhone testing. The
+portable framing component alone does not enable native CarPlay.
+
+`ce-config.c/.h` now implement CE's device-scoped enumeration preference for
+configuration6, with a flushed recovery record and exact restoration. This is
+the preference portion of the USB lifecycle; it does not change an active
+configuration, install a driver or reset the phone. Actual original usbd.dll
+selector code passes ARM fixture tests; the adapter passes native CE registry
+tests. Loading original usbd.dll into that native probe fails with error193,
+so that probe did not verify full native HCD enumeration. The later HCD lab
+below now supplies separate enumeration evidence. See
+`../integration-lab/STATUS-carplay-config.md` for scope and reproduction commands.
+
+`ce-io.c/.h` add the real CE function-table adapter for owned bulk/control IO
+and SET_INTERFACE. It copies the API table and all asynchronous buffers into a
+fixed69,884-byte context, supports upstream's exposure request and packet-boundary
+ZLP behavior, and retains all ownership after unresolved cancellation or closure.
+Only successful, closed reads publish caller data. No partial-write retry occurs.
+Tests chain the production NTB builder/parser through this transfer layer.
+
+This is a transfer component, not the enclosing USB client driver. Its caller
+must validate device identity, active native descriptors and pipe association,
+own the whole device and pin the module/context until all work is retired. The
+caller also supplies stop/join, reset/re-enumeration and disconnect notification
+coordination before handles can be destroyed. The IO layer cannot make a freed
+USBD handle safe, and its reaper must never be called after handle destruction.
+Separate usbmux/NCM contexts require whole-device coordination in that owner.
+Do not link it into an auto-claim driver until those boundaries are implemented.
+
+Reproduce transfer tests with `tests/validate_ce_io.py`,
+`tests/run_ce_io_native.py`, then `verify-io.py`. USB API calls use explicit
+fixtures in both suites; only the second runs in the original CE loader/runtime.
+Those fixture suites do not cover original-HCD enumeration or actual phones;
+the later lab below supplies separate enumeration/control-transfer evidence.
+
+Later native lab progress: original HCD enumeration and exposure **control IO**
+now pass over an isolated MUSB endpoint-zero model, including controlled reset
+and a second attach with native active configuration6. See
+`../integration-lab/STATUS-carplay-hcd.md`. The earlier direct-usbd.dll load193
+remains a separate probe limitation; it is bypassed by using the real HCD's
+normal client-driver path. Original-HCD bulk, pending-transfer detach lifetime,
+production backend integration and actual iPhone sessions remain open.
+
+Bulk transport continuation: the isolated controller now models opt-in bulk
+packet loopback and integrated HSDMA. Original CE HCD/USBD plus this production
+IO adapter pass 12 known-length transfers from 1 to 4,096 bytes, three explicit
+ZLP drains, empty timeout/no publication and recovery. These are synthetic-peer
+tests. Large-capacity short reads expose an original HCD continuation defect;
+an offline candidate fix passes 1,225 original-versus-patched ARM fragment cases.
+The current two-span candidate also passes native CE cold boot with all 12
+large-capacity short/ZLP reads by using per-packet RX DMA. It is a disposable
+emulator ROM, not installed firmware. Physical throughput and the enclosing
+production USB owner remain open. Current evidence and exact
+commands: `../integration-lab/STATUS-carplay-hcd-short.md`.
+
+The NCM USB control/data component is now implemented in `ncm.c/.h` and
+`ce-ncm.c/.h`: negotiated sizes/alignment, NTB16 Ethernet framing and CE setup
+with explicit stage/error handling. It passes 600 ARM wire-oracle layouts and
+a native CE negotiation/12-frame loopback through the separate receive-fixed
+ROM and synthetic NCM peer. Enclosing USB ownership, NCM notifications and
+Ethernet/IP attachment remain open. Descriptor discovery is implemented below.
+See `../integration-lab/STATUS-carplay-ncm.md`; USB readiness is not a CarPlay
+or IP readiness claim. Run `tests/validate_ncm.py` and the lab `--ncm` mode.
+
+NCM discovery is now implemented in `ncm-discovery.c/.h` and
+`ce-ncm-discovery.c/.h`. It follows validated CDC unions, handles variable
+interface/alternate/endpoint/configuration numbers and rejects ambiguity, then
+compares the selected descriptors against the live original CE cache. The lab
+uses its discovered plan rather than fixed NCM numbers, and passes native CE
+discovery followed by negotiation/frame transfers. Whole-device ownership,
+MAC retrieval, notifications and Ethernet/IP attachment remain open. Evidence:
+`../integration-lab/STATUS-carplay-ncm-discovery.md`.
+
+Reported-MAC retrieval and CDC link/speed notification state are implemented in
+`ncm-link.c/.h` and `ce-ncm-mac.c/.h`. A dedicated CE interrupt IN context now
+uses original table function30. Native CE reads the MAC, receives a fragmented
+speed report, preserves link-up during notification silence, runs the data
+tests with both pipe sets open, then receives link-down and closes cleanly.
+Speeds are synthetic values, not hardware measurements. Whole-device ownership,
+Ethernet/IP attachment and full phone sessions remain open. Evidence:
+`../integration-lab/STATUS-carplay-ncm-link.md`.
+
+`ce-net.c/.h` now implement the OS-facing NDIS4 Ethernet adapter. The original
+CE stack binds TCP/IP, resolves ARP, exchanges UDP packets with a synthetic
+Ethernet peer, receives link-down/up indications and exchanges UDP again after
+recovery. Owned 16-frame queues separate NDIS packet lifetimes from the
+USB worker. This standalone adapter proof isolates the OS-facing side; the
+later USB integration is described below. An end-to-end phone IP or
+CarPlay session remains open. Run `tests/validate_ce_net.py`,
+`tests/run_ce_net_native.py` and `verify-net.py`. See
+`../integration-lab/STATUS-carplay-net.md` for the ROM-specific ABI and evidence.
+
+The next integration stage, `ce-net-ncm.c/.h`, connects the adapter queues to
+negotiated NTB framing and owned USB IO. Native CE now passes ARP and 12 UDP
+exchanges through the emulated USB peer, including multi-packet/boundary sizes,
+CDC link-down/up recovery and ordered NDIS/USB shutdown. This uses lab static
+IPv4; iPhone IPv6 link-local addressing and a phone session remain unverified.
+See `../integration-lab/STATUS-carplay-ncm-ip.md`,
+`tests/validate_ce_net_ncm.py` and the USB lab's `--ncm-ip` mode.
+
+The original ROM rejects IPv6 sockets with error10047. `ip6.c/.h` now add an
+independent IPv6/TCP/UDP receiver backend using unmodified BSD-licensed lwIP
+2.2.1. It passes native CE interoperability with real Linux IPv6/TCP, including
+EUI-64/DAD, six UDP exchanges, two TCP sessions (27,777 bytes total), bounded
+queue/checksum tests and stop/restart cleanup. This does not enable ROM Winsock
+IPv6, and its USB NCM integration is next. See
+`../integration-lab/STATUS-carplay-ipv6.md`, `build-ip6.py`,
+`tests/run_ip6_native.py`, `tests/validate_ip6.py` and `verify-ip6.py`.
+
+`ce-ip6-net.c/.h` now connect that IPv6 backend to the production NCM queues.
+The `--ncm-ip6` USB lab mode passes actual IPv6 neighbour discovery, six UDP
+exchanges and two TCP sessions (27,777 bytes) against Linux through the emulated
+controller and native CE USB stack. Actual CDC down/up notifications retire and
+restart the backend, with ordered IPv6/USB cleanup. The 19-invariant ARM adapter
+suite checks bounds/lifetime behavior separately. See
+`../integration-lab/STATUS-carplay-usb-ipv6.md` and
+`tests/validate_ce_ip6_net.py`. Actual iPhone discovery, iAP2/authentication,
+media and production USB owner integration remain open.
+
+`iap-link.c/.h` now port the pinned LIVI reliable iAP2 link engine: bounded
+marker/SYN negotiation, checksums, ACK/EAK, sequence wrap, reordered/duplicate
+delivery, retry timers and terminal cleanup. The ARM port matches1570 valid
+Rust actions/768 exchanges and passes600 corruption cases plus queue/epoch
+defenses. Native CE passes ten exact echoes against the unchanged Rust peer,
+recovering a dropped handshake ACK and data packet with fragmented replies.
+Its context is168,492 bytes with4096-byte frames and an eight-packet window.
+This link proof uses a local byte bridge; vendor USB integration, control-session
+messages and actual authentication remain open. See
+`../integration-lab/STATUS-carplay-iap-link.md`, `tests/build_iap_peer.py`,
+`tests/validate_iap_link.py`, `tests/run_iap_native.py` and `verify-iap.py`.
+
+
+`ce-iap.c/.h` now connect that reliable iAP2 engine to production CE bulk IO.
+The USB lab's `--iap` mode passes ten exact echoes (7,414 payload bytes) against
+the unchanged Rust peer through register-level MUSB, original USBD and the
+candidate HCD, including dropped ACK/data recovery and fragmented replies.
+The adapter retains partially consumed input, stops after ambiguous IO without
+transport replay, and clears borrowed references before owner-controlled USB
+retirement. Its 16-invariant ARM fault/lifetime suite and native evidence are
+in `../integration-lab/STATUS-carplay-iap-usb.md`.
+Higher control messages, valid accessory authentication, production unexpected
+unplug ownership and full CarPlay video/audio/touch remain open.
+
+
+`csm.c/.h` and `csm-control.c/.h` now add bounded CSM framing, a wired USB-host
+identification encoder and identification/authentication control state with
+asynchronous provider jobs. They pass 512 Rust wire comparisons, 600 malformed
+vectors, fragmented streams and 24 control/stream fault groups, including
+native original-ROM execution. Native emitted messages also round-trip through
+the unchanged Rust typed codec. Provider credentials/events are explicit
+noncredential fixtures; no actual authentication is claimed. See
+`../integration-lab/STATUS-carplay-csm.md` and `verify-csm.py`.
+Connecting this control layer to the USB/iAP2 owner, implementing a valid provider
+backend and CarPlay session/media support remain required.
+
+
+`csm-iap.c/.h` now integrate that control layer with the reliable link. The
+`--csm` USB lab mode passes native identification and certificate/challenge
+fixture exchange through the emulated controller, with a split 6 KB certificate,
+coalesced input, deliberate ACK/data loss and preserved non-control sessions.
+The coordinator retains partial output across window backpressure, segments to
+the negotiated size, commits only fully queued messages and retires matching
+epochs on terminal failure. Its 16 ARM fault groups pass. See
+`../integration-lab/STATUS-carplay-csm-usb.md` for reproduction and scope.
+The fixture success is not real authentication; a valid provider backend,
+production USB ownership and complete CarPlay session/media remain required.
+
+
+`mfi-client.c/.h`, `mfi-ip6.c/.h` and `mfi-control.c/.h` now add the actual
+nonblocking provider wire client, IPv6 transport and CSM job integration. Native
+CE passes six TCP exchanges against the unchanged Rust mfid handler behind an
+isolated Linux TCP proxy, including a6 KB certificate fixture, challenge replies,
+remote failure without replay and two control/provider jobs. The client has
+258 reference wire cases and16 ARM fault groups; the coordinator has another16.
+See `../integration-lab/STATUS-carplay-mfi-provider.md` and `verify-mfi.py`.
+No real credentials or actual accessory authentication were used. Combining this
+backend with the USB owner and acceptance against a valid provider remain open,
+alongside production unplug ownership and full CarPlay session/media support.
+
+`receiver-control.c/.h` now combine the USB/control stack and TCP provider jobs
+in one serialized owner. Native positive, provider-rejection and network-loss
+modes pass; 17 ARM fault groups cover ordering, closed/failed state before IO,
+epochs and retirement. See `../integration-lab/STATUS-carplay-combined-receiver.md`.
+Provider Ethernet is a separate emulated channel. Actual credentials, production
+USB ownership, shared USB NCM/provider handling and full CarPlay media/app
+acceptance remain unfinished. The USB regression now contains thirteen modes.
+
+The original USBD removal-order problem now has an exact-byte private ROM
+candidate and native pending-read unplug evidence, including an actively polling
+worker joined inside notification. Original ClosePipe also consumes its USBD
+handle even when the HCD returns FALSE after unplug. See
+`../integration-lab/STATUS-carplay-usbd-detach.md` and `verify-usbd-detach.py`.
+`cp_ceio_quiesce` and `ce-usbd-detach.c/.h` now provide a distinct worker handoff
+and guarded callback cleanup path. Seventeen IO ARM groups, six lifetime fault
+groups and actual CE production-adapter unplug execution pass. Use
+`tests/run_usbd_detach_regressions.py` for serial reproduction. The enclosing
+production receiver module owner, reconnect and application integration remain
+unfinished; an atomic cancellation flag alone is not safe removal ownership.
+
+`ce-owner.c/.h` now implement reusable module/worker/device lifetime around that
+adapter. Fourteen ARM fault groups pass, as does native stock-stack refusal.
+The third native read failure was traced to an original HCD AbortQueue DMA leak.
+A version-guarded private ROM patch now passes all three pending-read/unplug
+cycles with the full DMA pool recovered each time. It has 180 original/candidate
+ARM combinations and retains the original failure as a negative test. See
+`../integration-lab/STATUS-carplay-owner.md`, `STATUS-carplay-hcd-abort.md` in that
+folder and `verify-owner.py`. Full receiver/app and physical acceptance remain.
+
+The production owner now runs the combined receiver in a private CE client DLL
+for three complete USB/control/provider fixture epochs, each unplugged during a
+pending read. All six provider TCP connections close, protocol references retire
+before USB cleanup, and final module/mutex disposal passes. See
+`../integration-lab/STATUS-carplay-receiver-owner.md` and
+`verify-receiver-owner.py`. In-flight provider/partial-message unplug, shared USB
+NCM, real credentials, full CarPlay media and normal-app integration remain open.
+
+`session-wire.c/.h` now encode wired availability/start messages and decode
+CarPlay availability, session metadata and transport notifications. The separate
+ARMv4T test passes 326 typed reference byte comparisons and 279 malformed-frame
+rejections. See `../integration-lab/STATUS-carplay-session-wire.md` and run
+`tests/validate_session_wire.py`. This codec is not yet routed through the
+receiver and does not establish a projection session or enable capabilities.
+
+`session-control.c/.h` now provide the wired session readiness/output owner:
+authenticated identification, positive phone offer, listener-scoped endpoint,
+retained output, matching acceptance token and terminal revocation after lease.
+Fourteen ARM flow groups pass with synthetic credentials through the production
+authentication state machine. The newly retrieved pinned reference establishes
+message direction. See `../integration-lab/STATUS-carplay-session-control.md`
+and `tests/validate_session_control.py`. Reliable-link routing, OS listener,
+native session proof and media integration remain unfinished.
+
+`session-route.c/.h` now bind that controller into the optional `csm-iap`
+route. The adapter preserves frame producer/token identity under fragmentation,
+prioritizes base output when idle and retires session output on auth/link loss.
+Eighteen ARM routing groups plus the existing sixteen adapter groups pass in
+`tests/validate_session_route.py`; see
+`../integration-lab/STATUS-carplay-session-route.md`. The route still needs an
+actual USB-network listener and a fresh native CE/peer proof.
+
+The IPv6 backend now has two bounded incoming TCP listeners sharing the existing
+four connection slots. Native CE/Linux testing passes six connections, 56,220
+bytes each way, busy rejection, half-close responses and listener re-arm across
+two lifecycles. ARM pool checks cover 128 cycles. See
+`../integration-lab/STATUS-carplay-listener.md` and `verify-listener.py`.
+Joining this endpoint to the routed start request and USB-network lifecycle
+remains the next integration step.
+
+`session-listener.c/.h` now join the actual endpoint to the routed start request.
+Three native CE USB epochs pass: the unchanged Rust schema independently decodes
+each 98-byte start, Linux connects to its advertised endpoint and verifies a
+513-byte echo, then pending-read unplug retires listener/protocol/USB ownership.
+See `../integration-lab/STATUS-carplay-session-owner.md` and
+`verify-session-owner.py`. Provider/projection Ethernet still uses a separate
+TAP; real credentials, shared USB NCM, RTSP/media and app integration remain open.
+
+The subsequent composite probe now carries both provider and advertised-endpoint
+TCP over actual emulated USB NCM alongside iAP2, under one three-channel owner.
+Three native reconnect epochs pass, including independent start decoding and
+pending-read unplug cleanup. See
+`../integration-lab/STATUS-carplay-composite-owner.md` and
+`verify-composite-owner.py`. This supersedes the separate-Ethernet limitation
+of the prior proof; real authentication, RTSP/media, failure-path promotion and
+normal-app integration remain unfinished.
+
+`rtsp.c/.h` now port bounded RTSP/HTTP request framing, owned stream assembly and
+response generation. `tests/validate_rtsp.py` passes 360 comparisons against the
+unchanged Rust reference, fragmented/pipelined input and malformed/boundary
+checks. See `../integration-lab/STATUS-carplay-rtsp-wire.md`. Native endpoint
+dispatch, receiver info, pairing, encrypted control and media remain unfinished.
+
+`rtsp-ip6.c/.h` now own accepted TCP requests/responses with retained pipeline
+input, exact completion tokens, bounded waits and retirement. Three native USB
+epochs pass nine RTSP requests; responses match the unchanged Rust encoder,
+including refusal of unpaired SETUP. See
+`../integration-lab/STATUS-carplay-rtsp-owner.md` and `verify-rtsp-owner.py`.
+The private OPTIONS/470 handler is not a full dispatcher; receiver info, pairing,
+encrypted control and media still require implementation.
+
+`bplist.c/.h` now encode bounded owner-built binary property lists without heap
+allocation or target floating-point operations. Production ARM passes 389 exact
+comparisons against unchanged Rust, including Unicode, nested dictionaries,
+reference widths and exact size/depth limits. See
+`../integration-lab/STATUS-carplay-bplist.md` and `tests/validate_bplist.py`.
+Receiver-info capability policy/dispatch and untrusted plist decoding remain.
+
+`receiver-info.c/.h` and `rtsp-unpaired.c/.h` now implement the control-only
+identity/capability response and pre-pair dispatch. Three native shared-USB epochs
+pass twelve requests, including exact reference-generated `/info` responses and
+independent plist decoding. All unpaired SETUP requests remain unauthorized.
+See `../integration-lab/STATUS-carplay-receiver-info.md` and
+`verify-info-owner.py`. This closes the prior empty-body receiver-info dispatch
+gap; query decoding, pairing/crypto, media backends and app promotion remain.
+
+`tlv8.c/.h` now provide the bounded, heap-free pairing wire codec. Production ARM
+matches 333 reference encodes and 336 reference decoded maps, with 305 truncated
+inputs rejected and owned-buffer erasure checked. See
+`../integration-lab/STATUS-carplay-tlv8.md` and `tests/validate_tlv8.py`.
+This is the message codec only; pairing crypto/state, identity storage and
+encrypted control remain the next dependencies.
+
+`crypto.c/.h` now provide pinned Monocypher 4.0.3 pairing primitives, including
+standard Ed25519, X25519, SHA-512/HMAC/HKDF and IETF ChaCha20-Poly1305. ARM
+independent-reference checks and an original-ROM CE CPU probe pass, including
+forgery rejection and erasure. See `../integration-lab/STATUS-carplay-crypto.md`,
+`build-crypto.py`, `tests/validate_crypto.py` and `verify-crypto.py`.
+Persistent identity, entropy integration, pairing protocol state and encrypted
+control remain unfinished; primitive compatibility does not establish CarPlay.
+
+`pair-verify.c/.h` now implement bounded verification state, M2/M4 output
+ownership, trusted-controller lookup and key derivation. Eight independent phone
+handshakes plus seven failure/lifecycle groups pass on production ARM. See
+`../integration-lab/STATUS-carplay-pair-verify.md` and
+`tests/validate_pair_verify.py`. RTSP upgrade, persistent identity, enrollment,
+real entropy and native USB pairing remain required before phone acceptance.

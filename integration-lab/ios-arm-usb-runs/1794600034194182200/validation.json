@@ -1,0 +1,234 @@
+{
+  "passed": true,
+  "started": 1794600033.7525303,
+  "physicalUSBTested": false,
+  "originalCEROMTested": false,
+  "scope": "Actual ARM AzeraIPhone.dll and real normal iOS VM USB controller/mux/lockdown. CE OS/USB table, memory mapping, randomness, threads and completed-transfer boundaries are fixtures. No TLS, pairing, physical detach or original-ROM integration is claimed.",
+  "result": {
+    "state": 9,
+    "error": "0x0",
+    "version": 2,
+    "text": "iPhone service confirmed over USB"
+  },
+  "elapsedSeconds": 0.42191505432128906,
+  "driverSHA256": "19b9a9516deee990caa764d586ece8b08ee159c2339727de63407b393ad86571",
+  "sourceSHA256": {
+    "integration-lab/test-ios-arm-usb.py": "97bd492b394cf6b5a4f223e423c8c3d4728675292478bcc9df6c34caf3d30c3e",
+    "integration-lab/ios-usb-peer.py": "75cc6d09bd8e984440ab8a1b4210481cb34a7cf8949ecdca55a84e2f232b8144",
+    "iphone-usb/tests/arm_test.py": "7e42bac5c45fdee192ca48a22a61edeab1d8531bb2ab5edb5ae9659a8572841f"
+  },
+  "descriptors": {
+    "device": "1201100200000040ac05a812031701020301",
+    "config": "0902ac00050105c0fa0904000002fffe020607050102000200070581020002000904010000020d0009052406010205240010010d240f07000000008e3e00000006241a00013b09040200000a00010c09040201020a00010c07058202000200070502020002000904030000020d000a052406030405240010010d240f08000000008e3e00000006241a00013b09040400000a00010b09040401020a00010b0705830200020007050302000200",
+    "active": 1
+  },
+  "transfers": [
+    {
+      "request": {
+        "op": "prepare"
+      },
+      "answer": {
+        "device": "1201100200000040ac05a812031701020301",
+        "config": "0902ac00050105c0fa0904000002fffe020607050102000200070581020002000904010000020d0009052406010205240010010d240f07000000008e3e00000006241a00013b09040200000a00010c09040201020a00010c07058202000200070502020002000904030000020d000a052406030405240010010d240f08000000008e3e00000006241a00013b09040400000a00010b09040401020a00010b0705830200020007050302000200",
+        "active": 1
+      },
+      "time": 1794600033.9542627
+    },
+    {
+      "request": {
+        "op": "control",
+        "setup": "8006000100001200"
+      },
+      "answer": {
+        "data": "1201100200000040ac05a812031701020301"
+      },
+      "time": 1794600033.991634
+    },
+    {
+      "request": {
+        "op": "control",
+        "setup": "8008000000000100"
+      },
+      "answer": {
+        "data": "01"
+      },
+      "time": 1794600033.9973886
+    },
+    {
+      "request": {
+        "op": "control",
+        "setup": "8006000200000900"
+      },
+      "answer": {
+        "data": "0902ac00050105c0fa"
+      },
+      "time": 1794600033.999389
+    },
+    {
+      "request": {
+        "op": "control",
+        "setup": "800600020000ac00"
+      },
+      "answer": {
+        "data": "0902ac00050105c0fa0904000002fffe020607050102000200070581020002000904010000020d0009052406010205240010010d240f07000000008e3e00000006241a00013b09040200000a00010c09040201020a00010c07058202000200070502020002000904030000020d000a052406030405240010010d240f08000000008e3e00000006241a00013b09040400000a00010b09040401020a00010b0705830200020007050302000200"
+      },
+      "time": 1794600034.0023887
+    },
+    {
+      "request": {
+        "op": "transfer",
+        "endpoint": 1,
+        "length": 20,
+        "data": "0000000000000014000000020000000000000000"
+      },
+      "answer": {
+        "data": "",
+        "bytes": 20
+      },
+      "time": 1794600034.0083895
+    },
+    {
+      "request": {
+        "op": "transfer",
+        "endpoint": 129,
+        "length": 20,
+        "data": ""
+      },
+      "answer": {
+        "data": "0000000000000014000000020000000000000000",
+        "bytes": 20
+      },
+      "time": 1794600034.012388
+    },
+    {
+      "request": {
+        "op": "transfer",
+        "endpoint": 1,
+        "length": 17,
+        "data": "0000000200000011feedface0000ffff07"
+      },
+      "answer": {
+        "data": "",
+        "bytes": 17
+      },
+      "time": 1794600034.0143883
+    },
+    {
+      "request": {
+        "op": "transfer",
+        "endpoint": 1,
+        "length": 36,
+        "data": "0000000600000024feedface0001ffff0001f27e00000000000000005002010000000000"
+      },
+      "answer": {
+        "data": "",
+        "bytes": 36
+      },
+      "time": 1794600034.0173974
+    },
+    {
+      "request": {
+        "op": "transfer",
+        "endpoint": 129,
+        "length": 36,
+        "data": ""
+      },
+      "answer": {
+        "data": "0000000600000024faceface00000001f27e00010000000000000001501202005b003900",
+        "bytes": 36
+      },
+      "time": 1794600034.0720494
+    },
+    {
+      "request": {
+        "op": "transfer",
+        "endpoint": 1,
+        "length": 36,
+        "data": "0000000600000024feedface000200010001f27e00000001000000015010010000000000"
+      },
+      "answer": {
+        "data": "",
+        "bytes": 36
+      },
+      "time": 1794600034.0740473
+    },
+    {
+      "request": {
+        "op": "transfer",
+        "endpoint": 1,
+        "length": 208,
+        "data": "00000006000000d0feedface000300010001f27e00000001000000015010010000000000000000a83c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e3c706c6973742076657273696f6e3d22312e30223e3c646963743e3c6b65793e4c6162656c3c2f6b65793e3c737472696e673e417a6572615573624c61623c2f737472696e673e3c6b65793e526571756573743c2f6b65793e3c737472696e673e5175657279547970653c2f737472696e673e3c2f646963743e3c2f706c6973743e"
+      },
+      "answer": {
+        "data": "",
+        "bytes": 208
+      },
+      "time": 1794600034.076585
+    },
+    {
+      "request": {
+        "op": "transfer",
+        "endpoint": 129,
+        "length": 512,
+        "data": ""
+      },
+      "answer": {
+        "data": "0000000600000028faceface00010003f27e000100000001000000ad501002000000000000000129",
+        "bytes": 40
+      },
+      "time": 1794600034.1573522
+    },
+    {
+      "request": {
+        "op": "transfer",
+        "endpoint": 1,
+        "length": 36,
+        "data": "0000000600000024feedface000400030001f27e000000ad000000055010010000000000"
+      },
+      "answer": {
+        "data": "",
+        "bytes": 36
+      },
+      "time": 1794600034.1593523
+    },
+    {
+      "request": {
+        "op": "transfer",
+        "endpoint": 129,
+        "length": 512,
+        "data": ""
+      },
+      "answer": {
+        "data": "000000060000014dfaceface00020004f27e000100000005000000ad50100200000000003c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e0a3c21444f435459504520706c697374205055424c494320222d2f2f4170706c652f2f44544420504c49535420312e302f2f454e222022687474703a2f2f7777772e6170706c652e636f6d2f445444732f50726f70657274794c6973742d312e302e647464223e0a3c706c6973742076657273696f6e3d22312e30223e0a3c646963743e0a093c6b65793e526571756573743c2f6b65793e0a093c737472696e673e5175657279547970653c2f737472696e673e0a093c6b65793e547970653c2f6b65793e0a093c737472696e673e636f6d2e6170706c652e6d6f62696c652e6c6f636b646f776e3c2f737472696e673e0a3c2f646963743e0a3c2f706c6973743e0a",
+        "bytes": 333
+      },
+      "time": 1794600034.1619043
+    },
+    {
+      "request": {
+        "op": "transfer",
+        "endpoint": 1,
+        "length": 36,
+        "data": "0000000600000024feedface000500040001f27e000000ad0000012e5010010000000000"
+      },
+      "answer": {
+        "data": "",
+        "bytes": 36
+      },
+      "time": 1794600034.1639042
+    },
+    {
+      "request": {
+        "op": "transfer",
+        "endpoint": 1,
+        "length": 36,
+        "data": "0000000600000024feedface000600040001f27e000000ad0000012e5004010000000000"
+      },
+      "answer": {
+        "data": "",
+        "bytes": 36
+      },
+      "time": 1794600034.1699045
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "patches": [
+    {
+      "file": "AutoStartUp.exe",
+      "sourceSHA256": "cd59ff7ed835fbb8921352e3bce8f3e5f325c9df9fc4009b0eaadf58c5c39e29",
+      "offset": 864,
+      "before": "\\DiskA\\Application\\UComH_New.EXE",
+      "after": "\\DiskA3\\GMarketBT\\UComH_New.exe"
+    },
+    {
+      "file": "AutoStartUp.exe",
+      "offset": 4276,
+      "patch": "skip factory .up handoff in relocated copy only"
+    },
+    {
+      "file": "HGaPcomH.exe",
+      "sourceSHA256": "8ce3f5f891eb45665ac440cd0dd0b2a6956e4b2e363327498e2f669add14bc59",
+      "offset": 29208,
+      "before": "./DiskA/application/BT/btNeoP.exe",
+      "after": "/DiskA3/GMarketBT/btNeoP.exe"
+    }
+  ],
+  "controllerConfigUsesModuleDirectory": {
+    "function": "UComH_New 0x19878",
+    "getModuleFileNameCall": "0x198B8"
+  },
+  "files": [
+    {
+      "name": "AutoStartUp.exe",
+      "bytes": 7680,
+      "sha256": "f16de913f20fb4dc75272b1950d31f668a76a480f89ee2a9c58ded92c1b9c0ab"
+    },
+    {
+      "name": "HGaPcomH.exe",
+      "bytes": 36864,
+      "sha256": "c204f771f780cc784b0e0a1ffac4f14349db54309663b221ba8800ec729a23c8"
+    },
+    {
+      "name": "UComH_New.exe",
+      "bytes": 410112,
+      "sha256": "095aab6b9489ad367dc5ce612396f54862954aff3426f156c3e0c144faa6443e"
+    },
+    {
+      "name": "systemCfg.xml",
+      "bytes": 1089,
+      "sha256": "0a2ab272ca21506df98463a4d4dce47c23166ad5399e7a5ac59f57cf06422104"
+    },
+    {
+      "name": "btNeoP.exe",
+      "bytes": 687616,
+      "sha256": "4f22e1d51327393a0a9417456fa3e3dcbeb7874aadc598644d46e2978049c1e6"
+    },
+    {
+      "name": "ABH.dll",
+      "bytes": 11776,
+      "sha256": "0600d98b76f0f13820383ecf3003728c09bc5b7832f7af3caf866104759fa9be"
+    },
+    {
+      "name": "BTDB.dll",
+      "bytes": 33280,
+      "sha256": "ef337afde0895537c16194d5dfda0d5f916428db9740abe98433ac9bf66784f4"
+    },
+    {
+      "name": "sqlite.dll",
+      "bytes": 292352,
+      "sha256": "b44c6e9caf5f0d6dd7862b95edde1058dc88b45370cccec6094ad6ca89651fcb"
+    },
+    {
+      "name": "osapi.dll",
+      "bytes": 16896,
+      "sha256": "ffc4a48323566f9b52bda1b37acf8ac2e4d324b2b6921eff13eff49c0cdb0e90"
+    },
+    {
+      "name": "ewclass.dll",
+      "bytes": 78336,
+      "sha256": "faaa12b51e41a377c4174e54dbbf41a40d3433c92ede620df9503b9dc6de2e5e"
+    },
+    {
+      "name": "hmi.dll",
+      "bytes": 44544,
+      "sha256": "2405471d9507af991de136cf60c5141419fd4656c509c1af13b62d801d2279d3"
+    },
+    {
+      "name": "gfile.dll",
+      "bytes": 48128,
+      "sha256": "22a6f4c2267c0285556f87110e2096d00045a9126aed24cb9501a346c07ef469"
+    },
+    {
+      "name": "zlibce600.dll",
+      "bytes": 63488,
+      "sha256": "af64fd0147802e4f44561cd2f486b4aabacc0f97ac632e36f116bd682f22b885"
+    },
+    {
+      "name": "lpngce.dll",
+      "bytes": 115200,
+      "sha256": "88f39749dc1bec43a8ba0c250034ccecbf9f3f058dd4b26de4968028600c488c"
+    }
+  ],
+  "physicalBootTested": false
+}

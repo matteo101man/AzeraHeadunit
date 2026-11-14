@@ -1,0 +1,41 @@
+{
+  "helper_sha256": "51b8ab40fd202efbeccbd429de0afbcdac5ab28335eb07fad1ac05cadf4fb55b",
+  "preferred_PE_base": "0x10000",
+  "guard": {
+    "address": "0x15004",
+    "bytes": 8,
+    "words": [
+      "0x4e505250",
+      "0x48595256"
+    ]
+  },
+  "stage": {
+    "address": "0x15000",
+    "bytes": 4,
+    "required_value": "0x32"
+  },
+  "anchors": [
+    {
+      "offset": "0x2119c",
+      "first_instruction": "0xe92d4010"
+    },
+    {
+      "offset": "0x21280",
+      "first_instruction": "0xe92d40f0"
+    },
+    {
+      "offset": "0x21354",
+      "first_instruction": "0xe92d4030"
+    },
+    {
+      "offset": "0x213f4",
+      "first_instruction": "0xe92d4070"
+    },
+    {
+      "offset": "0x21464",
+      "first_instruction": "0xe92d4070"
+    }
+  ],
+  "scope": "Check current-process private helper guard AND stage32 AND original module instruction before bounded one-shot read; do not apply to OEM threads.",
+  "runtime_addresses": "Use helper log guard_va and stage_va; preferred ELF VAs alone failed native current-process guard. Relocated PE fixture verifies logged address relocation."
+}

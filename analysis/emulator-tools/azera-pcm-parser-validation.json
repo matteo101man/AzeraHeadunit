@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "method": "Production C++ parser compiled with MSVC Win32; original exported app PCM files",
+  "cases": [
+    "all five original selection WAVs accepted",
+    "every truncated prefix rejected",
+    "invalid RIFF, WAVE, PCM, sample rate, channels and block alignment rejected",
+    "oversized/overflowing chunk and RIFF lengths rejected",
+    "duplicate fmt/data chunks rejected",
+    "empty audio and missing odd-chunk padding rejected",
+    "exact8192-byte upper bound accepted, larger buffer rejected"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "sourceSHA256": {
+    "phone-bridge\\network\\network-service-test.c": "1f2c979165112b9174d2c49f7001b99b697383d75e84056f926d68d661458bd4",
+    "phone-bridge\\network\\network-service-fixture.h": "9986d24aa83918b61994447f45c77164e4c20608453211687829ae67a4b4d0e5",
+    "phone-bridge\\network\\firmware\\main\\network_service.c": "2168af46eeb7ce03e28c3aac053003141ceca3b49ccd48106733c1dc28458b87",
+    "phone-bridge\\network\\firmware\\main\\network_service.h": "8910b20d1bccf72d780fa194a240df7b4a48c08b7260410fffcde217672fcd04",
+    "phone-bridge\\network\\usb-stream.h": "5904319d3401ebc01caf67066597cd763e7066dc296d45273d8651186b9469cd",
+    "phone-bridge\\shared\\bridge_protocol.h": "de2d74e72f5ac027d19851528321f84c7436f4bdf6de86d70c343b8fc36a7844",
+    "phone-bridge\\shared\\wifi_control.h": "c33caa281839919b1a735c856196a0c75522648ba973238d14427d6c768913b4",
+    "phone-bridge\\network\\test-network-service.py": "df656238700c5a7fc9f069dc8dbd8221199a79c569b6546702e53c5e5ad135c4"
+  },
+  "checks": [
+    "idempotent session start",
+    "core-context PPP creation and addressing",
+    "station DNS offer",
+    "fragmented direct-cable preamble",
+    "PPP input forwarding",
+    "USB peek/ACK retries",
+    "NAT only on linked/up interfaces",
+    "no NAT re-enable during hangup",
+    "joined cleanup before session reuse",
+    "Wi-Fi loss faults session and disables routing",
+    "stale data rejection",
+    "USB unplug cleanup"
+  ],
+  "scope": "Actual firmware service executes in Windows fibers; FreeRTOS scheduling, Wi-Fi status and lwIP APIs are controlled fixtures. No Xtensa execution, real NAT packet rewriting, RF or physical USB."
+}

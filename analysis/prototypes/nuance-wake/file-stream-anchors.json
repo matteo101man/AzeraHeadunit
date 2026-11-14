@@ -1,0 +1,54 @@
+{
+  "scope": "Proposal for one-shot private Nuance worker host trace only; no OEM/process-wide file logging or target mutations.",
+  "module": "speechpak_hyundai_api.dll",
+  "entries": [
+    {
+      "offset": "0x2119c",
+      "function": "fflush",
+      "object_register": "r0",
+      "filename_pointer_offset": 8,
+      "FILE_pointer_offset": 12,
+      "mode_offset": 16
+    },
+    {
+      "offset": "0x21280",
+      "function": "fread",
+      "object_register": "r0",
+      "filename_pointer_offset": 8,
+      "FILE_pointer_offset": 12,
+      "mode_offset": 16
+    },
+    {
+      "offset": "0x21354",
+      "function": "rewind",
+      "object_register": "r0",
+      "filename_pointer_offset": 8,
+      "FILE_pointer_offset": 12,
+      "mode_offset": 16
+    },
+    {
+      "offset": "0x213f4",
+      "function": "fwrite",
+      "object_register": "r0",
+      "filename_pointer_offset": 8,
+      "FILE_pointer_offset": 12,
+      "mode_offset": 16
+    }
+  ],
+  "fopen": {
+    "call_offset": "0x214c0",
+    "return_offset": "0x214c4",
+    "filename_register": "r0",
+    "mode_register": "r1",
+    "FILE_result_register": "r0",
+    "object_register_at_return": "r4"
+  },
+  "bounds": {
+    "filename_bytes_max": 256,
+    "stack_bytes_max": 256,
+    "one_shot_only": true
+  },
+  "error_null_FILE": "0x87602003",
+  "error_failed_fopen": "0x87602004",
+  "actual_failing_filename": "Not yet observed"
+}

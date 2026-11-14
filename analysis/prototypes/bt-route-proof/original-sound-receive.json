@@ -1,0 +1,203 @@
+{
+  "passed": true,
+  "method": "Unmodified original LibSound101EEC/receive routines in ARM Unicorn. Only retail debug import intercepted; incoming packets explicit fixtures, not car captures.",
+  "originalSHA256": "af3d442843a2adcaefcb728e8d1779eadc209828069842c92e4ecdd3b0ce855f",
+  "cases": [
+    {
+      "packet": "d002b100",
+      "returnEvent": 12,
+      "volume": 0,
+      "mute": -3,
+      "basicKnown": 0,
+      "soundStatus": 0,
+      "flagFields": {
+        "0x20": 0,
+        "0x24": 0,
+        "0x28": 0,
+        "0x30": 0,
+        "0x34": 0
+      },
+      "rawSettings": "0000:00000000"
+    },
+    {
+      "packet": "d002b109",
+      "returnEvent": 12,
+      "volume": 9,
+      "mute": -3,
+      "basicKnown": 0,
+      "soundStatus": 0,
+      "flagFields": {
+        "0x20": 0,
+        "0x24": 0,
+        "0x28": 0,
+        "0x30": 0,
+        "0x34": 0
+      },
+      "rawSettings": "0000:00000000"
+    },
+    {
+      "packet": "d002b149",
+      "returnEvent": 13,
+      "volume": 9,
+      "mute": -3,
+      "basicKnown": 0,
+      "soundStatus": 0,
+      "flagFields": {
+        "0x20": 0,
+        "0x24": 0,
+        "0x28": 0,
+        "0x30": 0,
+        "0x34": 0
+      },
+      "rawSettings": "0000:00000000"
+    },
+    {
+      "packet": "d002b189",
+      "returnEvent": 12,
+      "volume": 9,
+      "mute": -3,
+      "basicKnown": 0,
+      "soundStatus": 0,
+      "flagFields": {
+        "0x20": 0,
+        "0x24": 0,
+        "0x28": 0,
+        "0x30": 0,
+        "0x34": 0
+      },
+      "rawSettings": "0000:00000000"
+    },
+    {
+      "packet": "d002b1ff",
+      "returnEvent": 12,
+      "volume": 63,
+      "mute": -3,
+      "basicKnown": 0,
+      "soundStatus": 0,
+      "flagFields": {
+        "0x20": 0,
+        "0x24": 0,
+        "0x28": 0,
+        "0x30": 0,
+        "0x34": 0
+      },
+      "rawSettings": "0000:00000000"
+    },
+    {
+      "packet": "d002b200",
+      "returnEvent": 3,
+      "volume": 0,
+      "mute": -2,
+      "basicKnown": 0,
+      "soundStatus": 0,
+      "flagFields": {
+        "0x20": 0,
+        "0x24": 0,
+        "0x28": 0,
+        "0x30": 0,
+        "0x34": 0
+      },
+      "rawSettings": "0000:00000000"
+    },
+    {
+      "packet": "d002b201",
+      "returnEvent": 3,
+      "volume": 0,
+      "mute": -1,
+      "basicKnown": 0,
+      "soundStatus": 0,
+      "flagFields": {
+        "0x20": 0,
+        "0x24": 0,
+        "0x28": 0,
+        "0x30": 0,
+        "0x34": 0
+      },
+      "rawSettings": "0000:00000000"
+    },
+    {
+      "packet": "d002b202",
+      "returnEvent": 3,
+      "volume": 0,
+      "mute": -2,
+      "basicKnown": 0,
+      "soundStatus": 0,
+      "flagFields": {
+        "0x20": 0,
+        "0x24": 0,
+        "0x28": 0,
+        "0x30": 0,
+        "0x34": 0
+      },
+      "rawSettings": "0000:00000000"
+    },
+    {
+      "packet": "d002b299",
+      "returnEvent": 3,
+      "volume": 0,
+      "mute": -3,
+      "basicKnown": 0,
+      "soundStatus": 0,
+      "flagFields": {
+        "0x20": 0,
+        "0x24": 0,
+        "0x28": 0,
+        "0x30": 0,
+        "0x34": 0
+      },
+      "rawSettings": "0000:00000000"
+    },
+    {
+      "packet": "d002b203",
+      "returnEvent": 19,
+      "volume": 0,
+      "mute": -3,
+      "basicKnown": 0,
+      "soundStatus": 0,
+      "flagFields": {
+        "0x20": 0,
+        "0x24": 0,
+        "0x28": 0,
+        "0x30": 0,
+        "0x34": 0
+      },
+      "rawSettings": "0000:00000000"
+    },
+    {
+      "packet": "d00d591801c7fe0203040506070809",
+      "returnEvent": 0,
+      "volume": 24,
+      "mute": -1,
+      "basicKnown": 1,
+      "soundStatus": 9,
+      "flagFields": {
+        "0x20": 1,
+        "0x24": 1,
+        "0x28": 1,
+        "0x30": 1,
+        "0x34": 1
+      },
+      "rawSettings": "fe02:03040506"
+    }
+  ],
+  "safeObserverBounds": {
+    "B1": {
+      "totalBytes": 4,
+      "lengthByteMinimum": 2
+    },
+    "B2": {
+      "totalBytes": 4,
+      "lengthByteMinimum": 2
+    },
+    "59": {
+      "totalBytes": 15,
+      "lengthByteMinimum": 13
+    }
+  },
+  "notes": [
+    "Length byte includes function byte; total packet bytes=length+2.",
+    "Original59 handler reads payload+B unconditionally; own observer must enforce total15 and length13 before reading.",
+    "Muted enum does not mean boolean: cache negative -1/-2/-3. Volume B1 upperbits40 indicates event13, other patterns12.",
+    "Original handler does not check device byte; observer must requireD0 explicitly."
+  ]
+}

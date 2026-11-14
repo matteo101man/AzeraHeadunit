@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "outcome": "PASS speech library native T48 S0 E126 K0 A126",
+  "scope": "Actual original CE loader resolves ten retained speech exports and dependencies, three load/unload rounds, refusal while synthetic engine state/handle is live, missing DLL refusal. No engine creation or callback execution, synthesis, recognition or physical readiness proof.",
+  "physicalHardwareTested": false,
+  "controllerIntegrated": false,
+  "speechEngineInitialized": false,
+  "sourceFilesSHA256": {
+    "runtime/speech-library.h": "8062b88006fd0e0e82a5f700b599d58f0d855ad98364f0b018db23c76f24cb71",
+    "runtime/speech-assets.c": "8e66119b33802494cd3d70935353d25659610be08640a2652eb4351aa202a5aa",
+    "runtime/owners.c": "515ee3953143aa91823a600c002093159e210ee57dc1c41fb0f86511760e54c3",
+    "speech-library-test.c": "b29e8df8debda0040ab354dd5df25ffd8dab51a930d94d6c2f77bb710d71091b",
+    "runtime/speech-engine.c": "bf8e0e407fd945fb100507288d7757558bd35612204a3d642b6547429746ca74",
+    "runtime/speech-library.c": "18df8dad594622b73099b479267bce84d4f737aefd9630aeef31db73e9e85b77",
+    "runtime/protocol.h": "58cdfff917065f10193697cfefb02e6f1e813b1b4cbe53ff7c4fcfbe93c36c6d",
+    "runtime/speech-assets.h": "6d20276ddb7d6d3442696c20202ee9a69894ce181ad1208fdf86129d198f9b26",
+    "runtime/speech-engine.h": "76acb5e1e3b1ad1ab684858b175badce1afa559c36411d89271093a846ad35f1"
+  },
+  "producerSHA256": "f35f5e7a3cada87d4f987888538bc0fdce3491686ca54b5b1d60ebcf4ce8ac05",
+  "probeSHA256": "f6489e4178afa03b4d18ce8821f9f1405d7ce6cc03903d52383d12d579e5586b",
+  "fixtureFiles": {
+    "speechpak_hyundai_api.dll": {
+      "sha256": "5780ea70e9ec6c25bc838ab142a90c10e4034c91107aff0619e58a646ba872d0",
+      "bytes": 468480
+    },
+    "vocon3200api.dll": {
+      "sha256": "28e166c96588eac8408c0e41d74ff251cab2a1d03d50e7d503e5ba882a8d36f1",
+      "bytes": 1396736
+    },
+    "vocon3200rsrc.dll": {
+      "sha256": "cbc3a53e2feda6fe7638174a3b15cc7ddf6ee49a4f244d7aeb14be927856ba16",
+      "bytes": 29184
+    },
+    "rssoloapi.dll": {
+      "sha256": "7f63e88716e75461aa21ea5955a11c88ae2f4f302f827115887f5c5e866cdaed",
+      "bytes": 70656
+    },
+    "combrk.dll": {
+      "sha256": "10234b8887f8eeb997fb536bc61430f0d526828cd6d062c03d0c98065e7a3c33",
+      "bytes": 34816
+    },
+    "comrsrc.dll": {
+      "sha256": "7f30417f59789631f6079a75a575d5d9f436076e22a591b11b7e842847ae24ad",
+      "bytes": 52736
+    }
+  },
+  "dependencies": {
+    "speechpak_hyundai_api.dll": [
+      "coredll.dll",
+      "rssoloapi.dll",
+      "vocon3200api.dll"
+    ],
+    "vocon3200api.dll": [
+      "vocon3200rsrc.dll",
+      "coredll.dll"
+    ],
+    "coredll.dll": [],
+    "vocon3200rsrc.dll": [
+      "coredll.dll"
+    ],
+    "rssoloapi.dll": [
+      "comrsrc.dll",
+      "combrk.dll",
+      "coredll.dll"
+    ],
+    "combrk.dll": [
+      "comrsrc.dll",
+      "coredll.dll"
+    ],
+    "comrsrc.dll": [
+      "coredll.dll"
+    ]
+  },
+  "stableBytesVerified": true,
+  "privateExceptions": [],
+  "boot": {
+    "host": "C:\\Users\\Matteo\\Desktop\\AzeraHeadunit\\usb-sky-menu\\source-replacement\\build\\speech-library-native-host\\cerf.exe",
+    "exitCode": 1,
+    "stoppedAfterDeadline": false,
+    "timeoutSeconds": 100,
+    "freshScreenshot": false,
+    "guestAdditions": true,
+    "network": false,
+    "fatalReported": false,
+    "applicationRequested": false,
+    "startup": "media",
+    "stoppedOnPrivateException": false,
+    "stoppedOnPrivateCompletion": true,
+    "readonlyMaps": false,
+    "mapsCopied": false,
+    "readonlyASRRoot": null,
+    "simulatedMicom": false,
+    "nativePcmHostMirror": false,
+    "homebrewSource": null,
+    "stagedHomebrewSha256": null,
+    "stagedCEHelperSha256": null,
+    "windowProbe": false,
+    "capturedFrames": null,
+    "controlFile": null,
+    "scheduledInputSent": [],
+    "diagnosticMapPrimary": null,
+    "guestAbi": "CERF 6.7 (90987af)",
+    "usbStartupTestRoot": "C:\\Users\\Matteo\\Desktop\\AzeraHeadunit\\analysis\\prototypes\\usb-startup\\gmarket-speech-library-test\\share",
+    "usbStartupHostInjectedPositiveControl": true,
+    "romSha256": "3e71b7a72255a7688926314886c76b232c0c39ebaf514cd7c09866d6f996497c"
+  }
+}

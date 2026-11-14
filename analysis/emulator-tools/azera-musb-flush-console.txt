@@ -1,0 +1,719 @@
+[t+0.000000s][T3852] [CERF] run timeout set: 25 s
+[t+0.000182s][T3852] [CERF] == CE Runtime Foundation 7.0 ==
+[t+0.000202s][T3852] [CERF] main.cpp compiled at: Oct  6 2026 17:25:26
+[t+0.000388s][T3852] [CERF] Host OS: Windows NT 10.0.19045; registry: Windows 10 Pro, Professional, 22H2, build 19045.6466
+[t+0.000436s][T3852] [CERF] Host CPU: Intel(R) Core(TM) i9-10900KF CPU @ 3.70GHz; 20 logical processors; native x64; cerf.exe runs under WOW64
+[t+0.000454s][T3852] [CERF] Host memory: 32670 MB physical, 11659 MB available; cerf.exe address space 2047 MB
+[t+0.000538s][T3852] [CERF] Host locale: en-US; ANSI code page 932; OEM code page 932
+[t+0.000618s][T3852] [CERF] Process: elevated no; compatibility layers (none)
+[t+0.000634s][T3852] [CERF] Process executable: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\cerf.exe
+[t+0.000657s][T3852] [CERF] Process working directory: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32
+[t+0.000671s][T3852] [CERF] Process command line: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\cerf.exe --device=azera-test --board-id=omap_3530_evm --rom-primary=original-os.nb0 --disable-network --boot=cold --no-focus --timeout=25 --log=BOOT,BOARD,NKDBG,CAUTION,GUEST_HOST --flush-outputs --log-file=azera-boot.log
+[t+0.005746s][T3852] [BOARD] board: OMAP 3530 EVM (SoC TI OMAP 3530)
+[t+0.006933s][T3852] [BOARD] OmapEvm3530BspArgs: BSP_ARGS at PA 0x80000000 signature=0x53475241 coldBoot=1
+[t+0.029774s][T3852] [BOOT] RomParser: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\devices\azera-test\original-os.nb0 - 21977108 bytes (21.0 MB)
+[t+0.029828s][T3852] [BOOT] RomParser original-os.nb0: NB0 flat 21462 KB
+[t+0.044099s][T3852] [BOOT] RomParser original-os.nb0: 1 ECEC marker(s) in flat
+[t+0.044182s][T3852] [BOOT] RomParser original-os.nb0: XIP[0] ECEC @ 0x40  load_offset=0x84001000  romhdr_va=0x854F47EC  physfirst=0x84001000..physlast=0x854F6814  nummods=189  numfiles=75
+[t+0.044256s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[0] nk.exe                           loadVA=0x84001000 size=121856 e32=0x84307F88 o32=0x84A68F6C attrs=0x7
+[t+0.044273s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[1] kernel.dll                       loadVA=0x84032000 size=246784 e32=0x84D46F78 o32=0x845A5FB0 attrs=0x7
+[t+0.044297s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[2] osaxst0.dll                      loadVA=0x84075000 size=40960 e32=0x84391F84 o32=0x8401AFB8 attrs=0x7
+[t+0.044320s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[3] hd.dll                           loadVA=0x84085000 size=5120 e32=0x84597F70 o32=0x845C3FB4 attrs=0x7
+[t+0.044341s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[4] coredll.dll                      loadVA=0x8408B000 size=587776 e32=0x84479F84 o32=0x842FFF9C attrs=0x1007
+[t+0.044352s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[5] oalioctl.dll                     loadVA=0x8411F000 size=4096 e32=0x8447BF6C o32=0x8429EFB8 attrs=0x7
+[t+0.044362s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[6] k.coredll.dll                    loadVA=0x84125000 size=584704 e32=0x84CB9F64 o32=0x8474AF94 attrs=0x7
+[t+0.044371s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[7] filesys.dll                      loadVA=0x841B8000 size=262144 e32=0x84CACF80 o32=0x84255F70 attrs=0x7
+[t+0.044381s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[8] romfsd.dll                       loadVA=0x84205000 size=10240 e32=0x842B6F74 o32=0x84794FA8 attrs=0x7
+[t+0.044390s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[9] gwes.dll                         loadVA=0x8420C000 size=740352 e32=0x84A8BF88 o32=0x846FBF80 attrs=0x1007
+[t+0.044400s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[10] mgtt_o.dll                       loadVA=0x842CA000 size=209920 e32=0x84748F8C o32=0x845F0FB4 attrs=0x7
+[t+0.044421s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[11] device.dll                       loadVA=0x84302000 size=4096 e32=0x8446C6AC o32=0x843EFFB4 attrs=0x7
+[t+0.044475s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[12] udevice.exe                      loadVA=0x84308000 size=14336 e32=0x8446C71C o32=0x84A47FB0 attrs=0x7
+[t+0.044494s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[13] devmgr.dll                       loadVA=0x8430F000 size=63488 e32=0x8446C78C o32=0x845C8FB0 attrs=0x1007
+[t+0.044515s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[14] regenum.dll                      loadVA=0x84322000 size=7168 e32=0x8446C7FC o32=0x84C9FFB0 attrs=0x7
+[t+0.044534s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[15] busenum.dll                      loadVA=0x84329000 size=14336 e32=0x8446C86C o32=0x8458EFAC attrs=0x7
+[t+0.044545s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[16] pm.dll                           loadVA=0x84331000 size=48128 e32=0x8446C8DC o32=0x84A70F98 attrs=0x1007
+[t+0.044566s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[17] servicesEnum.dll                 loadVA=0x84340000 size=14848 e32=0x8446C94C o32=0x84601FA4 attrs=0x7
+[t+0.044581s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[18] servicesd.exe                    loadVA=0x84348000 size=28160 e32=0x8446C9BC o32=0x84A74FB0 attrs=0x7
+[t+0.044596s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[19] services.exe                     loadVA=0x84353000 size=11264 e32=0x8446CA2C o32=0x8446CA9C attrs=0x5
+[t+0.044607s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[20] servicesStart.exe                loadVA=0x8435A000 size=4096 e32=0x8446CAFC o32=0x8446CB6C attrs=0x7
+[t+0.044617s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[21] notify.dll                       loadVA=0x8435F000 size=37888 e32=0x8446CBB4 o32=0x8446CC24 attrs=0x807
+[t+0.044625s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[22] exfat.dll                        loadVA=0x8436D000 size=90112 e32=0x8446CC84 o32=0x8446CCF4 attrs=0x7
+[t+0.044635s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[23] diskcache.dll                    loadVA=0x84386000 size=11776 e32=0x8446CD3C o32=0x8446CDAC attrs=0x7
+[t+0.044655s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[24] fatutil.dll                      loadVA=0x8438E000 size=34816 e32=0x8446CDF4 o32=0x8446CE64 attrs=0x7
+[t+0.044665s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[25] k.fatutil.dll                    loadVA=0x8439C000 size=34816 e32=0x8446CEDC o32=0x8446CF4C attrs=0x7
+[t+0.044673s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[26] shell.exe                        loadVA=0x843AA000 size=55808 e32=0x844756AC o32=0x8446CFAC attrs=0x1
+[t+0.044679s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[27] shellcelog.dll                   loadVA=0x843BC000 size=10752 e32=0x8447571C o32=0x8447578C attrs=0x7
+[t+0.044687s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[28] toolhelp.dll                     loadVA=0x843C3000 size=7168 e32=0x844757D4 o32=0x84475844 attrs=0x1007
+[t+0.044695s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[29] k.toolhelp.dll                   loadVA=0x843CA000 size=7168 e32=0x844758A4 o32=0x84475914 attrs=0x7
+[t+0.044703s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[30] zlib.dll                         loadVA=0x843D1000 size=38912 e32=0x8447595C o32=0x844759CC attrs=0x1007
+[t+0.044723s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[31] console.dll                      loadVA=0x843DF000 size=38912 e32=0x84475A14 o32=0x84475A84 attrs=0x7
+[t+0.044733s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[32] cmd.exe                          loadVA=0x843ED000 size=70144 e32=0x84475AE4 o32=0x84475B54 attrs=0x1
+[t+0.044750s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[33] commctrl.dll                     loadVA=0x84402000 size=388096 e32=0x84475BB4 o32=0x84475C24 attrs=0x1007
+[t+0.044760s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[34] commdlg.dll                      loadVA=0x84465000 size=88576 e32=0x84475C84 o32=0x84475CF4 attrs=0x1007
+[t+0.044770s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[35] softkb.dll                       loadVA=0x84480000 size=19968 e32=0x84475D54 o32=0x84475DC4 attrs=0x7
+[t+0.044780s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[36] largekb.dll                      loadVA=0x8448A000 size=103424 e32=0x84475E24 o32=0x84475E94 attrs=0x7
+[t+0.044788s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[37] connmc.exe                       loadVA=0x844A8000 size=130560 e32=0x84475EF4 o32=0x84475F64 attrs=0x1
+[t+0.044796s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[38] rnaapp.exe                       loadVA=0x844CC000 size=36352 e32=0x849E76A0 o32=0x849E7710 attrs=0x3
+[t+0.044817s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[39] fsdmgr.dll                       loadVA=0x844DA000 size=131584 e32=0x849E7770 o32=0x849E77E0 attrs=0x1007
+[t+0.044826s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[40] mspart.dll                       loadVA=0x844FE000 size=21504 e32=0x849E7828 o32=0x849E7898 attrs=0x7
+[t+0.044844s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[41] waveapi.dll                      loadVA=0x84508000 size=119296 e32=0x849E78E0 o32=0x849E7950 attrs=0x7
+[t+0.044859s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[42] audevman.dll                     loadVA=0x8452A000 size=29184 e32=0x849E79C8 o32=0x849E7A38 attrs=0x1007
+[t+0.044875s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[43] ceddk.dll                        loadVA=0x84535000 size=31232 e32=0x849E7A80 o32=0x849E7AF0 attrs=0x1007
+[t+0.044891s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[44] k.ceddk.dll                      loadVA=0x84541000 size=31232 e32=0x849E7B50 o32=0x849E7BC0 attrs=0x7
+[t+0.044912s][T3852] [BOOT] RomParser original-os.nb0:   xip[0] mod[45] netmui.dll                       loadVA=0x8454D000 size=4608 e32=0x849E7C08 o32=0x849E7C78 attrs=0x7
+[LOG] Category BOOT suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+0.050273s][T3852] [GUEST_HOST] CE version=6.0; e32_rom layout=CE5+
+[t+0.051148s][T3852] [GUEST_HOST] orig ddi.dll e32 @KVA 0x845D2AC8 imageflags=0x2122 objcnt=3 subsysver=6.00 o32 @KVA 0x845D2B38
+[t+0.051167s][T3852] [GUEST_HOST]   ORIG o32[0] vsize=0x2FD32 rva=0x01000 psize=0x2FE00 dataptr=0x84CF1000 realaddr=0xC08E1000 flags=0x60000020
+[t+0.051190s][T3852] [GUEST_HOST]   ORIG o32[1] vsize=0x11D4C rva=0x31000 psize=0x0360D dataptr=0x84E2EC48 realaddr=0xC0911000 flags=0xC0002040
+[t+0.051218s][T3852] [GUEST_HOST]   ORIG o32[2] vsize=0x01358 rva=0x43000 psize=0x00A2B dataptr=0x84D235CC realaddr=0xC0923000 flags=0x40002040
+[t+0.051249s][T3852] [GUEST_HOST] ddi.dll host = SQUAT: victim section VA 0x84CF1000 PA 0x80CF1000 size 0x2FE00 holds footprint 0x60D0
+[t+0.051277s][T3852] [GUEST_HOST] ddi.dll reloc code_delta=0x74CF1000 patched=72 unhandled=0
+[t+0.051293s][T3852] [GUEST_HOST] base sentinel stamped -> 0xF0000000 at image offset 0x1B54
+[t+0.051312s][T3852] [GUEST_HOST]   o32[0] vsize=0x012D9 rva=0x01000 psize=0x01400 dataptr=0x84CF2000 realaddr=0x84CF2000 flags=0x60000020
+[t+0.051322s][T3852] [GUEST_HOST]   o32[1] vsize=0x00524 rva=0x03000 psize=0x00400 dataptr=0x84CF4000 realaddr=0x84CF4000 flags=0xD0000040
+[t+0.051332s][T3852] [GUEST_HOST]   o32[2] vsize=0x000A8 rva=0x04000 psize=0x00200 dataptr=0x84CF5000 realaddr=0x84CF5000 flags=0x40000040
+[t+0.051342s][T3852] [GUEST_HOST]   o32[3] vsize=0x000BA rva=0x05000 psize=0x00200 dataptr=0x84CF6000 realaddr=0x84CF6000 flags=0x42000040
+[t+0.051351s][T3852] [GUEST_HOST] ddi.dll stub injected (squat, in-place): idx=176 entry_kva=0x854F5E40 host VA=0x84CF1000 PA=0x80CF1000 used=0x60D0 avail=0x2FE00 e32=0x84CF7000 o32=0x84CF7070 sections=4 vbase=0x84CF1000 run_base=0x84CF1000
+[t+0.051451s][T3852] [GUEST_HOST] 'ddi_tievm3530.dll' not present in TOC - skip
+[t+0.051465s][T3852] [GUEST_HOST] 1 victim(s) replaced
+[t+0.051535s][T3852] [GUEST_HOST] [FolderShare] host root 'C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\virtual-DiskA' attrs=0x10 gle=0 mount 'DiskA'
+[t+0.200405s][T3852] [GUEST_HOST] autorun[0] = '\DiskA\application\AV\HGAMedia.exe'[t+0.210598s][T3852] [GUEST_HOST] base sentinel stamped -> 0xF0000000 at image offset 0x11284
+[t+0.210628s][T3852] [GUEST_HOST] guest body: serving C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\ce_apps\arm_thumb\cerf_guest.dll (82432 bytes) at PA 0xF0015000
+[t+0.431508s][T29464] [NKDBG] UART3: Windows CE Kernel for ARM (Thumb Enabled) Built on Jul 16 2008 at 12:33:56
+[t+0.431684s][T29464] [NKDBG] UART3: Hyundai Autonet Windows CE Kernel for EVM 3530,Built Nov 17 2011 at 16:07:19
+[t+0.432769s][T29464] [BOARD] Azera timer IRQ37 write off=24 value=00000000 pc=8400C92C
+[t+0.432792s][T29464] [BOARD] Azera timer IRQ37 write off=10 value=00000002 pc=8400C92C
+[t+0.432821s][T29464] [BOARD] Azera timer IRQ37 write off=10 value=00000015 pc=8400C950
+[t+0.432834s][T29464] [BOARD] Azera timer IRQ37 write off=40 value=00000004 pc=8400C950
+[t+0.432844s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=FFFFFFFF pc=8400C950
+[t+0.432865s][T29464] [BOARD] Azera timer IRQ37 write off=1C value=00000001 pc=8400C950
+[t+0.432876s][T29464] [BOARD] Azera timer IRQ37 write off=20 value=00000001 pc=8400C950
+[t+0.432885s][T29464] [BOARD] Azera timer IRQ37 write off=24 value=00000043 pc=8400C950
+[t+0.432966s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=00008012 pc=8400C30C
+[t+0.433363s][T29464] [NKDBG] UART3: --- High Performance Frequecy is 32768 khz---
+[t+0.433727s][T29464] [NKDBG] UART3: OEMGetExtensionDRAM: returning 0x0b400000 bytes of ram at 0x88800000
+[t+0.476863s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=000005D3 pc=8400C30C
+[t+0.487216s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.487372s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=000005D4 pc=8400C30C
+[t+0.487522s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.491924s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=00000677 pc=8400C30C
+[t+0.511065s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=0000071B pc=8400C30C
+[t+0.511134s][T29464] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.511150s][T29464] [BOARD] Azera USB trace opcode=E52DE004 r1=00000000 r2=00000000 r3=00000100 r4=00000000
+[t+0.511204s][T29464] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.539883s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0000071B
+[t+0.539913s][T29464] [BOARD] Azera timer event nowNs=56060796 pc=C03955AC cpsr=6000001F
+[t+0.539969s][T29464] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.539996s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=0000871C pc=8400C30C
+[t+0.540094s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=00000C3A pc=8400C30C
+[t+0.566325s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00000C3A
+[t+0.566354s][T29464] [BOARD] Azera timer event nowNs=96069336 pc=C03955AC cpsr=6000001F
+[t+0.566390s][T29464] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.566420s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=00008C3A pc=8400C30C
+[t+0.566459s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=00001158 pc=8400C30C
+[t+0.593337s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001158
+[t+0.593368s][T29464] [BOARD] Azera timer event nowNs=136047365 pc=C039559C cpsr=2000001F
+[t+0.593402s][T29464] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.593422s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=00009159 pc=8400C30C
+[t+0.593455s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=00001677 pc=8400C30C
+[t+0.619793s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001677
+[t+0.619820s][T29464] [BOARD] Azera timer event nowNs=176055910 pc=C039559C cpsr=6000001F
+[t+0.619852s][T29464] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.619876s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=00009678 pc=8400C30C
+[t+0.619909s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=00001B96 pc=8400C30C
+[t+0.646512s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001B96
+[t+0.646540s][T29464] [BOARD] Azera timer event nowNs=216064456 pc=C03955AC cpsr=6000001F
+[t+0.646576s][T29464] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.646598s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=00009B97 pc=8400C30C
+[t+0.646629s][T29464] [BOARD] Azera timer IRQ37 write off=38 value=000020B5 pc=8400C30C
+[t+0.724265s][T29464] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.724329s][T29464] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.745079s][T29464] [NKDBG] UART3: CDP Micom manager(frame num). 2010.01.20
+[t+0.759713s][T29464] [NKDBG] UART3: START MIM_RcvThread
+[t+0.759802s][T29464] [NKDBG] UART3: START MIM_TransThread
+[t+0.774117s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0000221D
+[t+0.774160s][T29464] [BOARD] Azera timer event nowNs=267059326 pc=84022810 cpsr=8000001F
+[t+0.805588s][T29464] [NKDBG] UART3: [DSK_Init] +++
+[t+0.805651s][T29464] [NKDBG] UART3: [CreateDiskObject] +++
+[t+0.805707s][T29464] [NKDBG] UART3: [CreateDiskObject] ---
+[t+0.806038s][T29464] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000005 lr=D1544248 target=00000000
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+0.900733s][T29464] [NKDBG] UART3: [mLD_WaitForCmdEnd] End Cmd failed! nStat = 0x18000
+[t+0.900802s][T29464] [NKDBG] UART3: [SendCmdInternal] Wait for sending command end failed! return = 0x800003ec
+[t+0.900862s][T29464] [NKDBG] UART3: [mCmd_SendOpCond] SendCmdInternal failed return = 0x800003ec
+[t+0.900903s][T29464] [NKDBG] UART3: [mCtrl_ResetCard] CMD1 failed!! nRet = 0x800003ec
+[t+0.900941s][T29464] [NKDBG] UART3: [InitDisk] Card reset failed! nRet = 0x800003ec
+[t+0.900971s][T29464] [NKDBG] UART3: [DSK_Init] InitDisk failed!
+[t+0.901254s][T29464] [NKDBG] UART3: Exception 'Data Abort' (4): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+0.901322s][T29464] [NKDBG] UART3: PC=d15458e0(movidisk.dll+0x000158e0) RA=d15458dc(movidisk.dll+0x000158dc) SP=d02eebcc, BVA=00000000
+[t+0.901924s][T29464] [NKDBG] UART3: Exception 'Raised Exception' (-1): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+0.901992s][T29464] [NKDBG] UART3: PC=c006b578(k.coredll.dll+0x0001b578) RA=840224b4(kernel.dll+0x000064b4) SP=d02ee468, BVA=ffffffff
+[t+1.169773s][T29464] [NKDBG] UART3: Duart_LCR[0]
+[t+1.169871s][T29464] [NKDBG] UART3: Duart Mode_2
+[t+1.197878s][T29464] [NKDBG] UART3: Set to DLL[0xd1800000]--> 120 / Read 120
+[t+1.197939s][T29464] [NKDBG] UART3: Set to DLH[0xd1800002]--> 0 / Read 0
+[t+1.224263s][T29464] [NKDBG] UART3: Set to DLL[0xd1830000]--> 120 / Read 120
+[t+1.224327s][T29464] [NKDBG] UART3: Set to DLH[0xd1830002]--> 0 / Read 0
+[t+1.515279s][T29464] [NKDBG] UART3: GPS_DLL_PROCESS_ATTACH
+[t+1.515664s][T29464] [NKDBG] UART3: GPS_Init(Drivers\Active\28, 0x00000000)
+[t+1.516274s][T29464] [NKDBG] UART3: GPS I2COpen OK!! (OMAP_DEVICE_I2C3) '24b0003'
+[t+1.517703s][T29464] [NKDBG] UART3: Timer_Init() : .....................................................
+[t+1.517787s][T29464] [NKDBG] UART3: ##InitGPSTimer() : .......................................................
+[t+1.517991s][T29464] [NKDBG] UART3: Timer_Init finish.
+[t+1.518027s][T29464] [NKDBG] UART3: StartTimerInterruptHandler start. 
+[t+1.518164s][T29464] [NKDBG] UART3: TimerInterruptHandler Ready
+[t+1.518270s][T29464] [NKDBG] UART3: StartGPS200m_Thread start.
+[t+1.518361s][T29464] [NKDBG] UART3: GPS_200msec Ready
+[t+1.518669s][T29464] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 2
+[t+1.518750s][T29464] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 3
+[t+1.518825s][T29464] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 4
+[t+1.518895s][T29464] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 5
+[t+1.518982s][T29464] [NKDBG] UART3: WARN: I2C: Write failed (SA=0x48, register=0x00000000)
+[t+1.519034s][T29464] [NKDBG] UART3: Gyro: i2c Write error ret=(0)
+[t+1.519093s][T29464] [NKDBG] UART3: StartGPSSpeedPulse_Thread start.
+[t+1.519189s][T29464] [NKDBG] UART3: GPSSpeedPulse_Thread Ready
+[t+1.521312s][T29464] [NKDBG] UART3: [HACO_DBG] EPSON_RTC_Init
+[t+1.571018s][T29464] [NKDBG] UART3: DBG_LOG_Init(Drivers\Active\33, 0x00000000)
+[t+2.897519s][T29464] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+4.019896s][T29464] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+5.141718s][T29464] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+5.141789s][T29464] [NKDBG] UART3:  RDRV_DSP_InitShuttle:: ARM11 timed out waiting for DSP alive
+[t+5.184181s][T29464] [NKDBG] UART3: CHW::Initialize Scratch Read OK ##### 
+[t+5.208236s][T29464] [NKDBG] UART3: Camera::DllEntry: DLL_PROCESS_ATTACH
+[t+5.208448s][T29464] [NKDBG] UART3: +Camera::Init: context is 'Drivers\Active\48'
+[t+5.209084s][T29464] [NKDBG] UART3: +I2COpen(OMAP_DEVICE_I2C2) '3340007'
+[t+5.209256s][T29464] [NKDBG] UART3: Camera::Init: IST priority is 64
+[t+5.209502s][T29464] [NKDBG] UART3: Camera::WaitForGWES: waiting for GWES
+[t+5.209587s][T29464] [NKDBG] UART3: -Camera::Init: status is 0
+[t+5.244959s][T29464] [NKDBG] UART3: Normal touch
+[t+5.267847s][T29464] [NKDBG] UART3: AVNSysInit+
+[t+5.847230s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+5.867299s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84022EC8
+[t+5.868811s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+5.889203s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400BE7C
+[t+5.897896s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+5.917777s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84022998
+[t+5.949103s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+5.969364s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF10
+[t+5.969742s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+5.989943s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400BE7C
+[t+6.000686s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+6.020938s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400BE7C
+[t+6.051185s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+6.071093s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FEE8
+[t+6.071386s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+6.091475s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FEE8
+[t+6.102229s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+6.122300s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400BE7C
+[t+6.149234s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+6.169063s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840229A4
+[t+6.176712s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C348
+[t+6.188006s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+6.188121s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+6.208023s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+6.208277s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+6.228069s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400BE7C
+[t+6.228272s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+6.248025s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FEE0
+[t+6.253697s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+6.254030s][T29464] [NKDBG] UART3: ++++++++++++++++++++Calib file Create error2!!! 3
+[t+6.254598s][T29464] [NKDBG] UART3: AVNSysInit[1020]-
+[t+6.271877s][T29464] [NKDBG] UART3: Exception 'Data Abort' (4): Thread-Id=04200002(pth=85bba918), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=00400002(pprc=85515308) 'NK.EXE'
+[t+6.271989s][T29464] [NKDBG] UART3: PC=c01a5618(gwes.dll+0x00055618) RA=c01a5600(gwes.dll+0x00055600) SP=d37efddc, BVA=00000104
+[t+6.299055s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8405280C
+[t+6.322374s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+6.346560s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84053CE0
+[t+6.418529s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84017AE8
+[t+6.427226s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=40CDBB4C
+[t+6.438480s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=40CDBB1C
+[t+6.463793s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=40CDBB64
+[t+6.533410s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8404CA1C
+[t+6.608274s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0002B8E6
+[t+6.608314s][T29464] [BOARD] Azera timer event nowNs=5445068360 pc=84017B14 cpsr=8000001F
+[t+6.608323s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84017B14
+[t+6.612187s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FED4
+[t+6.612281s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+6.632084s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840278B4
+[t+6.653690s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+6.674000s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+6.701695s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+6.722044s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400BE7C
+[t+6.802932s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+6.822904s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400BE7C
+[t+6.838969s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+7.489735s][T29464] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+8.731956s][T29464] [NKDBG] UART3: Soft_Reset
+[t+8.731997s][T29464] [NKDBG] UART3: ISP1504_reset 2
+[t+11.837879s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+11.858723s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+11.858858s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+11.879567s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+11.953897s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+11.974688s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+12.054948s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.075895s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027790
+[t+12.156090s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.176653s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+12.257329s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.277872s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+12.280974s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.301419s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+12.320561s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402788C
+[t+12.320732s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.341490s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+12.341669s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.362444s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+12.362581s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.383218s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402779C
+[t+12.458580s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.479251s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF44
+[t+12.560015s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.580519s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0005C094
+[t+12.580557s][T29464] [BOARD] Azera timer event nowNs=11505065921 pc=8402779C cpsr=80000013
+[t+12.580646s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402779C
+[t+12.660718s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.681216s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027874
+[t+12.735046s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.756192s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84022998
+[t+12.761658s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.782095s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402779C
+[t+12.839975s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.860546s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+12.863325s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.883860s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402779C
+[t+12.964382s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+12.984941s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+13.064617s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.087369s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+13.165639s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.186324s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840229A4
+[t+13.234977s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.255527s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FED4
+[t+13.255627s][T29464] [NKDBG] UART3: Soft_Reset
+[t+13.255654s][T29464] [NKDBG] UART3: ISP1504_reset 2
+[t+13.256073s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.276479s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027874
+[t+13.276772s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.297798s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+13.298063s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.318479s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+13.337565s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF04
+[t+13.337673s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.340618s][T29464] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+13.340633s][T29464] [BOARD] Azera timer event nowNs=12252899170 pc=FFFFCBD4 cpsr=80000013
+[t+13.340663s][T29464] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+13.340673s][T29464] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+13.340727s][T29464] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+13.340749s][T29464] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+13.340758s][T29464] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+13.340764s][T29464] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+13.340770s][T29464] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+13.341144s][T29464] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+13.358665s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF10
+[t+13.358833s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.379380s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027874
+[t+13.379492s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.400026s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84022998
+[t+13.468864s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.489638s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+13.569758s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.590485s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000641DC
+[t+13.590516s][T29464] [BOARD] Azera timer event nowNs=12515075688 pc=84027880 cpsr=80000013
+[t+13.590524s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027880
+[t+13.671494s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.692121s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+13.771767s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.792409s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+13.841804s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.862493s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84022EC8
+[t+13.872653s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.893288s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C580
+[t+13.973648s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+13.994396s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+14.075125s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.095955s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027874
+[t+14.175589s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.196314s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402779C
+[t+14.256827s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.277487s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C348
+[t+14.277605s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.298159s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+14.309887s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027874
+[t+14.329168s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+14.329282s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.349728s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C580
+[t+14.349919s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.370312s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C348
+[t+14.378089s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.398655s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402779C
+[t+14.479027s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.503735s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+14.580134s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.600715s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0006C323
+[t+14.600755s][T29464] [BOARD] Azera timer event nowNs=13525054940 pc=840277CC cpsr=80000013
+[t+14.600817s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+14.680998s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.701563s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402779C
+[t+14.757518s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.778072s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C348
+[t+14.781639s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.802207s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+14.843866s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.864470s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+14.882799s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+14.903547s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+14.984546s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.005309s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+15.085209s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.106751s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+15.186141s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.206943s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402779C
+[t+15.284486s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.305291s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+15.311181s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF30
+[t+15.324677s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84022998
+[t+15.324757s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.345332s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027880
+[t+15.345512s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.366103s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF44
+[t+15.388266s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.409077s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+15.489112s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.512425s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840229A4
+[t+15.590114s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.623745s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0007446B
+[t+15.623802s][T29464] [BOARD] Azera timer event nowNs=14535064710 pc=840277CC cpsr=80000013
+[t+15.623829s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+15.690635s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.716487s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+15.758570s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.779244s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+15.792235s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.812812s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C348
+[t+15.846796s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.868006s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402779C
+[t+15.892935s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+15.913545s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402779C
+[t+15.994307s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.014737s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027790
+[t+16.094996s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.115457s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+16.195808s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.216392s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840229A4
+[t+16.257837s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.278319s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+16.284997s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.305533s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027780
+[t+16.324782s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027874
+[t+16.328730s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+16.328940s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.349438s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+16.349612s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.370080s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C574
+[t+16.397758s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.418440s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402779C
+[t+16.498988s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.522300s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027790
+[t+16.600033s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.620592s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0007C5B3
+[t+16.620630s][T29464] [BOARD] Azera timer event nowNs=15545074475 pc=840277CC cpsr=80000013
+[t+16.620679s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+16.654891s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.675910s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+16.700620s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.721187s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C348
+[t+16.802502s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.823098s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+16.847757s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.868392s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+16.902657s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+16.923277s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+17.004308s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.024786s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+17.104799s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.125585s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+17.205638s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.226427s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+17.258934s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.279384s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+17.286141s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.306804s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C348
+[t+17.325987s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402788C
+[t+17.326106s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.346562s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+17.346791s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.367269s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C348
+[t+17.367431s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.387842s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027780
+[t+17.407735s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.428136s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF04
+[t+17.509034s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.529671s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+17.609855s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.630417s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000846FB
+[t+17.630451s][T29464] [BOARD] Azera timer event nowNs=16555084236 pc=8400C348 cpsr=60000093
+[t+17.630463s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C348
+[t+17.711336s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.731995s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+17.759127s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.779653s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+17.779753s][T29464] [NKDBG] UART3: Soft_Reset
+[t+17.779782s][T29464] [NKDBG] UART3: ISP1504_reset 2
+[t+17.780195s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.800591s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+17.811978s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.832512s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+17.850441s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.871090s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+17.913602s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+17.934123s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+18.014598s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.035162s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+18.114826s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.135491s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+18.215603s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.236039s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+18.287165s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.307769s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+18.326912s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840278B4
+[t+18.327024s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.347384s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402779C
+[t+18.357032s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+18.357184s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.377544s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+18.417903s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.438315s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+18.518916s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.539434s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+18.619740s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.640195s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0008C842
+[t+18.640224s][T29464] [BOARD] Azera timer event nowNs=17565063481 pc=840276CC cpsr=80000013
+[t+18.640232s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+18.721116s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.741695s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+18.780938s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.801522s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+18.821752s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.842185s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+18.852504s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.873268s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF04
+[t+18.923099s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+18.943653s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+19.023607s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+19.044110s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+19.124603s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+19.145098s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+19.148751s][T29464] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+19.148776s][T29464] [BOARD] Azera timer event nowNs=18082977295 pc=A401877C cpsr=60000093
+[t+19.149121s][T29464] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+19.149136s][T29464] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+19.149142s][T29464] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+19.149148s][T29464] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+19.149154s][T29464] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+19.149159s][T29464] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+19.149165s][T29464] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+19.149507s][T29464] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+19.225921s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+19.246866s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C348
+[t+19.281043s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+19.301839s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+19.315364s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400BE7C
+[t+19.334765s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84022EC8
+[t+19.334892s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+19.355391s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+19.363239s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF04
+[t+19.363449s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+19.383984s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+19.428370s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+19.448944s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+19.529018s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+19.549572s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+19.629878s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+19.650756s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0009498A
+[t+19.650791s][T29464] [BOARD] Azera timer event nowNs=18575073243 pc=84027780 cpsr=80000013
+[t+19.650803s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027780
+[t+19.730900s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+19.751535s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+19.831779s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+19.852453s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+19.854458s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+19.875390s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF30
+[t+19.933285s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+19.954114s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF24
+[t+20.034309s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.054969s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+20.134751s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.155313s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+20.236293s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.257336s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+20.282322s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.303928s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+20.318498s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027880
+[t+20.338175s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+20.338294s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.359769s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+20.359988s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.380786s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF30
+[t+20.381058s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.401879s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF24
+[t+20.437722s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.458288s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+20.539382s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.560084s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+20.640380s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.666492s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0009CAD2
+[t+20.666542s][T29464] [BOARD] Azera timer event nowNs=19585083011 pc=84022EB0 cpsr=60000093
+[t+20.666608s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84022EB0
+[t+20.741424s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.761991s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+20.781610s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.802216s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+20.842059s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.863873s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+20.864149s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.884627s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+20.943004s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+20.963696s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+21.044377s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+21.065016s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+21.145304s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+21.174388s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+21.246268s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+21.267953s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+21.290292s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+21.311460s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84022EB0
+[t+21.331380s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+21.331523s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+21.352787s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+21.353128s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+21.374122s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF30
+[t+21.394016s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FEE0
+[t+21.447861s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+21.468462s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+21.548643s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+21.569289s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+21.650206s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+21.671402s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000A4C19
+[t+21.671434s][T29464] [BOARD] Azera timer event nowNs=20595062258 pc=840276B4 cpsr=80000013
+[t+21.671497s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+21.683385s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+21.750813s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+21.771608s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF24
+[t+21.783409s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+21.804176s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+21.851580s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+21.872292s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+21.884201s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8402779C
+[t+21.952881s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+21.973606s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84022EB0
+[t+22.054250s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+22.075134s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF24
+[t+22.154849s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+22.175467s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+22.256318s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+22.279042s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+22.283354s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+22.304261s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+22.304384s][T29464] [NKDBG] UART3: Soft_Reset
+[t+22.304419s][T29464] [NKDBG] UART3: ISP1504_reset 2
+[t+22.320918s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C348
+[t+22.342810s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+22.348740s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+22.349045s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+22.369652s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+22.369828s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+22.390308s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+22.394350s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400C348
+[t+22.457641s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+22.478285s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276CC
+[t+22.558903s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+22.579362s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+22.659592s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+22.680354s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000ACD61
+[t+22.680393s][T29464] [BOARD] Azera timer event nowNs=21605072028 pc=FFFFCBD4 cpsr=80000013
+[t+22.680404s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+22.760950s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+22.781576s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+22.860116s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+22.880669s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+22.884548s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+22.962801s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+22.983381s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+23.064473s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+23.085102s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+23.164934s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+23.185570s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+23.266128s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+23.286762s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+23.291667s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+23.312102s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+23.331407s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840277CC
+[t+23.337198s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400BE7C
+[t+23.337266s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+23.358730s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+23.361273s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+23.381977s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF04
+[t+23.393514s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FED4
+[t+23.467784s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+23.488229s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+23.568696s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+23.589308s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276E0
+[t+23.670342s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+23.691005s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000B4EA9
+[t+23.691043s][T29464] [BOARD] Azera timer event nowNs=22615081791 pc=8401FF24 cpsr=60000093
+[t+23.691067s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF24
+[t+23.770931s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+23.791439s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+23.805008s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+23.825496s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8400BE7C
+[t+23.862268s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+23.883039s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+23.902176s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027780
+[t+23.972866s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+23.993420s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+24.073709s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.094617s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+24.174653s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.195358s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840276B4
+[t+24.275793s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.296387s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+24.296702s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.317170s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+24.336365s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=84027874
+[t+24.336481s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.356895s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+24.362990s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.383497s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=8401FF24
+[t+24.383600s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.403992s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=840229B4
+[t+24.477868s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.498341s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+24.579009s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.599617s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+24.680002s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.700772s][T29464] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000BCFF0
+[t+24.700817s][T29464] [BOARD] Azera timer event nowNs=23625061041 pc=FFFFCBD4 cpsr=80000013
+[t+24.700843s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+24.780990s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.805584s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+24.805848s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.826373s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+24.864558s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.884991s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+24.885109s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=A401877C
+[t+24.905559s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+24.978574s][T29464] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+24.978604s][T29464] [BOARD] Azera timer event nowNs=23913085938 pc=A401877C cpsr=60000093
+[t+24.979028s][T29464] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+24.979048s][T29464] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+24.979055s][T29464] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+24.979061s][T29464] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+24.979067s][T29464] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+24.979072s][T29464] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+24.979079s][T29464] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+24.979446s][T29464] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+24.987809s][T29464] [BOARD] Azera late timer assert active=37 mir0=83FFE7FF mir1=FFFFFEDE mir2=CFFFFCFF itr0=00000000 itr1=00000020 itr2=00080000 threshold=FF pc=FFFFCBD4
+[t+25.000539s][T16552] [CERF] run timeout expired after 25 s
+[t+25.000567s][T16552] [CERF] CERF is exiting (code = 124)

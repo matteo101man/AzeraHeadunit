@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "install at unchanged owner path; quarantine/uninstall restore byte-identical original and retain backup",
+      "passed": true
+    },
+    {
+      "case": "live owner and supervisor block installation without termination",
+      "passed": true
+    },
+    {
+      "case": "unknown owner/proxy/backup preserved and never activated",
+      "passed": true
+    },
+    {
+      "case": "owner-activation failure restores/preserves original before any Homebrew hook activation",
+      "passed": true
+    },
+    {
+      "case": "owner-readback failure restores/preserves original before any Homebrew hook activation",
+      "passed": true
+    },
+    {
+      "case": "proxy-write failure restores/preserves original before any Homebrew hook activation",
+      "passed": true
+    },
+    {
+      "case": "interrupted absent-owner activation repaired only with exact original backup",
+      "passed": true
+    },
+    {
+      "case": "earlier recovery manager retained under quarantine during verified upgrade",
+      "passed": true
+    },
+    {
+      "case": "USB report write refusal falls back to internal recovery with flushed UTF-16 result",
+      "passed": true
+    },
+    {
+      "case": "unavailable diagnostic storage is reported explicitly without changing successful deployment",
+      "passed": true
+    },
+    {
+      "case": "repeated attempts preserve previous reports and process refusal saves a USB report without deployment",
+      "passed": true
+    },
+    {
+      "case": "original staged-file corruption records complete byte evidence without activating it",
+      "passed": true
+    },
+    {
+      "case": "truncated staged-file corruption records complete byte evidence without activating it",
+      "passed": true
+    },
+    {
+      "case": "extra staged-file corruption records complete byte evidence without activating it",
+      "passed": true
+    },
+    {
+      "case": "evidence export storage failure preserves mismatch details and original-owner rollback",
+      "passed": true
+    },
+    {
+      "case": "unavailable free-space diagnostics report API errors without weakening exact installation checks",
+      "passed": true
+    },
+    {
+      "case": "USB owner uses verified source and CopyFile to staging before exact active readback",
+      "passed": true
+    },
+    {
+      "case": "wrong USB owner bytes refused before copying or active-owner replacement",
+      "passed": true
+    },
+    {
+      "case": "access-denied CopyFile retries RAM once, preserves partial copy and handles absent owner with exact backup",
+      "passed": true
+    },
+    {
+      "case": "CopyFile and RAM both denied preserve original and block startup-hook activation",
+      "passed": true
+    },
+    {
+      "case": "quarantine restores missing factory owner from exact backup without activating homebrew",
+      "passed": true
+    },
+    {
+      "case": "CopyFile falsely succeeding with zero-filled bytes still blocks activation and exports evidence",
+      "passed": true
+    },
+    {
+      "case": "embedded payloads go through writable page-aligned RAM in bounded 4096-byte writes",
+      "passed": true
+    },
+    {
+      "case": "copy checker verifies complete manual install and pre-hook state without internal mutations",
+      "passed": true
+    },
+    {
+      "case": "copy checker rejects wrong owner/proxy/original backup/recovery manager/hook while preserving all internal bytes",
+      "passed": true
+    },
+    {
+      "case": "copy checker cannot quarantine/uninstall/change logging through maintenance actions",
+      "passed": true
+    },
+    {
+      "case": "verified DiskA partition READONLY temporarily cleared for installation and restored at operation end",
+      "passed": true
+    },
+    {
+      "case": "wrong partition, denied queries/clear and falsely successful clear block all installation writes",
+      "passed": true
+    },
+    {
+      "case": "failed payload write still restores original DiskA partition protection",
+      "passed": true
+    },
+    {
+      "case": "failed protection restoration is explicit and never reports installation success",
+      "passed": true
+    },
+    {
+      "case": "already writable partition attributes remain unchanged",
+      "passed": true
+    },
+    {
+      "case": "live OEM processes block partition access changes before any storage mutation",
+      "passed": true
+    },
+    {
+      "case": "manual copy checker never calls partition attribute APIs",
+      "passed": true
+    },
+    {
+      "case": "failed DiskA staging retries after guarded remount and uses original startup when readback passes",
+      "passed": true
+    },
+    {
+      "case": "remount still failing deploys exact DiskA3 chain then redirects one startup entry last; quarantine restores original startup",
+      "passed": true
+    },
+    {
+      "case": "missing DiskA owner uses relocated chain and quarantine keeps a stock relocated owner rather than booting a missing executable",
+      "passed": true
+    },
+    {
+      "case": "failed remount blocks hook and registry activation instead of redirecting startup onto unavailable factory storage",
+      "passed": true
+    },
+    {
+      "case": "failed redirected startup persistence restores original registry and removes hook",
+      "passed": true
+    },
+    {
+      "case": "unknown startup/configuration/original backup are preserved and prevent relocated activation",
+      "passed": true
+    },
+    {
+      "case": "dedicated relocation mode installs DiskA3 chain without attempting protected DiskA writes",
+      "passed": true
+    },
+    {
+      "case": "relocation collector captures all startup/dependency registry values and exact configuration without internal deployment or registry/partition changes, including live OEM processes",
+      "passed": true
+    },
+    {
+      "case": "failed relocation automatically preserves unknown factory configuration in uniquely named collection files and leaves startup unchanged",
+      "passed": true
+    },
+    {
+      "case": "relocation launcher enables next-boot runtime logging through its Logging ON action without changing factory startup",
+      "passed": true
+    }
+  ],
+  "managerSHA256": "d064fdefc2319ca3c8d87d4df4296ce5454ca012f960b66b1620f0cdc7b0e04a",
+  "physicalTested": false,
+  "method": "actual compiled ARM; simulated CE filesystem/processes with targeted faults"
+}

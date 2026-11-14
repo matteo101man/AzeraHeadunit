@@ -1,0 +1,31 @@
+{
+  "scope": "Original CE emulator native private helper, exact original resource-library instructions, read-only private identity guards.",
+  "helper_sha256": "51b8ab40fd202efbeccbd429de0afbcdac5ab28335eb07fad1ac05cadf4fb55b",
+  "log": "analysis\\emulator-tools\\azera-nuance-private-resource-paths-boot.log",
+  "log_sha256": "5a9b617bff4e338be06f3156054ff18dc6ae4fde32881c17fef2521fe7fac194",
+  "resource_events": [
+    "[t+16.684709s][T15744] [CAUTION] [NuancePrivateResource] armed base=40D00000",
+    "[t+16.728535s][T15744] [CAUTION] [NuancePrivateResource] offset=018E4 r0=001C1A60 lr=40D24AC8 filename=DATA.FILE:\\DiskA\\Application\\ASR\\Nuance\\SpeechPak\\RealSpeakSolov4\\speech\\components\\apdb_samanthaslow_dri40s_enu.dat",
+    "[t+16.728620s][T15744] [CAUTION] [NuancePrivateResource] offset=01A68 r0=00567360 lr=40D01A64 filename=\\DiskA\\Application\\ASR\\Nuance\\SpeechPak\\RealSpeakSolov4\\speech\\components\\apdb_samanthaslow_dri40s_enu.dat",
+    "[t+16.729868s][T15744] [CAUTION] [NuancePrivateResource] offset=01A6C r0=001C0960 lr=40D01A6C filename=",
+    "[t+16.733614s][T15744] [CAUTION] [NuancePrivateResource] offset=018E4 r0=001C1A60 lr=40D24AC8 filename=DATA.FILE:\\DiskA\\Application\\ASR\\Nuance\\SpeechPak\\RealSpeakSolov4\\speech\\components\\ps_us_samanthaslow_dri40s_vssq5_f22.dat",
+    "[t+16.733663s][T15744] [CAUTION] [NuancePrivateResource] offset=01A68 r0=005673C0 lr=40D01A64 filename=\\DiskA\\Application\\ASR\\Nuance\\SpeechPak\\RealSpeakSolov4\\speech\\components\\ps_us_samanthaslow_dri40s_vssq5_f22.dat",
+    "[t+16.734908s][T15744] [CAUTION] [NuancePrivateResource] offset=01A6C r0=001C0960 lr=40D01A6C filename=",
+    "[t+16.840260s][T15744] [CAUTION] [NuancePrivateResource] offset=018E4 r0=001C1A60 lr=40D24AC8 filename=DATA.FILE:\\DiskA2\\ASR_DB\\RealSpeakSolov4\\speech\\components\\ps_vf_samanthaslow_dri40s_vssq5_f22.dat",
+    "[t+16.840322s][T15744] [CAUTION] [NuancePrivateResource] offset=01A68 r0=00570F60 lr=40D01A64 filename=\\DiskA2\\ASR_DB\\RealSpeakSolov4\\speech\\components\\ps_vf_samanthaslow_dri40s_vssq5_f22.dat",
+    "[t+16.840575s][T15744] [CAUTION] [NuancePrivateResource] offset=01A6C r0=00000000 lr=40D01A6C filename="
+  ],
+  "missing_guest_file": "\\DiskA2\\ASR_DB\\RealSpeakSolov4\\speech\\components\\ps_vf_samanthaslow_dri40s_vssq5_f22.dat",
+  "original_dump_path": "My Device\\DiskA2\\ASR_DB\\RealSpeakSolov4\\speech\\components\\ps_vf_samanthaslow_dri40s_vssq5_f22.dat",
+  "present_in_original_dump": false,
+  "workspace_and_USB_filename_search": "rg --files --hidden -g *ps_vf*.dat in workspace and E: found no matching data file",
+  "physical_headunit_file_presence": "unknown, original factory hdr explicitly requests it",
+  "initialization_verified": false,
+  "next_action": "Obtain complete DiskA2 ASR_DB backup and expose it read-only in disposable emulator; then rerun complete PAK/PPL/CNC/dialog initialization gates.",
+  "workarounds_rejected": [
+    "Fake resource file",
+    "Forced successful error return",
+    "Direct engine sample-rate field patch",
+    "Unproved NULL-output ASR-only path"
+  ]
+}

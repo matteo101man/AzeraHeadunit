@@ -1,0 +1,33 @@
+"""Reuse the tested fresh-folder installer for the optional OEM menu DLL."""
+from pathlib import Path
+import re,subprocess,sys
+ROOT=Path(__file__).resolve().parents[2];SRC=Path(__file__).resolve().parent
+s=(ROOT/'usb-update-proof/source/installer.c').read_text()
+s=s.replace('\\\\DiskA3\\\\AzeraHomebrewProof\\\\Proof.exe','\\\\DiskA3\\\\Isv\\\\MatMessage.dll').replace('\\\\DiskA3\\\\AzeraHomebrewProof','\\\\DiskA3\\\\Isv')
+s=s.replace('Azera Reversible USB Proof','Azera Hyundai Menu App').replace('Azera-proof-log-','Azera-menu-install-')
+s=re.sub(r'static void runproof\(void\).*?(?=static void install\(void\))','',s,flags=re.S)
+s=re.sub(r'extern int CreateProcessW\([^;]+;\n','',s)
+start=s.index(' msg(L("Installed and verified on DiskA3.')
+end=s.index('\n}\nstatic void uninstall',start)
+s=s[:start]+''' msg(L("Menu plugin installed and verified.\\r\\n\\r\\nRestart normally into the Hyundai interface with this USB connected.\\r\\nLook for Homebrew at the bottom right of the radio/media screen.\\r\\nTap it to open the app.\\r\\n\\r\\nUse NO in this installer to remove the plugin later."),0);'''+s[end:]
+s=s.replace('proof file','menu plugin').replace('Proof.exe','MatMessage.dll').replace('proof folder','Isv folder').replace('Proof removed.','Menu plugin removed.').replace('proof removed.','menu plugin removed.')
+s=s.replace('Close the proof application and retry.','The Hyundai application may have the DLL loaded. Return to your existing CE desktop boot method and retry; do not force-stop system processes.')
+s=s.replace('YES: install proof in a NEW DiskA3 folder.','YES: install the Hyundai menu plugin in a NEW DiskA3/Isv folder.').replace('NO: uninstall the exact matching proof.','NO: uninstall the exact matching menu plugin.')
+s=s.replace('This tests a reversible application install from USB. It does not flash the OS.','This adds a Homebrew button through an optional OEM hook. It does not flash the OS.')
+s=s.replace('Azera reversible application install proof v1. No OS flashing, map access, OEM updates or startup changes.','Azera optional Hyundai menu plugin v1. No OS flash, maps, OEM replacement or startup configuration changes.')
+(SRC/'installer.c').write_text(s)
+data=(SRC.parent/'AzeraMenuApp/MatMessage.dll').read_bytes()
+(SRC/'payload.h').write_text('static const unsigned char payload[] __attribute__((aligned(8)))={'+','.join(str(x) for x in data)+'};\n')
+code=(ROOT/'usb-collector/source/build.py').read_text().replace("(SRC/'collector.c')","(SRC/'installer.c')").replace("OUT=SRC.parent/'AzeraCollector'","OUT=SRC.parent/'AzeraMenuApp'").replace("exe=OUT/'AzeraCollector.exe'","exe=OUT/'AzeraMenuInstall.exe'").replace("'build-validation.json'","'installer-build-validation.json'")
+runner=SRC/'build-one.py';runner.write_text(code);subprocess.run([sys.executable,str(runner)],check=True);runner.unlink()
+v=(ROOT/'usb-update-proof/source/validate.py').read_text()
+v=v.replace("FOLDER='\\\\DiskA3\\\\AzeraHomebrewProof';TARGET=FOLDER+'\\\\Proof.exe'","FOLDER='\\\\DiskA3\\\\Isv';TARGET=FOLDER+'\\\\MatMessage.dll'")
+v=v.replace("ROOT/'usb-update-proof/AzeraUsbProof/Proof.exe'","ROOT/'usb-menu-app/AzeraMenuApp/MatMessage.dll'")
+v=v.replace("ROOT/'usb-update-proof/AzeraUsbProof'/('Proof.exe' if demo else 'AzeraUsbProof.exe')","ROOT/'usb-menu-app/AzeraMenuApp/AzeraMenuInstall.exe'")
+v=v.replace('Azera-proof-log-','Azera-menu-install-')
+v=v.replace("test('install and launch'","test('install menu DLL'")
+v=v.replace("answers=[6,6]);assert d.files[TARGET]==PAYLOAD and d.launched==[TARGET]","answers=[6]);assert d.files[TARGET]==PAYLOAD and not d.launched")
+v=re.sub(r" d=test\('launch failure.*?\n",'',v)
+v=re.sub(r" d=test\('standalone demo'.*?\n",'',v)
+v=v.replace("ROOT/'usb-update-proof/emulation-validation.json'","ROOT/'usb-menu-app/installer-emulation-validation.json'")
+(SRC/'validate-installer.py').write_text(v)

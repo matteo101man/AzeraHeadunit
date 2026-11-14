@@ -1,0 +1,1353 @@
+{
+  "passed": true,
+  "caseCount": 92,
+  "cases": [
+    "different source 71 start 1 return/state",
+    "different source 71 start 1 ACK/order",
+    "different source 71 ACK after ModeStart",
+    "different source 71 start 7 return/state",
+    "different source 71 start 7 ACK/order",
+    "different source 71 ACK after ModeStart",
+    "different source 71 start 0 return/state",
+    "different source 71 start 0 ACK/order",
+    "different source 71 start ffffffff return/state",
+    "different source 71 start ffffffff ACK/order",
+    "different source 81 start 1 return/state",
+    "different source 81 start 1 ACK/order",
+    "different source 81 ACK after ModeStart",
+    "different source 81 start 7 return/state",
+    "different source 81 start 7 ACK/order",
+    "different source 81 ACK after ModeStart",
+    "different source 81 start 0 return/state",
+    "different source 81 start 0 ACK/order",
+    "different source 81 start ffffffff return/state",
+    "different source 81 start ffffffff ACK/order",
+    "different source 82 start 1 return/state",
+    "different source 82 start 1 ACK/order",
+    "different source 82 ACK after ModeStart",
+    "different source 82 start 7 return/state",
+    "different source 82 start 7 ACK/order",
+    "different source 82 ACK after ModeStart",
+    "different source 82 start 0 return/state",
+    "different source 82 start 0 ACK/order",
+    "different source 82 start ffffffff return/state",
+    "different source 82 start ffffffff ACK/order",
+    "same source restart=0 start=1 ACK count",
+    "same source restart=0 start=1 transition",
+    "same source restart=0 start=0 ACK count",
+    "same source restart=0 start=0 transition",
+    "same source restart=0 start=ffffffff ACK count",
+    "same source restart=0 start=ffffffff transition",
+    "same source restart=1 start=1 ACK count",
+    "same source restart=1 start=1 transition",
+    "restart flag cleared before ModeStart result=1",
+    "same source restart=1 start=0 ACK count",
+    "same source restart=1 start=0 transition",
+    "restart flag cleared before ModeStart result=0",
+    "same source restart=1 start=ffffffff ACK count",
+    "same source restart=1 start=ffffffff transition",
+    "restart flag cleared before ModeStart result=ffffffff",
+    "send result 0 ignored",
+    "send result ffffffff ignored",
+    "send result 1 ignored",
+    "invalid source 70 does not dispatch/change power/ACK",
+    "invalid source ca does not dispatch/change power/ACK",
+    "invalid source 00 does not dispatch/change power/ACK",
+    "invalid source ff does not dispatch/change power/ACK",
+    "C9 special current=81 restart=0",
+    "C9 special current=c9 restart=0",
+    "C9 special current=c9 restart=1",
+    "coordinator old=1 new=0 handoff ordering",
+    "coordinator old=1 new=1 handoff ordering",
+    "coordinator old=5 new=0 handoff ordering",
+    "coordinator old=5 new=1 handoff ordering",
+    "coordinator old=6 new=0 handoff ordering",
+    "coordinator old=6 new=1 handoff ordering",
+    "coordinator old=9 new=0 handoff ordering",
+    "coordinator old=9 new=1 handoff ordering",
+    "coordinator old=12 new=0 handoff ordering",
+    "coordinator old=12 new=1 handoff ordering",
+    "coordinator old=14 new=0 handoff ordering",
+    "coordinator old=14 new=1 handoff ordering",
+    "coordinator old=21 new=0 handoff ordering",
+    "coordinator old=21 new=1 handoff ordering",
+    "actual mode start dispatcher 1",
+    "actual mode start dispatcher 5",
+    "actual mode start dispatcher 6",
+    "actual mode start dispatcher 9",
+    "actual mode start dispatcher 12",
+    "actual mode start dispatcher 14",
+    "actual mode start dispatcher 21",
+    "unchanged power 0 leaves previous unchanged",
+    "power transition 0 stores previous",
+    "unchanged power 1 leaves previous unchanged",
+    "power transition 1 stores previous",
+    "unchanged power 2 leaves previous unchanged",
+    "power transition 2 stores previous",
+    "unchanged power 3 leaves previous unchanged",
+    "power transition 3 stores previous",
+    "unchanged power 4 leaves previous unchanged",
+    "power transition 4 stores previous",
+    "invalid power does not mutate",
+    "ACC off ends old mode with zero before E0:01",
+    "power off 0000 ends before E0:05",
+    "power off 0001 ends before E0:05",
+    "power off 0100 ends before E0:05",
+    "all required original coordinator entries executed"
+  ],
+  "traces": [
+    {
+      "case": "different-71-1",
+      "returnU32": 1,
+      "state": {
+        "selectedSource": 113,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            113,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            113,
+            1,
+            113,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020471",
+          "args": [
+            224,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "different-71-7",
+      "returnU32": 7,
+      "state": {
+        "selectedSource": 113,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            113,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            113,
+            1,
+            113,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020471",
+          "args": [
+            224,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "different-71-0",
+      "returnU32": 0,
+      "state": {
+        "selectedSource": 165,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            113,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            113,
+            1,
+            113,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        }
+      ]
+    },
+    {
+      "case": "different-71-ffffffff",
+      "returnU32": 4294967295,
+      "state": {
+        "selectedSource": 165,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            113,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            113,
+            1,
+            113,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        }
+      ]
+    },
+    {
+      "case": "different-81-1",
+      "returnU32": 1,
+      "state": {
+        "selectedSource": 129,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            129,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            129,
+            1,
+            129,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020481",
+          "args": [
+            224,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "different-81-7",
+      "returnU32": 7,
+      "state": {
+        "selectedSource": 129,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            129,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            129,
+            1,
+            129,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020481",
+          "args": [
+            224,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "different-81-0",
+      "returnU32": 0,
+      "state": {
+        "selectedSource": 165,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            129,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            129,
+            1,
+            129,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        }
+      ]
+    },
+    {
+      "case": "different-81-ffffffff",
+      "returnU32": 4294967295,
+      "state": {
+        "selectedSource": 165,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            129,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            129,
+            1,
+            129,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        }
+      ]
+    },
+    {
+      "case": "different-82-1",
+      "returnU32": 1,
+      "state": {
+        "selectedSource": 130,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            130,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            130,
+            1,
+            130,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020482",
+          "args": [
+            224,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "different-82-7",
+      "returnU32": 7,
+      "state": {
+        "selectedSource": 130,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            130,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            130,
+            1,
+            130,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020482",
+          "args": [
+            224,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "different-82-0",
+      "returnU32": 0,
+      "state": {
+        "selectedSource": 165,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            130,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            130,
+            1,
+            130,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        }
+      ]
+    },
+    {
+      "case": "different-82-ffffffff",
+      "returnU32": 4294967295,
+      "state": {
+        "selectedSource": 165,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            130,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            130,
+            1,
+            130,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 165,
+          "powerAtCall": 1
+        }
+      ]
+    },
+    {
+      "case": "same-0-1",
+      "returnU32": 4294967295,
+      "state": {
+        "selectedSource": 129,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            129,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020481",
+          "args": [
+            224,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "same-0-0",
+      "returnU32": 4294967295,
+      "state": {
+        "selectedSource": 129,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            129,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020481",
+          "args": [
+            224,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "same-0-ffffffff",
+      "returnU32": 4294967295,
+      "state": {
+        "selectedSource": 129,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            129,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020481",
+          "args": [
+            224,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "same-1-1",
+      "returnU32": 1,
+      "state": {
+        "selectedSource": 129,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            129,
+            1077460
+          ],
+          "restartAtCall": 1,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            129,
+            1,
+            129,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020481",
+          "args": [
+            224,
+            4,
+            1
+          ]
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020481",
+          "args": [
+            224,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "same-1-0",
+      "returnU32": 0,
+      "state": {
+        "selectedSource": 129,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            129,
+            1077460
+          ],
+          "restartAtCall": 1,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            129,
+            1,
+            129,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020481",
+          "args": [
+            224,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "same-1-ffffffff",
+      "returnU32": 4294967295,
+      "state": {
+        "selectedSource": 129,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            129,
+            1077460
+          ],
+          "restartAtCall": 1,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lRadioModeStart",
+          "args": [
+            129,
+            1,
+            129,
+            1077420
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020481",
+          "args": [
+            224,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "C9-81-0",
+      "returnU32": 32,
+      "state": {
+        "selectedSource": 201,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            201,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lSoundSetSoundAuthority",
+          "args": [
+            32,
+            32,
+            4294967295,
+            1077448
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 1
+        }
+      ]
+    },
+    {
+      "case": "C9-c9-0",
+      "returnU32": 4294967295,
+      "state": {
+        "selectedSource": 201,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            201,
+            1077460
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 201,
+          "powerAtCall": 0
+        }
+      ]
+    },
+    {
+      "case": "C9-c9-1",
+      "returnU32": 32,
+      "state": {
+        "selectedSource": 201,
+        "accState": 2,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 1
+      },
+      "events": [
+        {
+          "name": "lTMUAckGPSTime",
+          "args": [
+            0,
+            1072088,
+            201,
+            1077460
+          ],
+          "restartAtCall": 1,
+          "selectedSourceAtCall": 201,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            1,
+            1,
+            1,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 201,
+          "powerAtCall": 1
+        },
+        {
+          "name": "lSoundSetSoundAuthority",
+          "args": [
+            32,
+            32,
+            4294967295,
+            1077448
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 201,
+          "powerAtCall": 1
+        }
+      ]
+    },
+    {
+      "case": "ACC-off",
+      "returnU32": 100,
+      "state": {
+        "selectedSource": 129,
+        "accState": 1,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 0
+      },
+      "events": [
+        {
+          "name": "lBackupSaveBackupData",
+          "args": [
+            1,
+            1071184,
+            1,
+            1077360
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            0,
+            1,
+            0,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020170",
+          "args": [
+            224,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "power-off-0000",
+      "returnU32": 102,
+      "state": {
+        "selectedSource": 0,
+        "accState": 0,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 2
+      },
+      "events": [
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            0,
+            1,
+            0,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lVideoSaveLCDBright",
+          "args": [
+            1,
+            1071384,
+            4294967295,
+            1077540
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 0,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020570",
+          "args": [
+            224,
+            5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "power-off-0001",
+      "returnU32": 103,
+      "state": {
+        "selectedSource": 0,
+        "accState": 0,
+        "restart": 1,
+        "previousPower": 0,
+        "power": 4
+      },
+      "events": [
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            0,
+            1,
+            0,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020570",
+          "args": [
+            224,
+            5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "power-off-0100",
+      "returnU32": 104,
+      "state": {
+        "selectedSource": 0,
+        "accState": 0,
+        "restart": 0,
+        "previousPower": 0,
+        "power": 3
+      },
+      "events": [
+        {
+          "name": "lRadioModeEnd",
+          "args": [
+            0,
+            1,
+            0,
+            1077416
+          ],
+          "restartAtCall": 0,
+          "selectedSourceAtCall": 129,
+          "powerAtCall": 0
+        },
+        {
+          "name": "lCommSendData",
+          "packet": "e0020570",
+          "args": [
+            224,
+            5,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "originalSHA256": "0e7b0cd8293136bab90457843aa1f763a01a69471efcc45641b5beb9f9da3f2b",
+  "producerSHA256": "44ffa3eba18e95e2a5f203018f524c1f43ced743e2b4963d9a9d5f85ad0f8b04",
+  "sourceFilesSHA256": {
+    "My Device\\DiskA\\application\\AV\\LibSystem.dll": "0e7b0cd8293136bab90457843aa1f763a01a69471efcc45641b5beb9f9da3f2b",
+    "analysis/bluetooth-re/ordinal-maps.json": "89f33545b238bd3f47e8bf85f9497fa0955854310266b4664a8027f20baabf46"
+  },
+  "originalExecutedEntries": [
+    "0010224C",
+    "00102374",
+    "00102800",
+    "00102B4C",
+    "00102D08",
+    "00102D90",
+    "00102F5C",
+    "0010302C"
+  ],
+  "importFixtures": [
+    "OutputDebugStringW",
+    "lAuxModeEnd",
+    "lAuxModeStart",
+    "lBackupSaveBackupData",
+    "lCDPModeEnd",
+    "lCDPModeStart",
+    "lCommRetailMsg",
+    "lCommSendData",
+    "lIPODModeEnd",
+    "lIPODModeStart",
+    "lRadioModeEnd",
+    "lRadioModeStart",
+    "lSoundGetSoundAuthority",
+    "lSoundSetSoundAuthority",
+    "lTMUAckGPSTime",
+    "lTMUModeEnd",
+    "lTMUModeStart",
+    "lUSBModeEnd",
+    "lUSBModeStart",
+    "lVideoSaveLCDBright",
+    "lXMModeEnd",
+    "lXMModeStart"
+  ],
+  "scope": "Actual original LibSystem ARM coordinator/source/power transitions executed. Only imports are stubbed; ModeStart/End, SoundAuthority getter/setter, comm sending, logging, backup and GPS/TMU services are explicit external fixtures. Trace packets are application serialization, not UART/driver delivery. No native transport, actual audio routing, physical tuner acceptance or readiness claim.",
+  "nativeRun": false,
+  "physicalHardwareTested": false
+}

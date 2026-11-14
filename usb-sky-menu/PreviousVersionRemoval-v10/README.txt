@@ -1,0 +1,1 @@
+Use the exact old-version remover from the CE desktop while the plugin is unloaded. Choose NO then YES. The v7 remover also covers v7.1 because the plugin bytes are identical. Then run AzeraSkyMenu-v10/AzeraMenuInstall.exe and choose YES. Keep prior packages. Do not use the Hyundai updater.

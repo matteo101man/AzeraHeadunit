@@ -1,0 +1,9 @@
+# OEM calibration persistence and read-only car check
+
+Original Touch_Calib.exe (SHA256 b245e4105b451cfc2bdafa20559402edbe5bbb6931568952a57ae70aa95e0ce9) calls TouchCalibrate at 0x11628, ignores its result, reads CalibrationData from the touch registry key and saves those bytes to DiskA3/System/calib.cgf. The save routine backs up the old file and removes that backup after successful writing. It can therefore save unchanged old points after a failed or cancelled calibration.
+
+`analysis/tests/validate-touch-calibration.py` executes the original ARM routine with controlled API results. Both return-zero and return-one fixtures save the same unchanged registry value; no physical device, original file or registry is altered. Results are in `touch-calibration-validation.json`. AVNSysInit loads the saved file into CalibrationData on startup after checking its length/header, without validating five-point geometric consistency at that load site.
+
+The separate `usb-touch-diagnostics/AzeraTouchRead/AzeraTouchRead.exe`, also copied to USB, takes a read-only snapshot of the live touch key and Drivers/Active, preserving registry types and raw bytes. It copies only calib.cgf/calib.bak up to4096 bytes each to a fresh DiskB/Azera-touch-results/RunXXXXXXXX directory. It never calibrates, writes registry, opens COM8 or changes drivers. Six actual ARM fault/success fixtures passed. Missing calib.bak is normal.
+
+Run it once before OEM calibration, once after completing calibration, and ideally again after a normal restart. Bring back the new Azera-touch-results folder to compare live points, saved points and MaxCalError type. This checks persistence and the ROM string/numeric mismatch described in touch-driver-analysis.md. It does not measure raw missed contacts or diagnose hardware. Original calibration files and ROM points were left intact.

@@ -1,0 +1,317 @@
+/* Standalone CE runtime. Hardware ownership intentionally remains closed
+ * until initialization, arbitration and takeover gates are implemented. */
+#include "core.c"
+#include "mim.c"
+#include "owners.c"
+#include "status-init.c"
+#include "vui-use.c"
+#include "vui-route.c"
+#include "radio.c"
+#include "sound.c"
+#include "mode.c"
+typedef unsigned short GM_W;
+typedef void* GM_H;
+#define GM_L(s) ((const GM_W*)L##s)
+extern GM_H CreateMutexW(void*,int,const GM_W*);
+extern GM_H CreateEventW(void*,int,int,const GM_W*);
+extern GM_H CreateThread(void*,GM_U32,GM_U32(*)(void*),void*,GM_U32,GM_U32*);
+extern GM_U32 WaitForSingleObject(GM_H,GM_U32);
+extern int ReleaseMutex(GM_H);
+extern int EventModify(GM_H,GM_U32);
+static int gm_event_set(GM_H h){return EventModify(h,3);}
+static int gm_event_reset(GM_H h){return EventModify(h,2);}
+extern int CloseHandle(GM_H);
+extern GM_U32 GetTickCount(void);
+extern GM_U32 GetLastError(void);
+extern void ExitThread(GM_U32);
+static GM_CORE gm_core;
+static GM_H gm_lock,gm_wake,gm_stop,gm_thread,gm_singleton,gm_media_event;
+static GM_STATUS_INIT gm_status_init;
+static GM_VUI_ROUTE gm_vui_route;
+static GM_U32 gm_sequence;
+static GM_SNAPSHOT gm_ui_snapshot;
+/* Radio/mode coordination. Worker-owned; the UI reads only gm_radio_view. */
+typedef struct { GM_U32 phase,capable,band,frequency,presets[6],result,operation,error,selected_source,revision,busy; } GM_RADIO_VIEW;
+static GM_RADIO gm_radio;
+static GM_MODE gm_mode;
+static GM_RADIO_VIEW gm_radio_view;
+static GM_U32 gm_transport_epoch,gm_mode_now,gm_notify_dropped;
+static GM_U8 gm_notify_code[8],gm_notify_value[8];
+static GM_U32 gm_notify_head,gm_notify_count;
+static GM_U8 gm_radio_out[8];
+static GM_U32 gm_radio_out_n,gm_radio_out_ticket;
+/* One queued preset request: slot 1..6 | store<<8, consumed by the worker. */
+static GM_U32 gm_preset_request,gm_preset_result;
+static GM_U32 gm_radio_ui_queued;
+static GM_SOUND gm_sound;
+typedef struct {GM_U32 phase,capable,busy,volume,mute_code,revision,result,error,owner_ok;} GM_SOUND_VIEW;
+static GM_SOUND_VIEW gm_sound_view;
+static GM_U8 gm_sound_out[8];static GM_U32 gm_sound_out_n,gm_sound_out_ticket,gm_sound_ui_queued,gm_sound_refresh_request;
+enum { GM_TRANSPORT_DISABLED,GM_TRANSPORT_STARTING,GM_TRANSPORT_ATTACHED,
+       GM_TRANSPORT_FAILED,GM_TRANSPORT_UNKNOWN,GM_TRANSPORT_STOPPED };
+static GM_MIM gm_link;
+static GM_U32 gm_transport_requested,gm_transport,gm_transport_error;
+static GM_U32 gm_transport_view,gm_transport_view_error;
+static int gm_lock_now(void){return gm_lock&&WaitForSingleObject(gm_lock,0)==0;}
+/* Radio-owned sound only. Other sources and full call/camera arbitration are
+ * unfinished. Normal startup still never opens the vehicle transport. */
+static int gm_sound_owner_ok(void){GM_U32 voice=gm_vui_route.use.phase;
+ return gm_mode.authority==GM_MODE_RADIO&&gm_radio.exclusive&&gm_transport_epoch&&
+  (voice==GM_VUI_IDLE||voice==GM_VUI_RELEASED||voice==GM_VUI_DETACHED)&&
+  !((gm_core.state.valid&GM_VALID_REVERSE)&&gm_core.state.reverse);
+}
+static void gm_sound_stop(GM_U32 error){gm_sound_revoke(&gm_sound,error);gm_sound_out_n=gm_sound_ui_queued=gm_sound_refresh_request=0;}
+static void gm_sound_publish(GM_U32 now){GM_SOUND_VIEW*v=&gm_sound_view;v->phase=gm_sound.phase;
+ v->owner_ok=gm_sound_owner_ok();v->capable=v->owner_ok&&gm_sound_capable(&gm_sound,now);v->busy=gm_sound_ui_queued||gm_sound_refresh_request||gm_sound.pending||gm_sound.inflight||gm_sound_out_n;
+ v->volume=v->capable?gm_sound.volume:0xffffffffu;v->mute_code=v->capable?gm_sound.mute_code:0xffffffffu;v->revision=gm_sound.revision;v->result=gm_sound.result;v->error=gm_sound.error;
+}
+static GM_U32 gm_runtime_vui_write(void*unused,const GM_U8*p,GM_U32 n,GM_U32*actual,GM_U32*error){GM_U32 result;(void)unused;
+ result=gm_mim_write(&gm_link,p,n,actual);*error=gm_link.error;return result;
+}
+static GM_U32 gm_runtime_vui_clock(void*unused){(void)unused;return GetTickCount();}
+/* Mode port: called with gm_lock held from the receive path. Only radio has a
+ * standalone subsystem; other ModeStarts answer 0 (OEM failure: no ACK, no
+ * selected-source update). Notifications are queued and written unlocked. */
+static int gm_port_start(void*unused,GM_U32 mode,int argument){(void)unused;
+ if(mode!=GM_MODE_RADIO||argument<0)return 0;
+ if(gm_radio_begin(&gm_radio,&gm_core.boot,&gm_status_init,gm_transport_epoch,1,(GM_U32)argument,gm_mode_now)!=GM_ACCEPTED)return 0;
+ gm_mode.authority=GM_MODE_RADIO;
+ if(gm_sound_owner_ok())gm_sound_begin(&gm_sound,&gm_core.boot,&gm_status_init,gm_transport_epoch,1,gm_mode_now);
+ return GM_MODE_RADIO;
+}
+static void gm_port_end(void*unused,GM_U32 mode,GM_U32 handoff){(void)unused;
+ if(mode!=GM_MODE_RADIO)return;
+ gm_radio_end(&gm_radio,0);gm_sound_stop(1167);if(!handoff)gm_mode.authority=0;
+}
+static void gm_port_send(void*unused,GM_U32 code,GM_U32 value){GM_U32 i;(void)unused;
+ if(gm_notify_count>=8){gm_notify_dropped++;return;}
+ i=(gm_notify_head+gm_notify_count++)%8;gm_notify_code[i]=(GM_U8)code;gm_notify_value[i]=(GM_U8)value;
+}
+/* Basic sound/video status requests have no recovered standalone packet yet. */
+static void gm_port_refresh(void*unused){(void)unused;}
+static const GM_MODE_PORT gm_mode_port={0,gm_port_start,gm_port_end,gm_port_send,0,gm_port_refresh,0,0};
+static void gm_radio_publish(GM_U32 now){GM_U32 i;GM_RADIO_VIEW*v=&gm_radio_view;
+ v->phase=gm_radio.phase;v->capable=gm_radio_capable(&gm_radio,now);v->band=gm_radio.band;
+ v->frequency=gm_radio.basic_valid?gm_radio.frequency:0;
+ for(i=0;i<6;i++)v->presets[i]=gm_radio.preset_valid?gm_radio.presets[i]:0;
+ v->result=gm_radio.result;v->operation=gm_radio.operation;v->error=gm_radio.error;
+ v->selected_source=(GM_U32)gm_mode.selected;v->revision=gm_radio.revision;
+ v->busy=gm_radio_ui_queued||gm_preset_request||gm_radio.pending||gm_radio.inflight||gm_radio_out_n;
+}
+static void gm_radio_stop(GM_U32 error){gm_radio_revoke(&gm_radio,error);gm_sound_stop(error);gm_radio_out_n=0;gm_radio_ui_queued=0;gm_notify_count=0;gm_mode_reset(&gm_mode);}
+/* Protocol requests only. Display history is supplied by an owned controller
+ * module, never reconstructed from arbitrary MCU/IPC packets. */
+static GM_U32 gm_runtime_vui_display(GM_U32 current,GM_U32 previous){GM_U32 result;
+ if(!gm_lock_now())return GM_BUSY;
+ result=gm_vui_route_display(&gm_vui_route,current,previous,1,GetTickCount());ReleaseMutex(gm_lock);return result;
+}
+static GM_U32 gm_runtime_vui_request(int release){GM_U32 result;
+ if(!gm_lock_now())return GM_BUSY;
+ if(WaitForSingleObject(gm_stop,0)==0||gm_transport_view!=GM_TRANSPORT_ATTACHED||gm_core.boot.phase!=GM_BOOT_HANDOFF||gm_status_init.phase!=GM_INIT_SUBMITTED)result=GM_UNAVAILABLE;
+ else result=release?gm_vui_route_end(&gm_vui_route,GetTickCount()):gm_vui_route_begin(&gm_vui_route,GetTickCount());
+ ReleaseMutex(gm_lock);if(result==GM_ACCEPTED)gm_event_set(gm_wake);return result;
+}
+static GM_U32 gm_worker(void*unused){GM_COMMAND command;GM_U8 packet[GM_MAX_PACKET];GM_U32 n,result,now,ticket,epoch,actual,i,closed,stop_at=0,vui_error=0;int live=0,fault=0,have,init_write,stopping=0;(void)unused;
+ if(gm_transport_requested){
+  if(gm_factory_owners_absent()&&gm_mim_open(&gm_link)&&gm_mim_start(&gm_link))live=1;
+  if(WaitForSingleObject(gm_lock,100)==0){
+   if(live){gm_boot_attach(&gm_core.boot,GetTickCount(),5000);gm_transport=GM_TRANSPORT_ATTACHED;
+    if(++gm_transport_epoch==0)gm_transport_epoch=1;gm_radio_attach(&gm_radio,gm_transport_epoch);gm_mode_reset(&gm_mode);
+    gm_vui_route_attach(&gm_vui_route,gm_runtime_vui_write,gm_runtime_vui_clock,0);}
+   else{gm_transport=GM_TRANSPORT_FAILED;gm_transport_error=gm_link.error?gm_link.error:170;}
+   gm_transport_view=gm_transport;gm_transport_view_error=gm_transport_error;
+   ReleaseMutex(gm_lock);
+  }else fault=1;
+  if(!live&&(gm_link.port||gm_link.reader||gm_link.owner)){
+   closed=gm_mim_close(&gm_link);
+   if(closed!=GM_OK){gm_transport=GM_TRANSPORT_UNKNOWN;gm_transport_error=gm_link.error;}
+  }
+ }
+ for(;;){
+  if(!stopping&&WaitForSingleObject(gm_stop,0)==0){stopping=1;stop_at=GetTickCount();}
+  WaitForSingleObject(gm_wake,gm_transport_requested?20:100);
+  if(live&&!fault){
+   for(i=0;i<GM_MIM_RING;i++){
+    result=gm_mim_take(&gm_link,packet,&n);
+    if(result==GM_UNKNOWN){fault=1;gm_transport_error=gm_link.error;break;}
+    if(result!=GM_OK)break;
+    if(WaitForSingleObject(gm_lock,100)!=0){fault=1;gm_transport_error=170;break;}
+    now=GetTickCount();gm_receive(&gm_core,packet,n,now);
+    gm_vui_route_receive(&gm_vui_route,packet,n,0,1,now);
+    gm_radio_receive(&gm_radio,packet,n,now);gm_sound_receive(&gm_sound,packet,n,now);gm_mode_now=now;{int ignored;gm_mode_receive(&gm_mode,&gm_mode_port,packet,n,&ignored);}
+    ReleaseMutex(gm_lock);
+   }
+  }
+  if(fault&&live){
+   closed=gm_mim_close(&gm_link);live=0;
+   gm_transport=closed==GM_OK?GM_TRANSPORT_FAILED:GM_TRANSPORT_UNKNOWN;
+   if(closed!=GM_OK)gm_transport_error=gm_link.error;
+  }
+  if(WaitForSingleObject(gm_lock,100)!=0)continue;
+  gm_event_reset(gm_wake);now=GetTickCount();gm_tick(&gm_core,now);gm_vui_tick(&gm_vui_route.use,now);gm_radio_tick(&gm_radio,now);gm_sound_tick(&gm_sound,now);
+  if(gm_sound.exclusive&&!gm_sound_owner_ok())gm_sound_stop(1167);
+  if(gm_sound_refresh_request){gm_sound_refresh_request=0;
+   if(gm_sound_owner_ok()&&!gm_sound.pending&&!gm_sound.inflight&&!gm_sound_out_n){
+    if(!gm_sound.exclusive)gm_sound_begin(&gm_sound,&gm_core.boot,&gm_status_init,gm_transport_epoch,1,now);
+    else gm_sound.query_valid=0;
+   }
+  }
+  gm_transport_view=gm_transport;gm_transport_view_error=gm_transport_error;
+  if(fault){gm_radio_stop(gm_transport_error);gm_init_abort(&gm_status_init,gm_transport_error);gm_disconnected(&gm_core,now);gm_vui_route_disconnect(&gm_vui_route);fault=0;}
+  if(stopping){GM_VUI_USE*s=&gm_vui_route.use;
+   if(stopping==1){gm_radio_stop(995);
+    if(s->phase==GM_VUI_ACQUIRING&&s->attempts)gm_vui_unknown(s,995);
+    if(s->phase==GM_VUI_GRANTED||(s->phase==GM_VUI_UNKNOWN&&s->action==4))gm_vui_route_end(&gm_vui_route,now);
+    stopping=2;
+   }
+   if(s->phase!=GM_VUI_RELEASING||(GM_U32)(now-stop_at)>=3200){
+    if(s->phase==GM_VUI_RELEASING)gm_vui_unknown(s,1460);
+    if(s->phase==GM_VUI_UNKNOWN&&s->action)vui_error=s->error?s->error:1167;
+    ReleaseMutex(gm_lock);break;
+   }
+  }
+  have=live&&!fault?gm_boot_next(&gm_core.boot,packet,&n,&ticket):0;
+  init_write=0;epoch=gm_core.boot.epoch;
+  if(live&&gm_core.boot.phase==GM_BOOT_UNKNOWN){fault=1;gm_transport_error=1460;}
+  if(live&&!fault&&gm_core.boot.phase==GM_BOOT_HANDOFF&&WaitForSingleObject(gm_media_event,0)==0){
+   if(gm_status_init.phase==GM_INIT_DETACHED)gm_init_begin(&gm_status_init,now,5000);
+   gm_init_tick(&gm_status_init,now);
+   if(gm_status_init.phase==GM_INIT_UNKNOWN){fault=1;gm_transport_error=gm_status_init.error;}
+   else if(!have){have=gm_init_next(&gm_status_init,packet,&n,&ticket);init_write=have;epoch=gm_status_init.epoch;}
+  }
+  if(live&&!fault&&!have&&gm_core.boot.phase==GM_BOOT_HANDOFF&&gm_status_init.phase==GM_INIT_SUBMITTED){
+   if(gm_vui_next(&gm_vui_route.use,now,packet,&n,&ticket)==GM_OK){have=1;init_write=2;epoch=gm_vui_route.use.epoch;}
+   else if(gm_notify_count){packet[0]=0xe0;packet[1]=2;packet[2]=gm_notify_code[gm_notify_head];packet[3]=gm_notify_value[gm_notify_head];
+    n=4;gm_notify_head=(gm_notify_head+1)%8;gm_notify_count--;have=1;init_write=3;}
+   else if(gm_sound_out_n&&gm_sound_owner_ok()){for(i=0;i<gm_sound_out_n;i++)packet[i]=gm_sound_out[i];n=gm_sound_out_n;ticket=gm_sound_out_ticket;
+    gm_sound_out_n=0;have=1;init_write=5;epoch=gm_sound.epoch;}
+   else if(gm_radio_out_n){for(i=0;i<gm_radio_out_n;i++)packet[i]=gm_radio_out[i];n=gm_radio_out_n;ticket=gm_radio_out_ticket;
+    gm_radio_out_n=0;have=1;init_write=4;epoch=gm_radio.epoch;}
+   else if(gm_radio_next(&gm_radio,packet,&n,&ticket)==GM_OK){have=1;init_write=4;epoch=gm_radio.epoch;}
+   else if(gm_radio_refresh(&gm_radio,now,packet,&n,&ticket)==GM_OK){have=1;init_write=4;epoch=gm_radio.epoch;}
+   else if(gm_sound_owner_ok()&&gm_sound_next(&gm_sound,now,packet,&n,&ticket)==GM_OK){have=1;init_write=5;epoch=gm_sound.epoch;}
+  }
+  /* Command adapters remain unavailable until full initialization/arbitration.
+   * No backend operation runs while the UI snapshot/queue mutex is held. */
+  if(have){
+   ReleaseMutex(gm_lock);result=gm_mim_write(&gm_link,packet,n,&actual);
+   if(WaitForSingleObject(gm_lock,100)!=0){fault=1;gm_transport_error=170;continue;}
+   if(init_write==5)gm_sound_written(&gm_sound,epoch,ticket,result,actual,gm_link.error,GetTickCount());
+   else if(init_write==4)gm_radio_written(&gm_radio,epoch,ticket,result,actual,gm_link.error,GetTickCount());
+   else if(init_write==3){}
+   else if(init_write==2)gm_vui_written(&gm_vui_route.use,epoch,ticket,result,actual,gm_link.error,GetTickCount());
+   else if(init_write)gm_init_written(&gm_status_init,epoch,ticket,result==GM_SUBMITTED,actual,gm_link.error);
+   else gm_boot_written(&gm_core.boot,epoch,ticket,result==GM_SUBMITTED,actual,gm_link.error);
+   if(result!=GM_SUBMITTED){fault=1;gm_transport_error=gm_link.error;}
+  }
+  if(gm_preset_request&&!gm_radio_out_n){GM_U32 slot=gm_preset_request&255,store=gm_preset_request>>8;gm_preset_request=0;
+   gm_preset_result=live&&!fault&&gm_radio_capable(&gm_radio,now)?gm_radio_request(&gm_radio,store?GM_RADIO_STORE:GM_RADIO_RECALL,(int)slot,now,gm_radio_out,&gm_radio_out_n,&gm_radio_out_ticket):GM_UNAVAILABLE;
+   if(gm_preset_result==GM_OK)gm_preset_result=GM_ACCEPTED;
+  }
+  while(gm_pop(&gm_core,&command)){
+   if(command.sequence==gm_sound_ui_queued)gm_sound_ui_queued=0;
+   if(command.sequence==gm_radio_ui_queued)gm_radio_ui_queued=0;
+   /* Seek/tune use the dedicated radio capability, one write per worker pass. */
+   if((command.operation==GM_SEEK||command.operation==GM_TUNE||command.operation==GM_BAND)&&live&&!fault&&!gm_radio_out_n&&gm_radio_capable(&gm_radio,now)){
+    result=gm_radio_request(&gm_radio,command.operation==GM_BAND?GM_RADIO_BAND:command.operation==GM_SEEK?GM_RADIO_SEEK:GM_RADIO_TUNE,command.argument,now,gm_radio_out,&gm_radio_out_n,&gm_radio_out_ticket);
+    gm_submitted(&gm_core,&command,result==GM_OK?GM_ACCEPTED:result,now);continue;
+   }
+   if((command.operation==GM_VOLUME||command.operation==GM_MUTE)&&live&&!fault&&!gm_sound_out_n&&gm_sound_owner_ok()){
+    result=gm_sound_request(&gm_sound,command.operation==GM_VOLUME?GM_SOUND_VOLUME:GM_SOUND_MUTE,command.argument,now,gm_sound_out,&gm_sound_out_n,&gm_sound_out_ticket);
+    gm_submitted(&gm_core,&command,result==GM_OK?GM_ACCEPTED:result,now);continue;
+   }
+   result=gm_encode(&gm_core,&command,packet,&n);
+   /* No guessed MIM initialization and no fallback to a factory owner.
+    * An encoded command cannot be reported submitted without a backend. */
+   if(result==GM_OK&&n)result=GM_UNAVAILABLE;
+   gm_submitted(&gm_core,&command,result,now);
+  }
+  gm_radio_publish(now);gm_sound_publish(now);ReleaseMutex(gm_lock);
+ }
+ if(live){closed=gm_mim_close(&gm_link);gm_transport=closed==GM_OK?GM_TRANSPORT_STOPPED:GM_TRANSPORT_UNKNOWN;gm_transport_error=gm_link.error;}
+ if(vui_error){gm_transport=GM_TRANSPORT_UNKNOWN;gm_transport_error=vui_error;}
+ if(WaitForSingleObject(gm_lock,100)==0){
+  if(gm_transport_requested)gm_disconnected(&gm_core,GetTickCount());
+  gm_init_detach(&gm_status_init);
+  gm_vui_route_disconnect(&gm_vui_route);gm_radio_stop(1167);gm_radio_disconnect(&gm_radio);gm_radio_publish(GetTickCount());gm_sound_publish(GetTickCount());
+  gm_transport_view=gm_transport;gm_transport_view_error=gm_transport_error;ReleaseMutex(gm_lock);
+ }
+ return gm_transport==GM_TRANSPORT_UNKNOWN?3:0;
+}
+static int gm_runtime_start_mode(int transport_requested){GM_U32 session;
+ if(transport_requested!=0&&transport_requested!=1)return 0;
+ gm_singleton=CreateMutexW(0,0,GM_L("GMarketReplacement-v1-runtime"));
+ if(!gm_singleton)return 0;
+ if(WaitForSingleObject(gm_singleton,0)!=0){CloseHandle(gm_singleton);gm_singleton=0;return 0;}
+ gm_lock=CreateMutexW(0,0,0);gm_wake=CreateEventW(0,1,0,0);gm_stop=CreateEventW(0,1,0,0);gm_media_event=CreateEventW(0,1,0,0);
+ if(!gm_lock||!gm_wake||!gm_stop||!gm_media_event)return 0;
+ session=GetTickCount()^(GM_U32)gm_singleton^0x47524d31u;if(!session)session=1;
+ gm_reset(&gm_core,session);gm_ui_snapshot=gm_core.state;
+ gm_init_reset(&gm_status_init);
+ gm_vui_route_reset(&gm_vui_route);
+ gm_radio_reset(&gm_radio);gm_sound_reset(&gm_sound);gm_sound_out_n=gm_sound_ui_queued=gm_sound_refresh_request=0;gm_mode_reset(&gm_mode);gm_radio_publish(GetTickCount());gm_sound_publish(GetTickCount());
+ gm_transport_requested=transport_requested==1;gm_transport=gm_transport_requested?GM_TRANSPORT_STARTING:GM_TRANSPORT_DISABLED;gm_transport_error=0;
+ gm_transport_view=gm_transport;gm_transport_view_error=0;
+ gm_thread=CreateThread(0,0,gm_worker,0,0,0);return gm_thread!=0;
+}
+/* Normal candidate startup never attaches hardware. Explicit transport mode is
+ * for the original-ROM integration probe until activation gates are complete. */
+static int gm_runtime_start(void){return gm_runtime_start_mode(0);}
+static void gm_runtime_media_ready(void){if(gm_media_event)gm_event_set(gm_media_event);if(gm_wake)gm_event_set(gm_wake);}
+static GM_U32 gm_runtime_receive(const void*bytes,GM_U32 count){GM_U32 result;
+ if(!gm_lock_now())return GM_BUSY;result=gm_enqueue(&gm_core,bytes,count);ReleaseMutex(gm_lock);
+ if(result==GM_ACCEPTED)gm_event_set(gm_wake);return result;
+}
+static GM_U32 gm_runtime_command(GM_U32 operation,int argument){GM_COMMAND q;
+ q.magic=GM_MAGIC;q.version=GM_VERSION;q.bytes=sizeof q;q.session=gm_ui_snapshot.session;
+ if(gm_sequence==0xffffffffu)return GM_REJECTED;q.sequence=++gm_sequence;
+ q.operation=operation;q.argument=argument;q.argument2=0;return gm_runtime_receive(&q,sizeof q);
+}
+static GM_U32 gm_runtime_preset(int slot,int store){
+ if(slot<1||slot>6||(store!=0&&store!=1))return GM_INVALID;
+ if(!gm_lock_now())return GM_BUSY;
+ if(gm_preset_request||gm_radio_ui_queued){ReleaseMutex(gm_lock);return GM_BUSY;}
+ gm_preset_request=(GM_U32)slot|((GM_U32)store<<8);gm_preset_result=GM_ACCEPTED;ReleaseMutex(gm_lock);gm_event_set(gm_wake);return GM_ACCEPTED;
+}
+static GM_U32 gm_runtime_radio_control(GM_U32 operation,int argument){GM_COMMAND q;GM_U32 result;
+ if(operation!=GM_BAND&&operation!=GM_TUNE&&operation!=GM_SEEK)return GM_INVALID;
+ q.operation=operation;q.argument=argument;q.argument2=0;if(!gm_args(&q))return GM_INVALID;
+ if(!gm_lock_now())return GM_BUSY;
+ if(gm_radio_ui_queued||gm_preset_request||gm_radio.pending||gm_radio.inflight||gm_radio_out_n){ReleaseMutex(gm_lock);return GM_BUSY;}
+ if(!gm_radio_capable(&gm_radio,GetTickCount())){ReleaseMutex(gm_lock);return GM_UNAVAILABLE;}
+ if(operation==GM_BAND&&(GM_U32)argument==gm_radio.band){ReleaseMutex(gm_lock);return GM_OK;}
+ if(gm_sequence==0xffffffffu){ReleaseMutex(gm_lock);return GM_REJECTED;}
+ q.magic=GM_MAGIC;q.version=GM_VERSION;q.bytes=sizeof q;q.session=gm_core.state.session;q.sequence=++gm_sequence;
+ result=gm_enqueue(&gm_core,&q,sizeof q);if(result==GM_ACCEPTED)gm_radio_ui_queued=q.sequence;
+ ReleaseMutex(gm_lock);if(result==GM_ACCEPTED)gm_event_set(gm_wake);return result;
+}
+static int gm_runtime_radio(GM_RADIO_VIEW*out){if(!gm_lock_now())return 0;*out=gm_radio_view;
+ out->capable=gm_radio_capable(&gm_radio,GetTickCount());out->busy=gm_radio_ui_queued||gm_preset_request||gm_radio.pending||gm_radio.inflight||gm_radio_out_n;
+ if(!out->capable){out->frequency=0;{unsigned i;for(i=0;i<6;i++)out->presets[i]=0;}}
+ ReleaseMutex(gm_lock);return 1;}
+static int gm_runtime_sound(GM_SOUND_VIEW*out){if(!gm_lock_now())return 0;gm_sound_publish(GetTickCount());*out=gm_sound_view;ReleaseMutex(gm_lock);return 1;}
+static GM_U32 gm_runtime_sound_control(GM_U32 operation,int argument){GM_COMMAND q;GM_U32 r;
+ if(operation!=GM_VOLUME&&operation!=GM_MUTE)return GM_INVALID;q.operation=operation;q.argument=argument;q.argument2=0;if(!gm_args(&q))return GM_INVALID;
+ if(!gm_lock_now())return GM_BUSY;
+ if(gm_sound_ui_queued||gm_sound_refresh_request||gm_sound.pending||gm_sound.inflight||gm_sound_out_n){ReleaseMutex(gm_lock);return GM_BUSY;}
+ if(!gm_sound_owner_ok()||!gm_sound_capable(&gm_sound,GetTickCount())){ReleaseMutex(gm_lock);return GM_UNAVAILABLE;}
+ if(gm_sequence==0xffffffffu){ReleaseMutex(gm_lock);return GM_REJECTED;}
+ q.magic=GM_MAGIC;q.version=GM_VERSION;q.bytes=sizeof q;q.session=gm_core.state.session;q.sequence=++gm_sequence;
+ r=gm_enqueue(&gm_core,&q,sizeof q);if(r==GM_ACCEPTED)gm_sound_ui_queued=q.sequence;
+ ReleaseMutex(gm_lock);if(r==GM_ACCEPTED)gm_event_set(gm_wake);return r;
+}
+static GM_U32 gm_runtime_sound_refresh(void){GM_U32 r=GM_ACCEPTED;if(!gm_lock_now())return GM_BUSY;
+ if(!gm_sound_owner_ok())r=GM_UNAVAILABLE;
+ else if(gm_sound_ui_queued||gm_sound_refresh_request||gm_sound.pending||gm_sound.inflight||gm_sound_out_n)r=GM_BUSY;
+ else gm_sound_refresh_request=1;
+ ReleaseMutex(gm_lock);if(r==GM_ACCEPTED)gm_event_set(gm_wake);return r;
+}
+static void gm_runtime_snapshot(void){if(gm_lock_now()){gm_ui_snapshot=gm_core.state;ReleaseMutex(gm_lock);}}
+static void gm_runtime_close(void){
+ if(gm_stop)gm_event_set(gm_stop);if(gm_wake)gm_event_set(gm_wake);
+ if(gm_thread){if(WaitForSingleObject(gm_thread,3500)!=0||gm_transport==GM_TRANSPORT_UNKNOWN)ExitThread(3);CloseHandle(gm_thread);gm_thread=0;}
+ if(gm_stop)CloseHandle(gm_stop);if(gm_wake)CloseHandle(gm_wake);if(gm_lock)CloseHandle(gm_lock);
+ if(gm_media_event)CloseHandle(gm_media_event);
+ if(gm_singleton){ReleaseMutex(gm_singleton);CloseHandle(gm_singleton);}
+ gm_lock=gm_wake=gm_stop=gm_singleton=gm_media_event=0;
+}

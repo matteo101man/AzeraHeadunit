@@ -1,0 +1,523 @@
+[t+0.000000s][T37196] [CERF] run timeout set: 60 s
+[t+0.000147s][T37196] [CERF] == CE Runtime Foundation 7.0 ==
+[t+0.000166s][T37196] [CERF] main.cpp compiled at: Oct  6 2026 17:25:26
+[t+0.000341s][T37196] [CERF] Host OS: Windows NT 10.0.19045; registry: Windows 10 Pro, Professional, 22H2, build 19045.6466
+[t+0.000388s][T37196] [CERF] Host CPU: Intel(R) Core(TM) i9-10900KF CPU @ 3.70GHz; 20 logical processors; native x64; cerf.exe runs under WOW64
+[t+0.000407s][T37196] [CERF] Host memory: 32670 MB physical, 11939 MB available; cerf.exe address space 2047 MB
+[t+0.000489s][T37196] [CERF] Host locale: en-US; ANSI code page 932; OEM code page 932
+[t+0.000568s][T37196] [CERF] Process: elevated no; compatibility layers (none)
+[t+0.000583s][T37196] [CERF] Process executable: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\cerf.exe
+[t+0.000601s][T37196] [CERF] Process working directory: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32
+[t+0.000623s][T37196] [CERF] Process command line: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\cerf.exe --device=azera-test --board-id=omap_3530_evm --rom-primary=original-os.nb0 --disable-network --boot=cold --no-focus --timeout=60 --log=BOOT,BOARD,NKDBG,CAUTION,GUEST_HOST,GUEST --flush-outputs --log-file=azera-boot.log
+[t+0.009667s][T37196] [BOARD] board: OMAP 3530 EVM (SoC TI OMAP 3530)
+[t+0.010914s][T37196] [BOARD] OmapEvm3530BspArgs: BSP_ARGS at PA 0x80000000 signature=0x53475241 coldBoot=1
+[t+0.034450s][T37196] [BOOT] RomParser: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\devices\azera-test\original-os.nb0 - 21977108 bytes (21.0 MB)
+[t+0.034489s][T37196] [BOOT] RomParser original-os.nb0: NB0 flat 21462 KB
+[t+0.048863s][T37196] [BOOT] RomParser original-os.nb0: 1 ECEC marker(s) in flat
+[t+0.048933s][T37196] [BOOT] RomParser original-os.nb0: XIP[0] ECEC @ 0x40  load_offset=0x84001000  romhdr_va=0x854F47EC  physfirst=0x84001000..physlast=0x854F6814  nummods=189  numfiles=75
+[t+0.048997s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[0] nk.exe                           loadVA=0x84001000 size=121856 e32=0x84307F88 o32=0x84A68F6C attrs=0x7
+[t+0.049013s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[1] kernel.dll                       loadVA=0x84032000 size=246784 e32=0x84D46F78 o32=0x845A5FB0 attrs=0x7
+[t+0.049089s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[2] osaxst0.dll                      loadVA=0x84075000 size=40960 e32=0x84391F84 o32=0x8401AFB8 attrs=0x7
+[t+0.049111s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[3] hd.dll                           loadVA=0x84085000 size=5120 e32=0x84597F70 o32=0x845C3FB4 attrs=0x7
+[t+0.049121s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[4] coredll.dll                      loadVA=0x8408B000 size=587776 e32=0x84479F84 o32=0x842FFF9C attrs=0x1007
+[t+0.049131s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[5] oalioctl.dll                     loadVA=0x8411F000 size=4096 e32=0x8447BF6C o32=0x8429EFB8 attrs=0x7
+[t+0.049139s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[6] k.coredll.dll                    loadVA=0x84125000 size=584704 e32=0x84CB9F64 o32=0x8474AF94 attrs=0x7
+[t+0.049239s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[7] filesys.dll                      loadVA=0x841B8000 size=262144 e32=0x84CACF80 o32=0x84255F70 attrs=0x7
+[t+0.049259s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[8] romfsd.dll                       loadVA=0x84205000 size=10240 e32=0x842B6F74 o32=0x84794FA8 attrs=0x7
+[t+0.049267s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[9] gwes.dll                         loadVA=0x8420C000 size=740352 e32=0x84A8BF88 o32=0x846FBF80 attrs=0x1007
+[t+0.049273s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[10] mgtt_o.dll                       loadVA=0x842CA000 size=209920 e32=0x84748F8C o32=0x845F0FB4 attrs=0x7
+[t+0.049279s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[11] device.dll                       loadVA=0x84302000 size=4096 e32=0x8446C6AC o32=0x843EFFB4 attrs=0x7
+[t+0.049328s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[12] udevice.exe                      loadVA=0x84308000 size=14336 e32=0x8446C71C o32=0x84A47FB0 attrs=0x7
+[t+0.049340s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[13] devmgr.dll                       loadVA=0x8430F000 size=63488 e32=0x8446C78C o32=0x845C8FB0 attrs=0x1007
+[t+0.049363s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[14] regenum.dll                      loadVA=0x84322000 size=7168 e32=0x8446C7FC o32=0x84C9FFB0 attrs=0x7
+[t+0.049379s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[15] busenum.dll                      loadVA=0x84329000 size=14336 e32=0x8446C86C o32=0x8458EFAC attrs=0x7
+[t+0.049386s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[16] pm.dll                           loadVA=0x84331000 size=48128 e32=0x8446C8DC o32=0x84A70F98 attrs=0x1007
+[t+0.049392s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[17] servicesEnum.dll                 loadVA=0x84340000 size=14848 e32=0x8446C94C o32=0x84601FA4 attrs=0x7
+[t+0.049398s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[18] servicesd.exe                    loadVA=0x84348000 size=28160 e32=0x8446C9BC o32=0x84A74FB0 attrs=0x7
+[t+0.049404s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[19] services.exe                     loadVA=0x84353000 size=11264 e32=0x8446CA2C o32=0x8446CA9C attrs=0x5
+[t+0.049410s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[20] servicesStart.exe                loadVA=0x8435A000 size=4096 e32=0x8446CAFC o32=0x8446CB6C attrs=0x7
+[t+0.049416s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[21] notify.dll                       loadVA=0x8435F000 size=37888 e32=0x8446CBB4 o32=0x8446CC24 attrs=0x807
+[t+0.049425s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[22] exfat.dll                        loadVA=0x8436D000 size=90112 e32=0x8446CC84 o32=0x8446CCF4 attrs=0x7
+[t+0.049430s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[23] diskcache.dll                    loadVA=0x84386000 size=11776 e32=0x8446CD3C o32=0x8446CDAC attrs=0x7
+[t+0.049436s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[24] fatutil.dll                      loadVA=0x8438E000 size=34816 e32=0x8446CDF4 o32=0x8446CE64 attrs=0x7
+[t+0.049442s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[25] k.fatutil.dll                    loadVA=0x8439C000 size=34816 e32=0x8446CEDC o32=0x8446CF4C attrs=0x7
+[t+0.049448s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[26] shell.exe                        loadVA=0x843AA000 size=55808 e32=0x844756AC o32=0x8446CFAC attrs=0x1
+[t+0.049473s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[27] shellcelog.dll                   loadVA=0x843BC000 size=10752 e32=0x8447571C o32=0x8447578C attrs=0x7
+[t+0.049494s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[28] toolhelp.dll                     loadVA=0x843C3000 size=7168 e32=0x844757D4 o32=0x84475844 attrs=0x1007
+[t+0.049566s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[29] k.toolhelp.dll                   loadVA=0x843CA000 size=7168 e32=0x844758A4 o32=0x84475914 attrs=0x7
+[t+0.049592s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[30] zlib.dll                         loadVA=0x843D1000 size=38912 e32=0x8447595C o32=0x844759CC attrs=0x1007
+[t+0.049610s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[31] console.dll                      loadVA=0x843DF000 size=38912 e32=0x84475A14 o32=0x84475A84 attrs=0x7
+[t+0.049630s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[32] cmd.exe                          loadVA=0x843ED000 size=70144 e32=0x84475AE4 o32=0x84475B54 attrs=0x1
+[t+0.049652s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[33] commctrl.dll                     loadVA=0x84402000 size=388096 e32=0x84475BB4 o32=0x84475C24 attrs=0x1007
+[t+0.049670s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[34] commdlg.dll                      loadVA=0x84465000 size=88576 e32=0x84475C84 o32=0x84475CF4 attrs=0x1007
+[t+0.049719s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[35] softkb.dll                       loadVA=0x84480000 size=19968 e32=0x84475D54 o32=0x84475DC4 attrs=0x7
+[t+0.049738s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[36] largekb.dll                      loadVA=0x8448A000 size=103424 e32=0x84475E24 o32=0x84475E94 attrs=0x7
+[t+0.049749s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[37] connmc.exe                       loadVA=0x844A8000 size=130560 e32=0x84475EF4 o32=0x84475F64 attrs=0x1
+[t+0.049758s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[38] rnaapp.exe                       loadVA=0x844CC000 size=36352 e32=0x849E76A0 o32=0x849E7710 attrs=0x3
+[t+0.049765s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[39] fsdmgr.dll                       loadVA=0x844DA000 size=131584 e32=0x849E7770 o32=0x849E77E0 attrs=0x1007
+[t+0.049778s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[40] mspart.dll                       loadVA=0x844FE000 size=21504 e32=0x849E7828 o32=0x849E7898 attrs=0x7
+[t+0.049791s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[41] waveapi.dll                      loadVA=0x84508000 size=119296 e32=0x849E78E0 o32=0x849E7950 attrs=0x7
+[t+0.049805s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[42] audevman.dll                     loadVA=0x8452A000 size=29184 e32=0x849E79C8 o32=0x849E7A38 attrs=0x1007
+[t+0.049816s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[43] ceddk.dll                        loadVA=0x84535000 size=31232 e32=0x849E7A80 o32=0x849E7AF0 attrs=0x1007
+[t+0.049829s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[44] k.ceddk.dll                      loadVA=0x84541000 size=31232 e32=0x849E7B50 o32=0x849E7BC0 attrs=0x7
+[t+0.049839s][T37196] [BOOT] RomParser original-os.nb0:   xip[0] mod[45] netmui.dll                       loadVA=0x8454D000 size=4608 e32=0x849E7C08 o32=0x849E7C78 attrs=0x7
+[LOG] Category BOOT suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+0.055000s][T37196] [GUEST_HOST] CE version=6.0; e32_rom layout=CE5+
+[t+0.056005s][T37196] [GUEST_HOST] orig ddi.dll e32 @KVA 0x845D2AC8 imageflags=0x2122 objcnt=3 subsysver=6.00 o32 @KVA 0x845D2B38
+[t+0.056018s][T37196] [GUEST_HOST]   ORIG o32[0] vsize=0x2FD32 rva=0x01000 psize=0x2FE00 dataptr=0x84CF1000 realaddr=0xC08E1000 flags=0x60000020
+[t+0.056072s][T37196] [GUEST_HOST]   ORIG o32[1] vsize=0x11D4C rva=0x31000 psize=0x0360D dataptr=0x84E2EC48 realaddr=0xC0911000 flags=0xC0002040
+[t+0.056095s][T37196] [GUEST_HOST]   ORIG o32[2] vsize=0x01358 rva=0x43000 psize=0x00A2B dataptr=0x84D235CC realaddr=0xC0923000 flags=0x40002040
+[t+0.056142s][T37196] [GUEST_HOST] ddi.dll host = SQUAT: victim section VA 0x84CF1000 PA 0x80CF1000 size 0x2FE00 holds footprint 0x60D0
+[t+0.056172s][T37196] [GUEST_HOST] ddi.dll reloc code_delta=0x74CF1000 patched=72 unhandled=0
+[t+0.056187s][T37196] [GUEST_HOST] base sentinel stamped -> 0xF0000000 at image offset 0x1B54
+[t+0.056209s][T37196] [GUEST_HOST]   o32[0] vsize=0x012D9 rva=0x01000 psize=0x01400 dataptr=0x84CF2000 realaddr=0x84CF2000 flags=0x60000020
+[t+0.056220s][T37196] [GUEST_HOST]   o32[1] vsize=0x00524 rva=0x03000 psize=0x00400 dataptr=0x84CF4000 realaddr=0x84CF4000 flags=0xD0000040
+[t+0.056229s][T37196] [GUEST_HOST]   o32[2] vsize=0x000A8 rva=0x04000 psize=0x00200 dataptr=0x84CF5000 realaddr=0x84CF5000 flags=0x40000040
+[t+0.056239s][T37196] [GUEST_HOST]   o32[3] vsize=0x000BA rva=0x05000 psize=0x00200 dataptr=0x84CF6000 realaddr=0x84CF6000 flags=0x42000040
+[t+0.056294s][T37196] [GUEST_HOST] ddi.dll stub injected (squat, in-place): idx=176 entry_kva=0x854F5E40 host VA=0x84CF1000 PA=0x80CF1000 used=0x60D0 avail=0x2FE00 e32=0x84CF7000 o32=0x84CF7070 sections=4 vbase=0x84CF1000 run_base=0x84CF1000
+[t+0.056390s][T37196] [GUEST_HOST] 'ddi_tievm3530.dll' not present in TOC - skip
+[t+0.056405s][T37196] [GUEST_HOST] 1 victim(s) replaced
+[t+0.056542s][T37196] [GUEST_HOST] [FolderShare] host root 'C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\virtual-DiskA' attrs=0x10 gle=0 mount 'DiskA'
+[t+0.201372s][T37196] [GUEST_HOST] autorun[0] = '\DiskA\application\UComH_New.exe'[t+0.201414s][T37196] [GUEST_HOST] autorun[1] = '\DiskA\application\Navi\HMA2Navi.exe'[t+0.201423s][T37196] [GUEST_HOST] autorun[2] = '\DiskA\application\AV\HGAMedia.exe'[t+0.212626s][T37196] [GUEST_HOST] base sentinel stamped -> 0xF0000000 at image offset 0x11284
+[t+0.212654s][T37196] [GUEST_HOST] guest body: serving C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\ce_apps\arm_thumb\cerf_guest.dll (82432 bytes) at PA 0xF0010000
+[t+0.435658s][T11808] [NKDBG] UART3: Windows CE Kernel for ARM (Thumb Enabled) Built on Jul 16 2008 at 12:33:56
+[t+0.435821s][T11808] [NKDBG] UART3: Hyundai Autonet Windows CE Kernel for EVM 3530,Built Nov 17 2011 at 16:07:19
+[t+0.436949s][T11808] [BOARD] Azera timer IRQ37 write off=24 value=00000000 pc=8400C92C
+[t+0.436981s][T11808] [BOARD] Azera timer IRQ37 write off=10 value=00000002 pc=8400C92C
+[t+0.437016s][T11808] [BOARD] Azera timer IRQ37 write off=10 value=00000015 pc=8400C950
+[t+0.437030s][T11808] [BOARD] Azera timer IRQ37 write off=40 value=00000004 pc=8400C950
+[t+0.437044s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=FFFFFFFF pc=8400C950
+[t+0.437055s][T11808] [BOARD] Azera timer IRQ37 write off=1C value=00000001 pc=8400C950
+[t+0.437064s][T11808] [BOARD] Azera timer IRQ37 write off=20 value=00000001 pc=8400C950
+[t+0.437073s][T11808] [BOARD] Azera timer IRQ37 write off=24 value=00000043 pc=8400C950
+[t+0.437153s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=00008012 pc=8400C30C
+[t+0.437571s][T11808] [NKDBG] UART3: --- High Performance Frequecy is 32768 khz---
+[t+0.437939s][T11808] [NKDBG] UART3: OEMGetExtensionDRAM: returning 0x0b400000 bytes of ram at 0x88800000
+[t+0.471234s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=000005D3 pc=8400C30C
+[t+0.484426s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.484670s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=000005D4 pc=8400C30C
+[t+0.484876s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.489388s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=00000677 pc=8400C30C
+[t+0.509203s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=0000071B pc=8400C30C
+[t+0.509274s][T11808] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.509289s][T11808] [BOARD] Azera USB trace opcode=E52DE004 r1=00000000 r2=00000000 r3=00000100 r4=00000000
+[t+0.509350s][T11808] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.538391s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0000071B
+[t+0.538431s][T11808] [BOARD] Azera timer event nowNs=56060796 pc=C03955AC cpsr=6000001F
+[t+0.538507s][T11808] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.538542s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=0000871C pc=8400C30C
+[t+0.538649s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=00000C3A pc=8400C30C
+[t+0.564967s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00000C3A
+[t+0.564997s][T11808] [BOARD] Azera timer event nowNs=96069336 pc=C03955AC cpsr=6000001F
+[t+0.565013s][T11808] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.565026s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=00008C3A pc=8400C30C
+[t+0.565054s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=00001158 pc=8400C30C
+[t+0.591348s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001158
+[t+0.591376s][T11808] [BOARD] Azera timer event nowNs=136047365 pc=C039559C cpsr=2000001F
+[t+0.591391s][T11808] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.591404s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=00009159 pc=8400C30C
+[t+0.591430s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=00001677 pc=8400C30C
+[t+0.617801s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001677
+[t+0.617830s][T11808] [BOARD] Azera timer event nowNs=176055910 pc=C039559C cpsr=6000001F
+[t+0.617846s][T11808] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.617861s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=00009678 pc=8400C30C
+[t+0.617889s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=00001B96 pc=8400C30C
+[t+0.644298s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001B96
+[t+0.644330s][T11808] [BOARD] Azera timer event nowNs=216064456 pc=C03955AC cpsr=6000001F
+[t+0.644346s][T11808] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.644361s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=00009B97 pc=8400C30C
+[t+0.644390s][T11808] [BOARD] Azera timer IRQ37 write off=38 value=000020B5 pc=8400C30C
+[t+0.720769s][T11808] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.720826s][T11808] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.741449s][T11808] [NKDBG] UART3: CDP Micom manager(frame num). 2010.01.20
+[t+0.741850s][T11808] [BOARD] Azera OEM init pc=C0937A10 r0=D04A4384 r1=00000000 r2=00000004 r3=00000000 r4=D04A42E0 r5=00000014 lr=C0935DE0 target=00000000
+[t+0.757182s][T11808] [BOARD] Azera OEM init pc=C0937A60 r0=01500003 r1=FFFFFFFF r2=00020000 r3=00000000 r4=D04A4060 r5=C09349B0 lr=C09349FC target=00000000
+[t+0.757301s][T11808] [NKDBG] UART3: START MIM_RcvThread
+[t+0.757343s][T11808] [BOARD] Azera OEM init pc=C0937A60 r0=01530003 r1=FFFFFFFF r2=00020000 r3=00000001 r4=00000001 r5=00000016 lr=C09334EC target=00000000
+[t+0.757409s][T11808] [NKDBG] UART3: START MIM_TransThread
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+0.805297s][T11808] [NKDBG] UART3: [DSK_Init] +++
+[t+0.805361s][T11808] [NKDBG] UART3: [CreateDiskObject] +++
+[t+0.805417s][T11808] [NKDBG] UART3: [CreateDiskObject] ---
+[t+0.902849s][T11808] [NKDBG] UART3: [mLD_WaitForCmdEnd] End Cmd failed! nStat = 0x18000
+[t+0.902921s][T11808] [NKDBG] UART3: [SendCmdInternal] Wait for sending command end failed! return = 0x800003ec
+[t+0.902957s][T11808] [NKDBG] UART3: [mCmd_SendOpCond] SendCmdInternal failed return = 0x800003ec
+[t+0.902988s][T11808] [NKDBG] UART3: [mCtrl_ResetCard] CMD1 failed!! nRet = 0x800003ec
+[t+0.903024s][T11808] [NKDBG] UART3: [InitDisk] Card reset failed! nRet = 0x800003ec
+[t+0.903051s][T11808] [NKDBG] UART3: [DSK_Init] InitDisk failed!
+[t+0.903349s][T11808] [NKDBG] UART3: Exception 'Data Abort' (4): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+0.903413s][T11808] [NKDBG] UART3: PC=d15458e0(movidisk.dll+0x000158e0) RA=d15458dc(movidisk.dll+0x000158dc) SP=d02eebcc, BVA=00000000
+[t+0.904015s][T11808] [NKDBG] UART3: Exception 'Raised Exception' (-1): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+0.904080s][T11808] [NKDBG] UART3: PC=c006b578(k.coredll.dll+0x0001b578) RA=840224b4(kernel.dll+0x000064b4) SP=d02ee468, BVA=ffffffff
+[t+1.173330s][T11808] [NKDBG] UART3: Duart_LCR[0]
+[t+1.173422s][T11808] [NKDBG] UART3: Duart Mode_2
+[t+1.203126s][T11808] [NKDBG] UART3: Set to DLL[0xd1800000]--> 120 / Read 120
+[t+1.203189s][T11808] [NKDBG] UART3: Set to DLH[0xd1800002]--> 0 / Read 0
+[t+1.231384s][T11808] [NKDBG] UART3: Set to DLL[0xd1830000]--> 120 / Read 120
+[t+1.231445s][T11808] [NKDBG] UART3: Set to DLH[0xd1830002]--> 0 / Read 0
+[t+1.527436s][T11808] [NKDBG] UART3: GPS_DLL_PROCESS_ATTACH
+[t+1.527829s][T11808] [NKDBG] UART3: GPS_Init(Drivers\Active\28, 0x00000000)
+[t+1.528437s][T11808] [NKDBG] UART3: GPS I2COpen OK!! (OMAP_DEVICE_I2C3) '24b0003'
+[t+1.529860s][T11808] [NKDBG] UART3: Timer_Init() : .....................................................
+[t+1.529946s][T11808] [NKDBG] UART3: ##InitGPSTimer() : .......................................................
+[t+1.530218s][T11808] [NKDBG] UART3: Timer_Init finish.
+[t+1.530274s][T11808] [NKDBG] UART3: StartTimerInterruptHandler start. 
+[t+1.530490s][T11808] [NKDBG] UART3: TimerInterruptHandler Ready
+[t+1.530614s][T11808] [NKDBG] UART3: StartGPS200m_Thread start.
+[t+1.530710s][T11808] [NKDBG] UART3: GPS_200msec Ready
+[t+1.531045s][T11808] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 2
+[t+1.531130s][T11808] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 3
+[t+1.531206s][T11808] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 4
+[t+1.531284s][T11808] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 5
+[t+1.531375s][T11808] [NKDBG] UART3: WARN: I2C: Write failed (SA=0x48, register=0x00000000)
+[t+1.531425s][T11808] [NKDBG] UART3: Gyro: i2c Write error ret=(0)
+[t+1.531505s][T11808] [NKDBG] UART3: StartGPSSpeedPulse_Thread start.
+[t+1.531621s][T11808] [NKDBG] UART3: GPSSpeedPulse_Thread Ready
+[t+1.533865s][T11808] [NKDBG] UART3: [HACO_DBG] EPSON_RTC_Init
+[t+1.584704s][T11808] [NKDBG] UART3: DBG_LOG_Init(Drivers\Active\33, 0x00000000)
+[t+2.907217s][T11808] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+4.029380s][T11808] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+5.151114s][T11808] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+5.151178s][T11808] [NKDBG] UART3:  RDRV_DSP_InitShuttle:: ARM11 timed out waiting for DSP alive
+[t+5.193402s][T11808] [NKDBG] UART3: CHW::Initialize Scratch Read OK ##### 
+[t+5.219050s][T11808] [NKDBG] UART3: Camera::DllEntry: DLL_PROCESS_ATTACH
+[t+5.219301s][T11808] [NKDBG] UART3: +Camera::Init: context is 'Drivers\Active\48'
+[t+5.219981s][T11808] [NKDBG] UART3: +I2COpen(OMAP_DEVICE_I2C2) '3340007'
+[t+5.220168s][T11808] [NKDBG] UART3: Camera::Init: IST priority is 64
+[t+5.220419s][T11808] [NKDBG] UART3: Camera::WaitForGWES: waiting for GWES
+[t+5.220500s][T11808] [NKDBG] UART3: -Camera::Init: status is 0
+[t+5.256970s][T11808] [NKDBG] UART3: Normal touch
+[t+5.281087s][T11808] [NKDBG] UART3: AVNSysInit+
+[t+6.267739s][T11808] [NKDBG] UART3: ++++++++++++++++++++Calib file Create error2!!! 3
+[t+6.268458s][T11808] [NKDBG] UART3: AVNSysInit[1020]-
+[t+6.285630s][T11808] [GUEST] [guest-stub] stub: DrvEnableDriver iEngineVersion 0x00040001
+[t+6.285724s][T11808] [GUEST_HOST] guest additions: driver body fetched, guest is alive - switching host input to the guest additions sources
+[t+6.285752s][T11808] [GUEST] [guest-stub] stub: body size 0x00014200
+[t+6.285857s][T11808] [GUEST] [guest-stub] map: image base 0xD3850000
+[t+6.293342s][T11808] [GUEST] [guest-stub] stub: handed carrier name to body
+[t+6.293483s][T11808] [GUEST] [guest] cerf_guest: DrvEnableDriver iEngineVersion 0x00040001
+[t+6.293927s][T11808] [GUEST] [guest] cerf_guest: GPE::SetMode allocating primary
+[t+6.295535s][T11808] [GUEST] [guest] cerf_guest: display power advertise ok 0x00000001
+[t+6.345274s][T11808] [NKDBG] UART3: Camera::WaitForGWES: done waiting for GWES
+[t+6.345359s][T11808] [NKDBG] UART3: Camera::CameraIst: entering event loop
+[t+6.354969s][T11808] [BOARD] Azera OEM init pc=C00669A8 r0=00000041 r1=00000001 r2=00000000 r3=00000001 r4=00000000 r5=D385C3B8 lr=D385C3CC target=00000000
+[t+6.355047s][T11808] [BOARD] Azera OEM init pc=C00669D4 r0=00000001 r1=FFFFFFFF r2=00010000 r3=00000001 r4=00000041 r5=D385C3B8 lr=C00669D4 target=00000000
+[t+6.355442s][T11808] [GUEST] [guest] cerf_guest: kbpump keybd_event 0xC0065494
+[t+6.355682s][T11808] [GUEST] [guest] cerf_guest: rszpump CDS proc 0xC0063680
+[t+6.355889s][T11808] [GUEST] [guest] cerf_guest: cwpump thread start
+[t+6.355911s][T11808] [GUEST] [guest] cerf_guest: cwpump SH_WMGR 0x00000051
+[t+6.356081s][T11808] [GUEST] [guest] cerf_guest: driver-in-driver starting
+[t+6.356686s][T11808] [GUEST] [guest-stub] stub: CDD_Init (device.exe carrier)
+[t+6.356838s][T11808] [GUEST] [guest] cerf_guest: CFSV(AFS) apiset handle 0x047E0003
+[t+6.356862s][T11808] [GUEST] [guest] cerf_guest: CFSF(file) apiset handle 0x047F0003
+[t+6.356877s][T11808] [GUEST] [guest] cerf_guest: CFSS(find) apiset handle 0x04800003
+[t+6.356913s][T11808] [GUEST] [guest] cerf_guest: RegisterAPISet HT_FILE ok 0x00000001
+[t+6.356940s][T11808] [GUEST] [guest] cerf_guest: RegisterAPISet HT_FIND ok 0x00000001
+[t+6.357043s][T11808] [GUEST] [guest] cerf_guest: RegisterAPISet HT_AFSVOLUME ok 0x00000001
+[t+6.357066s][T11808] [GUEST] [guest] cerf_guest: RegisterDirectMethods AFS ok 0x00000001
+[t+6.357086s][T11808] [GUEST] [guest] cerf_guest: RegisterDirectMethods file ok 0x00000001
+[t+6.357219s][T11808] [GUEST] [guest] cerf_guest: notify skipped (not CE5)
+[t+6.357304s][T11808] [GUEST] [guest] cerf_guest: foldershare AFS init complete
+[t+6.357727s][T11808] [GUEST] [guest] cerf_guest: driver-in-driver ActivateDeviceEx handle 0xD4050940
+[t+6.363522s][T11808] [GUEST] [guest] cerf_guest: shellwatch gwes ordinal 0x0000001E
+[t+6.363568s][T11808] [GUEST] [guest] cerf_guest: shellwatch poll targets 0x00000003
+[t+6.364760s][T11808] [NKDBG] UART3: TouchLogThread Start 
+[t+6.385212s][T11808] [GUEST] [guest] cerf_guest: foldershare mount-thread running
+[t+6.385474s][T11808] [GUEST] [guest] cerf_guest: foldershare mounted iAFS 0x0000000C
+[t+6.390966s][T11808] [NKDBG] UART3: CheckForceformat  
+[t+6.391307s][T11808] [NKDBG] UART3: OpenStore fail!!! (err:4319)
+[t+6.391815s][T11808] [NKDBG] UART3: ChkMode:AVN_Force_Update!!!!
+[t+6.574988s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0002B6DA
+[t+6.575029s][T11808] [BOARD] Azera timer event nowNs=5429077165 pc=40CDBB64 cpsr=20000010
+[t+6.868965s][T11808] [GUEST] [guest] cerf_guest: shellwatch shell is up - firing OnShellIsUp
+[t+8.473274s][T11808] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+8.473318s][T11808] [BOARD] Azera timer event nowNs=6422790536 pc=FFFFCBD4 cpsr=80000013
+[t+8.473402s][T11808] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+8.473417s][T11808] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+8.473425s][T11808] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+8.473433s][T11808] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+8.473441s][T11808] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+8.473448s][T11808] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+8.473456s][T11808] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+8.474152s][T11808] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+8.488021s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000336FB
+[t+8.488063s][T11808] [BOARD] Azera timer event nowNs=6430084230 pc=8401FF44 cpsr=60000093
+[t+10.136386s][T11808] [NKDBG] UART3: AVNRecovery.exe copy error 3
+[t+10.136691s][T11808] [NKDBG] UART3: AVNRecovery.exe copy error 2
+[t+10.280305s][T11808] [NKDBG] UART3: Run \Windows\explorer.exe
+[t+10.320428s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000002 r2=0013FF00 r3=00000041 r4=000720C0 r5=00000001 lr=000205A8 target=00000000
+[t+10.320479s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=0013FD10 r1=00000041 r2=00000000 r3=00000041 r4=00000002 r5=00000001 lr=40028C38 target=00000000
+[t+10.320526s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D32AFE60 r2=0013FF00 r3=00000001 r4=00000002 r5=00000001 lr=840224C0 target=00000000
+[t+10.320544s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D32AFE60 r2=00000041 r3=00000041 r4=000720C0 r5=00000001 lr=000205A8 target=00000000
+[t+10.548588s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0003B71B
+[t+10.548636s][T11808] [BOARD] Azera timer event nowNs=7431060793 pc=8402986C cpsr=6000011F
+[t+10.927578s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000003 r2=0013FF00 r3=00000001 r4=000720C0 r5=00000001 lr=0002070C target=00000000
+[t+10.927623s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=0013FD10 r1=00000041 r2=00000000 r3=00000001 r4=00000003 r5=00000001 lr=40028C38 target=00000000
+[t+10.927653s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D32AFE60 r2=0013FF00 r3=00000001 r4=00000003 r5=00000001 lr=840224C0 target=00000000
+[t+10.927665s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D32AFE60 r2=00000041 r3=00000041 r4=000720C0 r5=00000001 lr=0002070C target=00000000
+[t+11.170029s][T11808] [NKDBG] UART3: Soft_Reset
+[t+11.170108s][T11808] [NKDBG] UART3: ISP1504_reset 2
+[t+12.815305s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0004371B
+[t+12.815349s][T11808] [BOARD] Azera timer event nowNs=8431060798 pc=84022EB0 cpsr=60000093
+[t+14.951130s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0004B75D
+[t+14.951172s][T11808] [BOARD] Azera timer event nowNs=9433074968 pc=840277CC cpsr=80000013
+[t+16.148417s][T11808] [GUEST_HOST] Azera legacy autorun queued entry=0 ticket=1
+[t+16.186759s][T11808] [BOARD] Azera OEM init pc=00038780 r0=05350002 r1=00000000 r2=0008FE8C r3=00000005 r4=F101F798 r5=00000054 lr=4003B3FC target=00000000
+[t+16.198377s][T11808] [BOARD] Azera OEM init pc=00019DF4 r0=05350002 r1=00000000 r2=0008FE8C r3=00000005 r4=00000005 r5=0008FE8C lr=00038740 target=00000000
+[t+16.199591s][T11808] [BOARD] Azera OEM init pc=00014E34 r0=0008FC34 r1=00000000 r2=0008FE8C r3=00000005 r4=00000005 r5=05350002 lr=00019E24 target=00000000
+[t+16.203961s][T11808] [BOARD] Azera OEM init pc=000150D0 r0=0008FC34 r1=05350002 r2=0008FE8C r3=00000005 r4=00000005 r5=05350002 lr=00019E38 target=00000000
+[t+16.204014s][T11808] [BOARD] Azera OEM init pc=000150F0 r0=0000271C r1=D1AFFE60 r2=00000000 r3=00044D50 r4=0008FC34 r5=05350002 lr=00023780 target=00000000
+[t+16.209305s][T11808] [BOARD] Azera OEM init pc=0001511C r0=00091120 r1=0003BC24 r2=0003BC1C r3=00044AD4 r4=0008FC34 r5=05350002 lr=0003BC34 target=00000000
+[t+16.209720s][T11808] [BOARD] Azera OEM init pc=0001512C r0=005A0903 r1=D1AFFE60 r2=0008FF00 r3=00000001 r4=0008FC34 r5=05350002 lr=000144A4 target=00000000
+[t+16.211164s][T11808] [BOARD] Azera OEM init pc=0001515C r0=00092260 r1=D1AFFE60 r2=0008FF00 r3=00092260 r4=0008FC34 r5=005A0903 lr=0002249C target=0003BA84
+[t+16.211200s][T11808] [BOARD] Azera OEM init pc=00015194 r0=00092940 r1=00091228 r2=00000000 r3=0003B930 r4=0008FC34 r5=005A0903 lr=00019D88 target=00000000
+[t+16.211502s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=005F0903 r1=00000003 r2=0008FF00 r3=005F0903 r4=00092960 r5=00000000 lr=00022808 target=00000000
+[t+16.211524s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=0008FBD0 r1=005F0903 r2=00000000 r3=005F0903 r4=00000003 r5=00000000 lr=40028C38 target=00000000
+[t+16.211556s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D1AFFE60 r2=0008FF00 r3=00000001 r4=00000003 r5=00000000 lr=840224C0 target=00000000
+[t+16.211569s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D1AFFE60 r2=005F0903 r3=005F0903 r4=00092960 r5=00000000 lr=00022808 target=00000000
+[t+16.211792s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=00600903 r1=00000003 r2=0008FF00 r3=00600903 r4=000929A0 r5=00000000 lr=00022808 target=00000000
+[t+16.211811s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=0008FBD0 r1=00600903 r2=00000000 r3=00600903 r4=00000003 r5=00000000 lr=40028C38 target=00000000
+[t+16.211893s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D1AFFE60 r2=0008FF00 r3=00000001 r4=00000003 r5=00000000 lr=840224C0 target=00000000
+[t+16.211917s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D1AFFE60 r2=00600903 r3=00600903 r4=000929A0 r5=00000000 lr=00022808 target=00000000
+[t+16.211938s][T11808] [BOARD] Azera OEM init pc=000151C4 r0=000929A0 r1=D1AFFE60 r2=00600903 r3=00600903 r4=0008FC34 r5=005A0903 lr=00022808 target=00000000
+[t+16.211955s][T11808] [BOARD] Azera OEM init pc=000151DC r0=000442B8 r1=0008FC34 r2=00000000 r3=0003BEDC r4=0008FC34 r5=005A0903 lr=000151E0 target=00000000
+[t+16.211974s][T11808] [BOARD] Azera OEM init pc=00019B0C r0=000442B8 r1=0008FC34 r2=00000000 r3=0003BEDC r4=0008FC34 r5=005A0903 lr=000151E0 target=00019B0C
+[t+16.211992s][T11808] [BOARD] Azera OEM init pc=00019878 r0=0008FC34 r1=0003D4C8 r2=00000000 r3=0000B4F8 r4=0008FC34 r5=005A0903 lr=00019B38 target=00000000
+[t+16.215810s][T11808] [BOARD] Azera OEM init pc=00019970 r0=00000001 r1=0008F77C r2=00000000 r3=00000000 r4=0003D4C8 r5=0008FC34 lr=000156D4 target=00000000
+[t+16.215908s][T11808] [BOARD] Azera OEM init pc=000199BC r0=00092B20 r1=00029EBC r2=00000001 r3=00042B88 r4=0003D4C8 r5=0008FC34 lr=0002A1EC target=00023C88
+[t+16.231490s][T11808] [BOARD] Azera OEM init pc=00019AAC r0=0000B4F8 r1=00000000 r2=00000007 r3=0008F7A4 r4=00000001 r5=000933A0 lr=00019AAC target=00000000
+[t+16.231525s][T11808] [BOARD] Azera OEM init pc=00019B38 r0=00000001 r1=00000000 r2=00000007 r3=0008F7A4 r4=0008FC34 r5=005A0903 lr=00019AAC target=00000000
+[t+16.231589s][T11808] [BOARD] Azera OEM init pc=00019CF4 r0=0008F9F8 r1=0008FAFA r2=00000000 r3=00000000 r4=0008FC34 r5=00000000 lr=00019CF4 target=00000000
+[t+16.231605s][T11808] [BOARD] Azera OEM init pc=0001C81C r0=00091120 r1=0008FAFA r2=00000000 r3=00000000 r4=0008FC34 r5=00000000 lr=00019CFC target=00000000
+[t+16.231618s][T11808] [BOARD] Azera OEM init pc=0001B24C r0=00091120 r1=00000000 r2=0008F9F0 r3=00000000 r4=0008FC34 r5=00000000 lr=0001C830 target=00000000
+[t+16.231841s][T11808] [BOARD] Azera OEM init pc=00019CFC r0=00044B40 r1=00044B40 r2=80808080 r3=00000000 r4=0008FC34 r5=00000000 lr=000145CC target=00000000
+[t+16.231866s][T11808] [BOARD] Azera OEM init pc=00019D08 r0=0000B4F8 r1=00044B40 r2=80808080 r3=00000000 r4=0008FC34 r5=00000000 lr=000145CC target=00000000
+[t+16.231885s][T11808] [BOARD] Azera OEM init pc=00014AEC r0=0008FC34 r1=00044B40 r2=80808080 r3=00000000 r4=0008FC34 r5=00000000 lr=00019D10 target=00000000
+[t+16.233128s][T11808] [BOARD] Azera OEM init pc=0001A214 r0=00091120 r1=0008F9EC r2=00000003 r3=FFFFFFE0 r4=00000003 r5=00000000 lr=00014B28 target=00000000
+[t+16.233193s][T11808] [BOARD] Azera OEM init pc=C0934E70 r0=D4058C20 r1=0008F9EC r2=00000003 r3=C0934E70 r4=D4058BE0 r5=00000000 lr=C0263DE4 target=00000000
+[t+16.233212s][T11808] [BOARD] Azera OEM init pc=C0934EA0 r0=00000000 r1=05360002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EA0 target=00000000
+[t+16.233225s][T11808] [BOARD] Azera OEM init pc=C0934EC0 r0=00000000 r1=05360002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EC0 target=00000000
+[t+16.233250s][T11808] [BOARD] Azera OEM init pc=C0934F78 r0=00000005 r1=000000E2 r2=00000001 r3=00000001 r4=D04A4060 r5=00000003 lr=D1AFFCB0 target=00000000
+[t+16.233270s][T11808] [BOARD] Azera OEM init pc=C0934F94 r0=0000271D r1=00000000 r2=00000106 r3=00002617 r4=D04A4060 r5=00000003 lr=C0934F7C target=00000000
+[t+16.233284s][T11808] [BOARD] Azera OEM init pc=C0937A60 r0=01520003 r1=00000000 r2=00000000 r3=00000000 r4=D04A4060 r5=00000003 lr=C0934FC8 target=00000000
+[t+16.233345s][T11808] [BOARD] Azera OEM init pc=C0935008 r0=05360003 r1=00000000 r2=05360003 r3=FFFFCBAC r4=D04A4060 r5=00000003 lr=C0935008 target=E15C0002
+[t+16.233363s][T11808] [BOARD] Azera OEM init pc=C09325A4 r0=D04A4060 r1=00000000 r2=05360003 r3=FFFFCBAC r4=D04A4060 r5=00000003 lr=C0935010 target=E15C0002
+[t+16.233374s][T11808] [BOARD] Azera OEM init pc=C09325C0 r0=D04A4284 r1=00000000 r2=05360003 r3=D04A42C0 r4=C0932200 r5=D04A4060 lr=C0935010 target=00000012
+[t+16.233407s][T11808] [BOARD] Azera Micom UART regs=D04C0000 physical=4806A000 ierptr=D04C0004 count=6
+[t+16.233421s][T11808] [BOARD] Azera OEM init pc=C0936D5C r0=D04A42E0 r1=D1AFFCB0 r2=D1AFFC98 r3=00000000 r4=C093599C r5=D04A4060 lr=C09359A4 target=00000000
+[t+16.233454s][T11808] [BOARD] Azera OEM init pc=C0936F28 r0=00000001 r1=FFFFFFFF r2=00001011 r3=00000000 r4=D04A42E0 r5=D04A42E0 lr=C0936E28 target=00000000
+[t+16.233490s][T11808] [BOARD] Azera OEM init pc=C09370CC r0=00000060 r1=00000000 r2=00000001 r3=00000000 r4=00000001 r5=D04A42E0 lr=C0936FA8 target=00000000
+[t+16.233512s][T11808] [BOARD] Azera OEM init pc=C09370CC r0=00000000 r1=00000000 r2=00000000 r3=00000100 r4=00000000 r5=D04A42E0 lr=C09370E4 target=00000000
+[t+16.233620s][T11808] [BOARD] Azera OEM init pc=C09325A4 r0=D04A4060 r1=00000000 r2=00000000 r3=00000000 r4=D04A4060 r5=D04A4060 lr=C0934930 target=00000000
+[t+16.233636s][T11808] [BOARD] Azera OEM init pc=C09325C0 r0=D04A4284 r1=00000000 r2=00000000 r3=D04A42C0 r4=C0932200 r5=D04A4060 lr=C0934930 target=00000012
+[t+16.233767s][T11808] [BOARD] Azera OEM init pc=C093712C r0=05360003 r1=00000000 r2=05360003 r3=FFFFCBAC r4=00000000 r5=D04A42E0 lr=C093712C target=E15C0002
+[t+16.233865s][T11808] [BOARD] Azera Micom UART regs=D04C0000 physical=4806A000 ierptr=D04C0004 count=5
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+16.235352s][T11808] [GUEST] [guest] cerf_guest: tmpump run result 0x00000001
+[t+16.235381s][T11808] [GUEST_HOST] [TaskMgr] cmd 4 (ticket 1) succeeded (err=0)
+[t+18.274474s][T11808] [GUEST_HOST] Azera legacy autorun result ticket=1 ok=1 error=0
+[t+20.392523s][T11808] [GUEST_HOST] Azera legacy autorun queued entry=1 ticket=2
+[t+20.689174s][T11808] [NKDBG] UART3: [HCS 08:00:12:000] NAVI app start!!!
+[t+20.692027s][T11808] [NKDBG] UART3: [HCS 08:00:12:000] after InitShotList().
+[t+20.702856s][T11808] [NKDBG] UART3: [HCS 08:00:12:000] after LoadConfig()
+[t+20.705354s][T11808] [NKDBG] UART3: [HCS:08:00:12:000] ################################################# 
+[t+20.705521s][T11808] [NKDBG] UART3: [HCS:08:00:12:000] ############# [ Model  ==> HG ] ################# 
+[t+20.705666s][T11808] [NKDBG] UART3: [HCS:08:00:12:000] ################################################# 
+[t+20.706326s][T11808] [NKDBG] UART3: [HCS 08:00:12:000] Not exist language file --> ENGLISH
+[t+20.706665s][T11808] [NKDBG] UART3: [HCS 08:00:12:000] Lang file Saving Failed
+[t+20.707064s][T11808] [GUEST] [guest] cerf_guest: tmpump run result 0x00000001
+[t+20.707097s][T11808] [GUEST_HOST] [TaskMgr] cmd 4 (ticket 2) succeeded (err=0)
+[t+20.754458s][T11808] [NKDBG] UART3: [HCS 08:00:12:000] InitNaviMngr
+[t+20.791958s][T11808] [NKDBG] UART3: [HCS 08:00:12:000] InitHcs
+[t+20.797425s][T11808] [NKDBG] UART3: [HCS 08:00:12:000] [CNaviMngr|InitNavi_Step1] Initialize_MI_1 error(-1015) : sleep(2sec)
+[t+21.089821s][T11808] [NKDBG] UART3: Soft_Reset
+[t+21.089892s][T11808] [NKDBG] UART3: ISP1504_reset 2
+[t+21.242132s][T11808] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+21.242164s][T11808] [BOARD] Azera timer event nowNs=12252868656 pc=840276CC cpsr=80000013
+[t+21.242213s][T11808] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+21.242228s][T11808] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+21.242235s][T11808] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+21.242241s][T11808] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+21.242247s][T11808] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+21.242252s][T11808] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+21.242258s][T11808] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+21.242914s][T11808] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+21.626084s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000637BF
+[t+21.626123s][T11808] [BOARD] Azera timer event nowNs=12436065676 pc=84027780 cpsr=80000013
+[t+22.809286s][T11808] [GUEST_HOST] Azera legacy autorun result ticket=2 ok=1 error=0
+[t+22.848971s][T11808] [BOARD] Azera OEM init pc=00014AEC r0=0008FC34 r1=0008FC34 r2=00000113 r3=0003BEDC r4=00000001 r5=00000113 lr=000150BC target=00019B0C
+[t+22.849015s][T11808] [BOARD] Azera OEM init pc=0001A214 r0=00091120 r1=0008FB94 r2=00000003 r3=FFFFFFE0 r4=00000003 r5=00000113 lr=00014B28 target=00000000
+[t+22.849044s][T11808] [BOARD] Azera OEM init pc=C0934E70 r0=D4058C20 r1=0008FB94 r2=00000003 r3=C0934E70 r4=D4058BE0 r5=00000000 lr=C0263DE4 target=00000000
+[t+22.849057s][T11808] [BOARD] Azera OEM init pc=C0934EA0 r0=00000000 r1=05360002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EA0 target=00000000
+[t+22.849069s][T11808] [BOARD] Azera OEM init pc=C0934EC0 r0=00000000 r1=05360002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EC0 target=00000000
+[t+22.849087s][T11808] [BOARD] Azera OEM init pc=C0934F78 r0=00000005 r1=000000E1 r2=00000004 r3=00000004 r4=D04A4060 r5=00000003 lr=D1AFFACC target=00000000
+[t+22.849100s][T11808] [BOARD] Azera OEM init pc=C0934F94 r0=000032D9 r1=00000000 r2=00002EF0 r3=000003E9 r4=D04A4060 r5=00000003 lr=C0934F7C target=00000000
+[t+22.849135s][T11808] [BOARD] Azera OEM init pc=C0935008 r0=05360003 r1=00000000 r2=05360003 r3=FFFFCBAC r4=D04A4060 r5=00000003 lr=C0935008 target=E15C0002
+[t+22.849156s][T11808] [BOARD] Azera OEM init pc=C0936F28 r0=00000001 r1=FFFFFFFF r2=00001011 r3=00000000 r4=D04A42E0 r5=D04A42E0 lr=C0936E28 target=00000000
+[t+22.849272s][T11808] [BOARD] Azera OEM init pc=C0936F28 r0=00000001 r1=FFFFFFFF r2=00001011 r3=00000000 r4=D04A42E0 r5=D04A42E0 lr=C0936E28 target=00000000
+[t+22.849328s][T11808] [BOARD] Azera OEM init pc=C0935010 r0=857F5180 r1=FFFFFFFF r2=00010000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0935010 target=00000000
+[t+22.849348s][T11808] [BOARD] Azera OEM init pc=C0935028 r0=00000000 r1=0000EFFF r2=857F5180 r3=00000000 r4=D04A4060 r5=00000003 lr=C0935028 target=00000000
+[t+23.722248s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0006B7E0
+[t+23.722284s][T11808] [BOARD] Azera timer event nowNs=13437072755 pc=8401FF10 cpsr=80000013
+[t+24.903714s][T11808] [GUEST_HOST] Azera legacy autorun queued entry=2 ticket=3
+[t+25.006230s][T11808] [NKDBG] UART3: appInit : Entered!
+[t+25.008708s][T11808] [NKDBG] UART3: appInit : Shared structure  sizeof:4C1F20
+[t+25.008767s][T11808] [NKDBG] UART3: EqualizerInit -- ARM
+[t+25.013326s][T11808] [NKDBG] UART3: createMessageQueues : Created all message queues
+[t+25.013674s][T11808] [NKDBG] UART3: appInit : Created mafThread 860b03!
+[t+25.013941s][T11808] [NKDBG] UART3: appInit : Created armThread 870b03!
+[t+25.014205s][T11808] [NKDBG] UART3: appInit : Created bsiThread 880b03!
+[t+25.014464s][T11808] [NKDBG] UART3: appInit : Created bsoDispThread 890b03!
+[t+25.014719s][T11808] [NKDBG] UART3: appInit : Created bsoFileThread 8a0b03!
+[t+25.014767s][T11808] [NKDBG] UART3: appInit : Exited!
+[t+25.055264s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=00A20B03 r1=00000000 r2=00A20B03 r3=00167960 r4=41379740 r5=00000001 lr=4136B914 target=00000000
+[t+25.055300s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=0015FBFC r1=00A20B03 r2=00000000 r3=00167960 r4=00000000 r5=00000001 lr=40028C38 target=00000000
+[t+25.055414s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C5FE60 r2=0015FF00 r3=00000001 r4=00000000 r5=00000001 lr=840224C0 target=00000000
+[t+25.055432s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C5FE60 r2=00A20B03 r3=00A20B03 r4=41379740 r5=00000001 lr=4136B914 target=00000000
+[t+25.055859s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=00A40B03 r1=00000005 r2=00A40B03 r3=00167900 r4=41379740 r5=00000001 lr=4136BA4C target=00000000
+[t+25.055878s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=0015FBFC r1=00A40B03 r2=00000000 r3=00167900 r4=00000005 r5=00000001 lr=40028C38 target=00000000
+[t+25.055901s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C5FE60 r2=0015FF00 r3=00000001 r4=00000005 r5=00000001 lr=840224C0 target=00000000
+[t+25.055911s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C5FE60 r2=00A40B03 r3=00A40B03 r4=41379740 r5=00000001 lr=4136BA4C target=00000000
+[t+25.056179s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=00A50B03 r1=00000001 r2=00A50B03 r3=00167940 r4=41379740 r5=00000001 lr=4136BAF4 target=00000000
+[t+25.056201s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=0015FBFC r1=00A50B03 r2=00000000 r3=00167940 r4=00000001 r5=00000001 lr=40028C38 target=00000000
+[t+25.056228s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C5FE60 r2=0015FF00 r3=00000001 r4=00000001 r5=00000001 lr=840224C0 target=00000000
+[t+25.056249s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C5FE60 r2=00A50B03 r3=00A50B03 r4=41379740 r5=00000001 lr=4136BAF4 target=00000000
+[t+25.195744s][T11808] [NKDBG] UART3: [HGAMedia] Program started.
+[t+25.197739s][T11808] [NKDBG] UART3: [BACKUP] 0:0:14 (ReadCubis) sta:-1 _tfopen-null: 3
+[t+25.198159s][T11808] [NKDBG] UART3: [HGCMedia] Fail Font setup .
+[t+25.213943s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=00B90B03 r1=00000000 r2=0015FF00 r3=00000001 r4=00B90B03 r5=00610220 lr=40D2295C target=00000000
+[t+25.213977s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=0015FC30 r1=00B90B03 r2=00000000 r3=00000001 r4=00000000 r5=00610220 lr=40028C38 target=00000000
+[t+25.214267s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C5FE60 r2=0015FF00 r3=00000001 r4=00000000 r5=00610220 lr=840224C0 target=00000000
+[t+25.214287s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C5FE60 r2=00B90B03 r3=00B90B03 r4=00B90B03 r5=00610220 lr=40D2295C target=00000000
+[t+25.219962s][T11808] [NKDBG] UART3: \x1B[36m [CBase] m_pBackupData->m_iPoweroffSetting  Error~!  \x1B[0m
+[t+25.260575s][T11808] [GUEST] [guest] cerf_guest: tmpump run result 0x00000001
+[t+25.260613s][T11808] [GUEST_HOST] [TaskMgr] cmd 4 (ticket 3) succeeded (err=0)
+[t+25.276607s][T11808] [BOARD] Azera OEM init pc=00014AEC r0=0008FC34 r1=0008FC34 r2=00000113 r3=0003BEDC r4=00000001 r5=00000113 lr=000150BC target=00019B0C
+[t+25.276652s][T11808] [BOARD] Azera OEM init pc=0001A214 r0=00091120 r1=0008FB94 r2=00000003 r3=FFFFFFE0 r4=00000003 r5=00000113 lr=00014B28 target=00000000
+[t+25.276683s][T11808] [BOARD] Azera OEM init pc=C0934E70 r0=D4058C20 r1=0008FB94 r2=00000003 r3=C0934E70 r4=D4058BE0 r5=00000000 lr=C0263DE4 target=00000000
+[t+25.276702s][T11808] [BOARD] Azera OEM init pc=C0934EA0 r0=00000000 r1=05360002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EA0 target=00000000
+[t+25.276713s][T11808] [BOARD] Azera OEM init pc=C0934EC0 r0=00000000 r1=05360002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EC0 target=00000000
+[t+25.276744s][T11808] [BOARD] Azera OEM init pc=C0934F78 r0=00000005 r1=000000E6 r2=00000005 r3=00000005 r4=D04A4060 r5=00000003 lr=D1AFFACC target=00000000
+[t+25.276759s][T11808] [BOARD] Azera OEM init pc=C0934F94 r0=000036DD r1=00000000 r2=000032D9 r3=00000404 r4=D04A4060 r5=00000003 lr=C0934F7C target=00000000
+[t+25.276797s][T11808] [BOARD] Azera OEM init pc=C0935008 r0=05360003 r1=00000000 r2=05360003 r3=FFFFCBAC r4=D04A4060 r5=00000003 lr=C0935008 target=E15C0002
+[t+25.276972s][T11808] [BOARD] Azera OEM init pc=C0935010 r0=857F5180 r1=FFFFFFFF r2=00010000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0935010 target=00000000
+[t+25.276997s][T11808] [BOARD] Azera OEM init pc=C0935028 r0=00000000 r1=0000EFFF r2=857F5180 r3=00000000 r4=D04A4060 r5=00000003 lr=C0935028 target=00000000
+[t+25.278296s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=00870B03 r1=00000003 r2=41312FF0 r3=00000802 r4=00000000 r5=41313024 lr=40DE3C0C target=00000000
+[t+25.278315s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=002FFE00 r1=00870B03 r2=00000000 r3=00000802 r4=00000003 r5=41313024 lr=40028C38 target=00000000
+[t+25.278343s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5EDFE60 r2=002FFF00 r3=00000001 r4=00000003 r5=41313024 lr=840224C0 target=00000000
+[t+25.278352s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5EDFE60 r2=00870B03 r3=00870B03 r4=00000000 r5=41313024 lr=40DE3C0C target=00000000
+[t+25.279751s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000001 r2=05870003 r3=FFFFCBAC r4=41305F98 r5=40090450 lr=40DF6F14 target=E15C0002
+[t+25.279773s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=0063FE64 r1=00000041 r2=00000000 r3=FFFFCBAC r4=00000001 r5=40090450 lr=40028C38 target=E15C0002
+[t+25.279890s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5F7FE60 r2=0063FF00 r3=00000001 r4=00000001 r5=40090450 lr=840224C0 target=00000000
+[t+25.279913s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5F7FE60 r2=00000041 r3=00000041 r4=41305F98 r5=40090450 lr=40DF6F14 target=00000000
+[t+25.281213s][T11808] [NKDBG] UART3: BSO_Thread: BSO thread started
+[t+25.320934s][T11808] [NKDBG] UART3: \x1B[31m [CBase] BlackCurtain shot creation sucess~!\x1B[0m
+[t+25.324691s][T11808] [NKDBG] UART3: \x1B[31m [CBase] BlackCurtain shot creation sucess~!\x1B[0m
+[t+25.340659s][T11808] [NKDBG] UART3: \x1B[31m [CBase] PopMessage shot creation sucess~!\x1B[0m
+[t+25.371083s][T11808] [NKDBG] UART3: \x1B[31m [CBase] Message shot creation sucess~!\x1B[0m
+[t+25.379926s][T11808] [NKDBG] UART3: \x1B[31m [CBase] Volume shot creation sucess~!\x1B[0m
+[t+25.410420s][T11808] [NKDBG] UART3: \x1B[31m [CBase] Clock OSD shot creation sucess~!\x1B[0m
+[t+25.503409s][T11808] [NKDBG] UART3: \x1B[31m [CBase] TMU POP UP shot creation sucess~!\x1B[0m
+[t+25.507542s][T11808] [NKDBG] UART3: \x1B[1;34m[MMCODEC]\x1B[0m : MMCODEC Release Date : Sep 19 2012, 14:46:54 
+[t+25.507613s][T11808] [NKDBG] UART3: \x1B[1;31m[MMCODEC]\x1B[0m : FIX_MP3_ALBUMART_PROBLEM 
+[t+25.507666s][T11808] [NKDBG] UART3: \x1B[1;31m[MMCODEC]\x1B[0m : SUPPROT_SETERO_OUTPUT_WHEN_MONO_MP3 
+[t+25.507712s][T11808] [NKDBG] UART3: \x1B[1;31m[MMCODEC]\x1B[0m : SUPPORT_PROBLEM_MPEG 
+[t+25.508247s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=00BE0B03 r1=00000003 r2=0015FF00 r3=00BE0B03 r4=40DDA100 r5=00000001 lr=40DD492C target=00000000
+[t+25.508273s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=0015FD00 r1=00BE0B03 r2=00000000 r3=00BE0B03 r4=00000003 r5=00000001 lr=40028C38 target=00000000
+[t+25.508309s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C5FE60 r2=0015FF00 r3=00000001 r4=00000003 r5=00000001 lr=840224C0 target=00000000
+[t+25.508325s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C5FE60 r2=00BE0B03 r3=00BE0B03 r4=40DDA100 r5=00000001 lr=40DD492C target=00000000
+[t+25.508407s][T11808] [NKDBG] UART3: --> XOTN: InitPriority : THREAD_PRIORITY_NORMAL 
+[t+25.511104s][T11808] [NKDBG] UART3: [LibSystem] InitSystem m_nIgnoreDrive = 0
+[t+25.518639s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=00C00B03 r1=00000004 r2=0015FF00 r3=00C00B03 r4=414140EC r5=00000000 lr=414122D8 target=00000000
+[t+25.518681s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=0015FD04 r1=00C00B03 r2=00000000 r3=00C00B03 r4=00000004 r5=00000000 lr=40028C38 target=00000000
+[t+25.518713s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C5FE60 r2=0015FF00 r3=00000001 r4=00000004 r5=00000000 lr=840224C0 target=00000000
+[t+25.518725s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C5FE60 r2=00C00B03 r3=00C00B03 r4=414140EC r5=00000000 lr=414122D8 target=00000000
+[t+25.520478s][T11808] [NKDBG] UART3: ................................................
+[t+25.520540s][T11808] [NKDBG] UART3: ................................................
+[t+25.520608s][T11808] [NKDBG] UART3: [CBase] TMU Data Port is not Open ~!
+[t+25.520844s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=00C10B03 r1=00000003 r2=0015FF00 r3=00000001 r4=00C10B03 r5=413E1208 lr=413D691C target=00000000
+[t+25.520862s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=0015FCF8 r1=00C10B03 r2=00000000 r3=00000001 r4=00000003 r5=413E1208 lr=40028C38 target=00000000
+[t+25.520883s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C5FE60 r2=0015FF00 r3=00000001 r4=00000003 r5=413E1208 lr=840224C0 target=00000000
+[t+25.520892s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C5FE60 r2=00C10B03 r3=00C10B03 r4=00C10B03 r5=413E1208 lr=413D691C target=00000000
+[t+25.521140s][T11808] [BOARD] Azera OEM init pc=40028C1C r0=00C20B03 r1=00000003 r2=0015FF00 r3=00000001 r4=00C20B03 r5=413E1208 lr=413D6950 target=00000000
+[t+25.521157s][T11808] [BOARD] Azera OEM init pc=40028C38 r0=0015FCF8 r1=00C20B03 r2=00000000 r3=00000001 r4=00000003 r5=413E1208 lr=40028C38 target=00000000
+[t+25.521177s][T11808] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C5FE60 r2=0015FF00 r3=00000001 r4=00000003 r5=413E1208 lr=840224C0 target=00000000
+[t+25.521186s][T11808] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C5FE60 r2=00C20B03 r3=00C20B03 r4=00C20B03 r5=413E1208 lr=413D6950 target=00000000
+[t+25.530665s][T11808] [NKDBG] UART3: [LibVideo(0)] VideoThreadProc. 0. Thread suspended.[show = 0]  
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+25.562488s][T11808] [NKDBG] UART3: [HCS 00:00:14:000] [CNaviMngr|InitNavi_Step1] Initialize_MI_1 error(-1015)
+[t+25.594015s][T11808] [NKDBG] UART1: \x16\x00\xE0\x01\x03\xE2\x16\x01\xE0\x01\x03\xE3\x16\x02\xE0\x01\x03\xE0\x16\x03\xE0\x01\x03\xE1\x16\x04\xE0\x01\x03\xE6\x16\x05\xE0\x01\x85a\x16\x06\xD0\x01I\x9E\x16\x07\xE0\x01
+[t+25.596658s][T11808] [NKDBG] UART3: [CBase] HGAMedia Create complete
+[t+25.596926s][T11808] [NKDBG] UART3: \x1B[36m [CBase] lCGetClockTimeZone(m_nAutotimezone)  0~!  \x1B[0m
+[t+25.770042s][T11808] [NKDBG] UART3: [CBase] OnMsgReproc devID 0xe0, protocol->bFuncCode 0x31, pData[0] 0x11, pData[1] 0x0 
+[t+25.772571s][T11808] [NKDBG] UART3: [CBase 3] OnMsgReproc devID 0xe0, protocol->bFuncCode 0x31 ++++++++++++
+[t+25.772681s][T11808] [NKDBG] UART3: \x1B[35m [CBase] lSystemHandleReceivedProtocol (ret)==> 131  \x1B[0m
+[t+25.772881s][T11808] [NKDBG] UART3: [CBase] OnMsgReproc devID 0xe0, protocol->bFuncCode 0x12, pData[0] 0x0, pData[1] 0x0 
+[t+25.772969s][T11808] [NKDBG] UART3: [CBase 3] OnMsgReproc devID 0xe0, protocol->bFuncCode 0x12 ++++++++++++
+[t+25.773033s][T11808] [NKDBG] UART3: [MICOM->SYSTEM] ACC ON Message received
+[t+25.778466s][T11808] [NKDBG] UART3: $$$$$$$$$$ [T].[M].[U]...[Request!!EcoCoach ] !$$$$$$$$$
+[t+25.778729s][T11808] [NKDBG] UART3: \x1B[35m [CBase] lSystemHandleReceivedProtocol (ret)==> 101  \x1B[0m
+[t+29.110030s][T11808] [GUEST_HOST] Azera legacy autorun result ticket=3 ok=1 error=0
+[t+30.934049s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0007B821
+[t+30.934101s][T11808] [BOARD] Azera timer event nowNs=15439056401 pc=C00728E0 cpsr=A000011F
+[t+33.301043s][T11808] [GUEST_HOST] Azera guest process pid=00400002 name=NK.EXE threads=96
+[t+33.301091s][T11808] [GUEST_HOST] Azera guest process pid=01770002 name=udevice.exe threads=5
+[t+33.301156s][T11808] [GUEST_HOST] Azera guest process pid=01A20002 name=udevice.exe threads=1
+[t+33.301178s][T11808] [GUEST_HOST] Azera guest process pid=031D0002 name=udevice.exe threads=1
+[t+33.301193s][T11808] [GUEST_HOST] Azera guest process pid=04770002 name=servicesd.exe threads=6
+[t+33.301207s][T11808] [GUEST_HOST] Azera guest process pid=04CC0002 name=explorer.exe threads=4
+[t+33.301223s][T11808] [GUEST_HOST] Azera guest process pid=05350002 name=UComH_New.exe threads=3
+[t+33.301245s][T11808] [GUEST_HOST] Azera guest process pid=05440002 name=HMA2Navi.exe threads=7
+[t+33.301252s][T11808] [GUEST_HOST] Azera guest process pid=055D0002 name=HGAMedia.exe threads=17
+[t+33.495925s][T11808] [BOARD] Azera OEM init pc=00014AEC r0=0008FC34 r1=0008FC34 r2=00000113 r3=0003BEDC r4=00000001 r5=00000113 lr=000150BC target=00019B0C
+[t+35.202219s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00083842
+[t+35.202269s][T11808] [BOARD] Azera timer event nowNs=16440063476 pc=84036A58 cpsr=6000011F
+[t+36.331874s][T11808] [NKDBG] UART3: Soft_Reset
+[t+36.331941s][T11808] [NKDBG] UART3: ISP1504_reset 2
+[t+37.721170s][T11808] [GUEST_HOST] Azera guest window hwnd=70024240 pid=055D0002 visible=0 title=MemoryWnd
+[t+37.721214s][T11808] [GUEST_HOST] Azera guest window hwnd=70024120 pid=055D0002 visible=0 title=
+[t+37.721225s][T11808] [GUEST_HOST] Azera guest window hwnd=70024020 pid=055D0002 visible=0 title=IDC_SHOT_CHMICLOCKOSD
+[t+37.721234s][T11808] [GUEST_HOST] Azera guest window hwnd=70023F40 pid=055D0002 visible=0 title=HMIVolume
+[t+37.721260s][T11808] [GUEST_HOST] Azera guest window hwnd=70023E60 pid=055D0002 visible=0 title=HMIMessage
+[t+37.721271s][T11808] [GUEST_HOST] Azera guest window hwnd=70023D60 pid=055D0002 visible=0 title=IDC_SHOT_HMIPOPMESSAGE
+[t+37.721278s][T11808] [GUEST_HOST] Azera guest window hwnd=70023C60 pid=055D0002 visible=0 title=IDC_SHOT_BLACKBOX
+[t+37.721290s][T11808] [GUEST_HOST] Azera guest window hwnd=70023B60 pid=055D0002 visible=0 title=IDC_SHOT_BLACKCURTAIN
+[t+37.721300s][T11808] [GUEST_HOST] Azera guest window hwnd=70022EE0 pid=05350002 visible=0 title=UComH
+[t+37.721308s][T11808] [GUEST_HOST] Azera guest window hwnd=70022480 pid=04CC0002 visible=0 title=
+[t+37.721328s][T11808] [GUEST_HOST] Azera guest window hwnd=700222A0 pid=04CC0002 visible=1 title=
+[t+37.721338s][T11808] [GUEST_HOST] Azera guest window hwnd=70023980 pid=055D0002 visible=0 title=BASE
+[t+37.721356s][T11808] [GUEST_HOST] Azera guest window hwnd=700225A0 pid=04CC0002 visible=0 title=Task Manager
+[t+37.721365s][T11808] [GUEST_HOST] Azera guest window hwnd=700217C0 pid=04CC0002 visible=0 title=
+[t+37.721372s][T11808] [GUEST_HOST] Azera guest window hwnd=70021640 pid=04CC0002 visible=1 title=
+[t+37.721379s][T11808] [GUEST_HOST] Azera guest window hwnd=70022B60 pid=04CC0002 visible=0 title=Default Ime
+[t+37.721387s][T11808] [GUEST_HOST] Azera guest window hwnd=70021EC0 pid=01770002 visible=0 title=Input Panel
+[t+37.721394s][T11808] [GUEST_HOST] Azera guest window hwnd=70020CE0 pid=01770002 visible=0 title=WinCENotify
+[t+37.721402s][T11808] [GUEST_HOST] Azera guest window hwnd=700207E0 pid=00400002 visible=0 title=CursorWindow
+[t+37.916113s][T11808] [BOARD] Azera OEM init pc=00014AEC r0=0008FC34 r1=0008FC34 r2=00000113 r3=0003BEDC r4=00000001 r5=00000113 lr=000150BC target=00019B0C
+[t+37.916326s][T11808] [NKDBG] UART1: \xEC\x16\x08\xE0\x01\x03\xEA\x16\x09\xE0\x01\x03\xEB\x16
+[t+39.593506s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0008B863
+[t+39.593556s][T11808] [BOARD] Azera timer event nowNs=17441070561 pc=C0123B4C cpsr=A000011F
+[t+42.319233s][T11808] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+42.319281s][T11808] [BOARD] Azera timer event nowNs=18082946780 pc=840369B0 cpsr=6000011F
+[t+42.319417s][T11808] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+42.319441s][T11808] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+42.319458s][T11808] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+42.319472s][T11808] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+42.319492s][T11808] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+42.319507s][T11808] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+42.319521s][T11808] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+42.320250s][T11808] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+42.792972s][T11808] [NKDBG] UART3: $$$$$$$$$$ [T].[M].[U]...[Request!!EcoCoach ] !$$$$$$$$$
+[t+43.873416s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00093884
+[t+43.873455s][T11808] [BOARD] Azera timer event nowNs=18442077641 pc=C00728E0 cpsr=A000011F
+[t+48.153223s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0009B8A4
+[t+48.153271s][T11808] [BOARD] Azera timer event nowNs=19443054203 pc=C00728EC cpsr=A000011F
+[t+52.390825s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000A38A5
+[t+52.390871s][T11808] [BOARD] Azera timer event nowNs=20443084726 pc=84050DC8 cpsr=A000011F
+[t+55.642393s][T11808] [NKDBG] UART3: Soft_Reset
+[t+55.642442s][T11808] [NKDBG] UART3: ISP1504_reset 2
+[t+56.546017s][T11808] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000AB8E6
+[t+56.546068s][T11808] [BOARD] Azera timer event nowNs=21445068365 pc=84050DC8 cpsr=A000011F
+[t+59.672064s][T11808] [NKDBG] UART3: $$$$$$$$$$ [T].[M].[U]...[Request!!EcoCoach ] !$$$$$$$$$
+[t+60.001351s][T14364] [CERF] run timeout expired after 60 s
+[t+60.001389s][T14364] [CERF] CERF is exiting (code = 124)

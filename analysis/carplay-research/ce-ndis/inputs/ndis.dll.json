@@ -1,0 +1,475 @@
+{
+  "path": "analysis\\firmware\\os-extracted\\fs\\Windows\\ndis.dll",
+  "sha256": "a35893c0af34f9be1668265bcd0fda03feab74b3b6bc578ea211d5e9680f5342",
+  "imageBase": "0xc04b0000",
+  "imports": [
+    {
+      "iat": "0xc04d0000",
+      "name": "GetBusNamePrefix"
+    },
+    {
+      "iat": "0xc04d0004",
+      "name": "CreateBusAccessHandle"
+    },
+    {
+      "iat": "0xc04d0008",
+      "name": "StallExecution"
+    },
+    {
+      "iat": "0xc04d000c",
+      "name": "HalTranslateBusAddress"
+    },
+    {
+      "iat": "0xc04d0010",
+      "name": "MmMapIoSpace"
+    },
+    {
+      "iat": "0xc04d0014",
+      "name": "MmUnmapIoSpace"
+    },
+    {
+      "iat": "0xc04d0018",
+      "name": "HalAllocateCommonBuffer"
+    },
+    {
+      "iat": "0xc04d001c",
+      "name": "HalFreeCommonBuffer"
+    },
+    {
+      "iat": "0xc04d0020",
+      "name": "HalGetBusDataByOffset"
+    },
+    {
+      "iat": "0xc04d0024",
+      "name": "HalSetBusDataByOffset"
+    },
+    {
+      "iat": "0xc04d0028",
+      "name": "SetDeviceConfigurationData"
+    },
+    {
+      "iat": "0xc04d002c",
+      "name": "GetDeviceConfigurationData"
+    },
+    {
+      "iat": "0xc04d0030",
+      "name": "CloseBusAccessHandle"
+    },
+    {
+      "iat": "0xc04d0034",
+      "name": "TransBusAddrToStatic"
+    },
+    {
+      "iat": "0xc04d01b8",
+      "name": "g_pLogTxNdisWanPacket"
+    },
+    {
+      "iat": "0xc04d01bc",
+      "name": "g_pLogNdisTransferData"
+    },
+    {
+      "iat": "0xc04d01c0",
+      "name": "g_pLogNdisSendPackets"
+    },
+    {
+      "iat": "0xc04d01c4",
+      "name": "g_pLogNdisSend"
+    },
+    {
+      "iat": "0xc04d01c8",
+      "name": "g_pLogRxContigPacket"
+    },
+    {
+      "iat": "0xc04d01cc",
+      "name": "g_pLogMiniportIndicateReceivePackets"
+    },
+    {
+      "iat": "0xc04d01d0",
+      "name": "g_pLogMiniportIndicateReceive"
+    },
+    {
+      "iat": "0xc04d01d4",
+      "name": "CTEFreeMem"
+    },
+    {
+      "iat": "0xc04d01d8",
+      "name": "CTEAllocMem"
+    },
+    {
+      "iat": "0xc04d003c",
+      "name": "free"
+    },
+    {
+      "iat": "0xc04d0040",
+      "name": "__report_gsfailure"
+    },
+    {
+      "iat": "0xc04d0044",
+      "name": "__security_gen_cookie2"
+    },
+    {
+      "iat": "0xc04d0048",
+      "name": "strtol"
+    },
+    {
+      "iat": "0xc04d004c",
+      "name": "wcstol"
+    },
+    {
+      "iat": "0xc04d0050",
+      "name": "__rt_udiv"
+    },
+    {
+      "iat": "0xc04d0054",
+      "name": "swprintf"
+    },
+    {
+      "iat": "0xc04d0058",
+      "name": "InitializeCriticalSection"
+    },
+    {
+      "iat": "0xc04d005c",
+      "name": "DeleteCriticalSection"
+    },
+    {
+      "iat": "0xc04d0060",
+      "name": "LeaveCriticalSection"
+    },
+    {
+      "iat": "0xc04d0064",
+      "name": "EnterCriticalSection"
+    },
+    {
+      "iat": "0xc04d0068",
+      "name": "InterlockedExchangeAdd"
+    },
+    {
+      "iat": "0xc04d006c",
+      "name": "EventModify"
+    },
+    {
+      "iat": "0xc04d0070",
+      "name": "LockPages"
+    },
+    {
+      "iat": "0xc04d0074",
+      "name": "UnlockPages"
+    },
+    {
+      "iat": "0xc04d0078",
+      "name": "InterlockedIncrement"
+    },
+    {
+      "iat": "0xc04d007c",
+      "name": "InterlockedDecrement"
+    },
+    {
+      "iat": "0xc04d0080",
+      "name": "CreateEventW"
+    },
+    {
+      "iat": "0xc04d0084",
+      "name": "CloseHandle"
+    },
+    {
+      "iat": "0xc04d0088",
+      "name": "WaitForSingleObject"
+    },
+    {
+      "iat": "0xc04d008c",
+      "name": "__GetUserKData"
+    },
+    {
+      "iat": "0xc04d0090",
+      "name": "LocalFree"
+    },
+    {
+      "iat": "0xc04d0094",
+      "name": "RegSetValueExW"
+    },
+    {
+      "iat": "0xc04d0098",
+      "name": "RegQueryValueExW"
+    },
+    {
+      "iat": "0xc04d009c",
+      "name": "RegEnumValueW"
+    },
+    {
+      "iat": "0xc04d00a0",
+      "name": "LocalAlloc"
+    },
+    {
+      "iat": "0xc04d00a4",
+      "name": "RegQueryInfoKeyW"
+    },
+    {
+      "iat": "0xc04d00a8",
+      "name": "RegCloseKey"
+    },
+    {
+      "iat": "0xc04d00ac",
+      "name": "RegOpenKeyExW"
+    },
+    {
+      "iat": "0xc04d00b0",
+      "name": "RegCreateKeyExW"
+    },
+    {
+      "iat": "0xc04d00b4",
+      "name": "RegEnumKeyExW"
+    },
+    {
+      "iat": "0xc04d00b8",
+      "name": "StringCchPrintfW"
+    },
+    {
+      "iat": "0xc04d00bc",
+      "name": "RegDeleteKeyW"
+    },
+    {
+      "iat": "0xc04d00c0",
+      "name": "CeSetThreadPriority"
+    },
+    {
+      "iat": "0xc04d00c4",
+      "name": "CreateThread"
+    },
+    {
+      "iat": "0xc04d00c8",
+      "name": "GetExitCodeThread"
+    },
+    {
+      "iat": "0xc04d00cc",
+      "name": "FreeLibrary"
+    },
+    {
+      "iat": "0xc04d00d0",
+      "name": "AdvertiseInterface"
+    },
+    {
+      "iat": "0xc04d00d4",
+      "name": "GetProcAddressW"
+    },
+    {
+      "iat": "0xc04d00d8",
+      "name": "LoadLibraryW"
+    },
+    {
+      "iat": "0xc04d00dc",
+      "name": "CeCloseCallerBuffer"
+    },
+    {
+      "iat": "0xc04d00e0",
+      "name": "CeOpenCallerBuffer"
+    },
+    {
+      "iat": "0xc04d00e4",
+      "name": "CeAllocAsynchronousBuffer"
+    },
+    {
+      "iat": "0xc04d00e8",
+      "name": "CeFreeAsynchronousBuffer"
+    },
+    {
+      "iat": "0xc04d00ec",
+      "name": "SetLastError"
+    },
+    {
+      "iat": "0xc04d00f0",
+      "name": "CeSafeCopyMemory"
+    },
+    {
+      "iat": "0xc04d00f4",
+      "name": "CloseMsgQueue"
+    },
+    {
+      "iat": "0xc04d00f8",
+      "name": "ReadMsgQueue"
+    },
+    {
+      "iat": "0xc04d00fc",
+      "name": "GetLastError"
+    },
+    {
+      "iat": "0xc04d0100",
+      "name": "CreateMsgQueue"
+    },
+    {
+      "iat": "0xc04d0104",
+      "name": "CacheRangeFlush"
+    },
+    {
+      "iat": "0xc04d0108",
+      "name": "VirtualAlloc"
+    },
+    {
+      "iat": "0xc04d010c",
+      "name": "VirtualFree"
+    },
+    {
+      "iat": "0xc04d0110",
+      "name": "ReadFile"
+    },
+    {
+      "iat": "0xc04d0114",
+      "name": "GetFileSize"
+    },
+    {
+      "iat": "0xc04d0118",
+      "name": "CreateFileW"
+    },
+    {
+      "iat": "0xc04d011c",
+      "name": "GetTickCount"
+    },
+    {
+      "iat": "0xc04d0120",
+      "name": "Sleep"
+    },
+    {
+      "iat": "0xc04d0124",
+      "name": "TryEnterCriticalSection"
+    },
+    {
+      "iat": "0xc04d0128",
+      "name": "DisableThreadLibraryCalls"
+    },
+    {
+      "iat": "0xc04d012c",
+      "name": "InterruptMask"
+    },
+    {
+      "iat": "0xc04d0130",
+      "name": "ExitThread"
+    },
+    {
+      "iat": "0xc04d0134",
+      "name": "InterruptDone"
+    },
+    {
+      "iat": "0xc04d0138",
+      "name": "CeFreeDuplicateBuffer"
+    },
+    {
+      "iat": "0xc04d013c",
+      "name": "CeAllocDuplicateBuffer"
+    },
+    {
+      "iat": "0xc04d0140",
+      "name": "VirtualCopy"
+    },
+    {
+      "iat": "0xc04d0144",
+      "name": "OpenDeviceKey"
+    },
+    {
+      "iat": "0xc04d0148",
+      "name": "StringCbVPrintfA"
+    },
+    {
+      "iat": "0xc04d014c",
+      "name": "SystemTimeToFileTime"
+    },
+    {
+      "iat": "0xc04d0150",
+      "name": "GetSystemTime"
+    },
+    {
+      "iat": "0xc04d0154",
+      "name": "InterruptInitialize"
+    },
+    {
+      "iat": "0xc04d0158",
+      "name": "InterruptDisable"
+    },
+    {
+      "iat": "0xc04d015c",
+      "name": "InterlockedExchange"
+    },
+    {
+      "iat": "0xc04d0160",
+      "name": "FreeIntChainHandler"
+    },
+    {
+      "iat": "0xc04d0164",
+      "name": "KernelLibIoControl"
+    },
+    {
+      "iat": "0xc04d0168",
+      "name": "LoadIntChainHandler"
+    },
+    {
+      "iat": "0xc04d016c",
+      "name": "ResourceRelease"
+    },
+    {
+      "iat": "0xc04d0170",
+      "name": "ResourceRequest"
+    },
+    {
+      "iat": "0xc04d0174",
+      "name": "KernelIoControl"
+    },
+    {
+      "iat": "0xc04d0178",
+      "name": "memset"
+    },
+    {
+      "iat": "0xc04d017c",
+      "name": "memmove"
+    },
+    {
+      "iat": "0xc04d0180",
+      "name": "memcpy"
+    },
+    {
+      "iat": "0xc04d0184",
+      "name": "wcschr"
+    },
+    {
+      "iat": "0xc04d0188",
+      "name": "wcslen"
+    },
+    {
+      "iat": "0xc04d018c",
+      "name": "wcscpy"
+    },
+    {
+      "iat": "0xc04d0190",
+      "name": "wcscat"
+    },
+    {
+      "iat": "0xc04d0194",
+      "name": "__C_specific_handler"
+    },
+    {
+      "iat": "0xc04d0198",
+      "name": "_wcsicmp"
+    },
+    {
+      "iat": "0xc04d019c",
+      "name": "_snwprintf"
+    },
+    {
+      "iat": "0xc04d01a0",
+      "name": "strlen"
+    },
+    {
+      "iat": "0xc04d01a4",
+      "name": "memcmp"
+    },
+    {
+      "iat": "0xc04d01a8",
+      "name": "wcstoul"
+    },
+    {
+      "iat": "0xc04d01ac",
+      "name": "wcscmp"
+    },
+    {
+      "iat": "0xc04d01b0",
+      "name": "TerminateProcess"
+    }
+  ]
+}

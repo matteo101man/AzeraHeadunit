@@ -1,0 +1,568 @@
+[t+0.000000s][T14872] [CERF] run timeout set: 150 s
+[t+0.000171s][T14872] [CERF] == CE Runtime Foundation 7.0 ==
+[t+0.000189s][T14872] [CERF] main.cpp compiled at: Oct  9 2026 13:56:19
+[t+0.000365s][T14872] [CERF] Host OS: Windows NT 10.0.19045; registry: Windows 10 Pro, Professional, 22H2, build 19045.6466
+[t+0.000414s][T14872] [CERF] Host CPU: Intel(R) Core(TM) i9-10900KF CPU @ 3.70GHz; 20 logical processors; native x64; cerf.exe runs under WOW64
+[t+0.000433s][T14872] [CERF] Host memory: 32670 MB physical, 10289 MB available; cerf.exe address space 2047 MB
+[t+0.000521s][T14872] [CERF] Host locale: en-US; ANSI code page 932; OEM code page 932
+[t+0.000599s][T14872] [CERF] Process: elevated no; compatibility layers (none)
+[t+0.000615s][T14872] [CERF] Process executable: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\vehicle-host\cerf.exe
+[t+0.000639s][T14872] [CERF] Process working directory: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\vehicle-host
+[t+0.000660s][T14872] [CERF] Process command line: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\vehicle-host\cerf.exe --device=azera-test --board-id=omap_3530_evm --rom-primary=original-os.nb0 --disable-network --boot=cold --no-focus --timeout=150 --log=BOOT,BOARD,NKDBG,CAUTION,GUEST_HOST,GUEST --flush-outputs --log-file=azera-boot.log
+[t+0.017011s][T14872] [BOARD] board: OMAP 3530 EVM (SoC TI OMAP 3530)
+[t+0.018344s][T14872] [BOARD] OmapEvm3530BspArgs: BSP_ARGS at PA 0x80000000 signature=0x53475241 coldBoot=1
+[t+0.044227s][T14872] [BOOT] RomParser: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\vehicle-host\devices\azera-test\original-os.nb0 - 21977108 bytes (21.0 MB)
+[t+0.044265s][T14872] [BOOT] RomParser original-os.nb0: NB0 flat 21462 KB
+[t+0.058890s][T14872] [BOOT] RomParser original-os.nb0: 1 ECEC marker(s) in flat
+[t+0.058983s][T14872] [BOOT] RomParser original-os.nb0: XIP[0] ECEC @ 0x40  load_offset=0x84001000  romhdr_va=0x854F47EC  physfirst=0x84001000..physlast=0x854F6814  nummods=189  numfiles=75
+[t+0.059059s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[0] nk.exe                           loadVA=0x84001000 size=121856 e32=0x84307F88 o32=0x84A68F6C attrs=0x7
+[t+0.059077s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[1] kernel.dll                       loadVA=0x84032000 size=246784 e32=0x84D46F78 o32=0x845A5FB0 attrs=0x7
+[t+0.059100s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[2] osaxst0.dll                      loadVA=0x84075000 size=40960 e32=0x84391F84 o32=0x8401AFB8 attrs=0x7
+[t+0.059122s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[3] hd.dll                           loadVA=0x84085000 size=5120 e32=0x84597F70 o32=0x845C3FB4 attrs=0x7
+[t+0.059138s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[4] coredll.dll                      loadVA=0x8408B000 size=587776 e32=0x84479F84 o32=0x842FFF9C attrs=0x1007
+[t+0.059160s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[5] oalioctl.dll                     loadVA=0x8411F000 size=4096 e32=0x8447BF6C o32=0x8429EFB8 attrs=0x7
+[t+0.059176s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[6] k.coredll.dll                    loadVA=0x84125000 size=584704 e32=0x84CB9F64 o32=0x8474AF94 attrs=0x7
+[t+0.059193s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[7] filesys.dll                      loadVA=0x841B8000 size=262144 e32=0x84CACF80 o32=0x84255F70 attrs=0x7
+[t+0.059207s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[8] romfsd.dll                       loadVA=0x84205000 size=10240 e32=0x842B6F74 o32=0x84794FA8 attrs=0x7
+[t+0.059219s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[9] gwes.dll                         loadVA=0x8420C000 size=740352 e32=0x84A8BF88 o32=0x846FBF80 attrs=0x1007
+[t+0.059229s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[10] mgtt_o.dll                       loadVA=0x842CA000 size=209920 e32=0x84748F8C o32=0x845F0FB4 attrs=0x7
+[t+0.059239s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[11] device.dll                       loadVA=0x84302000 size=4096 e32=0x8446C6AC o32=0x843EFFB4 attrs=0x7
+[t+0.059296s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[12] udevice.exe                      loadVA=0x84308000 size=14336 e32=0x8446C71C o32=0x84A47FB0 attrs=0x7
+[t+0.059313s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[13] devmgr.dll                       loadVA=0x8430F000 size=63488 e32=0x8446C78C o32=0x845C8FB0 attrs=0x1007
+[t+0.059336s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[14] regenum.dll                      loadVA=0x84322000 size=7168 e32=0x8446C7FC o32=0x84C9FFB0 attrs=0x7
+[t+0.059357s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[15] busenum.dll                      loadVA=0x84329000 size=14336 e32=0x8446C86C o32=0x8458EFAC attrs=0x7
+[t+0.059371s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[16] pm.dll                           loadVA=0x84331000 size=48128 e32=0x8446C8DC o32=0x84A70F98 attrs=0x1007
+[t+0.059386s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[17] servicesEnum.dll                 loadVA=0x84340000 size=14848 e32=0x8446C94C o32=0x84601FA4 attrs=0x7
+[t+0.059400s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[18] servicesd.exe                    loadVA=0x84348000 size=28160 e32=0x8446C9BC o32=0x84A74FB0 attrs=0x7
+[t+0.059413s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[19] services.exe                     loadVA=0x84353000 size=11264 e32=0x8446CA2C o32=0x8446CA9C attrs=0x5
+[t+0.059424s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[20] servicesStart.exe                loadVA=0x8435A000 size=4096 e32=0x8446CAFC o32=0x8446CB6C attrs=0x7
+[t+0.059434s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[21] notify.dll                       loadVA=0x8435F000 size=37888 e32=0x8446CBB4 o32=0x8446CC24 attrs=0x807
+[t+0.059444s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[22] exfat.dll                        loadVA=0x8436D000 size=90112 e32=0x8446CC84 o32=0x8446CCF4 attrs=0x7
+[t+0.059453s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[23] diskcache.dll                    loadVA=0x84386000 size=11776 e32=0x8446CD3C o32=0x8446CDAC attrs=0x7
+[t+0.059463s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[24] fatutil.dll                      loadVA=0x8438E000 size=34816 e32=0x8446CDF4 o32=0x8446CE64 attrs=0x7
+[t+0.059472s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[25] k.fatutil.dll                    loadVA=0x8439C000 size=34816 e32=0x8446CEDC o32=0x8446CF4C attrs=0x7
+[t+0.059481s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[26] shell.exe                        loadVA=0x843AA000 size=55808 e32=0x844756AC o32=0x8446CFAC attrs=0x1
+[t+0.059491s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[27] shellcelog.dll                   loadVA=0x843BC000 size=10752 e32=0x8447571C o32=0x8447578C attrs=0x7
+[t+0.059500s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[28] toolhelp.dll                     loadVA=0x843C3000 size=7168 e32=0x844757D4 o32=0x84475844 attrs=0x1007
+[t+0.059510s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[29] k.toolhelp.dll                   loadVA=0x843CA000 size=7168 e32=0x844758A4 o32=0x84475914 attrs=0x7
+[t+0.059519s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[30] zlib.dll                         loadVA=0x843D1000 size=38912 e32=0x8447595C o32=0x844759CC attrs=0x1007
+[t+0.059544s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[31] console.dll                      loadVA=0x843DF000 size=38912 e32=0x84475A14 o32=0x84475A84 attrs=0x7
+[t+0.059558s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[32] cmd.exe                          loadVA=0x843ED000 size=70144 e32=0x84475AE4 o32=0x84475B54 attrs=0x1
+[t+0.059569s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[33] commctrl.dll                     loadVA=0x84402000 size=388096 e32=0x84475BB4 o32=0x84475C24 attrs=0x1007
+[t+0.059579s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[34] commdlg.dll                      loadVA=0x84465000 size=88576 e32=0x84475C84 o32=0x84475CF4 attrs=0x1007
+[t+0.059589s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[35] softkb.dll                       loadVA=0x84480000 size=19968 e32=0x84475D54 o32=0x84475DC4 attrs=0x7
+[t+0.059601s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[36] largekb.dll                      loadVA=0x8448A000 size=103424 e32=0x84475E24 o32=0x84475E94 attrs=0x7
+[t+0.059616s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[37] connmc.exe                       loadVA=0x844A8000 size=130560 e32=0x84475EF4 o32=0x84475F64 attrs=0x1
+[t+0.059627s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[38] rnaapp.exe                       loadVA=0x844CC000 size=36352 e32=0x849E76A0 o32=0x849E7710 attrs=0x3
+[t+0.059637s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[39] fsdmgr.dll                       loadVA=0x844DA000 size=131584 e32=0x849E7770 o32=0x849E77E0 attrs=0x1007
+[t+0.059646s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[40] mspart.dll                       loadVA=0x844FE000 size=21504 e32=0x849E7828 o32=0x849E7898 attrs=0x7
+[t+0.059655s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[41] waveapi.dll                      loadVA=0x84508000 size=119296 e32=0x849E78E0 o32=0x849E7950 attrs=0x7
+[t+0.059665s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[42] audevman.dll                     loadVA=0x8452A000 size=29184 e32=0x849E79C8 o32=0x849E7A38 attrs=0x1007
+[t+0.059674s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[43] ceddk.dll                        loadVA=0x84535000 size=31232 e32=0x849E7A80 o32=0x849E7AF0 attrs=0x1007
+[t+0.059684s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[44] k.ceddk.dll                      loadVA=0x84541000 size=31232 e32=0x849E7B50 o32=0x849E7BC0 attrs=0x7
+[t+0.059693s][T14872] [BOOT] RomParser original-os.nb0:   xip[0] mod[45] netmui.dll                       loadVA=0x8454D000 size=4608 e32=0x849E7C08 o32=0x849E7C78 attrs=0x7
+[LOG] Category BOOT suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+0.066054s][T14872] [GUEST_HOST] CE version=6.0; e32_rom layout=CE5+
+[t+0.072489s][T14872] [GUEST_HOST] injection band: VA 0x80000000 -> PA 0xF00F0000 size 0x10000
+[t+0.073497s][T14872] [GUEST_HOST] CeImportBinder: pre-bound 17 import(s)
+[t+0.073560s][T14872] [GUEST_HOST] brightness bootstrap: original ddi.dll preserved except initialization wrapper C08E391C..C08E3923; original enable=C08F3714; entry=0x80001000 PA=0x80CF391C relocations=52; dispatch and ExtEscape methods unchanged; fixture=C:\Users\Matteo\Desktop\AzeraHeadunit\usb-sky-menu\source-replacement\build\brightness-bootstrap\brightness-bootstrap.exe
+[t+0.073723s][T14872] [GUEST_HOST] [FolderShare] host root 'C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\prototypes\usb-startup\gmarket-dimmer-ui-test\share' attrs=0x10 gle=0 mount 'DiskB'
+[t+0.266139s][T14872] [GUEST_HOST] autorun[0] = '\DiskB\AzeraUsbStartupProbe.exe'[t+0.278633s][T14872] [GUEST_HOST] base sentinel stamped -> 0xF0000000 at image offset 0x11284
+[t+0.278664s][T14872] [GUEST_HOST] guest body: serving C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\vehicle-host\ce_apps\arm_thumb\cerf_guest.dll (82432 bytes) at PA 0xF0010000
+[t+0.278747s][T14872] [BOARD] Private brightness peer enabled initial=128 suppress_reply=0
+[t+0.520390s][T50096] [NKDBG] UART3: Windows CE Kernel for ARM (Thumb Enabled) Built on Jul 16 2008 at 12:33:56
+[t+0.520568s][T50096] [NKDBG] UART3: Hyundai Autonet Windows CE Kernel for EVM 3530,Built Nov 17 2011 at 16:07:19
+[t+0.521744s][T50096] [BOARD] Azera timer IRQ37 write off=24 value=00000000 pc=8400C92C
+[t+0.521767s][T50096] [BOARD] Azera timer IRQ37 write off=10 value=00000002 pc=8400C92C
+[t+0.521800s][T50096] [BOARD] Azera timer IRQ37 write off=10 value=00000015 pc=8400C950
+[t+0.521822s][T50096] [BOARD] Azera timer IRQ37 write off=40 value=00000004 pc=8400C950
+[t+0.521837s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=FFFFFFFF pc=8400C950
+[t+0.521850s][T50096] [BOARD] Azera timer IRQ37 write off=1C value=00000001 pc=8400C950
+[t+0.521863s][T50096] [BOARD] Azera timer IRQ37 write off=20 value=00000001 pc=8400C950
+[t+0.521875s][T50096] [BOARD] Azera timer IRQ37 write off=24 value=00000043 pc=8400C950
+[t+0.521959s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=00008012 pc=8400C30C
+[t+0.522355s][T50096] [NKDBG] UART3: --- High Performance Frequecy is 32768 khz---
+[t+0.522709s][T50096] [NKDBG] UART3: OEMGetExtensionDRAM: returning 0x0b400000 bytes of ram at 0x88800000
+[t+0.563702s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=000005D3 pc=8400C30C
+[t+0.574395s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.574557s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=000005D4 pc=8400C30C
+[t+0.574701s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.579102s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=00000677 pc=8400C30C
+[t+0.599676s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=0000071B pc=8400C30C
+[t+0.599748s][T50096] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.599764s][T50096] [BOARD] Azera USB trace opcode=E52DE004 r1=00000000 r2=00000000 r3=00000100 r4=00000000
+[t+0.599820s][T50096] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.629517s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0000071B
+[t+0.629558s][T50096] [BOARD] Azera timer event nowNs=56060796 pc=C03955AC cpsr=6000001F
+[t+0.629638s][T50096] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.629678s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=0000871C pc=8400C30C
+[t+0.629791s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=00000C3A pc=8400C30C
+[t+0.656603s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00000C3A
+[t+0.656650s][T50096] [BOARD] Azera timer event nowNs=96069336 pc=C03955AC cpsr=6000001F
+[t+0.656692s][T50096] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.656723s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=00008C3A pc=8400C30C
+[t+0.656760s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=00001158 pc=8400C30C
+[t+0.683923s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001158
+[t+0.683983s][T50096] [BOARD] Azera timer event nowNs=136047365 pc=C039559C cpsr=2000001F
+[t+0.684032s][T50096] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.684065s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=00009159 pc=8400C30C
+[t+0.684113s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=00001677 pc=8400C30C
+[t+0.712599s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001677
+[t+0.712637s][T50096] [BOARD] Azera timer event nowNs=176055910 pc=C039559C cpsr=6000001F
+[t+0.712676s][T50096] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.712698s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=00009678 pc=8400C30C
+[t+0.712731s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=00001B96 pc=8400C30C
+[t+0.740198s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001B96
+[t+0.740231s][T50096] [BOARD] Azera timer event nowNs=216064456 pc=C03955AC cpsr=6000001F
+[t+0.740269s][T50096] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.740303s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=00009B97 pc=8400C30C
+[t+0.740342s][T50096] [BOARD] Azera timer IRQ37 write off=38 value=000020B5 pc=8400C30C
+[t+0.819672s][T50096] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.819748s][T50096] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.841889s][T50096] [NKDBG] UART3: CDP Micom manager(frame num). 2010.01.20
+[t+0.842356s][T50096] [BOARD] Azera OEM init pc=C0937A10 r0=D04A4384 r1=00000000 r2=00000004 r3=00000000 r4=D04A42E0 r5=00000014 lr=C0935DE0 target=00000000
+[t+0.858256s][T50096] [BOARD] Azera OEM init pc=C0937A60 r0=01500003 r1=FFFFFFFF r2=00020000 r3=00000000 r4=D04A4060 r5=C09349B0 lr=C09349FC target=00000000
+[t+0.858357s][T50096] [NKDBG] UART3: START MIM_RcvThread
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+0.858468s][T50096] [NKDBG] UART3: START MIM_TransThread
+[t+0.910517s][T50096] [NKDBG] UART3: [DSK_Init] +++
+[t+0.910580s][T50096] [NKDBG] UART3: [CreateDiskObject] +++
+[t+0.910644s][T50096] [NKDBG] UART3: [CreateDiskObject] ---
+[t+1.015126s][T50096] [NKDBG] UART3: [mLD_WaitForCmdEnd] End Cmd failed! nStat = 0x18000
+[t+1.015203s][T50096] [NKDBG] UART3: [SendCmdInternal] Wait for sending command end failed! return = 0x800003ec
+[t+1.015247s][T50096] [NKDBG] UART3: [mCmd_SendOpCond] SendCmdInternal failed return = 0x800003ec
+[t+1.015286s][T50096] [NKDBG] UART3: [mCtrl_ResetCard] CMD1 failed!! nRet = 0x800003ec
+[t+1.015324s][T50096] [NKDBG] UART3: [InitDisk] Card reset failed! nRet = 0x800003ec
+[t+1.015353s][T50096] [NKDBG] UART3: [DSK_Init] InitDisk failed!
+[t+1.015674s][T50096] [NKDBG] UART3: Exception 'Data Abort' (4): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+1.015743s][T50096] [NKDBG] UART3: PC=d15458e0(movidisk.dll+0x000158e0) RA=d15458dc(movidisk.dll+0x000158dc) SP=d02eebcc, BVA=00000000
+[t+1.016385s][T50096] [NKDBG] UART3: Exception 'Raised Exception' (-1): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+1.016452s][T50096] [NKDBG] UART3: PC=c006b578(k.coredll.dll+0x0001b578) RA=840224b4(kernel.dll+0x000064b4) SP=d02ee468, BVA=ffffffff
+[t+1.299706s][T50096] [NKDBG] UART3: Duart_LCR[0]
+[t+1.299805s][T50096] [NKDBG] UART3: Duart Mode_2
+[t+1.333354s][T50096] [NKDBG] UART3: Set to DLL[0xd1800000]--> 120 / Read 120
+[t+1.333419s][T50096] [NKDBG] UART3: Set to DLH[0xd1800002]--> 0 / Read 0
+[t+1.363004s][T50096] [NKDBG] UART3: Set to DLL[0xd1830000]--> 120 / Read 120
+[t+1.363076s][T50096] [NKDBG] UART3: Set to DLH[0xd1830002]--> 0 / Read 0
+[t+1.691655s][T50096] [NKDBG] UART3: GPS_DLL_PROCESS_ATTACH
+[t+1.692200s][T50096] [NKDBG] UART3: GPS_Init(Drivers\Active\28, 0x00000000)
+[t+1.693086s][T50096] [NKDBG] UART3: GPS I2COpen OK!! (OMAP_DEVICE_I2C3) '24b0003'
+[t+1.694783s][T50096] [NKDBG] UART3: Timer_Init() : .....................................................
+[t+1.694913s][T50096] [NKDBG] UART3: ##InitGPSTimer() : .......................................................
+[t+1.695225s][T50096] [NKDBG] UART3: Timer_Init finish.
+[t+1.695266s][T50096] [NKDBG] UART3: StartTimerInterruptHandler start. 
+[t+1.695524s][T50096] [NKDBG] UART3: TimerInterruptHandler Ready
+[t+1.695712s][T50096] [NKDBG] UART3: StartGPS200m_Thread start.
+[t+1.695829s][T50096] [NKDBG] UART3: GPS_200msec Ready
+[t+1.696313s][T50096] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 2
+[t+1.696435s][T50096] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 3
+[t+1.696542s][T50096] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 4
+[t+1.696664s][T50096] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 5
+[t+1.696804s][T50096] [NKDBG] UART3: WARN: I2C: Write failed (SA=0x48, register=0x00000000)
+[t+1.696899s][T50096] [NKDBG] UART3: Gyro: i2c Write error ret=(0)
+[t+1.697008s][T50096] [NKDBG] UART3: StartGPSSpeedPulse_Thread start.
+[t+1.697210s][T50096] [NKDBG] UART3: GPSSpeedPulse_Thread Ready
+[t+1.700009s][T50096] [NKDBG] UART3: [HACO_DBG] EPSON_RTC_Init
+[t+1.756985s][T50096] [NKDBG] UART3: DBG_LOG_Init(Drivers\Active\33, 0x00000000)
+[t+3.135494s][T50096] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+4.257635s][T50096] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+5.379889s][T50096] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+5.379951s][T50096] [NKDBG] UART3:  RDRV_DSP_InitShuttle:: ARM11 timed out waiting for DSP alive
+[t+5.424301s][T50096] [NKDBG] UART3: CHW::Initialize Scratch Read OK ##### 
+[t+5.449531s][T50096] [NKDBG] UART3: Camera::DllEntry: DLL_PROCESS_ATTACH
+[t+5.449769s][T50096] [NKDBG] UART3: +Camera::Init: context is 'Drivers\Active\48'
+[t+5.450484s][T50096] [NKDBG] UART3: +I2COpen(OMAP_DEVICE_I2C2) '3340007'
+[t+5.450664s][T50096] [NKDBG] UART3: Camera::Init: IST priority is 64
+[t+5.450936s][T50096] [NKDBG] UART3: Camera::WaitForGWES: waiting for GWES
+[t+5.451018s][T50096] [NKDBG] UART3: -Camera::Init: status is 0
+[t+5.487749s][T50096] [CAUTION] Private brightness transfer requires 32 bits, got 16
+[t+5.487829s][T50096] [CAUTION] Private brightness transfer requires 32 bits, got 16
+[t+5.487879s][T50096] [NKDBG] UART3: Normal touch
+[t+5.512679s][T50096] [NKDBG] UART3: AVNSysInit+
+[t+6.515242s][T50096] [NKDBG] UART3: ++++++++++++++++++++Calib file Create error2!!! 3
+[t+6.515818s][T50096] [NKDBG] UART3: AVNSysInit[1020]-
+[t+6.536038s][T50096] [NKDBG] UART3: [brightness-bootstrap] original enable=C08F3714 result=00000001 table=d33a6534 bytes=124
+[t+6.536117s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=0 function=c08f3130
+[t+6.536165s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=1 function=c08f26c8
+[t+6.536206s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=2 function=c08f2718
+[t+6.536246s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=3 function=c08f26f4
+[t+6.536282s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=4 function=c08f275c
+[t+6.536321s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=5 function=c08f27f8
+[t+6.536357s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=6 function=c08f2db4
+[t+6.536407s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=7 function=c08fe3f8
+[t+6.536444s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=8 function=c08f29f8
+[t+6.536484s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=9 function=c08f4240
+[t+6.536524s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=10 function=c08f415c
+[t+6.536563s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=11 function=c08f3460
+[t+6.536602s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=12 function=c08f4068
+[t+6.536641s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=13 function=c08f40dc
+[t+6.536681s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=14 function=c08f296c
+[t+6.536720s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=15 function=c08f2858
+[t+6.536759s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=16 function=c08f2838
+[t+6.536800s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=17 function=c08f302c
+[t+6.536836s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=18 function=c08fda34
+[t+6.536876s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=19 function=c08e392c
+[t+6.536923s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=20 function=c08fdba8
+[t+6.536966s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=21 function=c08f2504
+[t+6.537006s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=22 function=c08f2528
+[t+6.537045s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=23 function=00000000
+[t+6.537084s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=24 function=00000000
+[t+6.537122s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=25 function=00000000
+[t+6.537161s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=26 function=c08f2550
+[t+6.537200s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=27 function=c0903790
+[t+6.537240s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=28 function=c0903ff8
+[t+6.537278s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=29 function=00000000
+[t+6.537317s][T50096] [NKDBG] UART3: [brightness-bootstrap] original dispatch index=30 function=c08f2698
+[t+6.537362s][T50096] [NKDBG] UART3: [brightness-bootstrap] starting worker result=1 started=0 entry=8000118c
+[t+6.537513s][T50096] [NKDBG] UART3: [brightness-bootstrap] CreateThread handle=042d0003 gle=2
+[t+6.537588s][T50096] [NKDBG] UART3: [brightness-bootstrap] original table before/after preserved=1 entries=31 return=00000001
+[t+6.561810s][T50096] [BOARD] [DSS] private LCD latch BA=00000000 panel=00000000 gfx=00000000 pos=00000000 attr=00000000 row=00000001 pixel=00000001
+[t+6.562417s][T50096] [NKDBG] UART3:  OMAPFLATsURFACE::new Virtual  address is 0xD3830000 Physical address 0x84000000 size 8388608d
+[t+6.563064s][T50096] [NKDBG] UART3: Normal touch init
+[t+6.572051s][T50096] [NKDBG] UART3: [brightness-bootstrap] worker entered window=f0000000 ready81=0 ready17=0
+[t+6.577373s][T50096] [BOARD] Azera OEM init pc=C00669A8 r0=04460003 r1=00000001 r2=85515308 r3=04460003 r4=D33A67C0 r5=C091E978 lr=C08E73FC target=00000000
+[t+6.577426s][T50096] [BOARD] Azera OEM init pc=C00669D4 r0=00000001 r1=FFFFFFFF r2=00020000 r3=00000002 r4=04460003 r5=C091E978 lr=C00669D4 target=00000000
+[t+6.577967s][T50096] [NKDBG] UART3: TOUCH:0x48004A20=0x00000000
+[t+6.577999s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+6.578182s][T50096] [NKDBG] UART3: ++ Start SYNCLOST Thread
+[t+6.592597s][T50096] [BOARD] [DSS] private LCD latch BA=84000000 panel=01DF031F gfx=01DF031F pos=00000000 attr=000000AD row=00000641 pixel=00000001
+[t+6.640037s][T50096] [NKDBG] UART3: Camera::WaitForGWES: done waiting for GWES
+[t+6.640108s][T50096] [NKDBG] UART3: Camera::CameraIst: entering event loop
+[t+6.662119s][T50096] [NKDBG] UART3: TouchLogThread Start 
+[t+6.668876s][T50096] [NKDBG] UART3: CheckForceformat  
+[t+6.669238s][T50096] [NKDBG] UART3: OpenStore fail!!! (err:4319)
+[t+6.669732s][T50096] [NKDBG] UART3: ChkMode:AVN_Force_Update!!!!
+[t+6.676445s][T50096] [BOARD] [DSS] private LCD latch BA=84000000 panel=01DF031F gfx=01DF031F pos=00000000 attr=000000AD row=00000641 pixel=00000001
+[t+6.812480s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0002B698
+[t+6.812516s][T50096] [BOARD] Azera timer event nowNs=5427062998 pc=40CDBB64 cpsr=20000010
+[t+6.829229s][T50096] [NKDBG] UART3: [brightness-bootstrap] GWES ready, mapping header
+[t+6.829630s][T50096] [NKDBG] UART3: [brightness-bootstrap] MMIO reserve pa=f0010000 size=4096 va=d4510000 gle=0 vm=00400002 allocfn=80001fcc copyfn=80001fdc
+[LOG] Category NKDBG suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+6.829869s][T50096] [GUEST_HOST] guest additions: driver body fetched, guest is alive - switching host input to the guest additions sources
+[t+6.838421s][T50096] [GUEST] [guest-fs] cerf_guest: CFSV(AFS) apiset handle 0x04C00003
+[t+6.838454s][T50096] [GUEST] [guest-fs] cerf_guest: CFSF(file) apiset handle 0x04C10003
+[t+6.838473s][T50096] [GUEST] [guest-fs] cerf_guest: CFSS(find) apiset handle 0x04C20003
+[t+6.838561s][T50096] [GUEST] [guest-fs] cerf_guest: RegisterAPISet HT_FILE ok 0x00000001
+[t+6.838593s][T50096] [GUEST] [guest-fs] cerf_guest: RegisterAPISet HT_FIND ok 0x00000001
+[t+6.838718s][T50096] [GUEST] [guest-fs] cerf_guest: RegisterAPISet HT_AFSVOLUME ok 0x00000001
+[t+6.838753s][T50096] [GUEST] [guest-fs] cerf_guest: RegisterDirectMethods AFS ok 0x00000001
+[t+6.838775s][T50096] [GUEST] [guest-fs] cerf_guest: RegisterDirectMethods file ok 0x00000001
+[t+6.838908s][T50096] [GUEST] [guest-fs] cerf_guest: notify skipped (not CE5)
+[t+6.839207s][T50096] [GUEST] [guest-fs] cerf_guest: foldershare AFS init complete
+[t+6.917418s][T50096] [GUEST] [guest-fs] cerf_guest: foldershare mount-thread running
+[t+6.917818s][T50096] [GUEST] [guest-fs] cerf_guest: foldershare mounted iAFS 0x0000000C
+[t+7.082208s][T50096] [BOARD] Private brightness SPI tx=30000080 rx=00000000 wl=32 value=128 pending=0 suppress=0
+[t+7.082252s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+7.082426s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+7.082598s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=128 pending=1 suppress=0
+[t+7.082621s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+7.082649s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+7.082812s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+7.082904s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=20000080 wl=32 value=128 pending=0 suppress=0
+[t+7.082924s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+7.082946s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+7.082980s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+7.299253s][T50096] [BOARD] Azera OEM init pc=C0934E70 r0=D4B8AE20 r1=0033FC24 r2=00000003 r3=C0934E70 r4=D4B8ADE0 r5=00000000 lr=C0263DE4 target=00000000
+[t+7.299295s][T50096] [BOARD] Azera OEM init pc=C0934EA0 r0=00000000 r1=04E70002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EA0 target=00000000
+[t+7.299311s][T50096] [BOARD] Azera OEM init pc=C0934EC0 r0=00000000 r1=04E70002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EC0 target=00000000
+[t+7.299338s][T50096] [BOARD] Azera OEM init pc=C0934F78 r0=00000005 r1=000000E2 r2=00000001 r3=00000001 r4=D04A4060 r5=00000003 lr=D381FCB0 target=00000000
+[t+7.299360s][T50096] [BOARD] Azera OEM init pc=C0934F94 r0=000015D8 r1=00000000 r2=00000106 r3=000014D2 r4=D04A4060 r5=00000003 lr=C0934F7C target=00000000
+[t+7.299378s][T50096] [BOARD] Azera OEM init pc=C0937A60 r0=01520003 r1=00000000 r2=00000000 r3=00000000 r4=D04A4060 r5=00000003 lr=C0934FC8 target=00000000
+[t+7.299419s][T50096] [BOARD] Azera OEM init pc=C0935008 r0=04E70003 r1=00000000 r2=04E70003 r3=FFFFCBAC r4=D04A4060 r5=00000003 lr=C0935008 target=E15C0002
+[t+7.299437s][T50096] [BOARD] Azera OEM init pc=C09325A4 r0=D04A4060 r1=00000000 r2=04E70003 r3=FFFFCBAC r4=D04A4060 r5=00000003 lr=C0935010 target=E15C0002
+[t+7.299447s][T50096] [BOARD] Azera OEM init pc=C09325C0 r0=D04A4284 r1=00000000 r2=04E70003 r3=D04A42C0 r4=C0932200 r5=D04A4060 lr=C0935010 target=00000012
+[t+7.299470s][T50096] [BOARD] Azera Micom UART regs=D04C0000 physical=4806A000 ierptr=D04C0004 count=6
+[t+7.299481s][T50096] [BOARD] Azera OEM init pc=C0936D5C r0=D04A42E0 r1=D381FCB0 r2=D381FC98 r3=00000000 r4=C093599C r5=D04A4060 lr=C09359A4 target=00000000
+[t+7.299504s][T50096] [BOARD] Azera OEM init pc=C0936F28 r0=00000001 r1=FFFFFFFF r2=00001011 r3=00000000 r4=D04A42E0 r5=D04A42E0 lr=C0936E28 target=00000000
+[t+7.299535s][T50096] [BOARD] Azera OEM init pc=C09370CC r0=00000060 r1=00000000 r2=00000001 r3=00000000 r4=00000001 r5=D04A42E0 lr=C0936FA8 target=00000000
+[t+7.299560s][T50096] [BOARD] Azera experimental simulated Micom peer enabled
+[t+7.299585s][T50096] [BOARD] Azera OEM init pc=C09370CC r0=00000000 r1=00000000 r2=00000000 r3=00000100 r4=00000000 r5=D04A42E0 lr=C09370E4 target=00000000
+[t+7.299692s][T50096] [BOARD] Azera OEM init pc=C09325A4 r0=D04A4060 r1=00000000 r2=00000000 r3=00000000 r4=D04A4060 r5=D04A4060 lr=C0934930 target=00000000
+[t+7.299709s][T50096] [BOARD] Azera OEM init pc=C09325C0 r0=D04A4284 r1=00000000 r2=00000000 r3=D04A42C0 r4=C0932200 r5=D04A4060 lr=C0934930 target=00000012
+[t+7.299782s][T50096] [BOARD] Azera OEM init pc=C093712C r0=04E70003 r1=00000000 r2=04E70003 r3=FFFFCBAC r4=00000000 r5=D04A42E0 lr=C093712C target=E15C0002
+[t+7.299837s][T50096] [BOARD] Azera Micom UART regs=D04C0000 physical=4806A000 ierptr=D04C0004 count=5
+[t+7.299853s][T50096] [BOARD] Azera OEM init pc=C0936D5C r0=D04A42E0 r1=D381FCB1 r2=D04DFE28 r3=00000001 r4=C093599C r5=D04A4060 lr=C09359A4 target=00000000
+[t+7.299877s][T50096] [BOARD] Azera OEM init pc=C0936F28 r0=00000001 r1=FFFFFFFF r2=00001011 r3=00000000 r4=D04A42E0 r5=D04A42E0 lr=C0936E28 target=00000000
+[t+7.299891s][T50096] [BOARD] Azera OEM init pc=C09370CC r0=00000060 r1=00000000 r2=00000010 r3=00000000 r4=00000010 r5=D04A42E0 lr=C0936FA8 target=00000000
+[t+7.299905s][T50096] [BOARD] Azera OEM init pc=C09370CC r0=00000000 r1=00000000 r2=0000000F r3=0000010F r4=0000000F r5=D04A42E0 lr=C09370E4 target=00000000
+[t+7.299916s][T50096] [BOARD] Azera OEM init pc=C09370CC r0=00000000 r1=00000000 r2=0000000E r3=0000010E r4=0000000E r5=D04A42E0 lr=C09370E4 target=00000000
+[t+7.299926s][T50096] [BOARD] Azera OEM init pc=C09370CC r0=00000000 r1=00000000 r2=0000000D r3=0000010D r4=0000000D r5=D04A42E0 lr=C09370E4 target=00000000
+[t+7.299935s][T50096] [BOARD] Azera OEM init pc=C09370CC r0=00000000 r1=00000000 r2=0000000C r3=0000010C r4=0000000C r5=D04A42E0 lr=C09370E4 target=00000000
+[t+7.299947s][T50096] [BOARD] Azera guest Micom outbound frame=1 bytes=16 00 E0 01 03 E2
+[t+7.299956s][T50096] [BOARD] Azera OEM init pc=C093712C r0=01620003 r1=00000000 r2=01620003 r3=FFFFCBAC r4=0000000C r5=D04A42E0 lr=C093712C target=E15C0002
+[t+7.300019s][T50096] [BOARD] Azera OEM init pc=C09325A4 r0=D04A4060 r1=00000800 r2=00000017 r3=00000000 r4=C093598C r5=D04A4060 lr=C0934930 target=00000000
+[t+7.300033s][T50096] [BOARD] Azera OEM init pc=C09325C0 r0=D04A4284 r1=00000800 r2=00000017 r3=D04A42C0 r4=C0932200 r5=D04A4060 lr=C0934930 target=00000012
+[t+7.300044s][T50096] [BOARD] Azera Micom UART regs=D04C0000 physical=4806A000 ierptr=D04C0004 count=0
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+13.035527s][T50096] [NKDBG] UART3: AVNRecovery.exe copy error 2
+[t+13.035892s][T50096] [NKDBG] UART3: AVNRecovery.exe copy error 3
+[t+13.221677s][T50096] [NKDBG] UART3: Run \Windows\explorer.exe
+[t+13.367467s][T50096] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000002 r2=0013FF00 r3=00000041 r4=00072000 r5=00000001 lr=000205A8 target=00000000
+[t+13.367510s][T50096] [BOARD] Azera OEM init pc=40028C38 r0=0013FD10 r1=00000041 r2=00000000 r3=00000041 r4=00000002 r5=00000001 lr=40028C38 target=00000000
+[t+13.367558s][T50096] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D44AFE60 r2=0013FF00 r3=00000001 r4=00000002 r5=00000001 lr=840224C0 target=00000000
+[t+13.367575s][T50096] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D44AFE60 r2=00000041 r3=00000041 r4=00072000 r5=00000001 lr=000205A8 target=00000000
+[t+13.422071s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0003B7BF
+[t+13.422120s][T50096] [BOARD] Azera timer event nowNs=7436065681 pc=8403E000 cpsr=6000011F
+[t+13.614305s][T50096] [BOARD] Azera Vehicle UART queued control=3 truncated=0 bytes=16 08 E0 03 95 01 00 7F rx=8 queued=3 delivered=2
+[t+13.614334s][T50096] [BOARD] Azera emulated input sequence=3 action=VEHICLE x=0 y=0
+[t+13.614571s][T50096] [BOARD] Azera Vehicle UART drained control=3 bytes=8 rx=0 queued=3 delivered=3
+[t+14.042679s][T50096] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000003 r2=0013FF00 r3=00000001 r4=00072000 r5=00000001 lr=0002070C target=00000000
+[t+14.042733s][T50096] [BOARD] Azera OEM init pc=40028C38 r0=0013FD10 r1=00000041 r2=00000000 r3=00000001 r4=00000003 r5=00000001 lr=40028C38 target=00000000
+[t+14.042788s][T50096] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D44AFE60 r2=0013FF00 r3=00000001 r4=00000003 r5=00000001 lr=840224C0 target=00000000
+[t+14.042806s][T50096] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D44AFE60 r2=00000041 r3=00000041 r4=00072000 r5=00000001 lr=0002070C target=00000000
+[t+14.262962s][T50096] [NKDBG] UART3: Soft_Reset
+[t+14.263045s][T50096] [NKDBG] UART3: ISP1504_reset 2
+[t+14.435830s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=30 pending=1 suppress=0
+[t+14.435885s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+14.435920s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+14.436151s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+14.436268s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=2000001E wl=32 value=30 pending=0 suppress=0
+[t+14.436288s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+14.436312s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+14.436354s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+14.926952s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=30 pending=1 suppress=0
+[t+14.927020s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+14.927041s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+14.927181s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+14.927245s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=2000001E wl=32 value=30 pending=0 suppress=0
+[t+14.927265s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+14.927293s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+14.927360s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+15.366679s][T50096] [BOARD] Azera Vehicle UART queued control=4 truncated=0 bytes=16 09 E0 03 95 01 00 7E rx=8 queued=4 delivered=3
+[t+15.366709s][T50096] [BOARD] Azera emulated input sequence=4 action=VEHICLE x=0 y=0
+[t+15.367216s][T50096] [BOARD] Azera Vehicle UART drained control=4 bytes=8 rx=0 queued=4 delivered=4
+[t+16.465358s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=30 pending=1 suppress=0
+[t+16.465398s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+16.465463s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+16.465576s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+16.465633s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=2000001E wl=32 value=30 pending=0 suppress=0
+[t+16.465651s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+16.465670s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+16.465726s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+16.518415s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000437BF
+[t+16.518460s][T50096] [BOARD] Azera timer event nowNs=8436065690 pc=C02320E4 cpsr=A000011F
+[t+19.211883s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0004B892
+[t+19.211928s][T50096] [BOARD] Azera timer event nowNs=9442504883 pc=A401877C cpsr=60000193
+[t+20.729288s][T50096] [GUEST_HOST] Azera legacy autorun queued entry=0 ticket=1
+[t+22.090016s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00053A90
+[t+22.090065s][T50096] [BOARD] Azera timer event nowNs=10458068866 pc=FFFFCBD4 cpsr=80000113
+[t+25.387001s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0005BB13
+[t+25.387065s][T50096] [BOARD] Azera timer event nowNs=11462066668 pc=840277CC cpsr=80000013
+[t+26.020073s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=30 pending=1 suppress=0
+[t+26.020137s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+26.020174s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+26.020355s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+26.020451s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=2000001E wl=32 value=30 pending=0 suppress=0
+[t+26.020477s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+26.020506s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+26.020569s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+26.413544s][T50096] [BOARD] Azera Vehicle UART queued control=5 truncated=0 bytes=16 0A E0 03 95 00 00 7C rx=8 queued=5 delivered=4
+[t+26.413617s][T50096] [BOARD] Azera emulated input sequence=5 action=VEHICLE x=0 y=0
+[t+26.413810s][T50096] [BOARD] Azera Vehicle UART drained control=5 bytes=8 rx=0 queued=5 delivered=5
+[t+26.831650s][T50096] [BOARD] Private brightness SPI tx=30000069 rx=00000000 wl=32 value=105 pending=0 suppress=0
+[t+26.831724s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+26.831891s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+26.832088s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=105 pending=1 suppress=0
+[t+26.832128s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+26.832159s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+26.832348s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+26.832429s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=20000069 wl=32 value=105 pending=0 suppress=0
+[t+26.832450s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+26.832479s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+26.832547s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+27.070982s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=105 pending=1 suppress=0
+[t+27.071045s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+27.071064s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+27.071210s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+27.071308s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=20000069 wl=32 value=105 pending=0 suppress=0
+[t+27.071330s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+27.071361s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+27.071426s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+27.391932s][T50096] [BOARD] Azera Vehicle UART queued control=6 truncated=0 bytes=16 0B E0 03 95 00 00 7D rx=8 queued=6 delivered=5
+[t+27.391965s][T50096] [BOARD] Azera emulated input sequence=6 action=VEHICLE x=0 y=0
+[t+27.392103s][T50096] [BOARD] Azera Vehicle UART drained control=6 bytes=8 rx=0 queued=6 delivered=6
+[t+28.364185s][T50096] [NKDBG] UART3: Soft_Reset
+[t+28.364256s][T50096] [NKDBG] UART3: ISP1504_reset 2
+[t+28.439402s][T50096] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+28.439455s][T50096] [BOARD] Azera timer event nowNs=12252899188 pc=C0163AE4 cpsr=A000011F
+[t+28.439549s][T50096] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+28.439567s][T50096] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+28.439591s][T50096] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+28.439613s][T50096] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+28.439637s][T50096] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+28.439668s][T50096] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+28.439687s][T50096] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+28.440414s][T50096] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+28.578823s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=105 pending=1 suppress=0
+[t+28.578872s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+28.578955s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+28.579060s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+28.579117s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=20000069 wl=32 value=105 pending=0 suppress=0
+[t+28.579135s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+28.579153s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+28.579188s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+28.700527s][T50096] [BOARD] Azera Vehicle UART reset control=7 discarded=0 queued=6 delivered=6 wireSequence=12
+[t+28.700567s][T50096] [BOARD] Azera emulated input sequence=7 action=VEHICLE_RESET x=0 y=0
+[t+28.745694s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00063B75
+[t+28.745737s][T50096] [BOARD] Azera timer event nowNs=12465057373 pc=8401FF30 cpsr=60000093
+[t+29.445354s][T50096] [BOARD] Azera OEM init pc=C0934E70 r0=D46F6040 r1=0033FC24 r2=00000003 r3=C0934E70 r4=D46F6000 r5=00000000 lr=C0263DE4 target=00000000
+[t+29.445401s][T50096] [BOARD] Azera OEM init pc=C0934EA0 r0=00000000 r1=05720002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EA0 target=00000000
+[t+29.445419s][T50096] [BOARD] Azera OEM init pc=C0934EC0 r0=00000000 r1=05720002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EC0 target=00000000
+[t+29.445448s][T50096] [BOARD] Azera OEM init pc=C0934F78 r0=00000005 r1=000000E7 r2=00000006 r3=00000006 r4=D04A4060 r5=00000003 lr=D381FCB0 target=00000000
+[t+29.445469s][T50096] [BOARD] Azera OEM init pc=C0934F94 r0=00003256 r1=00000000 r2=0000165B r3=00001BFB r4=D04A4060 r5=00000003 lr=C0934F7C target=00000000
+[t+29.445524s][T50096] [BOARD] Azera OEM init pc=C0935008 r0=05720003 r1=00000000 r2=05720003 r3=FFFFCBAC r4=D04A4060 r5=00000003 lr=C0935008 target=E15C0002
+[t+29.445981s][T50096] [BOARD] Azera guest Micom outbound frame=6 bytes=16 05 E0 01 03 E7
+[t+29.446273s][T50096] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+29.446408s][T50096] [BOARD] Azera OEM init pc=C0935010 r0=85BB9678 r1=FFFFFFFF r2=00010000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0935010 target=00000000
+[t+29.446435s][T50096] [BOARD] Azera OEM init pc=C0935028 r0=00000000 r1=0000EFFF r2=85BB9678 r3=00000000 r4=D04A4060 r5=00000003 lr=C0935028 target=00000000
+[t+29.577369s][T50096] [BOARD] Azera OEM init pc=C0934E70 r0=D46F6040 r1=0033FC24 r2=00000003 r3=C0934E70 r4=D46F6000 r5=00000000 lr=C0263DE4 target=00000000
+[t+29.577411s][T50096] [BOARD] Azera OEM init pc=C0934EA0 r0=00000000 r1=05720002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EA0 target=00000000
+[t+29.577427s][T50096] [BOARD] Azera OEM init pc=C0934EC0 r0=00000000 r1=05720002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EC0 target=00000000
+[t+29.577461s][T50096] [BOARD] Azera OEM init pc=C0934F78 r0=00000005 r1=000000E5 r2=00000007 r3=00000007 r4=D04A4060 r5=00000003 lr=D381FCB0 target=00000000
+[t+29.577489s][T50096] [BOARD] Azera OEM init pc=C0934F94 r0=00003279 r1=00000000 r2=0000325D r3=0000001C r4=D04A4060 r5=00000003 lr=C0934F7C target=00000000
+[t+29.577542s][T50096] [BOARD] Azera OEM init pc=C0935008 r0=05720003 r1=00000000 r2=05720003 r3=FFFFCBAC r4=D04A4060 r5=00000003 lr=C0935008 target=E15C0002
+[t+29.577764s][T50096] [BOARD] Azera guest Micom outbound frame=7 bytes=16 06 E0 01 02 E5
+[t+29.577783s][T50096] [BOARD] Azera simulated Micom ACC/readiness request received; parked radio power-on queued
+[t+29.577929s][T50096] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+29.578030s][T50096] [BOARD] Azera OEM init pc=C0935010 r0=85BB9678 r1=FFFFFFFF r2=00010000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0935010 target=00000000
+[t+29.578059s][T50096] [BOARD] Azera OEM init pc=C0935028 r0=00000000 r1=0000EFFF r2=85BB9678 r3=00000000 r4=D04A4060 r5=00000003 lr=C0935028 target=00000000
+[t+29.761454s][T50096] [BOARD] Azera OEM init pc=C0934E70 r0=D46F6040 r1=0033FC24 r2=00000003 r3=C0934E70 r4=D46F6000 r5=00000000 lr=C0263DE4 target=00000000
+[t+29.761507s][T50096] [BOARD] Azera OEM init pc=C0934EA0 r0=00000000 r1=05720002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EA0 target=00000000
+[t+29.761540s][T50096] [BOARD] Azera OEM init pc=C0934EC0 r0=00000000 r1=05720002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EC0 target=00000000
+[t+29.761569s][T50096] [BOARD] Azera OEM init pc=C0934F78 r0=00000005 r1=00000063 r2=00000008 r3=00000008 r4=D04A4060 r5=00000003 lr=D381FCB0 target=00000000
+[t+29.761586s][T50096] [BOARD] Azera OEM init pc=C0934F94 r0=000032A0 r1=00000000 r2=00003280 r3=00000020 r4=D04A4060 r5=00000003 lr=C0934F7C target=00000000
+[t+29.761630s][T50096] [BOARD] Azera OEM init pc=C0935008 r0=05720003 r1=00000000 r2=05720003 r3=FFFFCBAC r4=D04A4060 r5=00000003 lr=C0935008 target=E15C0002
+[t+29.761795s][T50096] [BOARD] Azera guest Micom outbound frame=8 bytes=16 07 E0 01 85 63
+[t+29.761894s][T50096] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+29.761960s][T50096] [BOARD] Azera OEM init pc=C0935010 r0=85BB9678 r1=FFFFFFFF r2=00010000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0935010 target=00000000
+[t+29.761986s][T50096] [BOARD] Azera OEM init pc=C0935028 r0=00000000 r1=0000EFFF r2=85BB9678 r3=00000000 r4=D04A4060 r5=00000003 lr=C0935028 target=00000000
+[t+29.858839s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=105 pending=1 suppress=0
+[t+29.858887s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+29.858916s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+29.859113s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+29.859195s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=20000069 wl=32 value=105 pending=0 suppress=0
+[t+29.859216s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+29.859246s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+29.859317s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+29.861675s][T50096] [BOARD] Azera guest Micom outbound frame=9 bytes=16 08 D0 01 49 90
+[t+29.861809s][T50096] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+29.944766s][T50096] [NKDBG] UART1: \xEF\x16\x05\x01\x04\x16\x05\xE0\x01\x03\xE7\x16\x06\x01\x07\x16\x06\xE0\x01\x02\xE5\x16\x07\x01\x06\x16\x07\xE0\x01\x85c\x16\x08\x01\x09\x16\x08\xD0\x01I\x90\x16\x09\x01\x08\x16\x09\xE0\x01
+[t+29.944809s][T50096] [BOARD] Azera guest Micom outbound frame=10 bytes=16 09 E0 01 0A E2
+[t+29.944907s][T50096] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+29.961885s][T50096] [NKDBG] UART1: \xE2\x16
+[t+30.253833s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=105 pending=1 suppress=0
+[t+30.253914s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+30.253935s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+30.254131s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+30.254236s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=20000069 wl=32 value=105 pending=0 suppress=0
+[t+30.254258s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+30.254283s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+30.254331s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+31.010566s][T50096] [BOARD] Azera Vehicle UART queued control=8 truncated=0 bytes=16 12 E0 03 95 01 00 65 rx=8 queued=7 delivered=6
+[t+31.010626s][T50096] [BOARD] Azera emulated input sequence=8 action=VEHICLE x=0 y=0
+[t+31.010834s][T50096] [BOARD] Azera Vehicle UART drained control=8 bytes=8 rx=0 queued=7 delivered=7
+[t+31.471513s][T50096] [BOARD] Private brightness SPI tx=3000001E rx=00000000 wl=32 value=30 pending=0 suppress=0
+[t+31.471609s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+31.471730s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+31.471842s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=30 pending=1 suppress=0
+[t+31.471865s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+31.471901s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+31.472080s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+31.472175s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=2000001E wl=32 value=30 pending=0 suppress=0
+[t+31.472198s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+31.472227s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+31.472276s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+31.892281s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=30 pending=1 suppress=0
+[t+31.892370s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+31.892392s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+31.892553s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+31.892648s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=2000001E wl=32 value=30 pending=0 suppress=0
+[t+31.892669s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+31.892702s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+31.892769s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+32.385656s][T50096] [BOARD] Azera Vehicle UART queued control=9 truncated=0 bytes=16 13 E0 03 95 00 00 65 rx=8 queued=8 delivered=7
+[t+32.385713s][T50096] [BOARD] Azera emulated input sequence=9 action=VEHICLE x=0 y=0
+[t+32.385958s][T50096] [BOARD] Azera Vehicle UART drained control=9 bytes=8 rx=0 queued=8 delivered=8
+[t+32.783948s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0006BCBD
+[t+32.784011s][T50096] [BOARD] Azera timer event nowNs=13475067156 pc=840277CC cpsr=80000113
+[t+34.368182s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=30 pending=1 suppress=0
+[t+34.368252s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+34.368269s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+34.368437s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+34.368527s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=2000001E wl=32 value=30 pending=0 suppress=0
+[t+34.368550s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+34.368572s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+34.368624s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+34.546430s][T50096] [BOARD] Private brightness SPI tx=30000069 rx=00000000 wl=32 value=105 pending=0 suppress=0
+[t+34.546496s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+34.546604s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+34.546694s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=105 pending=1 suppress=0
+[t+34.546717s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+34.546746s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+34.546910s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+34.546997s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=20000069 wl=32 value=105 pending=0 suppress=0
+[t+34.547019s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+34.547043s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+34.547111s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+34.725618s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=105 pending=1 suppress=0
+[t+34.725699s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+34.725741s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+34.725949s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+34.726055s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=20000069 wl=32 value=105 pending=0 suppress=0
+[t+34.726080s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+34.726110s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+34.726168s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+35.068736s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=105 pending=1 suppress=0
+[t+35.068798s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+35.068821s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+35.069013s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+35.069128s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=20000069 wl=32 value=105 pending=0 suppress=0
+[t+35.069152s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+35.069181s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+35.069247s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+35.740624s][T50096] [BOARD] Private brightness SPI tx=30000079 rx=00000000 wl=32 value=121 pending=0 suppress=0
+[t+35.740677s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+35.740750s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+35.740824s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=121 pending=1 suppress=0
+[t+35.740844s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+35.740913s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+35.741021s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+35.741078s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=20000079 wl=32 value=121 pending=0 suppress=0
+[t+35.741101s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+35.741125s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+35.741162s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+35.948606s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=121 pending=1 suppress=0
+[t+35.948654s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+35.948683s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+35.948788s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+35.948851s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=20000079 wl=32 value=121 pending=0 suppress=0
+[t+35.948869s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+35.948887s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+35.948922s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+36.140247s][T50096] [BOARD] Azera Vehicle UART queued control=10 truncated=0 bytes=16 14 E0 03 95 01 00 63 rx=8 queued=9 delivered=8
+[t+36.140286s][T50096] [BOARD] Azera emulated input sequence=10 action=VEHICLE x=0 y=0
+[t+36.140420s][T50096] [BOARD] Azera Vehicle UART drained control=10 bytes=8 rx=0 queued=9 delivered=9
+[t+36.418481s][T50096] [BOARD] Azera Vehicle UART queued control=11 truncated=0 bytes=16 15 E0 03 95 00 00 63 rx=8 queued=10 delivered=9
+[t+36.418509s][T50096] [BOARD] Azera emulated input sequence=11 action=VEHICLE x=0 y=0
+[t+36.418734s][T50096] [BOARD] Azera Vehicle UART drained control=11 bytes=8 rx=0 queued=10 delivered=10
+[t+37.141181s][T50096] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00073EB6
+[t+37.141232s][T50096] [BOARD] Azera timer event nowNs=14490478516 pc=A401877C cpsr=60000193
+[t+37.446409s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=121 pending=1 suppress=0
+[t+37.446451s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+37.446476s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+37.446597s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+37.446660s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=20000079 wl=32 value=121 pending=0 suppress=0
+[t+37.446678s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+37.446695s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+37.446732s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+37.525597s][T50096] [BOARD] Private brightness SPI tx=30000080 rx=00000000 wl=32 value=128 pending=0 suppress=0
+[t+37.525642s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+37.525716s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+37.525776s][T50096] [BOARD] Private brightness SPI tx=10000000 rx=00000000 wl=32 value=128 pending=1 suppress=0
+[t+37.525795s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+37.525813s][T50096] [BOARD] Private brightness GPIO118 high=0 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00401000 oe=00401000 restore=0
+[t+37.525908s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0
+[t+37.525962s][T50096] [BOARD] Private brightness SPI tx=80000000 rx=20000080 wl=32 value=128 pending=0 suppress=0
+[t+37.525985s][T50096] [BOARD] Private brightness IRQ65 high=1 status=00004000 enable=00004000 restore=0
+[t+37.526003s][T50096] [BOARD] Private brightness GPIO118 high=1 polarity=1 low=00000000 high=00000000 rise=00000000 fall=00401000 enable=00001000 oe=00401000 restore=0
+[t+37.526038s][T50096] [BOARD] Private brightness IRQ65 high=0 status=00000000 enable=00004000 restore=0

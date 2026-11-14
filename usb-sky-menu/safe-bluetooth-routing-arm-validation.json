@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "method": "Released ARM scene source request and confirmation/failure state machine.",
+  "sha256": "7e8370a1851cddad8a5962303b689be350eff205007b1e774a35097a1f3e86e7",
+  "cases": [
+    {
+      "case": "one exact factory request; no local authority mutation, USB request or retry loop",
+      "passed": true
+    },
+    {
+      "case": "USB authority cannot confirm; changed valid OEM Bluetooth source confirms",
+      "passed": true
+    },
+    {
+      "case": "already active Bluetooth sends no redundant request",
+      "passed": true
+    },
+    {
+      "case": "unknown or busy voice/call/sound state holds selection",
+      "passed": true
+    },
+    {
+      "case": "normal idle call-type enum0 is not mistaken for absent status",
+      "passed": true
+    },
+    {
+      "case": "Connected OEM music permits one request despite stale module0; no retry or unknown-state fabricated confirmation",
+      "passed": true
+    },
+    {
+      "case": "module/controller required; initial stream unavailable can establish through factory, never confirms alone",
+      "passed": true
+    },
+    {
+      "case": "timeout reports failure and allows explicit retry only",
+      "passed": true
+    },
+    {
+      "case": "disconnect and factory call interrupt pending confirmation",
+      "passed": true
+    },
+    {
+      "case": "close cancels local wait without resetting audio route",
+      "passed": true
+    },
+    {
+      "case": "passive OEM source notification recorded; packet alone never fabricates cache or success",
+      "passed": true
+    },
+    {
+      "case": "actual seven-byte Bluetooth music status observed without consuming notification",
+      "passed": true
+    },
+    {
+      "case": "Exact skips only for active Bluetooth source; delivery telemetry never claims song-change acknowledgement",
+      "passed": true
+    },
+    {
+      "case": "Bluetooth skip held during factory voice or call even with music connected",
+      "passed": true
+    }
+  ],
+  "physicalAudioVerified": false
+}

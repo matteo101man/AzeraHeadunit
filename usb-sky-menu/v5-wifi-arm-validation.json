@@ -1,0 +1,246 @@
+{
+  "method": "Execute packaged helper ARM instructions with deterministic CE API fixtures.\nNo physical WLAN or USB claim: tests verify queries, bounds and failure reporting.\n",
+  "physicalHardwareTested": false,
+  "sha256": "7f4a6d5663aa71082fd1b04d55b4c751b6a7642b2bd9f1c5c737f43dddd35f0a",
+  "cases": [
+    {
+      "case": "no_usb",
+      "passed": true,
+      "exit": 1,
+      "ioctls": [],
+      "dialogs": [
+        [
+          "USB DiskB is missing. Insert the USB and retry. No report saved.",
+          "Wi-Fi Check"
+        ]
+      ]
+    },
+    {
+      "case": "folder_fail",
+      "passed": true,
+      "exit": 1,
+      "ioctls": [],
+      "dialogs": [
+        [
+          "Cannot create a fresh USB run folder. No report overwritten.",
+          "Wi-Fi Check"
+        ]
+      ]
+    },
+    {
+      "case": "file_fail",
+      "passed": true,
+      "exit": 1,
+      "ioctls": [],
+      "dialogs": [
+        [
+          "Cannot create fresh USB report.txt. Check USB write access.",
+          "Wi-Fi Check"
+        ]
+      ]
+    },
+    {
+      "case": "existing",
+      "passed": true,
+      "exit": 0,
+      "ioctls": [
+        "0x12080c",
+        "0x120804",
+        "0x120804",
+        "0x120804",
+        "0x120814",
+        "0x120804",
+        "0x12080c"
+      ],
+      "dialogs": [
+        [
+          "\\DiskB\\Azera-wifi-results\\Run00000002\\report.txt",
+          "Wi-Fi report saved"
+        ]
+      ]
+    },
+    {
+      "case": "no_ndis",
+      "passed": true,
+      "exit": 0,
+      "ioctls": [],
+      "dialogs": [
+        [
+          "\\DiskB\\Azera-wifi-results\\Run00000001\\report.txt",
+          "Wi-Fi report saved"
+        ]
+      ]
+    },
+    {
+      "case": "zero",
+      "passed": true,
+      "exit": 0,
+      "ioctls": [
+        "0x12080c"
+      ],
+      "dialogs": [
+        [
+          "\\DiskB\\Azera-wifi-results\\Run00000001\\report.txt",
+          "Wi-Fi report saved"
+        ]
+      ]
+    },
+    {
+      "case": "wired",
+      "passed": true,
+      "exit": 0,
+      "ioctls": [
+        "0x12080c",
+        "0x120804",
+        "0x120804",
+        "0x12080c"
+      ],
+      "dialogs": [
+        [
+          "\\DiskB\\Azera-wifi-results\\Run00000001\\report.txt",
+          "Wi-Fi report saved"
+        ]
+      ]
+    },
+    {
+      "case": "wlan",
+      "passed": true,
+      "exit": 0,
+      "ioctls": [
+        "0x12080c",
+        "0x120804",
+        "0x120804",
+        "0x120804",
+        "0x120814",
+        "0x120804",
+        "0x12080c"
+      ],
+      "dialogs": [
+        [
+          "\\DiskB\\Azera-wifi-results\\Run00000001\\report.txt",
+          "Wi-Fi report saved"
+        ]
+      ]
+    },
+    {
+      "case": "scan_rejected",
+      "passed": true,
+      "exit": 0,
+      "ioctls": [
+        "0x12080c",
+        "0x120804",
+        "0x120804",
+        "0x120804",
+        "0x120814",
+        "0x120804",
+        "0x12080c"
+      ],
+      "dialogs": [
+        [
+          "\\DiskB\\Azera-wifi-results\\Run00000001\\report.txt",
+          "Wi-Fi report saved"
+        ]
+      ]
+    },
+    {
+      "case": "malformed",
+      "passed": true,
+      "exit": 0,
+      "ioctls": [
+        "0x12080c"
+      ],
+      "dialogs": [
+        [
+          "\\DiskB\\Azera-wifi-results\\Run00000001\\report.txt",
+          "Wi-Fi report saved"
+        ]
+      ]
+    },
+    {
+      "case": "binding_error",
+      "passed": true,
+      "exit": 0,
+      "ioctls": [
+        "0x12080c"
+      ],
+      "dialogs": [
+        [
+          "\\DiskB\\Azera-wifi-results\\Run00000001\\report.txt",
+          "Wi-Fi report saved"
+        ]
+      ]
+    },
+    {
+      "case": "bad_cache",
+      "passed": true,
+      "exit": 0,
+      "ioctls": [
+        "0x12080c",
+        "0x120804",
+        "0x120804",
+        "0x120804",
+        "0x120814",
+        "0x120804",
+        "0x12080c"
+      ],
+      "dialogs": [
+        [
+          "\\DiskB\\Azera-wifi-results\\Run00000001\\report.txt",
+          "Wi-Fi report saved"
+        ]
+      ]
+    },
+    {
+      "case": "short_write",
+      "passed": true,
+      "exit": 1,
+      "ioctls": [
+        "0x12080c",
+        "0x120804",
+        "0x120804",
+        "0x120804",
+        "0x120814",
+        "0x120804",
+        "0x12080c"
+      ],
+      "dialogs": [
+        [
+          "USB report write/flush failed. Report may be incomplete; retry with writable USB.",
+          "Wi-Fi Check"
+        ]
+      ]
+    },
+    {
+      "case": "flush_fail",
+      "passed": true,
+      "exit": 1,
+      "ioctls": [
+        "0x12080c",
+        "0x120804",
+        "0x120804",
+        "0x120804",
+        "0x120814",
+        "0x120804",
+        "0x12080c"
+      ],
+      "dialogs": [
+        [
+          "USB report write/flush failed. Report may be incomplete; retry with writable USB.",
+          "Wi-Fi Check"
+        ]
+      ]
+    }
+  ],
+  "originalDriverQueryABI": {
+    "sha256": "6277e78ed11a4c5fc635250b30eacddfc05c6a75c0be050e9d272ce484547ddd",
+    "routine": "0xc04e3d38",
+    "requests": [
+      {
+        "oid": "0xd010217",
+        "dataOffset": 8,
+        "dataCapacity": 32760
+      }
+    ],
+    "passed": true
+  }
+}

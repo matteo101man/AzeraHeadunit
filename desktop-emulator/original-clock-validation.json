@@ -1,0 +1,60 @@
+{
+  "originalOemScreenVisible": true,
+  "screen": "HGAMedia Clock Setting",
+  "method": "Original firmware, virtual controller packet E0:75:02, real touchscreen down/up",
+  "screenshots": [
+    {
+      "file": "azera-original-clock-setting-screen.png",
+      "sha256": "10d8f889f0b114ad88bc5f789db088838dbd862925353f9571dd668b73f57ac8"
+    },
+    {
+      "file": "azera-original-clock-manual-screen.png",
+      "sha256": "19dbb2b0964628e1b67c6b9717721974e7d1ac7210ff78ed54218cd0eb86b6e7"
+    },
+    {
+      "file": "azera-original-clock-24h-screen.png",
+      "sha256": "009fb52c850d573e0a90f75da33724ca8871e73363def9a829afc2ba6b5aa3d3",
+      "inputSequence": 13,
+      "note": "Reopened Clock Setting retains 24h selection; emulated RTC does not retain edited hour."
+    },
+    {
+      "file": "azera-original-clock-toolbar-screen.png",
+      "sha256": "35bd8d6dd84e0fe46cd85683bafd7ffac9ea7416c8ab40873494c8a7012564e0",
+      "inputSequence": 15
+    }
+  ],
+  "bootLog": "../analysis/emulator-tools/azera-original-clock-live-boot.log",
+  "verified": [
+    "Clock Setting opened after CLOCK input sequence 2",
+    "GPS Time touch switches off GPS time and enables manual controls",
+    "Hour up changes displayed hour from 12 to 1",
+    "24h touch selects 24h display",
+    "Done returns to original Radio",
+    "Browser Radio then Clock toolbar buttons deliver native sequences 14 and 15; Clock Setting visible with Homebrew header"
+  ],
+  "inputSequences": {
+    "clock": 2,
+    "gpsOff": [
+      3,
+      4
+    ],
+    "hourUp": [
+      5,
+      6
+    ],
+    "format24h": [
+      9,
+      10
+    ],
+    "done": [
+      11,
+      12
+    ]
+  },
+  "limitations": [
+    "Virtual hardware; car clock unchanged",
+    "Other firmware menus and navigation remain unverified"
+  ],
+  "originalRomSha256": "3e71b7a72255a7688926314886c76b232c0c39ebaf514cd7c09866d6f996497c",
+  "packageSha256": "57a7a9cb45a3e5150b5d8b66b52782d16d9f18045704099e8fdd31feabff67bd"
+}

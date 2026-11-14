@@ -1,0 +1,65 @@
+{
+  "scope": "Compiled ARM bridge with API result fixtures only. No actual model, voice recording, recognition or wake detection claimed. Original wrapper ABI is separately tested by nuance-wrapper-abi-probe.py.",
+  "cases": [
+    {
+      "case": "exact lower case result fixture",
+      "result": 1,
+      "passed": true
+    },
+    {
+      "case": "exact upper case result fixture",
+      "result": 1,
+      "passed": true
+    },
+    {
+      "case": "wrong semantic choice",
+      "result": 0,
+      "passed": true
+    },
+    {
+      "case": "noise is not phrase",
+      "result": 0,
+      "passed": true
+    },
+    {
+      "case": "extra words rejected",
+      "result": 0,
+      "passed": true
+    },
+    {
+      "case": "multiple values rejected",
+      "result": 0,
+      "passed": true
+    },
+    {
+      "case": "empty values rejected",
+      "result": 0,
+      "passed": true
+    },
+    {
+      "case": "unverified private owner rejected",
+      "result": -1,
+      "passed": true
+    },
+    {
+      "case": "run error cleanup",
+      "result": -6,
+      "passed": true
+    },
+    {
+      "case": "slot error cleanup",
+      "result": -9,
+      "passed": true
+    },
+    {
+      "case": "result close failure",
+      "result": -10,
+      "passed": true
+    },
+    {
+      "case": "dialog close failure",
+      "result": -11,
+      "passed": true
+    }
+  ]
+}

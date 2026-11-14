@@ -1,0 +1,98 @@
+{
+  "sources": {
+    "E:\\Azera-menu-runtime-00000002.txt": "eb7caa37707af7774fc0d8e932ec20d265812dd6359098163d08ad216d56ba7a",
+    "E:\\Azera-voice-00004726.txt": "ebcd442c43001a6cc978ffab78fe1ea484c49ae63606d9d18b4dbe4c187de0bc"
+  },
+  "actualBluetoothSourceObserved": true,
+  "sourceSequence": [
+    {
+      "request": 78882,
+      "timeout": 85022,
+      "authority": 1
+    },
+    {
+      "request": 91876,
+      "timeout": 98084,
+      "authority": 1
+    },
+    {
+      "request": 123639,
+      "firstKnownAuthority32": 128122,
+      "confirmed": 128165
+    },
+    {
+      "FMRequest": 269455,
+      "firstKnownAuthority1": 270374
+    }
+  ],
+  "skipSubmission": [
+    "next198233",
+    "next204030",
+    "previous206092",
+    "next207160"
+  ],
+  "skipEvidence": "Tap-to-submission/finalrequest markers12\u201328ms; no observed downstream acknowledgement/song change. UI handler dispatch works, transport path remains unproven.",
+  "statusLogLatencyMs": {
+    "count": 29,
+    "min": 30,
+    "median": 276,
+    "max": 687
+  },
+  "performanceCauses": [
+    {
+      "cause": "240ms UI status polling",
+      "confidence": "source proven",
+      "effect": "Observed status logs commonly lag read-only B003 snapshots by~276ms; render timing not recorded."
+    },
+    {
+      "cause": "Synchronous USB logging WriteFile+FlushFileBuffers per line",
+      "confidence": "source proven, exact cost unmeasured",
+      "effect": "At least19 observer records in576ms volume burst add blocking work on event thread. Logs are not authoritative perflush duration measurements."
+    },
+    {
+      "cause": "Foreground transitions",
+      "confidence": "log proven",
+      "effect": "After authority32 confirmation Homebrew deactivates129508ms, restored140209ms; this10.7s visibility loss can feel like stale controls."
+    },
+    {
+      "cause": "Private Nuance CPU and IPC backlog",
+      "confidence": "possible secondary load, no UI freeze proof",
+      "effect": "Dialogs18\u201336s,0dropped PCM buffers; pending_samples occasionally17984 (~1.124s). Recognition separate process."
+    }
+  ],
+  "voice": {
+    "dialogCount": 12,
+    "dialogDurationMs": [
+      29851,
+      29553,
+      26199,
+      35981,
+      18690,
+      20116,
+      24676,
+      18109,
+      18203,
+      23353,
+      21034,
+      35022
+    ],
+    "wakeAt": 163405,
+    "exactCommandsLogged": 0,
+    "callbackErrorsObserved": 0,
+    "droppedBuffersObserved": 0
+  },
+  "malformedMenuTimestamps": 5,
+  "loggingIntegrity": "Five partial/interleaved timestamp lines; cause not proven. Serialize/event-queue logging and remove perline UI-thread flush to reduce risk/cost.",
+  "splash": {
+    "automaticLaunch": "Azera-splash-launch-00001BA7 submitted",
+    "runtime00001C13": "Exact Agree did not become ready; no overlay or action.",
+    "runtime0000563E": "Entry/prefetch only; outcome absent, possibly interrupted; cannot infer success."
+  },
+  "recommendations": [
+    "Keep requested/actual source separate and clear pending status as soon as actual authority32/music1 confirmed.",
+    "Trace skip packet to original btNeo/AVRCP callback; current submission is not skip execution proof.",
+    "Use changed-state observer to refresh immediately; retain slower fallback polling.",
+    "Throttle/queue USB diagnostic records and flush off UI event path.",
+    "Add duration instrumentation around imported sends/poll and log worker flush before attributing lag to OEM."
+  ]
+}

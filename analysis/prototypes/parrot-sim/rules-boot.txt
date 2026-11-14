@@ -1,0 +1,8 @@
+# Boot: ready banner (HGaPcomH 12D6C) + *PBDADDR indication.
+# btNeoP 66874 (*PBDADDR, arg type 0x12 = hex): nonzero address -> state d14=1, btaddress.dat,
+# arms logical timer 0xBD (4000 ms, Win timer 0x87) -> 6111C -> 6B600 sends +CGMI (cmd 3).
+# Parser 8B3FC/8B088 reads args directly after the colon (no whitespace skip): no space after ":".
+BOOT	300	\r\n*PSTU\r\n\r\n*PBDADDR:001E4C112233\r\n
+# +CGMI response parser 669EC (stores manufacturer at +0x17C, then sends *PPAU? cmd 0x13).
+ON	AT+CGMI	\r\n+CGMI:PARROT\r\n\r\nOK\r\n
+ON	+CGMI	\r\n+CGMI:PARROT\r\n\r\nOK\r\n

@@ -1,0 +1,243 @@
+{
+  "scope": "Packaged ARM CE helper with explicit engine API fixtures only. Original assets read-only, writes confined to disposable __homebrew_test/NuanceInitProbe.txt, private callback handoff and failure cleanup tested; actual model initialization remains pending native runtime.",
+  "cases": [
+    {
+      "case": "private initialization path with explicit engine API fixture",
+      "passed": true,
+      "stage": 9,
+      "status": 0,
+      "confined_diagnostic_lines": 20
+    },
+    {
+      "case": "missing assets",
+      "passed": true,
+      "stage": 1,
+      "status": 1,
+      "confined_diagnostic_lines": 2
+    },
+    {
+      "case": "missing DLL",
+      "passed": true,
+      "stage": 2,
+      "status": 2,
+      "confined_diagnostic_lines": 8
+    },
+    {
+      "case": "missing export",
+      "passed": true,
+      "stage": 2,
+      "status": 3,
+      "confined_diagnostic_lines": 8
+    },
+    {
+      "case": "relocated packaged ARM helper preserves aligned asset handoffs",
+      "passed": true,
+      "stage": 9,
+      "status": 0,
+      "confined_diagnostic_lines": 20
+    },
+    {
+      "case": "vocon3200rsrc dependency load failure",
+      "passed": true,
+      "stage": 33,
+      "status": 2,
+      "confined_diagnostic_lines": 3
+    },
+    {
+      "case": "comrsrc dependency load failure",
+      "passed": true,
+      "stage": 34,
+      "status": 2,
+      "confined_diagnostic_lines": 4
+    },
+    {
+      "case": "combrk dependency load failure",
+      "passed": true,
+      "stage": 35,
+      "status": 2,
+      "confined_diagnostic_lines": 5
+    },
+    {
+      "case": "rssoloapi dependency load failure",
+      "passed": true,
+      "stage": 36,
+      "status": 2,
+      "confined_diagnostic_lines": 6
+    },
+    {
+      "case": "vocon3200api dependency load failure",
+      "passed": true,
+      "stage": 37,
+      "status": 2,
+      "confined_diagnostic_lines": 7
+    },
+    {
+      "case": "input Open16000 diagnostic preserves accepted PCM format",
+      "passed": true,
+      "stage": 1,
+      "status": 0,
+      "confined_diagnostic_lines": 1
+    },
+    {
+      "case": "input Open22050 diagnostic preserves format rejection",
+      "passed": true,
+      "stage": 1,
+      "status": 0,
+      "confined_diagnostic_lines": 1
+    },
+    {
+      "case": "denied private stack read resumes and reports no stack words",
+      "passed": true,
+      "stage": 1,
+      "status": 0,
+      "confined_diagnostic_lines": 4
+    },
+    {
+      "case": "failed private resume aborts private process without file logging",
+      "passed": true,
+      "stage": 1,
+      "status": 6,
+      "confined_diagnostic_lines": 2
+    },
+    {
+      "case": "failed private context retrieval still resumes before logging",
+      "passed": true,
+      "stage": 1,
+      "status": 0,
+      "confined_diagnostic_lines": 4
+    },
+    {
+      "case": "failed private suspension skips context retrieval and completes",
+      "passed": true,
+      "stage": 1,
+      "status": 0,
+      "confined_diagnostic_lines": 4
+    },
+    {
+      "case": "private worker context snapshot resumes before logging and completes",
+      "passed": true,
+      "stage": 1,
+      "status": 0,
+      "confined_diagnostic_lines": 12
+    },
+    {
+      "case": "native entry first-stage log and clean thread exit",
+      "passed": true,
+      "stage": 1,
+      "status": 0,
+      "confined_diagnostic_lines": 3
+    },
+    {
+      "case": "native entry worker creation failure",
+      "passed": true,
+      "stage": 1,
+      "status": 4,
+      "confined_diagnostic_lines": 3
+    },
+    {
+      "case": "native entry worker timeout terminates only private process",
+      "passed": true,
+      "stage": 99,
+      "status": 5,
+      "confined_diagnostic_lines": 12
+    },
+    {
+      "case": "private thread CloseHandle failure cannot mark completion",
+      "passed": true,
+      "stage": 1,
+      "status": 8,
+      "confined_diagnostic_lines": 3
+    },
+    {
+      "case": "lhs_CreateSpeechPAK error cleanup",
+      "passed": true,
+      "stage": 3,
+      "status": 85,
+      "confined_diagnostic_lines": 10
+    },
+    {
+      "case": "lhs_pakCreateCnc error cleanup",
+      "passed": true,
+      "stage": 4,
+      "status": 85,
+      "confined_diagnostic_lines": 16
+    },
+    {
+      "case": "lhs_pakDevResetSlots error cleanup",
+      "passed": true,
+      "stage": 5,
+      "status": 85,
+      "confined_diagnostic_lines": 16
+    },
+    {
+      "case": "lhs_pakDevAddWordsToSlot error cleanup",
+      "passed": true,
+      "stage": 6,
+      "status": 85,
+      "confined_diagnostic_lines": 17
+    },
+    {
+      "case": "lhs_pakDevCommitChangesToSlots error cleanup",
+      "passed": true,
+      "stage": 7,
+      "status": 85,
+      "confined_diagnostic_lines": 18
+    },
+    {
+      "case": "lhs_pakDevCreateDialog error cleanup",
+      "passed": true,
+      "stage": 8,
+      "status": 85,
+      "confined_diagnostic_lines": 19
+    },
+    {
+      "case": "ppl-empty failure stops before CNC",
+      "passed": true,
+      "stage": 49,
+      "status": 85,
+      "confined_diagnostic_lines": 12
+    },
+    {
+      "case": "ppl-prompts failure stops before CNC",
+      "passed": true,
+      "stage": 50,
+      "status": 85,
+      "confined_diagnostic_lines": 14
+    },
+    {
+      "case": "lhs_CreateSpeechPAK zero handle cannot report ready",
+      "passed": true,
+      "stage": 3,
+      "status": 7,
+      "confined_diagnostic_lines": 10
+    },
+    {
+      "case": "ppl-empty zero handle cannot report ready",
+      "passed": true,
+      "stage": 49,
+      "status": 7,
+      "confined_diagnostic_lines": 12
+    },
+    {
+      "case": "ppl-prompts zero handle cannot report ready",
+      "passed": true,
+      "stage": 50,
+      "status": 7,
+      "confined_diagnostic_lines": 14
+    },
+    {
+      "case": "lhs_pakCreateCnc zero handle cannot report ready",
+      "passed": true,
+      "stage": 4,
+      "status": 7,
+      "confined_diagnostic_lines": 16
+    },
+    {
+      "case": "lhs_pakDevCreateDialog zero handle cannot report ready",
+      "passed": true,
+      "stage": 8,
+      "status": 7,
+      "confined_diagnostic_lines": 19
+    }
+  ]
+}

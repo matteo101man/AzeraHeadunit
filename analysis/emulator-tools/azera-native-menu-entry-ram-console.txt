@@ -1,0 +1,1985 @@
+[t+0.000000s][T14980] [CERF] run timeout set: 155 s
+[t+0.000157s][T14980] [CERF] == CE Runtime Foundation 7.0 ==
+[t+0.000176s][T14980] [CERF] main.cpp compiled at: Oct  6 2026 19:13:06
+[t+0.000383s][T14980] [CERF] Host OS: Windows NT 10.0.19045; registry: Windows 10 Pro, Professional, 22H2, build 19045.6466
+[t+0.000429s][T14980] [CERF] Host CPU: Intel(R) Core(TM) i9-10900KF CPU @ 3.70GHz; 20 logical processors; native x64; cerf.exe runs under WOW64
+[t+0.000447s][T14980] [CERF] Host memory: 32670 MB physical, 15134 MB available; cerf.exe address space 2047 MB
+[t+0.000528s][T14980] [CERF] Host locale: en-US; ANSI code page 932; OEM code page 932
+[t+0.000612s][T14980] [CERF] Process: elevated no; compatibility layers (none)
+[t+0.000633s][T14980] [CERF] Process executable: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\cerf.exe
+[t+0.000651s][T14980] [CERF] Process working directory: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32
+[t+0.000671s][T14980] [CERF] Process command line: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\cerf.exe --device=azera-test --board-id=omap_3530_evm --rom-primary=original-os.nb0 --disable-network --boot=cold --no-focus --timeout=155 --log=BOOT,BOARD,NKDBG,CAUTION,GUEST_HOST,GUEST --flush-outputs --log-file=azera-boot.log
+[t+0.005721s][T14980] [BOARD] board: OMAP 3530 EVM (SoC TI OMAP 3530)
+[t+0.006794s][T14980] [BOARD] OmapEvm3530BspArgs: BSP_ARGS at PA 0x80000000 signature=0x53475241 coldBoot=1
+[t+0.029708s][T14980] [BOOT] RomParser: C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\devices\azera-test\original-os.nb0 - 21977108 bytes (21.0 MB)
+[t+0.029745s][T14980] [BOOT] RomParser original-os.nb0: NB0 flat 21462 KB
+[t+0.043950s][T14980] [BOOT] RomParser original-os.nb0: 1 ECEC marker(s) in flat
+[t+0.044017s][T14980] [BOOT] RomParser original-os.nb0: XIP[0] ECEC @ 0x40  load_offset=0x84001000  romhdr_va=0x854F47EC  physfirst=0x84001000..physlast=0x854F6814  nummods=189  numfiles=75
+[t+0.044081s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[0] nk.exe                           loadVA=0x84001000 size=121856 e32=0x84307F88 o32=0x84A68F6C attrs=0x7
+[t+0.044095s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[1] kernel.dll                       loadVA=0x84032000 size=246784 e32=0x84D46F78 o32=0x845A5FB0 attrs=0x7
+[t+0.044102s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[2] osaxst0.dll                      loadVA=0x84075000 size=40960 e32=0x84391F84 o32=0x8401AFB8 attrs=0x7
+[t+0.044108s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[3] hd.dll                           loadVA=0x84085000 size=5120 e32=0x84597F70 o32=0x845C3FB4 attrs=0x7
+[t+0.044113s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[4] coredll.dll                      loadVA=0x8408B000 size=587776 e32=0x84479F84 o32=0x842FFF9C attrs=0x1007
+[t+0.044120s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[5] oalioctl.dll                     loadVA=0x8411F000 size=4096 e32=0x8447BF6C o32=0x8429EFB8 attrs=0x7
+[t+0.044126s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[6] k.coredll.dll                    loadVA=0x84125000 size=584704 e32=0x84CB9F64 o32=0x8474AF94 attrs=0x7
+[t+0.044132s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[7] filesys.dll                      loadVA=0x841B8000 size=262144 e32=0x84CACF80 o32=0x84255F70 attrs=0x7
+[t+0.044186s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[8] romfsd.dll                       loadVA=0x84205000 size=10240 e32=0x842B6F74 o32=0x84794FA8 attrs=0x7
+[t+0.044206s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[9] gwes.dll                         loadVA=0x8420C000 size=740352 e32=0x84A8BF88 o32=0x846FBF80 attrs=0x1007
+[t+0.044214s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[10] mgtt_o.dll                       loadVA=0x842CA000 size=209920 e32=0x84748F8C o32=0x845F0FB4 attrs=0x7
+[t+0.044220s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[11] device.dll                       loadVA=0x84302000 size=4096 e32=0x8446C6AC o32=0x843EFFB4 attrs=0x7
+[t+0.044274s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[12] udevice.exe                      loadVA=0x84308000 size=14336 e32=0x8446C71C o32=0x84A47FB0 attrs=0x7
+[t+0.044285s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[13] devmgr.dll                       loadVA=0x8430F000 size=63488 e32=0x8446C78C o32=0x845C8FB0 attrs=0x1007
+[t+0.044292s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[14] regenum.dll                      loadVA=0x84322000 size=7168 e32=0x8446C7FC o32=0x84C9FFB0 attrs=0x7
+[t+0.044298s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[15] busenum.dll                      loadVA=0x84329000 size=14336 e32=0x8446C86C o32=0x8458EFAC attrs=0x7
+[t+0.044304s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[16] pm.dll                           loadVA=0x84331000 size=48128 e32=0x8446C8DC o32=0x84A70F98 attrs=0x1007
+[t+0.044309s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[17] servicesEnum.dll                 loadVA=0x84340000 size=14848 e32=0x8446C94C o32=0x84601FA4 attrs=0x7
+[t+0.044315s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[18] servicesd.exe                    loadVA=0x84348000 size=28160 e32=0x8446C9BC o32=0x84A74FB0 attrs=0x7
+[t+0.044321s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[19] services.exe                     loadVA=0x84353000 size=11264 e32=0x8446CA2C o32=0x8446CA9C attrs=0x5
+[t+0.044327s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[20] servicesStart.exe                loadVA=0x8435A000 size=4096 e32=0x8446CAFC o32=0x8446CB6C attrs=0x7
+[t+0.044333s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[21] notify.dll                       loadVA=0x8435F000 size=37888 e32=0x8446CBB4 o32=0x8446CC24 attrs=0x807
+[t+0.044411s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[22] exfat.dll                        loadVA=0x8436D000 size=90112 e32=0x8446CC84 o32=0x8446CCF4 attrs=0x7
+[t+0.044430s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[23] diskcache.dll                    loadVA=0x84386000 size=11776 e32=0x8446CD3C o32=0x8446CDAC attrs=0x7
+[t+0.044438s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[24] fatutil.dll                      loadVA=0x8438E000 size=34816 e32=0x8446CDF4 o32=0x8446CE64 attrs=0x7
+[t+0.044444s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[25] k.fatutil.dll                    loadVA=0x8439C000 size=34816 e32=0x8446CEDC o32=0x8446CF4C attrs=0x7
+[t+0.044450s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[26] shell.exe                        loadVA=0x843AA000 size=55808 e32=0x844756AC o32=0x8446CFAC attrs=0x1
+[t+0.044456s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[27] shellcelog.dll                   loadVA=0x843BC000 size=10752 e32=0x8447571C o32=0x8447578C attrs=0x7
+[t+0.044462s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[28] toolhelp.dll                     loadVA=0x843C3000 size=7168 e32=0x844757D4 o32=0x84475844 attrs=0x1007
+[t+0.044500s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[29] k.toolhelp.dll                   loadVA=0x843CA000 size=7168 e32=0x844758A4 o32=0x84475914 attrs=0x7
+[t+0.044520s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[30] zlib.dll                         loadVA=0x843D1000 size=38912 e32=0x8447595C o32=0x844759CC attrs=0x1007
+[t+0.044527s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[31] console.dll                      loadVA=0x843DF000 size=38912 e32=0x84475A14 o32=0x84475A84 attrs=0x7
+[t+0.044533s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[32] cmd.exe                          loadVA=0x843ED000 size=70144 e32=0x84475AE4 o32=0x84475B54 attrs=0x1
+[t+0.044539s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[33] commctrl.dll                     loadVA=0x84402000 size=388096 e32=0x84475BB4 o32=0x84475C24 attrs=0x1007
+[t+0.044545s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[34] commdlg.dll                      loadVA=0x84465000 size=88576 e32=0x84475C84 o32=0x84475CF4 attrs=0x1007
+[t+0.044613s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[35] softkb.dll                       loadVA=0x84480000 size=19968 e32=0x84475D54 o32=0x84475DC4 attrs=0x7
+[t+0.044634s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[36] largekb.dll                      loadVA=0x8448A000 size=103424 e32=0x84475E24 o32=0x84475E94 attrs=0x7
+[t+0.044642s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[37] connmc.exe                       loadVA=0x844A8000 size=130560 e32=0x84475EF4 o32=0x84475F64 attrs=0x1
+[t+0.044648s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[38] rnaapp.exe                       loadVA=0x844CC000 size=36352 e32=0x849E76A0 o32=0x849E7710 attrs=0x3
+[t+0.044654s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[39] fsdmgr.dll                       loadVA=0x844DA000 size=131584 e32=0x849E7770 o32=0x849E77E0 attrs=0x1007
+[t+0.044660s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[40] mspart.dll                       loadVA=0x844FE000 size=21504 e32=0x849E7828 o32=0x849E7898 attrs=0x7
+[t+0.044701s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[41] waveapi.dll                      loadVA=0x84508000 size=119296 e32=0x849E78E0 o32=0x849E7950 attrs=0x7
+[t+0.044720s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[42] audevman.dll                     loadVA=0x8452A000 size=29184 e32=0x849E79C8 o32=0x849E7A38 attrs=0x1007
+[t+0.044727s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[43] ceddk.dll                        loadVA=0x84535000 size=31232 e32=0x849E7A80 o32=0x849E7AF0 attrs=0x1007
+[t+0.044733s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[44] k.ceddk.dll                      loadVA=0x84541000 size=31232 e32=0x849E7B50 o32=0x849E7BC0 attrs=0x7
+[t+0.044739s][T14980] [BOOT] RomParser original-os.nb0:   xip[0] mod[45] netmui.dll                       loadVA=0x8454D000 size=4608 e32=0x849E7C08 o32=0x849E7C78 attrs=0x7
+[LOG] Category BOOT suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+0.050125s][T14980] [GUEST_HOST] CE version=6.0; e32_rom layout=CE5+
+[t+0.051223s][T14980] [GUEST_HOST] orig ddi.dll e32 @KVA 0x845D2AC8 imageflags=0x2122 objcnt=3 subsysver=6.00 o32 @KVA 0x845D2B38
+[t+0.051237s][T14980] [GUEST_HOST]   ORIG o32[0] vsize=0x2FD32 rva=0x01000 psize=0x2FE00 dataptr=0x84CF1000 realaddr=0xC08E1000 flags=0x60000020
+[t+0.051255s][T14980] [GUEST_HOST]   ORIG o32[1] vsize=0x11D4C rva=0x31000 psize=0x0360D dataptr=0x84E2EC48 realaddr=0xC0911000 flags=0xC0002040
+[t+0.051273s][T14980] [GUEST_HOST]   ORIG o32[2] vsize=0x01358 rva=0x43000 psize=0x00A2B dataptr=0x84D235CC realaddr=0xC0923000 flags=0x40002040
+[t+0.051294s][T14980] [GUEST_HOST] ddi.dll host = SQUAT: victim section VA 0x84CF1000 PA 0x80CF1000 size 0x2FE00 holds footprint 0x60D0
+[t+0.051321s][T14980] [GUEST_HOST] ddi.dll reloc code_delta=0x74CF1000 patched=72 unhandled=0
+[t+0.051337s][T14980] [GUEST_HOST] base sentinel stamped -> 0xF0000000 at image offset 0x1B54
+[t+0.051357s][T14980] [GUEST_HOST]   o32[0] vsize=0x012D9 rva=0x01000 psize=0x01400 dataptr=0x84CF2000 realaddr=0x84CF2000 flags=0x60000020
+[t+0.051366s][T14980] [GUEST_HOST]   o32[1] vsize=0x00524 rva=0x03000 psize=0x00400 dataptr=0x84CF4000 realaddr=0x84CF4000 flags=0xD0000040
+[t+0.051377s][T14980] [GUEST_HOST]   o32[2] vsize=0x000A8 rva=0x04000 psize=0x00200 dataptr=0x84CF5000 realaddr=0x84CF5000 flags=0x40000040
+[t+0.051387s][T14980] [GUEST_HOST]   o32[3] vsize=0x000BA rva=0x05000 psize=0x00200 dataptr=0x84CF6000 realaddr=0x84CF6000 flags=0x42000040
+[t+0.051405s][T14980] [GUEST_HOST] ddi.dll stub injected (squat, in-place): idx=176 entry_kva=0x854F5E40 host VA=0x84CF1000 PA=0x80CF1000 used=0x60D0 avail=0x2FE00 e32=0x84CF7000 o32=0x84CF7070 sections=4 vbase=0x84CF1000 run_base=0x84CF1000
+[t+0.051567s][T14980] [GUEST_HOST] 'ddi_tievm3530.dll' not present in TOC - skip
+[t+0.051582s][T14980] [GUEST_HOST] 1 victim(s) replaced
+[t+0.051642s][T14980] [GUEST_HOST] [FolderShare] host root 'C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\virtual-DiskA' attrs=0x10 gle=0 mount 'DiskA'
+[t+0.199228s][T14980] [GUEST_HOST] autorun[0] = '\DiskA\__homebrew_test\AzeraMenuPreviewStage.exe'[t+0.199268s][T14980] [GUEST_HOST] autorun[1] = '\DiskA\application\UComH_New.exe'[t+0.209834s][T14980] [GUEST_HOST] base sentinel stamped -> 0xF0000000 at image offset 0x11284
+[t+0.209863s][T14980] [GUEST_HOST] guest body: serving C:\Users\Matteo\Desktop\AzeraHeadunit\analysis\emulator-tools\cerf-source\build\Release\Win32\ce_apps\arm_thumb\cerf_guest.dll (82432 bytes) at PA 0xF0010000
+[t+0.429636s][T12484] [NKDBG] UART3: Windows CE Kernel for ARM (Thumb Enabled) Built on Jul 16 2008 at 12:33:56
+[t+0.429810s][T12484] [NKDBG] UART3: Hyundai Autonet Windows CE Kernel for EVM 3530,Built Nov 17 2011 at 16:07:19
+[t+0.430874s][T12484] [BOARD] Azera timer IRQ37 write off=24 value=00000000 pc=8400C92C
+[t+0.430904s][T12484] [BOARD] Azera timer IRQ37 write off=10 value=00000002 pc=8400C92C
+[t+0.430944s][T12484] [BOARD] Azera timer IRQ37 write off=10 value=00000015 pc=8400C950
+[t+0.430959s][T12484] [BOARD] Azera timer IRQ37 write off=40 value=00000004 pc=8400C950
+[t+0.430981s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=FFFFFFFF pc=8400C950
+[t+0.430996s][T12484] [BOARD] Azera timer IRQ37 write off=1C value=00000001 pc=8400C950
+[t+0.431007s][T12484] [BOARD] Azera timer IRQ37 write off=20 value=00000001 pc=8400C950
+[t+0.431016s][T12484] [BOARD] Azera timer IRQ37 write off=24 value=00000043 pc=8400C950
+[t+0.431105s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=00008012 pc=8400C30C
+[t+0.431505s][T12484] [NKDBG] UART3: --- High Performance Frequecy is 32768 khz---
+[t+0.431871s][T12484] [NKDBG] UART3: OEMGetExtensionDRAM: returning 0x0b400000 bytes of ram at 0x88800000
+[t+0.461911s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=000005D3 pc=8400C30C
+[t+0.472209s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.472367s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=000005D4 pc=8400C30C
+[t+0.472522s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.476825s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=00000677 pc=8400C30C
+[t+0.495455s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=0000071B pc=8400C30C
+[t+0.495520s][T12484] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.495536s][T12484] [BOARD] Azera USB trace opcode=E52DE004 r1=00000000 r2=00000000 r3=00000100 r4=00000000
+[t+0.495594s][T12484] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.524967s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0000071B
+[t+0.525005s][T12484] [BOARD] Azera timer event nowNs=56060796 pc=C03955AC cpsr=6000001F
+[t+0.525124s][T12484] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.525162s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=0000871C pc=8400C30C
+[t+0.525262s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=00000C3A pc=8400C30C
+[t+0.551595s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00000C3A
+[t+0.551622s][T12484] [BOARD] Azera timer event nowNs=96069336 pc=C03955AC cpsr=6000001F
+[t+0.551638s][T12484] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.551652s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=00008C3A pc=8400C30C
+[t+0.551680s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=00001158 pc=8400C30C
+[t+0.578086s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001158
+[t+0.578112s][T12484] [BOARD] Azera timer event nowNs=136047365 pc=C039559C cpsr=2000001F
+[t+0.578126s][T12484] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.578138s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=00009159 pc=8400C30C
+[t+0.578163s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=00001677 pc=8400C30C
+[t+0.604573s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001677
+[t+0.604599s][T12484] [BOARD] Azera timer event nowNs=176055910 pc=C039559C cpsr=6000001F
+[t+0.604613s][T12484] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.604627s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=00009678 pc=8400C30C
+[t+0.604739s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=00001B96 pc=8400C30C
+[t+0.631378s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001B96
+[t+0.631407s][T12484] [BOARD] Azera timer event nowNs=216064456 pc=C03955AC cpsr=6000001F
+[t+0.631429s][T12484] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.631447s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=00009B97 pc=8400C30C
+[t+0.631480s][T12484] [BOARD] Azera timer IRQ37 write off=38 value=000020B5 pc=8400C30C
+[t+0.705989s][T12484] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.706044s][T12484] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.726338s][T12484] [NKDBG] UART3: CDP Micom manager(frame num). 2010.01.20
+[t+0.726742s][T12484] [BOARD] Azera OEM init pc=C0937A10 r0=D04A4384 r1=00000000 r2=00000004 r3=00000000 r4=D04A42E0 r5=00000014 lr=C0935DE0 target=00000000
+[t+0.740664s][T12484] [BOARD] Azera OEM init pc=C0937A60 r0=01500003 r1=FFFFFFFF r2=00020000 r3=00000000 r4=D04A4060 r5=C09349B0 lr=C09349FC target=00000000
+[t+0.740753s][T12484] [NKDBG] UART3: START MIM_RcvThread
+[t+0.740780s][T12484] [BOARD] Azera OEM init pc=C0937A60 r0=01530003 r1=FFFFFFFF r2=00020000 r3=00000001 r4=00000001 r5=00000016 lr=C09334EC target=00000000
+[t+0.740820s][T12484] [NKDBG] UART3: START MIM_TransThread
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+0.786441s][T12484] [NKDBG] UART3: [DSK_Init] +++
+[t+0.786505s][T12484] [NKDBG] UART3: [CreateDiskObject] +++
+[t+0.786560s][T12484] [NKDBG] UART3: [CreateDiskObject] ---
+[t+0.881558s][T12484] [NKDBG] UART3: [mLD_WaitForCmdEnd] End Cmd failed! nStat = 0x18000
+[t+0.881624s][T12484] [NKDBG] UART3: [SendCmdInternal] Wait for sending command end failed! return = 0x800003ec
+[t+0.881664s][T12484] [NKDBG] UART3: [mCmd_SendOpCond] SendCmdInternal failed return = 0x800003ec
+[t+0.881700s][T12484] [NKDBG] UART3: [mCtrl_ResetCard] CMD1 failed!! nRet = 0x800003ec
+[t+0.881731s][T12484] [NKDBG] UART3: [InitDisk] Card reset failed! nRet = 0x800003ec
+[t+0.881834s][T12484] [NKDBG] UART3: [DSK_Init] InitDisk failed!
+[t+0.882142s][T12484] [NKDBG] UART3: Exception 'Data Abort' (4): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+0.882208s][T12484] [NKDBG] UART3: PC=d15458e0(movidisk.dll+0x000158e0) RA=d15458dc(movidisk.dll+0x000158dc) SP=d02eebcc, BVA=00000000
+[t+0.882774s][T12484] [NKDBG] UART3: Exception 'Raised Exception' (-1): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+0.882837s][T12484] [NKDBG] UART3: PC=c006b578(k.coredll.dll+0x0001b578) RA=840224b4(kernel.dll+0x000064b4) SP=d02ee468, BVA=ffffffff
+[t+1.151717s][T12484] [NKDBG] UART3: Duart_LCR[0]
+[t+1.151812s][T12484] [NKDBG] UART3: Duart Mode_2
+[t+1.180209s][T12484] [NKDBG] UART3: Set to DLL[0xd1800000]--> 120 / Read 120
+[t+1.180276s][T12484] [NKDBG] UART3: Set to DLH[0xd1800002]--> 0 / Read 0
+[t+1.206658s][T12484] [NKDBG] UART3: Set to DLL[0xd1830000]--> 120 / Read 120
+[t+1.206726s][T12484] [NKDBG] UART3: Set to DLH[0xd1830002]--> 0 / Read 0
+[t+1.501557s][T12484] [NKDBG] UART3: GPS_DLL_PROCESS_ATTACH
+[t+1.501955s][T12484] [NKDBG] UART3: GPS_Init(Drivers\Active\28, 0x00000000)
+[t+1.502572s][T12484] [NKDBG] UART3: GPS I2COpen OK!! (OMAP_DEVICE_I2C3) '24b0003'
+[t+1.503992s][T12484] [NKDBG] UART3: Timer_Init() : .....................................................
+[t+1.504074s][T12484] [NKDBG] UART3: ##InitGPSTimer() : .......................................................
+[t+1.504215s][T12484] [NKDBG] UART3: Timer_Init finish.
+[t+1.504244s][T12484] [NKDBG] UART3: StartTimerInterruptHandler start. 
+[t+1.504388s][T12484] [NKDBG] UART3: TimerInterruptHandler Ready
+[t+1.504504s][T12484] [NKDBG] UART3: StartGPS200m_Thread start.
+[t+1.504599s][T12484] [NKDBG] UART3: GPS_200msec Ready
+[t+1.504919s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 2
+[t+1.505003s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 3
+[t+1.505082s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 4
+[t+1.505157s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 5
+[t+1.505249s][T12484] [NKDBG] UART3: WARN: I2C: Write failed (SA=0x48, register=0x00000000)
+[t+1.505300s][T12484] [NKDBG] UART3: Gyro: i2c Write error ret=(0)
+[t+1.505358s][T12484] [NKDBG] UART3: StartGPSSpeedPulse_Thread start.
+[t+1.505460s][T12484] [NKDBG] UART3: GPSSpeedPulse_Thread Ready
+[t+1.507577s][T12484] [NKDBG] UART3: [HACO_DBG] EPSON_RTC_Init
+[t+1.558026s][T12484] [NKDBG] UART3: DBG_LOG_Init(Drivers\Active\33, 0x00000000)
+[t+2.880370s][T12484] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+4.002271s][T12484] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+5.124271s][T12484] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+5.124329s][T12484] [NKDBG] UART3:  RDRV_DSP_InitShuttle:: ARM11 timed out waiting for DSP alive
+[t+5.165140s][T12484] [NKDBG] UART3: CHW::Initialize Scratch Read OK ##### 
+[t+5.189290s][T12484] [NKDBG] UART3: Camera::DllEntry: DLL_PROCESS_ATTACH
+[t+5.189510s][T12484] [NKDBG] UART3: +Camera::Init: context is 'Drivers\Active\48'
+[t+5.190174s][T12484] [NKDBG] UART3: +I2COpen(OMAP_DEVICE_I2C2) '3340007'
+[t+5.190351s][T12484] [NKDBG] UART3: Camera::Init: IST priority is 64
+[t+5.190617s][T12484] [NKDBG] UART3: Camera::WaitForGWES: waiting for GWES
+[t+5.190697s][T12484] [NKDBG] UART3: -Camera::Init: status is 0
+[t+5.227068s][T12484] [NKDBG] UART3: Normal touch
+[t+5.250537s][T12484] [NKDBG] UART3: AVNSysInit+
+[t+6.238148s][T12484] [NKDBG] UART3: ++++++++++++++++++++Calib file Create error2!!! 3
+[t+6.238731s][T12484] [NKDBG] UART3: AVNSysInit[1020]-
+[t+6.253384s][T12484] [GUEST] [guest-stub] stub: DrvEnableDriver iEngineVersion 0x00040001
+[t+6.253473s][T12484] [GUEST_HOST] guest additions: driver body fetched, guest is alive - switching host input to the guest additions sources
+[t+6.253499s][T12484] [GUEST] [guest-stub] stub: body size 0x00014200
+[t+6.253604s][T12484] [GUEST] [guest-stub] map: image base 0xD3850000
+[t+6.261092s][T12484] [GUEST] [guest-stub] stub: handed carrier name to body
+[t+6.261198s][T12484] [GUEST] [guest] cerf_guest: DrvEnableDriver iEngineVersion 0x00040001
+[t+6.261615s][T12484] [GUEST] [guest] cerf_guest: GPE::SetMode allocating primary
+[t+6.263072s][T12484] [GUEST] [guest] cerf_guest: display power advertise ok 0x00000001
+[t+6.316649s][T12484] [NKDBG] UART3: Camera::WaitForGWES: done waiting for GWES
+[t+6.316714s][T12484] [NKDBG] UART3: Camera::CameraIst: entering event loop
+[t+6.325728s][T12484] [BOARD] Azera OEM init pc=C00669A8 r0=00000041 r1=00000001 r2=00000000 r3=00000001 r4=00000000 r5=D385C3B8 lr=D385C3CC target=00000000
+[t+6.325784s][T12484] [BOARD] Azera OEM init pc=C00669D4 r0=00000001 r1=FFFFFFFF r2=00010000 r3=00000001 r4=00000041 r5=D385C3B8 lr=C00669D4 target=00000000
+[t+6.326161s][T12484] [GUEST] [guest] cerf_guest: kbpump keybd_event 0xC0065494
+[t+6.326404s][T12484] [GUEST] [guest] cerf_guest: rszpump CDS proc 0xC0063680
+[t+6.326600s][T12484] [GUEST] [guest] cerf_guest: cwpump thread start
+[t+6.326621s][T12484] [GUEST] [guest] cerf_guest: cwpump SH_WMGR 0x00000051
+[t+6.326784s][T12484] [GUEST] [guest] cerf_guest: driver-in-driver starting
+[t+6.327343s][T12484] [GUEST] [guest-stub] stub: CDD_Init (device.exe carrier)
+[t+6.327493s][T12484] [GUEST] [guest] cerf_guest: CFSV(AFS) apiset handle 0x047E0003
+[t+6.327514s][T12484] [GUEST] [guest] cerf_guest: CFSF(file) apiset handle 0x047F0003
+[t+6.327525s][T12484] [GUEST] [guest] cerf_guest: CFSS(find) apiset handle 0x04800003
+[t+6.327558s][T12484] [GUEST] [guest] cerf_guest: RegisterAPISet HT_FILE ok 0x00000001
+[t+6.327582s][T12484] [GUEST] [guest] cerf_guest: RegisterAPISet HT_FIND ok 0x00000001
+[t+6.327683s][T12484] [GUEST] [guest] cerf_guest: RegisterAPISet HT_AFSVOLUME ok 0x00000001
+[t+6.327704s][T12484] [GUEST] [guest] cerf_guest: RegisterDirectMethods AFS ok 0x00000001
+[t+6.327718s][T12484] [GUEST] [guest] cerf_guest: RegisterDirectMethods file ok 0x00000001
+[t+6.327937s][T12484] [GUEST] [guest] cerf_guest: notify skipped (not CE5)
+[t+6.328032s][T12484] [GUEST] [guest] cerf_guest: foldershare AFS init complete
+[t+6.328461s][T12484] [GUEST] [guest] cerf_guest: driver-in-driver ActivateDeviceEx handle 0xD4050940
+[t+6.334177s][T12484] [GUEST] [guest] cerf_guest: shellwatch gwes ordinal 0x0000001E
+[t+6.334207s][T12484] [GUEST] [guest] cerf_guest: shellwatch poll targets 0x00000003
+[t+6.335367s][T12484] [NKDBG] UART3: TouchLogThread Start 
+[t+6.355806s][T12484] [GUEST] [guest] cerf_guest: foldershare mount-thread running
+[t+6.356069s][T12484] [GUEST] [guest] cerf_guest: foldershare mounted iAFS 0x0000000C
+[t+6.361422s][T12484] [NKDBG] UART3: CheckForceformat  
+[t+6.361758s][T12484] [NKDBG] UART3: OpenStore fail!!! (err:4319)
+[t+6.362265s][T12484] [NKDBG] UART3: ChkMode:AVN_Force_Update!!!!
+[t+6.543976s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0002B6DA
+[t+6.544014s][T12484] [BOARD] Azera timer event nowNs=5429077165 pc=40CDBB64 cpsr=20000010
+[t+6.845522s][T12484] [GUEST] [guest] cerf_guest: shellwatch shell is up - firing OnShellIsUp
+[t+8.457783s][T12484] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+8.457819s][T12484] [BOARD] Azera timer event nowNs=6422790536 pc=FFFFCBD4 cpsr=80000013
+[t+8.457908s][T12484] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+8.457923s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+8.457932s][T12484] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+8.457940s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+8.457948s][T12484] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+8.457955s][T12484] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+8.458014s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+8.458737s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+8.472340s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000336FB
+[t+8.472361s][T12484] [BOARD] Azera timer event nowNs=6430084230 pc=8401FF44 cpsr=60000093
+[t+10.133695s][T12484] [NKDBG] UART3: AVNRecovery.exe copy error 3
+[t+10.134526s][T12484] [NKDBG] UART3: AVNRecovery.exe copy error 2
+[t+10.282823s][T12484] [NKDBG] UART3: Run \Windows\explorer.exe
+[t+10.324040s][T12484] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000002 r2=0013FF00 r3=00000041 r4=000720C0 r5=00000001 lr=000205A8 target=00000000
+[t+10.324090s][T12484] [BOARD] Azera OEM init pc=40028C38 r0=0013FD10 r1=00000041 r2=00000000 r3=00000041 r4=00000002 r5=00000001 lr=40028C38 target=00000000
+[t+10.324144s][T12484] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D32AFE60 r2=0013FF00 r3=00000001 r4=00000002 r5=00000001 lr=840224C0 target=00000000
+[t+10.324164s][T12484] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D32AFE60 r2=00000041 r3=00000041 r4=000720C0 r5=00000001 lr=000205A8 target=00000000
+[t+10.542398s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0003B71B
+[t+10.542427s][T12484] [BOARD] Azera timer event nowNs=7431060793 pc=8402986C cpsr=6000011F
+[t+10.899217s][T12484] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000003 r2=0013FF00 r3=00000001 r4=000720C0 r5=00000001 lr=0002070C target=00000000
+[t+10.899257s][T12484] [BOARD] Azera OEM init pc=40028C38 r0=0013FD10 r1=00000041 r2=00000000 r3=00000001 r4=00000003 r5=00000001 lr=40028C38 target=00000000
+[t+10.899285s][T12484] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D32AFE60 r2=0013FF00 r3=00000001 r4=00000003 r5=00000001 lr=840224C0 target=00000000
+[t+10.899295s][T12484] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D32AFE60 r2=00000041 r3=00000041 r4=000720C0 r5=00000001 lr=0002070C target=00000000
+[t+11.143533s][T12484] [NKDBG] UART3: Soft_Reset
+[t+11.143609s][T12484] [NKDBG] UART3: ISP1504_reset 2
+[t+12.817997s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0004371B
+[t+12.818029s][T12484] [BOARD] Azera timer event nowNs=8431060798 pc=84022EB0 cpsr=60000093
+[t+14.991871s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0004B75D
+[t+14.991905s][T12484] [BOARD] Azera timer event nowNs=9433074968 pc=840277CC cpsr=80000013
+[t+16.228465s][T12484] [GUEST_HOST] Azera legacy autorun queued entry=0 ticket=1
+[t+16.295765s][T12484] [NKDBG] UART3: AZERA EMULATOR RAM PLUGIN STAGING SUCCESS
+[t+16.297370s][T12484] [GUEST] [guest] cerf_guest: tmpump run result 0x00000001
+[t+16.297406s][T12484] [GUEST_HOST] [TaskMgr] cmd 4 (ticket 1) succeeded (err=0)
+[t+17.151808s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0005377D
+[t+17.151845s][T12484] [BOARD] Azera timer event nowNs=10434051515 pc=FFFFCBD4 cpsr=80000013
+[t+18.370680s][T12484] [GUEST_HOST] Azera legacy autorun result ticket=1 ok=1 error=0
+[t+19.313777s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0005B79E
+[t+19.313821s][T12484] [BOARD] Azera timer event nowNs=11435058601 pc=840277CC cpsr=80000013
+[t+20.506710s][T12484] [GUEST_HOST] Azera legacy autorun queued entry=1 ticket=2
+[t+20.548903s][T12484] [BOARD] Azera OEM init pc=00038780 r0=053E0002 r1=00000000 r2=0008FE8C r3=00000005 r4=F101F798 r5=00000054 lr=4003B3FC target=00000000
+[t+20.560598s][T12484] [BOARD] Azera OEM init pc=00019DF4 r0=053E0002 r1=00000000 r2=0008FE8C r3=00000005 r4=00000005 r5=0008FE8C lr=00038740 target=00000000
+[t+20.561824s][T12484] [BOARD] Azera OEM init pc=00014E34 r0=0008FC34 r1=00000000 r2=0008FE8C r3=00000005 r4=00000005 r5=053E0002 lr=00019E24 target=00000000
+[t+20.566832s][T12484] [BOARD] Azera OEM init pc=000150D0 r0=0008FC34 r1=053E0002 r2=0008FE8C r3=00000005 r4=00000005 r5=053E0002 lr=00019E38 target=00000000
+[t+20.566886s][T12484] [BOARD] Azera OEM init pc=000150F0 r0=00002EEE r1=D1AFFE60 r2=00000000 r3=00044D50 r4=0008FC34 r5=053E0002 lr=00023780 target=00000000
+[t+20.572152s][T12484] [BOARD] Azera OEM init pc=0001511C r0=00091120 r1=0003BC24 r2=0003BC1C r3=00044AD4 r4=0008FC34 r5=053E0002 lr=0003BC34 target=00000000
+[t+20.572545s][T12484] [BOARD] Azera OEM init pc=0001512C r0=005A0A03 r1=D1AFFE60 r2=0008FF00 r3=00000001 r4=0008FC34 r5=053E0002 lr=000144A4 target=00000000
+[t+20.573976s][T12484] [BOARD] Azera OEM init pc=0001515C r0=00092260 r1=D1AFFE60 r2=0008FF00 r3=00092260 r4=0008FC34 r5=005A0A03 lr=0002249C target=0003BA84
+[t+20.574013s][T12484] [BOARD] Azera OEM init pc=00015194 r0=00092940 r1=00091228 r2=00000000 r3=0003B930 r4=0008FC34 r5=005A0A03 lr=00019D88 target=00000000
+[t+20.574331s][T12484] [BOARD] Azera OEM init pc=40028C1C r0=005F0A03 r1=00000003 r2=0008FF00 r3=005F0A03 r4=00092960 r5=00000000 lr=00022808 target=00000000
+[t+20.574354s][T12484] [BOARD] Azera OEM init pc=40028C38 r0=0008FBD0 r1=005F0A03 r2=00000000 r3=005F0A03 r4=00000003 r5=00000000 lr=40028C38 target=00000000
+[t+20.574395s][T12484] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D1AFFE60 r2=0008FF00 r3=00000001 r4=00000003 r5=00000000 lr=840224C0 target=00000000
+[t+20.574414s][T12484] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D1AFFE60 r2=005F0A03 r3=005F0A03 r4=00092960 r5=00000000 lr=00022808 target=00000000
+[t+20.574643s][T12484] [BOARD] Azera OEM init pc=40028C1C r0=00600A03 r1=00000003 r2=0008FF00 r3=00600A03 r4=000929A0 r5=00000000 lr=00022808 target=00000000
+[t+20.574662s][T12484] [BOARD] Azera OEM init pc=40028C38 r0=0008FBD0 r1=00600A03 r2=00000000 r3=00600A03 r4=00000003 r5=00000000 lr=40028C38 target=00000000
+[t+20.574708s][T12484] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D1AFFE60 r2=0008FF00 r3=00000001 r4=00000003 r5=00000000 lr=840224C0 target=00000000
+[t+20.574731s][T12484] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D1AFFE60 r2=00600A03 r3=00600A03 r4=000929A0 r5=00000000 lr=00022808 target=00000000
+[t+20.574758s][T12484] [BOARD] Azera OEM init pc=000151C4 r0=000929A0 r1=D1AFFE60 r2=00600A03 r3=00600A03 r4=0008FC34 r5=005A0A03 lr=00022808 target=00000000
+[t+20.574773s][T12484] [BOARD] Azera OEM init pc=000151DC r0=000442B8 r1=0008FC34 r2=00000000 r3=0003BEDC r4=0008FC34 r5=005A0A03 lr=000151E0 target=00000000
+[t+20.574796s][T12484] [BOARD] Azera OEM init pc=00019B0C r0=000442B8 r1=0008FC34 r2=00000000 r3=0003BEDC r4=0008FC34 r5=005A0A03 lr=000151E0 target=00019B0C
+[t+20.574813s][T12484] [BOARD] Azera OEM init pc=00019878 r0=0008FC34 r1=0003D4C8 r2=00000000 r3=0000A641 r4=0008FC34 r5=005A0A03 lr=00019B38 target=00000000
+[t+20.578626s][T12484] [BOARD] Azera OEM init pc=00019970 r0=00000001 r1=0008F77C r2=00000000 r3=00000000 r4=0003D4C8 r5=0008FC34 lr=000156D4 target=00000000
+[t+20.578716s][T12484] [BOARD] Azera OEM init pc=000199BC r0=00092B20 r1=00029EBC r2=00000001 r3=00042B88 r4=0003D4C8 r5=0008FC34 lr=0002A1EC target=00023C88
+[t+20.594812s][T12484] [BOARD] Azera OEM init pc=00019AAC r0=0000A641 r1=00000000 r2=00000007 r3=0008F7A4 r4=00000001 r5=000933A0 lr=00019AAC target=00000000
+[t+20.594847s][T12484] [BOARD] Azera OEM init pc=00019B38 r0=00000001 r1=00000000 r2=00000007 r3=0008F7A4 r4=0008FC34 r5=005A0A03 lr=00019AAC target=00000000
+[t+20.594923s][T12484] [BOARD] Azera OEM init pc=00019CF4 r0=0008F9F8 r1=0008FAFA r2=00000000 r3=00000000 r4=0008FC34 r5=00000000 lr=00019CF4 target=00000000
+[t+20.594948s][T12484] [BOARD] Azera OEM init pc=0001C81C r0=00091120 r1=0008FAFA r2=00000000 r3=00000000 r4=0008FC34 r5=00000000 lr=00019CFC target=00000000
+[t+20.594964s][T12484] [BOARD] Azera OEM init pc=0001B24C r0=00091120 r1=00000000 r2=0008F9F0 r3=00000000 r4=0008FC34 r5=00000000 lr=0001C830 target=00000000
+[t+20.595136s][T12484] [BOARD] Azera OEM init pc=00019CFC r0=00044B40 r1=00044B40 r2=80808080 r3=00000000 r4=0008FC34 r5=00000000 lr=000145CC target=00000000
+[t+20.595154s][T12484] [BOARD] Azera OEM init pc=00019D08 r0=0000A641 r1=00044B40 r2=80808080 r3=00000000 r4=0008FC34 r5=00000000 lr=000145CC target=00000000
+[t+20.595219s][T12484] [BOARD] Azera OEM init pc=00014AEC r0=0008FC34 r1=00044B40 r2=80808080 r3=00000000 r4=0008FC34 r5=00000000 lr=00019D10 target=00000000
+[t+20.596452s][T12484] [BOARD] Azera OEM init pc=0001A214 r0=00091120 r1=0008F9EC r2=00000003 r3=FFFFFFE0 r4=00000003 r5=00000000 lr=00014B28 target=00000000
+[t+20.596516s][T12484] [BOARD] Azera OEM init pc=C0934E70 r0=D4058C20 r1=0008F9EC r2=00000003 r3=C0934E70 r4=D4058BE0 r5=00000000 lr=C0263DE4 target=00000000
+[t+20.596538s][T12484] [BOARD] Azera OEM init pc=C0934EA0 r0=00000000 r1=053F0002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EA0 target=00000000
+[t+20.596550s][T12484] [BOARD] Azera OEM init pc=C0934EC0 r0=00000000 r1=053F0002 r2=00000000 r3=00000001 r4=D04A4060 r5=00000003 lr=C0934EC0 target=00000000
+[t+20.596576s][T12484] [BOARD] Azera OEM init pc=C0934F78 r0=00000005 r1=000000E2 r2=00000001 r3=00000001 r4=D04A4060 r5=00000003 lr=D1AFFCB0 target=00000000
+[t+20.596595s][T12484] [BOARD] Azera OEM init pc=C0934F94 r0=00002EEF r1=00000000 r2=00000106 r3=00002DE9 r4=D04A4060 r5=00000003 lr=C0934F7C target=00000000
+[t+20.596616s][T12484] [BOARD] Azera OEM init pc=C0937A60 r0=01520003 r1=00000000 r2=00000000 r3=00000000 r4=D04A4060 r5=00000003 lr=C0934FC8 target=00000000
+[t+20.596684s][T12484] [BOARD] Azera OEM init pc=C0935008 r0=053F0003 r1=00000000 r2=053F0003 r3=FFFFCBAC r4=D04A4060 r5=00000003 lr=C0935008 target=E15C0002
+[t+20.596703s][T12484] [BOARD] Azera OEM init pc=C09325A4 r0=D04A4060 r1=00000000 r2=053F0003 r3=FFFFCBAC r4=D04A4060 r5=00000003 lr=C0935010 target=E15C0002
+[t+20.596714s][T12484] [BOARD] Azera OEM init pc=C09325C0 r0=D04A4284 r1=00000000 r2=053F0003 r3=D04A42C0 r4=C0932200 r5=D04A4060 lr=C0935010 target=00000012
+[t+20.596741s][T12484] [BOARD] Azera Micom UART regs=D04C0000 physical=4806A000 ierptr=D04C0004 count=6
+[t+20.596751s][T12484] [BOARD] Azera OEM init pc=C0936D5C r0=D04A42E0 r1=D1AFFCB0 r2=D1AFFC98 r3=00000000 r4=C093599C r5=D04A4060 lr=C09359A4 target=00000000
+[t+20.596776s][T12484] [BOARD] Azera OEM init pc=C0936F28 r0=00000001 r1=FFFFFFFF r2=00001011 r3=00000000 r4=D04A42E0 r5=D04A42E0 lr=C0936E28 target=00000000
+[t+20.596810s][T12484] [BOARD] Azera OEM init pc=C09370CC r0=00000060 r1=00000000 r2=00000001 r3=00000000 r4=00000001 r5=D04A42E0 lr=C0936FA8 target=00000000
+[t+20.596835s][T12484] [BOARD] Azera experimental simulated Micom peer enabled
+[t+20.596854s][T12484] [BOARD] Azera OEM init pc=C09370CC r0=00000000 r1=00000000 r2=00000000 r3=00000100 r4=00000000 r5=D04A42E0 lr=C09370E4 target=00000000
+[t+20.596971s][T12484] [BOARD] Azera OEM init pc=C09325A4 r0=D04A4060 r1=00000000 r2=00000000 r3=00000000 r4=D04A4060 r5=D04A4060 lr=C0934930 target=00000000
+[t+20.596989s][T12484] [BOARD] Azera OEM init pc=C09325C0 r0=D04A4284 r1=00000000 r2=00000000 r3=D04A42C0 r4=C0932200 r5=D04A4060 lr=C0934930 target=00000012
+[t+20.597179s][T12484] [BOARD] Azera OEM init pc=C093712C r0=053F0003 r1=00000000 r2=053F0003 r3=FFFFCBAC r4=00000000 r5=D04A42E0 lr=C093712C target=E15C0002
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+20.597629s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+20.599030s][T12484] [GUEST] [guest] cerf_guest: tmpump run result 0x00000001
+[t+20.599055s][T12484] [GUEST_HOST] [TaskMgr] cmd 4 (ticket 2) succeeded (err=0)
+[t+20.630679s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+20.653818s][T12484] [NKDBG] UART3: [DrFish] Build Date :Jun 15 2012  17:30:53 
+[t+20.653966s][T12484] [NKDBG] UART3: [DrFish] Time at main entry : 12030 
+[t+20.654053s][T12484] [NKDBG] UART3: [DrFish] vfp mode : 0x1010000 
+[t+20.655822s][T12484] [NKDBG] UART3: GPS_Open
+[t+20.656251s][T12484] [NKDBG] UART3: EPSON RTC Open 
+[t+20.656899s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 2
+[t+20.656993s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 3
+[t+20.657075s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 4
+[t+20.657152s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 5
+[t+20.657241s][T12484] [NKDBG] UART3: WARN: I2C: Write failed (SA=0x51, register=0x0000000D)
+[t+20.657356s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 2
+[t+20.657433s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 3
+[t+20.657508s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 4
+[t+20.657582s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 5
+[t+20.657666s][T12484] [NKDBG] UART3: WARN: I2C: Write failed (SA=0x51, register=0x0000000D)
+[t+20.657760s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 2
+[t+20.657835s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 3
+[t+20.657912s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 4
+[t+20.657991s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 5
+[t+20.658075s][T12484] [NKDBG] UART3: WARN: I2C: Write failed (SA=0x51, register=0x0000000D)
+[t+20.658115s][T12484] [NKDBG] UART3: WriteEPS Error: ret : 0x0
+[t+20.658211s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 2
+[t+20.658286s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 3
+[t+20.658360s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 4
+[t+20.658434s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 5
+[t+20.658518s][T12484] [NKDBG] UART3: WARN: I2C: Write failed (SA=0x51, register=0x0000000F)
+[t+20.658611s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 2
+[t+20.658685s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 3
+[t+20.658760s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 4
+[t+20.658834s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 5
+[t+20.658919s][T12484] [NKDBG] UART3: WARN: I2C: Write failed (SA=0x51, register=0x0000000F)
+[t+20.659013s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 2
+[t+20.659087s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 3
+[t+20.659160s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 4
+[t+20.659235s][T12484] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 5
+[t+20.659317s][T12484] [NKDBG] UART3: WARN: I2C: Write failed (SA=0x51, register=0x0000000F)
+[t+20.659351s][T12484] [NKDBG] UART3: WriteEPS Error: ret : 0x0
+[t+20.660115s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+20.660157s][T12484] [NKDBG] UART3: [HACO_DBG] EPSON RTC: I2C Read rcvbuf(0x00) 
+[t+20.660191s][T12484] [NKDBG] UART3: [HACO_DBG] EPSON RTC Getting!! status(0x0)
+[t+20.660893s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+20.661600s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+20.662304s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+20.663004s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+20.663702s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+20.664407s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+20.664458s][T12484] [NKDBG] UART3: EPSON RTC I2COpen OK!! (OMAP_DEVICE_I2C2) '0x5560003'
+[t+20.664616s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[LOG] Category NKDBG suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+24.362085s][T12484] [GUEST_HOST] Azera legacy autorun result ticket=2 ok=1 error=0
+[t+25.889640s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0006B7E0
+[t+25.889673s][T12484] [BOARD] Azera timer event nowNs=13437072758 pc=840512C0 cpsr=6000011F
+[t+26.314706s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+26.315617s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+26.315752s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+26.316615s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+26.316776s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+26.316869s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+26.498260s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+26.813769s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+26.813864s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+27.285907s][T12484] [NKDBG] UART1: \x16\x12\x01\x13\x16\x12\xA5\x01I\xFF\x16\x13\x01\x12\x16\x13\x8F\x02I\x8FX\x16\x14\x01\x15\x16\x14\x8F\x02J\x8F\\x16\x15\x01\x14\x16\x15\x8F\x02H\x8F_\x16\x16\x01\x17\x16\x16\x90\x02c\x90w\x16\x17\x01\x16\x16\x17\x90\x02b\x90w\x16\x18\x01\x19\x16\x18\x90\x01
+[t+27.286027s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+27.591032s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+27.591878s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+27.592007s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+27.592808s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+27.592967s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+27.593028s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+27.600251s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+28.053902s][T12484] [GUEST_HOST] Azera guest process pid=00400002 name=NK.EXE threads=96
+[t+28.053942s][T12484] [GUEST_HOST] Azera guest process pid=01770002 name=udevice.exe threads=5
+[t+28.053965s][T12484] [GUEST_HOST] Azera guest process pid=01A20002 name=udevice.exe threads=1
+[t+28.053985s][T12484] [GUEST_HOST] Azera guest process pid=031D0002 name=udevice.exe threads=1
+[t+28.054002s][T12484] [GUEST_HOST] Azera guest process pid=04770002 name=servicesd.exe threads=6
+[t+28.054013s][T12484] [GUEST_HOST] Azera guest process pid=04CC0002 name=explorer.exe threads=4
+[t+28.054021s][T12484] [GUEST_HOST] Azera guest process pid=053E0002 name=UComH_New.exe threads=3
+[t+28.054029s][T12484] [GUEST_HOST] Azera guest process pid=054C0002 name=DrFish.exe threads=2
+[t+28.054036s][T12484] [GUEST_HOST] Azera guest process pid=055E0002 name=CDPCore.exe threads=2
+[t+28.054043s][T12484] [GUEST_HOST] Azera guest process pid=05650002 name=HGaMedia.exe threads=17
+[t+28.069939s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+28.070020s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+28.537286s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+28.856047s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+28.856907s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+28.857042s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+28.857857s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+28.858017s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+28.858077s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+29.256392s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+29.340217s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+29.340318s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+29.756181s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00073801
+[t+29.756231s][T12484] [BOARD] Azera timer event nowNs=14438079856 pc=8403DE54 cpsr=6000011F
+[t+30.159099s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+30.159955s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+30.160092s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+30.160909s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+30.161068s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+30.161129s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+30.609060s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+30.609152s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+31.359583s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+31.360413s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+31.360540s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+31.361335s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+31.361493s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+31.361552s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+31.813641s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+31.813752s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+32.264444s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+32.704688s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+32.705537s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+32.705671s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+32.706480s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+32.706641s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+32.706699s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+32.707101s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+33.161434s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+33.161528s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+33.467582s][T12484] [BOARD] Azera OEM init pc=0008FB1C r0=00000001 r1=D5C2FC7C r2=0015FF00 r3=00000000 r4=00161580 r5=000202A6 lr=0008EF04 target=00000000
+[t+33.467643s][T12484] [BOARD] Azera OEM init pc=0008FB6C r0=000202A4 r1=00000000 r2=00000000 r3=00000320 r4=00161580 r5=000202A6 lr=00000000 target=00000000
+[t+33.468781s][T12484] [NKDBG] UART1: \x08\x81\x16\x19\x01\x18\x16\x19B\x02\x88\x01\xD0\x16\x1A\x01\x1B\x16\x1AB\x01\x85\xDC\x16\x1B\x01\x1A\x16\x1BB\x01\x86\xDE\x16\x1C\x01\x1D\x16\x1CB\x08\xC1\xFF\xFF\xFF\xFF\xFF\xFF\x00\x97\x16\x1D\x01\x1C\x16\x1Dq\x01`\x16\x1E\x01\x1F\x16\x1Eq\x03d\x00\x00
+[t+33.468885s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+33.476171s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0007B821
+[t+33.476193s][T12484] [BOARD] Azera timer event nowNs=15439056401 pc=D38575F8 cpsr=8000001F
+[t+33.500532s][T12484] [BOARD] Azera OEM init pc=0008FB70 r0=00000001 r1=D5C2FC7C r2=0015FF00 r3=00000001 r4=00161580 r5=000202A6 lr=0008FB70 target=00000000
+[t+33.948467s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+33.949325s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+33.949459s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+33.950285s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+33.950442s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+33.950502s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+34.314092s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+34.318846s][T12484] [BOARD] Azera OEM paint pc=41401D70 offscreen[0]=00000000 r0=700243A0 r4=00000000 r5=700243A0 r6=00000000
+[t+34.318883s][T12484] [BOARD] Azera OEM paint pc=41401D70 offscreen[4]=00000000 r0=700243A0 r4=00000000 r5=700243A0 r6=00000000
+[t+34.318905s][T12484] [BOARD] Azera OEM paint pc=41401D70 offscreen[8]=00000000 r0=700243A0 r4=00000000 r5=700243A0 r6=00000000
+[t+34.318927s][T12484] [BOARD] Azera OEM paint pc=41401D70 offscreen[12]=00000000 r0=700243A0 r4=00000000 r5=700243A0 r6=00000000
+[t+34.318942s][T12484] [BOARD] Azera OEM init pc=41401D70 r0=700243A0 r1=0015FCAC r2=0015FF00 r3=00000001 r4=00000000 r5=700243A0 lr=41415424 target=00000000
+[t+34.319719s][T12484] [BOARD] Azera OEM paint pc=41401DD4 offscreen[0]=00000000 r0=000202BC r4=41405138 r5=700243A0 r6=000202BC
+[t+34.319742s][T12484] [BOARD] Azera OEM paint pc=41401DD4 offscreen[4]=00000000 r0=000202BC r4=41405138 r5=700243A0 r6=000202BC
+[t+34.319759s][T12484] [BOARD] Azera OEM paint pc=41401DD4 offscreen[8]=00000000 r0=000202BC r4=41405138 r5=700243A0 r6=000202BC
+[t+34.319772s][T12484] [BOARD] Azera OEM paint pc=41401DD4 offscreen[12]=00000000 r0=000202BC r4=41405138 r5=700243A0 r6=000202BC
+[t+34.319784s][T12484] [BOARD] Azera OEM init pc=41401DD4 r0=000202BC r1=D5C2FA98 r2=0015FF00 r3=00000000 r4=41405138 r5=700243A0 lr=41401D7C target=00000000
+[t+34.475990s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+34.476080s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+34.476360s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+34.626032s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+35.239817s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+35.240661s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+35.240794s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+35.241580s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+35.241742s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+35.241805s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+35.698928s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+35.699016s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+35.999784s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+36.455871s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+36.456728s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+36.456855s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+36.457631s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+36.457790s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+36.457849s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+36.460287s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+36.918556s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+36.918644s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+37.210792s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00083842
+[t+37.210831s][T12484] [BOARD] Azera timer event nowNs=16440063480 pc=C011C930 cpsr=6000011F
+[t+37.527515s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+37.680509s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+37.681359s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+37.681491s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+37.682322s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+37.682487s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+37.682549s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+38.142714s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+38.142804s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+38.601156s][T12484] [NKDBG] UART3: Soft_Reset
+[t+38.601208s][T12484] [NKDBG] UART3: ISP1504_reset 2
+[t+38.603909s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+38.923370s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+38.924304s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+38.924454s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+38.925356s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+38.925521s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+38.925582s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+39.395075s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+39.395439s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+39.395512s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+39.553296s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+39.581638s][T12484] [NKDBG] UART1: \x08\x16\x1F\x01\x1E\x16\x1F\xE0\x02g\x01\x9B\x16 \x01!\x16 \xE0\x02\x04q\xB7\x16!\x01 \x16!\xD0\x01I\xB9\x16"\x01#\x16"\xD0\x01I\xBA\x16#\x01"\x16#\xD8\x01J\xB0\x16$\x01%\x16$q\x02Iqo\x16%\x01$\x16%q\x02Jqm\x16&\x01'\x16&q\x02Iqm\x16'\x01&\x16'q\x02Jqo\x16
+[t+40.166432s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+40.167274s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+40.167404s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+40.168210s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+40.168364s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+40.168422s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+40.626762s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+40.626852s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+40.783584s][T12484] [NKDBG] UART3: [SysMag-0:0:5:360]: Attantion !!!!!! - This is SUB MODE.......ON,  Current app: 0x71, Current mode: 0x60 
+[t+40.783620s][T12484] [NKDBG] UART3:  
+[t+40.783969s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+41.057800s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0008B863
+[t+41.057837s][T12484] [BOARD] Azera timer event nowNs=17441070558 pc=C011ED38 cpsr=6000011F
+[t+41.073404s][T12484] [NKDBG] UART3: [SysMag-0:0:5:435]: Attantion !!!!!! - This is MAIN MODE.......
+[t+41.073436s][T12484] [NKDBG] UART3:  
+[t+41.073717s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+41.415237s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+41.416094s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+41.416230s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+41.417126s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+41.417292s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+41.417352s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+41.889967s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+41.890060s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+42.192729s][T12484] [NKDBG] UART3: \x1B[46m [CBASE-1441536] ERROR--SendMessage(m_hBluetooth, WM_COPYDATA, NULL, (LPARAM)&cd); \x1B[0m
+[t+42.193132s][T12484] [NKDBG] UART3: \x1B[36m [lRadioRequestRText()] ------------------>>> \x1B[0m
+[t+42.198971s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+42.254533s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+42.312537s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+42.368345s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+42.426824s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+42.489806s][T12484] [NKDBG] UART1: (\x01)\x16(\xE0\x06\x0B\x00\x01\x18\x01\xAAw\x16)\x01(\x16)\xE0\x06\x0B\x03\x01\x18\x01\x00\xDF\x16*\x01+\x16*q\x02e\xFF\xC3\x16+\x01*\x16+q\x02Iq`\x16,\x01-\x16,q\x02Jqd\x16-\x01,\x16-\x90\x02b\x90M\x16.\x01/\x16.\x90\x02c\x90O\x16/\x01.\x16/1\x02\x8A\x01
+[t+42.489951s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+42.689808s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+42.690644s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+42.690776s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+42.691532s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+42.691686s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+42.691746s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+43.095047s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+43.095137s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+43.147680s][T12484] [NKDBG] UART3: +++++++++ FREE=146552 KBytes +++++++++
+[t+43.384521s][T12484] [BOARD] Azera OEM init pc=000129E4 r0=04B0070E r1=00000000 r2=003DFE8C r3=00000005 r4=00000005 r5=003DFE8C lr=000D0344 target=00000000
+[t+43.386312s][T12484] [NKDBG] UART3: [HCS 00:00:00:000] NAVI app start!!!
+[t+43.386390s][T12484] [BOARD] Azera OEM init pc=000129FC r0=00000000 r1=D690FE60 r2=003DFF00 r3=00000001 r4=00000005 r5=04B0070E lr=000110E4 target=00000000
+[t+43.386890s][T12484] [BOARD] Azera OEM init pc=00012A04 r0=89BD00C0 r1=00000000 r2=04B1070F r3=FFFFCBAC r4=00000005 r5=04B0070E lr=00012A04 target=E15C0002
+[t+43.387065s][T12484] [BOARD] Azera OEM init pc=00012A44 r0=00000000 r1=D690FE60 r2=003DFF00 r3=00000001 r4=00000005 r5=04B0070E lr=00012A28 target=00000000
+[t+43.388308s][T12484] [BOARD] Azera OEM init pc=000CC4A4 r0=00000000 r1=D690FE60 r2=003DFF00 r3=00000001 r4=00000005 r5=04B0070E lr=00012A48 target=00000000
+[t+43.389605s][T12484] [BOARD] Azera OEM init pc=00012A48 r0=002C6468 r1=00000000 r2=00000000 r3=00000000 r4=00000005 r5=04B0070E lr=000CC4BC target=00000000
+[t+43.389755s][T12484] [NKDBG] UART3: [HCS 00:00:00:000] after InitShotList().
+[t+43.389785s][T12484] [BOARD] Azera OEM init pc=00012A54 r0=00000000 r1=D690FE60 r2=003DFF00 r3=00000001 r4=00000005 r5=04B0070E lr=000110E4 target=00000000
+[t+43.389807s][T12484] [BOARD] Azera OEM init pc=00012730 r0=00000000 r1=D690FE60 r2=003DFF00 r3=00000001 r4=00000005 r5=04B0070E lr=00012A58 target=00000000
+[t+43.391117s][T12484] [BOARD] Azera OEM init pc=00012750 r0=003E28E0 r1=00000012 r2=000000AF r3=0029D9E0 r4=0024C4CC r5=04B0070E lr=00000003 target=00000000
+[t+43.391137s][T12484] [BOARD] Azera OEM init pc=0001259C r0=003E28E0 r1=00000012 r2=000000AF r3=0029D9E0 r4=0024C4CC r5=04B0070E lr=00012754 target=00000000
+[t+43.401274s][T12484] [NKDBG] UART3: [HCS 16747:16640:00:000] after LoadConfig()
+[t+43.401325s][T12484] [BOARD] Azera OEM init pc=000125CC r0=00000000 r1=D690FE60 r2=003DFF00 r3=00000001 r4=0024C4CC r5=04B0070E lr=000110E4 target=00000000
+[t+43.403956s][T12484] [NKDBG] UART3: [HCS:00:00:00:000] ################################################# 
+[t+43.404129s][T12484] [NKDBG] UART3: [HCS:00:00:00:000] ############# [ Model  ==> HG ] ################# 
+[t+43.404275s][T12484] [NKDBG] UART3: [HCS:00:00:00:000] ################################################# 
+[t+43.404301s][T12484] [BOARD] Azera OEM init pc=000125D4 r0=00007B4A r1=D690FE60 r2=003DFF00 r3=00000001 r4=0024C4CC r5=04B0070E lr=0003DE8C target=00000000
+[t+43.405247s][T12484] [NKDBG] UART3: [HCS 8995:8995:8995:8995] Not exist language file --> ENGLISH
+[t+43.410342s][T12484] [NKDBG] UART3: [HCS 8995:00:62184:061] write language file
+[t+43.410380s][T12484] [BOARD] Azera OEM init pc=000125DC r0=00000000 r1=D690FE60 r2=003DFF00 r3=00000001 r4=0024C4CC r5=04B0070E lr=000110E4 target=00000000
+[t+43.410398s][T12484] [BOARD] Azera OEM init pc=0003CFA4 r0=0024C4F8 r1=D690FE60 r2=003DFF00 r3=00000001 r4=0024C4CC r5=04B0070E lr=000125E4 target=00000000
+[t+43.410412s][T12484] [BOARD] Azera OEM init pc=000125E4 r0=00000001 r1=D690FE60 r2=003DFF00 r3=54400000 r4=0024C4CC r5=04B0070E lr=000125E4 target=00000000
+[t+43.410436s][T12484] [BOARD] Azera OEM init pc=000125F0 r0=00000041 r1=00000004 r2=003DFF00 r3=54400000 r4=0024C4CC r5=04B0070E lr=000125E4 target=00000000
+[t+43.410460s][T12484] [BOARD] Azera navigation priority import target=40028C1C
+[t+43.410473s][T12484] [BOARD] Azera OEM init pc=000CF6E4 r0=00000041 r1=00000004 r2=003DFF00 r3=54400000 r4=0024C4CC r5=04B0070E lr=000125F4 target=00000000
+[t+43.410498s][T12484] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000004 r2=003DFF00 r3=54400000 r4=0024C4CC r5=04B0070E lr=000125F4 target=00000000
+[t+43.410524s][T12484] [BOARD] Azera OEM init pc=40028C38 r0=003DFB18 r1=00000041 r2=00000000 r3=54400000 r4=00000004 r5=04B0070E lr=40028C38 target=00000000
+[t+43.417026s][T12484] [NKDBG] UART3: [CBase] OnMsgReproc devID 0xe0, protocol->bFuncCode 0x1b, pData[0] 0x0, pData[1] 0x0 
+[t+43.417221s][T12484] [NKDBG] UART3: [CBase 3] OnMsgReproc devID 0xe0, protocol->bFuncCode 0x1b ++++++++++++
+[t+43.417317s][T12484] [NKDBG] UART3: [MICOM->SYSTEM] change display mode to [0x00]
+[t+43.417358s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=028 value=00000000
+[t+43.417372s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=040 value=0016DFA0
+[t+43.417433s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=044 value=006105E0
+[t+43.417455s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=05C value=00000000
+[t+43.417470s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=068 value=00000000
+[t+43.417485s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=06C value=00000000
+[t+43.417504s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=070 value=00000000
+[t+43.417518s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=074 value=00000000
+[t+43.417532s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=100 value=00000000
+[t+43.417553s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=104 value=00000001
+[t+43.417568s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=110 value=00000000
+[t+43.417586s][T12484] [BOARD] Azera OEM init pc=00029210 r0=0000006D r1=00000000 r2=0015FF00 r3=00000000 r4=40D11CCC r5=FFFFFFFF lr=40CF1798 target=00000000
+[t+43.417685s][T12484] [NKDBG] UART3: \x1B[35m [CBase] lSystemHandleReceivedProtocol (ret)==> 109  \x1B[0m
+[t+43.417770s][T12484] [NKDBG] UART3: \x1B[33m [CBase] SYSTEM_HIDE_AV Disp Mode ---0-------\x1B[0m
+[t+43.417842s][T12484] [NKDBG] UART3: \x1B[33m [CBase] SYSTEM_HIDE_AV Power State ---1-------\x1B[0m
+[t+43.417913s][T12484] [NKDBG] UART3: \x1B[33m [CBase] SYSTEM_HIDE_AV m_nPoweroffSetting ---0-------\x1B[0m
+[t+43.417986s][T12484] [NKDBG] UART3: \x1B[33m [CBase] SYSTEM_HIDE_AV m_nTmpPoweroffSetting ---0-------\x1B[0m
+[t+43.418067s][T12484] [NKDBG] UART3: \x1B[33m [CBase] SYSTEM_HIDE_AV ShotIndex ----1-------\x1B[0m
+[t+43.418144s][T12484] [NKDBG] UART3: ___[AYS.CBASE]$$$$$$$$$Close***TMUINFO_MODE_cur3shot:-1_
+[t+43.418330s][T12484] [NKDBG] UART3: \x1B[1;34m[MMCODEC]\x1B[0m : CMMCODEC::ShowVideo -- 0 
+[t+43.418383s][T12484] [NKDBG] UART3: \x1B[1;34m[MMCODEC]\x1B[0m : m_bShowWindow != bShow 
+[t+43.418460s][T12484] [NKDBG] UART3: [LibVideo] ShowOverlay : [0]
+[t+43.418608s][T12484] [BOARD] Azera OEM init pc=00015DC4 r0=001606C0 r1=00000006 r2=00610370 r3=000AFFB0 r4=0016DFA0 r5=00000006 lr=00017850 target=00015ED0
+[t+43.419937s][T12484] [NKDBG] UART3: \x1B[31m[CHMI BLACK BOX] HideShot src 4+++ \x1B[0m
+[t+43.420719s][T12484] [NKDBG] UART3:  [CHMI BLACK BOX] HideShot hide succ !!
+[t+43.420799s][T12484] [NKDBG] UART3: \x1B[31m[CHMI BLACK BOX] HideShot src 4---- \x1B[0m
+[t+43.420830s][T12484] [BOARD] Azera OEM init pc=00017404 r0=006105E0 r1=FFFFFFFF r2=00000000 r3=00000000 r4=00610480 r5=00000000 lr=00025724 target=00000000
+[t+43.420907s][T12484] [BOARD] Azera OEM init pc=00015DC4 r0=007E4660 r1=00000002 r2=00000000 r3=000AD4A8 r4=007E4660 r5=00000000 lr=000424E0 target=00015ED0
+[t+43.421283s][T12484] [NKDBG] UART3:  \x1B[46m [CBASE-7275] ShowClockSetup m_rp2ndShotMngr idx -1 option 0  IsShotHide() 1\x1B[0m
+[t+43.518611s][T12484] [GUEST_HOST] Azera guest window hwnd=70023AC0 pid=05650002 visible=1 title=
+[t+43.518656s][T12484] [GUEST_HOST] Azera guest window hwnd=700240A0 pid=05650002 visible=0 title=
+[t+43.518679s][T12484] [GUEST_HOST] Azera guest window hwnd=70023F80 pid=05650002 visible=0 title=
+[t+43.518698s][T12484] [GUEST_HOST] Azera guest window hwnd=70023E80 pid=05650002 visible=0 title=
+[t+43.518711s][T12484] [GUEST_HOST] Azera guest window hwnd=70023DA0 pid=05650002 visible=0 title=
+[t+43.518724s][T12484] [GUEST_HOST] Azera guest window hwnd=70023CC0 pid=05650002 visible=0 title=
+[t+43.518737s][T12484] [GUEST_HOST] Azera guest window hwnd=70023BC0 pid=05650002 visible=0 title=
+[t+43.518749s][T12484] [GUEST_HOST] Azera guest window hwnd=700239C0 pid=05650002 visible=0 title=
+[t+43.518760s][T12484] [GUEST_HOST] Azera guest window hwnd=70022EE0 pid=053E0002 visible=0 title=
+[t+43.518771s][T12484] [GUEST_HOST] Azera guest window hwnd=70022480 pid=04CC0002 visible=0 title=
+[t+43.518823s][T12484] [GUEST_HOST] Azera guest window hwnd=700222A0 pid=04CC0002 visible=1 title=
+[t+43.518844s][T12484] [GUEST_HOST] Azera guest window hwnd=700243A0 pid=05650002 visible=1 title=
+[t+43.518860s][T12484] [GUEST_HOST] Azera guest window hwnd=700237E0 pid=05650002 visible=0 title=
+[t+43.518872s][T12484] [GUEST_HOST] Azera guest window hwnd=700225A0 pid=04CC0002 visible=0 title=
+[t+43.518884s][T12484] [GUEST_HOST] Azera guest window hwnd=700217C0 pid=04CC0002 visible=0 title=
+[t+43.518898s][T12484] [GUEST_HOST] Azera guest window hwnd=70021640 pid=04CC0002 visible=1 title=
+[t+43.518910s][T12484] [GUEST_HOST] Azera guest window hwnd=700231A0 pid=055E0002 visible=0 title=
+[t+43.518923s][T12484] [GUEST_HOST] Azera guest window hwnd=70022B60 pid=04CC0002 visible=0 title=
+[t+43.518935s][T12484] [GUEST_HOST] Azera guest window hwnd=70021EC0 pid=01770002 visible=0 title=
+[t+43.518947s][T12484] [GUEST_HOST] Azera guest window hwnd=70020CE0 pid=01770002 visible=0 title=
+[t+43.518959s][T12484] [GUEST_HOST] Azera guest window hwnd=700207E0 pid=00400002 visible=0 title=
+[t+43.596029s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+43.656559s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+43.853308s][T12484] [NKDBG] UART3: \x1B[46m [CBASE-1441536] ERROR--SendMessage(m_hBluetooth, WM_COPYDATA, NULL, (LPARAM)&cd); \x1B[0m
+[t+43.856596s][T12484] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+43.856630s][T12484] [BOARD] Azera timer event nowNs=18082946788 pc=84051258 cpsr=A000011F
+[t+43.856680s][T12484] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+43.856692s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+43.856698s][T12484] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+43.856704s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+43.856761s][T12484] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+43.856780s][T12484] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+43.856787s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+43.857439s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+43.913801s][T12484] [NKDBG] UART3: $$$$$$$$$$ [T].[M].[U]...[Request!!EcoCoach ] !$$$$$$$$$
+[t+43.915607s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+44.154849s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+44.155750s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+44.156066s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+44.157195s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+44.157500s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+44.157562s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+44.554943s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+44.555032s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+45.298074s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00093883
+[t+45.298115s][T12484] [BOARD] Azera timer event nowNs=18442047120 pc=C007BAA8 cpsr=A000011F
+[t+45.378297s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+45.379351s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+45.379485s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+45.380446s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+45.380639s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+45.380708s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+45.623229s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+45.680512s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+45.792539s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+45.792627s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+46.534423s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+46.602532s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+46.654028s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+46.654960s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+46.655139s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+46.656056s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+46.656233s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+46.656292s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+46.665825s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+47.081679s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+47.081781s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+47.509988s][T12484] [NKDBG] UART3: [CBase] OnMsgReproc devID 0xe0, protocol->bFuncCode 0x31, pData[0] 0x22, pData[1] 0x0 
+[t+47.510103s][T12484] [NKDBG] UART3: [CBase 3] OnMsgReproc devID 0xe0, protocol->bFuncCode 0x31 ++++++++++++
+[t+47.510143s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=028 value=00000000
+[t+47.510154s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=040 value=0016DFA0
+[t+47.510161s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=044 value=006105E0
+[t+47.510169s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=05C value=00000000
+[t+47.510175s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=068 value=00000000
+[t+47.510183s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=06C value=00000000
+[t+47.510241s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=070 value=00000000
+[t+47.510260s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=074 value=00000000
+[t+47.510269s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=100 value=00000001
+[t+47.510276s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=104 value=00000001
+[t+47.510284s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=110 value=00000000
+[t+47.510290s][T12484] [BOARD] Azera OEM init pc=00029210 r0=00000082 r1=00200612 r2=0015FF00 r3=00000022 r4=40D11CCC r5=FFFFFFFF lr=00029210 target=00000000
+[t+47.510368s][T12484] [NKDBG] UART3: \x1B[35m [CBase] lSystemHandleReceivedProtocol (ret)==> 130  \x1B[0m
+[t+47.720879s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+47.776286s][T12484] [NKDBG] UART1: \x97\x160\x011\x160q\x02Iq{\x161\x010\x161q\x02Jqy\x162\x013\x162B\x01\x86\xF7\x163\x012\x163q\x02Iqx\x164\x015\x164q\x02Jq|\x165\x014\x1651\x02\x8A\x01\x8D\x166\x017\x166\x90\x02c\x90W\x167\x016\x167\x90\x02b\x90W\x168\x019\x168q\x02Iqs\x169\x018\x169q\x02
+[t+47.776422s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+47.906076s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+47.906995s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+47.907120s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+47.908107s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+47.908292s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+47.908352s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+48.310063s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+48.310155s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+49.107443s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+49.108300s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+49.108413s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+49.109234s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+49.109402s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+49.109461s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+49.406292s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0009B8A4
+[t+49.406334s][T12484] [BOARD] Azera timer event nowNs=19443054201 pc=C007BA84 cpsr=A000011F
+[t+49.538354s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+49.538471s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+49.769811s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+49.827929s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+50.356092s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+50.356954s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+50.357067s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+50.357825s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+50.357977s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+50.358035s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+50.642968s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+50.706002s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+50.763833s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+50.776076s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+50.776182s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+50.893015s][T12484] [BOARD] Azera emulated input sequence=1 action=RADIO x=0 y=0
+[t+50.896969s][T12484] [NKDBG] UART3: [CVideo] SetNaviMode ==> (0)!!!
+[t+50.897045s][T12484] [BOARD] Azera OEM init pc=00017860 r0=0016DFA0 r1=00000000 r2=00000006 r3=00000000 r4=00000000 r5=00000001 lr=0002650C target=00000000
+[t+50.897675s][T12484] [NKDBG] UART3: \x1B[41m [CShotMngr] SetAlphaBlending  OFF, src = 6, Alpha_new 0\x1B[0m
+[t+50.898437s][T12484] [NKDBG] UART3: [CBase] OnMsgReproc devID 0xe0, protocol->bFuncCode 0x1b, pData[0] 0x3, pData[1] 0x0 
+[t+50.898552s][T12484] [NKDBG] UART3: [CBase 3] OnMsgReproc devID 0xe0, protocol->bFuncCode 0x1b ++++++++++++
+[t+50.898621s][T12484] [NKDBG] UART3: [MICOM->SYSTEM] change display mode to [0x03]
+[t+50.898645s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=028 value=00000000
+[t+50.898660s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=040 value=0016DFA0
+[t+50.898684s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=044 value=006105E0
+[t+50.898697s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=05C value=00000000
+[t+50.898706s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=068 value=00000000
+[t+50.898716s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=06C value=00000000
+[t+50.898737s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=070 value=00000000
+[t+50.898759s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=074 value=00000000
+[t+50.898775s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=100 value=00000001
+[t+50.898789s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=104 value=00000001
+[t+50.898801s][T12484] [BOARD] Azera media state pc=00029210 object=00610480 offset=110 value=00000000
+[t+50.898814s][T12484] [BOARD] Azera OEM init pc=00029210 r0=0000006C r1=00000003 r2=0015FF00 r3=00000003 r4=40D11CCC r5=FFFFFFFF lr=40CF1798 target=00000000
+[t+50.898908s][T12484] [NKDBG] UART3: \x1B[35m [CBase] lSystemHandleReceivedProtocol (ret)==> 108  \x1B[0m
+[t+50.898999s][T12484] [NKDBG] UART3: \x1B[36m ShowShotShowShotShowShotShowShotShowShotShowShotShowShotShowShotShowShot \x1B[0m
+[t+50.899076s][T12484] [NKDBG] UART3: \x1B[1;34m[MMCODEC]\x1B[0m : CMMCODEC::ShowVideo -- 1 
+[t+50.899126s][T12484] [NKDBG] UART3: \x1B[1;34m[MMCODEC]\x1B[0m : m_bShowWindow != bShow 
+[t+50.899198s][T12484] [BOARD] Azera OEM init pc=00015DC4 r0=0064D000 r1=D5C2FC7C r2=00000000 r3=000AF148 r4=000BEEC0 r5=0064D000 lr=000548EC target=00015ED0
+[t+50.899569s][T12484] [BOARD] Azera OEM init pc=00015DC4 r0=007E4660 r1=00000002 r2=00000000 r3=000AD4A8 r4=007E4660 r5=00000000 lr=000424E0 target=00015ED0
+[t+50.900001s][T12484] [NKDBG] UART3: ___[AYS.CBASE] GetCurrentShotIndex() -1_33333333333333333333__
+[t+50.900051s][T12484] [BOARD] Azera OEM init pc=00017C48 r0=0016DFA0 r1=00000006 r2=00000001 r3=00000058 r4=0016DFA0 r5=00000000 lr=00018394 target=00000000
+[t+50.900119s][T12484] [NKDBG] UART3: [CShotMngr] <<<<<<flag>>>>>> 1, src 88 
+[t+50.900149s][T12484] [BOARD] Azera OEM graphics HMI base=413E0000 show=413E4E74 osBeginPaint=41401D70 osFlush=4140197C osFlush2=41401AC8
+[t+50.900163s][T12484] [BOARD] Azera OEM init pc=00015DA0 r0=001606C0 r1=00610370 r2=0015FF00 r3=000AFFB0 r4=40D11CCC r5=00000006 lr=00017CB8 target=00015ED0
+[t+50.920669s][T12484] [NKDBG] UART3: [CShotMngr-ShowShot] iShotIndex 6, flag = NO VIDEO 
+[t+50.920841s][T12484] [NKDBG] UART3: [CShotMngr-ShowShot]ScrOff 0, Cubis 0, Snd 0, BlkCurt 7602275, Bat 0, Video 0, DispSet 0, AVSet 0 
+[t+50.920919s][T12484] [BOARD] Azera OEM init pc=00017860 r0=0016DFA0 r1=00000000 r2=0000002A r3=00000006 r4=00000000 r5=00000000 lr=00017E14 target=00000000
+[t+50.921425s][T12484] [NKDBG] UART3: \x1B[41m [CShotMngr] SetAlphaBlending  OFF, src = 42, Alpha_new 0\x1B[0m
+[t+50.921492s][T12484] [BOARD] Azera OEM init pc=00017404 r0=0016DFA0 r1=FFFFFFFF r2=00000000 r3=00000000 r4=00610480 r5=00000000 lr=00022C38 target=00000000
+[t+50.922193s][T12484] [NKDBG] UART3: \x1B[1;34m[MMCODEC]\x1B[0m : CMMCODEC::ShowVideo -- 1 
+[t+50.922249s][T12484] [NKDBG] UART3: \x1B[1;34m[MMCODEC]\x1B[0m : m_bShowWindow == bShow 
+[t+50.922325s][T12484] [NKDBG] UART3: [LibVideo] ShowOverlay : [1]
+[t+50.922401s][T12484] [NKDBG] UART3: \x1B[35m [CBase] -- bSubShow: Main mode \x1B[0m
+[t+50.922470s][T12484] [NKDBG] UART3: \x1B[35m  - nSubMode: 1, nDispModeShow: Show \x1B[0m
+[t+50.922522s][T12484] [NKDBG] UART3: \x1B[35m [CBase] -- wstr : 4 \x1B[0m
+[t+50.922629s][T12484] [NKDBG] UART3: [SYSTEM->MICOM New version] mainType - submodeId <= [0x00, \x1B[36m 0x01, MAIN \x1B[0m] 
+[t+50.922715s][T12484] [NKDBG] UART3: [SYSTEM->MICOM New version] [MainMode:0x03,\x1B[36m Submode: 0x00 \x1B[0m]
+[t+50.922775s][T12484] [BOARD] Azera OEM init pc=00017404 r0=006105E0 r1=FFFFFFFF r2=00000000 r3=00000001 r4=00610480 r5=00000000 lr=00025724 target=00000000
+[t+50.923154s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[0]=00000000 r0=700243A0 r4=00000000 r5=0000000F r6=700243A0
+[t+50.923176s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[4]=00000000 r0=700243A0 r4=00000000 r5=0000000F r6=700243A0
+[t+50.923185s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[8]=00000000 r0=700243A0 r4=00000000 r5=0000000F r6=700243A0
+[t+50.923192s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[12]=00000000 r0=700243A0 r4=00000000 r5=0000000F r6=700243A0
+[t+50.923198s][T12484] [BOARD] Azera OEM init pc=413E211C r0=700243A0 r1=0000000F r2=00000000 r3=00000000 r4=00000000 r5=0000000F lr=F101FFFC target=00000000
+[t+50.923224s][T12484] [BOARD] Azera OEM paint pc=41401D70 offscreen[0]=00000000 r0=700243A0 r4=0002B6A0 r5=00000000 r6=001606C0
+[t+50.923239s][T12484] [BOARD] Azera OEM paint pc=41401D70 offscreen[4]=00000000 r0=700243A0 r4=0002B6A0 r5=00000000 r6=001606C0
+[t+50.923323s][T12484] [BOARD] Azera OEM paint pc=41401D70 offscreen[8]=00000000 r0=700243A0 r4=0002B6A0 r5=00000000 r6=001606C0
+[t+50.923344s][T12484] [BOARD] Azera OEM paint pc=41401D70 offscreen[12]=00000000 r0=700243A0 r4=0002B6A0 r5=00000000 r6=001606C0
+[t+50.923351s][T12484] [BOARD] Azera OEM init pc=41401D70 r0=700243A0 r1=0015FCC8 r2=000BCC00 r3=00000000 r4=0002B6A0 r5=00000000 lr=413E6290 target=00000000
+[t+50.923612s][T12484] [BOARD] Azera OEM paint pc=41401DD4 offscreen[0]=00000000 r0=00080293 r4=41405138 r5=700243A0 r6=00080293
+[t+50.923631s][T12484] [BOARD] Azera OEM paint pc=41401DD4 offscreen[4]=00000000 r0=00080293 r4=41405138 r5=700243A0 r6=00080293
+[t+50.923639s][T12484] [BOARD] Azera OEM paint pc=41401DD4 offscreen[8]=00000000 r0=00080293 r4=41405138 r5=700243A0 r6=00080293
+[t+50.923645s][T12484] [BOARD] Azera OEM paint pc=41401DD4 offscreen[12]=00000000 r0=00080293 r4=41405138 r5=700243A0 r6=00080293
+[t+50.923651s][T12484] [BOARD] Azera OEM init pc=41401DD4 r0=00080293 r1=D5C2FC7C r2=0015FF00 r3=00000000 r4=41405138 r5=700243A0 lr=41401D7C target=00000000
+[t+50.923662s][T12484] [BOARD] Azera OEM init pc=0005C56C r0=001606C0 r1=00080293 r2=0015FF00 r3=00000000 r4=0002B6A0 r5=00000000 lr=413E62A0 target=00000000
+[t+50.923672s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=010 value=00060236 result=00161580 dc=00080293
+[t+50.923681s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=014 value=0006023F result=00161580 dc=00080293
+[t+50.923686s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=018 value=00000001 result=00161580 dc=00080293
+[t+50.923692s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=01C value=00000000 result=00161580 dc=00080293
+[t+50.923713s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=020 value=00000000 result=00161580 dc=00080293
+[t+50.923733s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=024 value=00000320 result=00161580 dc=00080293
+[t+50.923744s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=028 value=000001E0 result=00161580 dc=00080293
+[t+50.923768s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=02C value=00000320 result=00161580 dc=00080293
+[t+50.923789s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=030 value=000001E0 result=00161580 dc=00080293
+[t+50.923798s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=034 value=00000001 result=00161580 dc=00080293
+[t+50.923806s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=044 value=00000001 result=00161580 dc=00080293
+[t+50.923814s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=064 value=00000005 result=00161580 dc=00080293
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+51.454746s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+51.455614s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+51.455729s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+51.456601s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+51.456779s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+51.456841s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+51.704358s][T12484] [NKDBG] UART3: [SysMag-0:0:8:30]: Attantion !!!!!! - This is MAIN MODE.......
+[t+51.704397s][T12484] [NKDBG] UART3:  
+[t+51.704737s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+51.866526s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+51.866617s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+52.270733s][T12484] [NKDBG] UART3: [CBase] OnMsgReproc devID 0xe0, protocol->bFuncCode 0x31, pData[0] 0x22, pData[1] 0x0 
+[t+52.270850s][T12484] [NKDBG] UART3: [CBase 3] OnMsgReproc devID 0xe0, protocol->bFuncCode 0x31 ++++++++++++
+[t+52.271119s][T12484] [NKDBG] UART3: \x1B[35m [CBase] lSystemHandleReceivedProtocol (ret)==> 130  \x1B[0m
+[t+52.281717s][T12484] [NKDBG] UART3: \x1B[31m[CHMI BLACK BOX] ShowShot (800,0)+++src 1 \x1B[0m
+[t+52.290050s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+52.293858s][T12484] [NKDBG] UART3: \x1B[32m[CHMI BLACK BOX] ShowShot (800,0)----src 1 \x1B[0m
+[t+52.504501s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+52.504777s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+52.505614s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+52.505730s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+52.506547s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+52.506702s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+52.506761s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+52.965110s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+52.965203s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+53.596674s][T12484] [NKDBG] UART3: \x1B[46m [CBASE-1441536] ERROR--SendMessage(m_hBluetooth, WM_COPYDATA, NULL, (LPARAM)&cd); \x1B[0m
+[t+53.685559s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+53.686433s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+53.686552s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+53.691542s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+53.691783s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+53.691846s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+54.094963s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+54.095095s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+54.122634s][T12484] [NKDBG] UART1: Jqq\x16:\x01;\x16:q\x02Iqq\x16;\x01:\x16;q\x02Jqs\x16<\x01=\x16<\x90\x02b\x90\\x16=\x01<\x16=\x90\x02c\x90\\x16>\x01?\x16>1\x02\x8A\x01\x86\x16?\x01>\x16?\xE0\x06\x0B\x03\x01\x18\x01\x00\xC9\x16@\x01A\x16@q\x02Iq\x0B\x16A\x01@\x16Aq\x02Jq\x09\x16B\x01C\x16
+[t+54.123037s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+54.179335s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+54.876484s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+54.877632s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+54.877760s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+54.879748s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+54.879935s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+54.879999s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+54.895880s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+54.952579s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+55.009405s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+55.275014s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+55.275106s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+56.065336s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+56.066212s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+56.066323s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+56.067077s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+56.067227s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+56.067283s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+56.080213s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+56.137645s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+56.352001s][T12484] [NKDBG] UART3: Soft_Reset
+[t+56.352070s][T12484] [NKDBG] UART3: ISP1504_reset 2
+[t+56.456825s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+56.456913s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+56.556204s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000AB8E6
+[t+56.556244s][T12484] [BOARD] Azera timer event nowNs=21445068365 pc=C007B938 cpsr=A000011F
+[t+57.255981s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+57.256839s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+57.256956s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+57.257718s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+57.257871s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+57.257927s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+57.649980s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+57.650072s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+58.066392s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+58.123168s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+58.460822s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+58.461714s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+58.461826s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+58.462589s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+58.462741s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+58.462798s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+58.855350s][T12484] [NKDBG] UART1: Bq\x02Iq\x09\x16C\x01B\x16Cq\x02Jq\x0B\x16D\x01E\x16D1\x02\x8A\x01\xFC\x16E\x01D\x16E\x90\x02c\x90$\x16F\x01G\x16F\x90\x02b\x90&\x16G\x01F\x16Gq\x02Iq\x0C\x16H\x01I\x16Hq\x02Jq\x00\x16I\x01H\x16Iq\x02Iq\x02\x16J\x01K\x16Jq\x02Jq\x02\x16K\x01J\x16K\x90\x02b
+[t+58.855480s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+58.870114s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+58.870205s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+58.914624s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+58.971945s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+59.648132s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+59.648996s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+59.649117s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+59.649907s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+59.650061s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+59.650120s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+60.040712s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+60.050964s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+60.051052s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+60.103868s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+60.261275s][T12484] [NKDBG] UART3: $$$$$$$$$$ [T].[M].[U]...[Request!!EcoCoach ] !$$$$$$$$$
+[t+60.262609s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+60.515624s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000B3906
+[t+60.515663s][T12484] [BOARD] Azera timer event nowNs=22446044925 pc=C007B9CC cpsr=A000011F
+[t+60.868943s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+60.869828s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+60.869940s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+60.870697s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+60.870853s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+60.870913s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+61.272523s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+61.272611s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+62.045428s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+62.067653s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+62.068514s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+62.068627s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+62.069372s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+62.069524s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+62.069581s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+62.103601s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+62.463725s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+62.463818s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+62.821938s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+62.880754s][T12484] [NKDBG] UART1: \x90+\x16L\x01M\x16L\x90\x02c\x90-\x16M\x01L\x16M1\x02\x8A\x01\xF5\x16N\x01O\x16Nq\x02Iq\x05\x16O\x01N\x16Oq\x02Jq\x07\x16P\x01Q\x16PB\x01\x86\x95\x16Q\x01P\x16Qq\x02Iq\x1A\x16R\x01S\x16Rq\x02Jq\x1A\x16S\x01R\x16S\x90\x02c\x902\x16T\x01U\x16T\x90\x02b\x904
+[t+62.880883s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+63.260819s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+63.261722s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+63.261840s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+63.262612s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+63.262816s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+63.262877s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+63.671863s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+63.671948s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+64.048055s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+64.102349s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+64.477027s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+64.477901s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+64.478018s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+64.478780s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+64.478954s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+64.479012s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+64.515506s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000BB927
+[t+64.515546s][T12484] [BOARD] Azera timer event nowNs=23447052003 pc=C0077088 cpsr=A000011F
+[t+64.869163s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+64.869257s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+65.665584s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+65.666440s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+65.666566s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+65.667311s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+65.667461s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+65.667519s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+65.906176s][T12484] [BOARD] Azera emulated input sequence=2 action=PENDOWN x=700 y=426
+[t+65.951408s][T12484] [BOARD] Azera OEM init pc=0008EF30 r0=700243A0 r1=00000255 r2=0000018F r3=00137C74 r4=00137C74 r5=0000018F lr=0008E078 target=00000000
+[t+65.955890s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[0]=00000000 r0=700243A0 r4=00000000 r5=0000000F r6=700243A0
+[t+65.955932s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[4]=00000000 r0=700243A0 r4=00000000 r5=0000000F r6=700243A0
+[t+65.955943s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[8]=00000000 r0=700243A0 r4=00000000 r5=0000000F r6=700243A0
+[t+65.955950s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[12]=00000000 r0=700243A0 r4=00000000 r5=0000000F r6=700243A0
+[t+65.955956s][T12484] [BOARD] Azera OEM init pc=413E211C r0=700243A0 r1=0000000F r2=00000000 r3=00000000 r4=00000000 r5=0000000F lr=F101FFFC target=00000000
+[t+65.956173s][T12484] [BOARD] Azera OEM init pc=0005C56C r0=001606C0 r1=000E0280 r2=0015FF00 r3=00000000 r4=0002B6A0 r5=00000000 lr=413E62A0 target=00000000
+[t+65.956196s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=010 value=00060236 result=00161580 dc=000E0280
+[t+65.956204s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=014 value=0006023F result=00161580 dc=000E0280
+[t+65.956210s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=018 value=00000001 result=00161580 dc=000E0280
+[t+65.956215s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=01C value=00000000 result=00161580 dc=000E0280
+[t+65.956221s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=020 value=00000000 result=00161580 dc=000E0280
+[t+65.956243s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=024 value=00000320 result=00161580 dc=000E0280
+[t+65.956251s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=028 value=000001E0 result=00161580 dc=000E0280
+[t+65.956260s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=02C value=00000320 result=00161580 dc=000E0280
+[t+65.956266s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=030 value=000001E0 result=00161580 dc=000E0280
+[t+65.956274s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=034 value=00000001 result=00161580 dc=000E0280
+[t+65.956280s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=044 value=00000001 result=00161580 dc=000E0280
+[t+65.956288s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=064 value=00000005 result=00161580 dc=000E0280
+[t+65.956308s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=06C value=0000000D result=00161580 dc=000E0280
+[t+65.956321s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=00161580 off=07C value=0000000F result=00161580 dc=000E0280
+[t+65.956335s][T12484] [BOARD] Azera OEM init pc=0008F73C r0=00161580 r1=000E0280 r2=0015FF00 r3=00000000 r4=001606C0 r5=00000000 lr=0005C57C target=00000000
+[t+65.956395s][T12484] [BOARD] Azera OEM init pc=0008F768 r0=000E02A0 r1=D5C2FC7C r2=0015FF00 r3=00000001 r4=00161580 r5=00000000 lr=0008F768 target=00000000
+[t+65.956478s][T12484] [BOARD] Azera OEM init pc=0008F780 r0=000E0283 r1=D5C2FC7C r2=0015FF00 r3=00000001 r4=00161580 r5=000E02A0 lr=0008F780 target=00000000
+[t+65.974235s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=010 value=00060236 result=00000001 dc=D5C2FC7C
+[t+65.974274s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=014 value=0006023F result=00000001 dc=D5C2FC7C
+[t+65.974296s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=018 value=00000001 result=00000001 dc=D5C2FC7C
+[t+65.974319s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=01C value=00000000 result=00000001 dc=D5C2FC7C
+[t+65.974334s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=020 value=00000000 result=00000001 dc=D5C2FC7C
+[t+65.974346s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=024 value=00000320 result=00000001 dc=D5C2FC7C
+[t+65.974358s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=028 value=000001E0 result=00000001 dc=D5C2FC7C
+[t+65.974367s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=02C value=00000320 result=00000001 dc=D5C2FC7C
+[t+65.974381s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=030 value=000001E0 result=00000001 dc=D5C2FC7C
+[t+65.974394s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=034 value=00000001 result=00000001 dc=D5C2FC7C
+[t+65.974400s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=044 value=00000001 result=00000001 dc=D5C2FC7C
+[t+65.974418s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=064 value=00000005 result=00000001 dc=D5C2FC7C
+[t+65.974430s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=06C value=0000000D result=00000001 dc=D5C2FC7C
+[t+65.974444s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=00161580 off=07C value=0000000F result=00000001 dc=D5C2FC7C
+[t+65.974453s][T12484] [BOARD] Azera OEM init pc=0008F7C8 r0=00000001 r1=D5C2FC7C r2=0015FF00 r3=00000001 r4=00161580 r5=000E02A0 lr=0008F7C8 target=00000000
+[t+66.001839s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+66.001931s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+66.227869s][T12484] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+66.227911s][T12484] [BOARD] Azera timer event nowNs=23913024908 pc=FFFFCBC0 cpsr=6000011F
+[t+66.227995s][T12484] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+66.228015s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+66.228028s][T12484] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+66.228040s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+66.228053s][T12484] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+66.228065s][T12484] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+66.228077s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+66.228502s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+66.384777s][T12484] [BOARD] Azera OEM init pc=0008F878 r0=00AAAD44 r1=D5C2FC7C r2=0015FF00 r3=0000000D r4=00161580 r5=000E02A0 lr=0008F850 target=00000000
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+66.471485s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+66.504891s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+66.505784s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+66.505896s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+66.506697s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+66.506849s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+66.506906s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+66.530221s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+66.587525s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+66.644277s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+66.919475s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+66.919567s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+67.782705s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+67.783642s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+67.783760s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+67.784568s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+67.784724s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+67.784789s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+67.814833s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+67.870447s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+68.008343s][T12484] [NKDBG] UART3: [SOUND-202]m_nAmpType [JBL]!!! 
+[t+68.038049s][T12484] [NKDBG] UART3: [CShotMngr] <<<<<<flag>>>>>> 1, src 101 
+[t+68.042281s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+68.048061s][T12484] [NKDBG] UART3: [CShotMngr-ShowShot] iShotIndex 4, flag = NO VIDEO 
+[t+68.048222s][T12484] [NKDBG] UART3: [CShotMngr-ShowShot]ScrOff 0, Cubis 0, Snd 0, BlkCurt 7602275, Bat 0, Video 0, DispSet 0, AVSet 0 
+[t+68.048798s][T12484] [NKDBG] UART3: \x1B[41m [CShotMngr] SetAlphaBlending  OFF, src = 42, Alpha_new 0\x1B[0m
+[t+68.048904s][T12484] [NKDBG] UART3: \x1B[35m [CBase] -- bSubShow: Submode \x1B[0m
+[t+68.048976s][T12484] [NKDBG] UART3: \x1B[35m  - nSubMode: 2, nDispModeShow: Hide \x1B[0m
+[t+68.049030s][T12484] [NKDBG] UART3: \x1B[35m [CBase] -- wstr : 66 \x1B[0m
+[t+68.049136s][T12484] [NKDBG] UART3: [SYSTEM->MICOM New version] mainType - submodeId <= [0x00, \x1B[36m 0x02, SUB \x1B[0m] 
+[t+68.049221s][T12484] [NKDBG] UART3: [SYSTEM->MICOM New version] [MainMode:0x03,\x1B[36m Submode: 0xaa \x1B[0m]
+[t+68.099061s][T12484] [NKDBG] UART1: \x16U\x01T\x16Uq\x02Iq\x1E\x16V\x01W\x16Vq\x02Jq\x1E\x16W\x01V\x16Wq\x02Iq\x1C\x16X\x01Y\x16Xq\x02Jq\x10\x16Y\x01X\x16Y\x90\x02b\x909\x16Z\x01[\x16Z\x90\x02c\x90;\x16[\x01Z\x16[q\x02Iq\x10\x16\\x01]\x16\q\x02Jq\x14\x16]\x01\\x16]\xD0\x01I\xC5\x16^\x01_\x16
+[t+68.099284s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+68.099703s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+68.099774s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+68.514784s][T12484] [NKDBG] UART3: [SysMag-0:0:12:577]: Attantion !!!!!! - This is SUB MODE.......ON,  Current app: 0x71, Current mode: 0x3 
+[t+68.514828s][T12484] [NKDBG] UART3:  
+[t+68.515187s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+68.727321s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+68.728188s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+68.728299s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+68.729053s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+68.729207s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+68.729263s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+68.957167s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+68.957276s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+69.723692s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+69.724546s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+69.724659s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+69.725450s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+69.725602s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+69.725661s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+70.060751s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+70.060842s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+70.848697s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+70.849552s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+70.849665s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+70.850514s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+70.850680s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+70.850743s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+71.193752s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+71.193851s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+71.993578s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+71.994452s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+71.994572s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+71.995372s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+71.995527s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+71.995583s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+72.446999s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+72.447082s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+72.891374s][T12484] [NKDBG] UART3: Soft_Reset
+[t+72.891432s][T12484] [NKDBG] UART3: ISP1504_reset 2
+[t+73.197322s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+73.198201s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+73.198323s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+73.199153s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+73.199308s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+73.199369s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+73.538310s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+73.538402s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+73.897015s][T12484] [BOARD] Azera OEM init pc=0008FB1C r0=00000001 r1=D5C2FC7C r2=0015FF00 r3=00000000 r4=0123CF00 r5=000002E5 lr=0008EF04 target=00000000
+[t+73.897064s][T12484] [BOARD] Azera OEM init pc=0008FB6C r0=00240250 r1=00000000 r2=00000000 r3=00000320 r4=0123CF00 r5=000002E5 lr=00000000 target=00000000
+[t+73.927617s][T12484] [BOARD] Azera OEM init pc=0008FB70 r0=00000001 r1=D5C2FC7C r2=0015FF00 r3=00000001 r4=0123CF00 r5=000002E5 lr=0008FB70 target=00000000
+[t+73.941535s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[0]=00000000 r0=70024EC0 r4=00000000 r5=0000000F r6=70024EC0
+[t+73.941572s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[4]=00000000 r0=70024EC0 r4=00000000 r5=0000000F r6=70024EC0
+[t+73.941595s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[8]=00000000 r0=70024EC0 r4=00000000 r5=0000000F r6=70024EC0
+[t+73.941617s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[12]=00000000 r0=70024EC0 r4=00000000 r5=0000000F r6=70024EC0
+[t+73.941632s][T12484] [BOARD] Azera OEM init pc=413E211C r0=70024EC0 r1=0000000F r2=00000000 r3=00000000 r4=00000000 r5=0000000F lr=F101FFFC target=00000000
+[t+73.941905s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=010 value=000E02B0 result=0123CF00 dc=000202FF
+[t+73.941926s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=014 value=000E02BD result=0123CF00 dc=000202FF
+[t+73.941941s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=018 value=00000001 result=0123CF00 dc=000202FF
+[t+73.941955s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=01C value=00000000 result=0123CF00 dc=000202FF
+[t+73.941969s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=020 value=00000000 result=0123CF00 dc=000202FF
+[t+73.941981s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=024 value=00000320 result=0123CF00 dc=000202FF
+[t+73.941995s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=028 value=000001E0 result=0123CF00 dc=000202FF
+[t+73.942010s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=02C value=00000320 result=0123CF00 dc=000202FF
+[t+73.942024s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=030 value=000001E0 result=0123CF00 dc=000202FF
+[t+73.942036s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=034 value=00000001 result=0123CF00 dc=000202FF
+[t+73.942049s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=044 value=00000001 result=0123CF00 dc=000202FF
+[t+73.942062s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=064 value=00000007 result=0123CF00 dc=000202FF
+[t+73.942077s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=06C value=00000000 result=0123CF00 dc=000202FF
+[t+73.942100s][T12484] [BOARD] Azera OEM paint model pc=0008F73C object=0123CF00 off=07C value=00000011 result=0123CF00 dc=000202FF
+[t+73.942159s][T12484] [BOARD] Azera OEM init pc=0008F73C r0=0123CF00 r1=000202FF r2=0015FF00 r3=00000001 r4=000202FF r5=0123CE60 lr=00063FD8 target=00000000
+[t+73.942235s][T12484] [BOARD] Azera OEM init pc=0008F768 r0=000402C2 r1=D5C2FA04 r2=0015FF00 r3=00000001 r4=0123CF00 r5=0123CE60 lr=0008F768 target=00000000
+[t+73.942298s][T12484] [BOARD] Azera OEM init pc=0008F780 r0=000402C5 r1=D5C2FA04 r2=0015FF00 r3=00000001 r4=0123CF00 r5=000402C2 lr=0008F780 target=00000000
+[t+73.959591s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=010 value=000E02B0 result=00000001 dc=D5C2FA04
+[t+73.959627s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=014 value=000E02BD result=00000001 dc=D5C2FA04
+[t+73.959636s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=018 value=00000001 result=00000001 dc=D5C2FA04
+[t+73.959642s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=01C value=00000000 result=00000001 dc=D5C2FA04
+[t+73.959648s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=020 value=00000000 result=00000001 dc=D5C2FA04
+[t+73.959653s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=024 value=00000320 result=00000001 dc=D5C2FA04
+[t+73.959659s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=028 value=000001E0 result=00000001 dc=D5C2FA04
+[t+73.959665s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=02C value=00000320 result=00000001 dc=D5C2FA04
+[t+73.959671s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=030 value=000001E0 result=00000001 dc=D5C2FA04
+[t+73.959676s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=034 value=00000001 result=00000001 dc=D5C2FA04
+[t+73.959682s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=044 value=00000001 result=00000001 dc=D5C2FA04
+[t+73.959704s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=064 value=00000007 result=00000001 dc=D5C2FA04
+[t+73.959716s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=06C value=00000000 result=00000001 dc=D5C2FA04
+[t+73.959722s][T12484] [BOARD] Azera OEM paint model pc=0008F7C8 object=0123CF00 off=07C value=00000011 result=00000001 dc=D5C2FA04
+[t+73.959729s][T12484] [BOARD] Azera OEM init pc=0008F7C8 r0=00000001 r1=D5C2FA04 r2=0015FF00 r3=00000001 r4=0123CF00 r5=000402C2 lr=0008F7C8 target=00000000
+[t+74.024455s][T12484] [BOARD] Azera OEM init pc=0008F878 r0=00000001 r1=D5C2FA04 r2=0015FF00 r3=00000000 r4=0123CF00 r5=000402C2 lr=0008ED54 target=00000000
+[t+74.063179s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+74.064075s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+74.064194s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+74.065088s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+74.065262s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+74.065328s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+74.352206s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000D398A
+[t+74.352237s][T12484] [BOARD] Azera timer event nowNs=26450073243 pc=8405130C cpsr=6000011F
+[t+74.452691s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+74.452796s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+74.472128s][T12484] [BOARD] Azera OEM init pc=0008FB1C r0=00000001 r1=D5C2FA04 r2=0015FF00 r3=00000000 r4=0123CF00 r5=000402C2 lr=0008EF04 target=00000000
+[t+74.472164s][T12484] [BOARD] Azera OEM init pc=0008FB6C r0=000202FF r1=00000000 r2=00000000 r3=00000320 r4=0123CF00 r5=000402C2 lr=00000000 target=00000000
+[t+74.502441s][T12484] [BOARD] Azera OEM init pc=0008FB70 r0=00000001 r1=D5C2FA04 r2=0015FF00 r3=00000001 r4=0123CF00 r5=000402C2 lr=0008FB70 target=00000000
+[t+74.674443s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+74.675350s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+74.675469s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+74.676286s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+74.676445s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+74.676506s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+75.066545s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+75.066632s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+75.091786s][T12484] [NKDBG] UART3: \x1B[46m [CBASE-1441536] ERROR--SendMessage(m_hBluetooth, WM_COPYDATA, NULL, (LPARAM)&cd); \x1B[0m
+[t+75.094064s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[0]=00000000 r0=70024EC0 r4=00000000 r5=0000000F r6=70024EC0
+[t+75.094105s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[4]=00000000 r0=70024EC0 r4=00000000 r5=0000000F r6=70024EC0
+[t+75.094128s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[8]=00000000 r0=70024EC0 r4=00000000 r5=0000000F r6=70024EC0
+[t+75.094150s][T12484] [BOARD] Azera OEM paint pc=413E211C offscreen[12]=00000000 r0=70024EC0 r4=00000000 r5=0000000F r6=70024EC0
+[t+75.094167s][T12484] [BOARD] Azera OEM init pc=413E211C r0=70024EC0 r1=0000000F r2=00000000 r3=00000000 r4=00000000 r5=0000000F lr=F101FFFC target=00000000
+[t+75.145568s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+75.768169s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+75.769074s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+75.769196s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+75.770041s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+75.770199s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+75.770259s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+76.033184s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+76.275636s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+76.275725s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+76.276112s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+76.757728s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+77.063037s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+77.063895s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+77.064008s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+77.064807s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+77.064958s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+77.065014s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+77.326375s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000DB9AA
+[t+77.326414s][T12484] [BOARD] Azera timer event nowNs=27451049806 pc=8404FB0C cpsr=6000011F
+[t+77.552989s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+77.553085s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+78.409482s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+78.410348s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+78.410464s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+78.411258s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+78.411414s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+78.411475s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+78.838313s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+78.838405s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+79.619151s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+79.620041s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+79.620156s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+79.620981s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+79.621132s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+79.621189s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+80.084038s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+80.084123s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+80.857493s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+80.858382s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+80.858495s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+80.860424s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+80.860595s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+80.860654s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+80.989353s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000E39CB
+[t+80.989391s][T12484] [BOARD] Azera timer event nowNs=28452056890 pc=84051260 cpsr=6000011F
+[t+81.302193s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+81.302292s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+81.648414s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+81.649305s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+81.649419s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+81.650282s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+81.650439s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+81.650497s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+81.893719s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+81.893809s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+82.114695s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+82.115576s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+82.115693s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+82.116491s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+82.116642s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+82.116699s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+82.507822s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+82.507919s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+82.664550s][T12484] [NKDBG] UART3: $$$$$$$$$$ [T].[M].[U]...[Request!!EcoCoach ] !$$$$$$$$$
+[t+82.741415s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+82.742318s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+82.742436s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+82.743274s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+82.743426s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+82.743484s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+82.962621s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000EB9EC
+[t+82.962657s][T12484] [BOARD] Azera timer event nowNs=29453063978 pc=840369F4 cpsr=6000011F
+[t+82.990146s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+83.213284s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+83.213381s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+83.476550s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+84.073794s][T12484] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+84.073831s][T12484] [BOARD] Azera timer event nowNs=29743103030 pc=84051740 cpsr=6000011F
+[t+84.073882s][T12484] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+84.073893s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+84.073899s][T12484] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+84.073961s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+84.073981s][T12484] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+84.073988s][T12484] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+84.073994s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+84.074534s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+84.093821s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+84.094713s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+84.094834s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+84.095710s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+84.095881s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+84.095937s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+84.310772s][T12484] [NKDBG] UART1: ^\xD0\x01I\xC6\x16_\x01^\x16_\xE0\x06\x0B\x03\x02\x18\x01\xAA\x00\x16`\x01a\x16`\x90\x02c\x90\x01\x16a\x01`\x16a\x90\x02b\x90\x01\x16b\x01c\x16bq\x02Iq)\x16c\x01b\x16cq\x02Jq+\x16d\x01e\x16dB\x01\x86\xA1\x16e\x01d\x16e\x90\x02b\x90\x05\x16f\x01g\x16f\x90\x02
+[t+84.310898s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+84.631229s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+84.631322s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+85.037998s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+85.447854s][T12484] [BOARD] Azera emulated input sequence=4 action=PENDOWN x=620 y=36
+[t+85.496914s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+85.497773s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+85.497889s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+85.498692s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+85.498842s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+85.498900s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+85.499460s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+85.940351s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+85.940440s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+86.741030s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000F3A0D
+[t+86.741068s][T12484] [BOARD] Azera timer event nowNs=30454071045 pc=C006B428 cpsr=6000011F
+[t+86.798136s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+86.798991s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+86.799110s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+86.799903s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+86.800056s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+86.800113s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+87.243014s][T12484] [NKDBG] UART3: Soft_Reset
+[t+87.243068s][T12484] [NKDBG] UART3: ISP1504_reset 2
+[t+87.243692s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+87.243763s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+87.280574s][T12484] [BOARD] Azera emulated input sequence=5 action=PENUP x=620 y=36
+[t+87.901692s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+87.902548s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+87.902661s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+87.903448s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+87.903597s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+87.903654s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+88.033293s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+88.033379s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+88.491588s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+88.492453s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+88.492566s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+88.493349s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+88.493499s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+88.493555s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+88.676079s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+88.676170s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+89.290954s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000FBA2E
+[t+89.291002s][T12484] [BOARD] Azera timer event nowNs=31455078126 pc=D3858CD8 cpsr=A000011F
+[t+89.336064s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+89.336958s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+89.337081s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+89.337879s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+89.338031s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+89.338087s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+89.701114s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+89.701205s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+90.083454s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+90.084342s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+90.084461s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+90.085275s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+90.085432s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+90.085488s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+90.332065s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+90.332155s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+90.650445s][T12484] [NKDBG] UART3: $$$$$$$$$$ [T].[M].[U]...[Request!!EcoCoach ] !$$$$$$$$$
+[t+90.704941s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+91.006712s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+91.007563s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+91.007684s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+91.008493s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+91.008646s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+91.008703s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+91.450841s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+91.450927s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+92.049601s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00103A4E
+[t+92.049640s][T12484] [BOARD] Azera timer event nowNs=32456054690 pc=84051358 cpsr=6000011F
+[t+92.202157s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+92.203017s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+92.203127s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+92.203915s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+92.204070s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+92.204126s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+92.368408s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+92.368490s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+92.819682s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+92.820544s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+92.820655s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+92.821507s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+92.821659s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+92.821715s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+93.265916s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+93.266001s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+93.417022s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+93.726877s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+94.020229s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+94.021092s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+94.021210s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+94.022018s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+94.022169s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+94.022224s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+94.464179s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+94.464266s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+94.620107s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+95.117180s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0010BA4F
+[t+95.117218s][T12484] [BOARD] Azera timer event nowNs=33456085208 pc=8405132C cpsr=6000011F
+[t+95.216756s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+95.217646s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+95.217779s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+95.218660s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+95.218824s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+95.218883s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+95.374691s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+95.675492s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+95.675576s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+96.418723s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+96.419574s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+96.419696s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+96.420496s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+96.420650s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+96.420706s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+96.880031s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+96.880119s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+97.756202s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+97.757066s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+97.757180s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+97.757991s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+97.758142s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+97.758198s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+98.027600s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+98.027695s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+98.305958s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00113A90
+[t+98.305991s][T12484] [BOARD] Azera timer event nowNs=34458068850 pc=84020F5C cpsr=6000011F
+[t+98.380483s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+98.530411s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+98.531272s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+98.531385s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+98.532679s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+98.532846s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+98.532906s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+98.703317s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+99.017544s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+99.017632s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+99.463929s][T12484] [NKDBG] UART1: c\x90\x07\x16g\x01f\x16gq\x02Iq,\x16h\x01i\x16hq\x02Jq \x16i\x01h\x16iB\x01\x86\xAC\x16j\x01k\x16j\x90\x02c\x90\x0B\x16k\x01j\x16k\x90\x02b\x90\x0B\x16l\x01m\x16lq\x02Iq'\x16m\x01l\x16mq\x02Jq%\x16n\x01o\x16nq\x02Iq%\x16o\x01n\x16oq\x02Jq'\x16p\x01q\x16p\x90
+[t+99.464060s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+99.621539s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+99.771484s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+99.772364s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+99.772478s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+99.773263s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+99.773420s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+99.773478s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+100.037404s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+100.037494s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+100.511421s][T12484] [NKDBG] UART3: Soft_Reset
+[t+100.511475s][T12484] [NKDBG] UART3: ISP1504_reset 2
+[t+100.512030s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+100.512897s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+100.513012s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+100.513774s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+100.513907s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+100.513966s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+100.701510s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+100.859188s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+100.859297s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+101.193892s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+101.398504s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0011BA90
+[t+101.398537s][T12484] [BOARD] Azera timer event nowNs=35458068860 pc=8403DFEC cpsr=6000011F
+[t+101.657808s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+101.658709s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+101.658826s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+101.659632s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+101.659785s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+101.659841s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+101.839241s][T12484] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+101.839281s][T12484] [BOARD] Azera timer event nowNs=35573181156 pc=8403D888 cpsr=6000011F
+[t+101.839329s][T12484] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+101.839340s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+101.839347s][T12484] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+101.839409s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+101.839428s][T12484] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+101.839435s][T12484] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+101.839440s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+101.839846s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+102.114332s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+102.114425s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+102.626089s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+102.626972s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+102.627087s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+102.627871s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+102.628025s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+102.628082s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+102.877955s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+102.878050s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+103.639804s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+103.640674s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+103.640790s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+103.674919s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+103.675098s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+103.675157s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+103.675495s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+103.833041s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+104.129095s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+104.129185s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+104.374079s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+104.422509s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00123AD1
+[t+104.422544s][T12484] [BOARD] Azera timer event nowNs=36460052505 pc=84051304 cpsr=6000011F
+[t+104.675108s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+104.675979s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+104.676095s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+104.676889s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+104.677043s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+104.677100s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+104.842135s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+105.143130s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+105.143222s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+105.937260s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+105.938134s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+105.938257s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+105.939077s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+105.939239s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+105.939299s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+106.378470s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+106.378560s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+106.934302s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+106.935159s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+106.935270s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+106.936035s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+106.936184s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+106.936240s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+107.364736s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+107.364825s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+107.536209s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0012BAF2
+[t+107.536249s][T12484] [BOARD] Azera timer event nowNs=37461059590 pc=8403D524 cpsr=6000011F
+[t+107.965134s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+107.966017s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+107.966132s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+107.966927s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+107.967078s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+107.967134s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+108.329859s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+108.484873s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+108.484960s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+108.782599s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+108.785428s][T12484] [NKDBG] UART3: $$$$$$$$$$ [T].[M].[U]...[Request!!EcoCoach ] !$$$$$$$$$
+[t+108.791863s][T12484] [NKDBG] UART1: \x02b\x90\x10\x16q\x01p\x16q\x90\x02c\x90\x10\x16r\x01s\x16rq\x02Iq9\x16s\x01r\x16sq\x02Jq;\x16t\x01u\x16tq\x02Iq?\x16u\x01t\x16uq\x02Jq=\x16v\x01w\x16v\x90\x02c\x90\x17\x16w\x01v\x16w\x90\x02b\x90\x17\x16x\x01y\x16xq\x02Iq3\x16y\x01x\x16yq\x02Jq1\x16z\x01
+[t+108.846760s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+109.036361s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+109.037225s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+109.037339s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+109.038149s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+109.038300s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+109.038357s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+109.492974s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+109.493058s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+109.789557s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+109.946453s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+110.241970s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+110.242835s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+110.242947s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+110.243750s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+110.243901s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+110.243956s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+110.547572s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+110.697057s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+110.697146s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+111.021459s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00133B13
+[t+111.021496s][T12484] [BOARD] Azera timer event nowNs=38462066651 pc=FFFFCBAC cpsr=6000011F
+[t+111.435185s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+111.616835s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+111.617705s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+111.617821s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+111.618616s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+111.618766s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+111.618823s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+111.958283s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+111.958372s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+112.044642s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+112.638174s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+112.639033s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+112.639153s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+112.639955s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+112.640106s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+112.640163s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+112.643810s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+113.010260s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+113.010346s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+113.677256s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+113.678128s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+113.678247s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+113.680184s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+113.680349s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+113.680409s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+113.833381s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+113.833474s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+113.845073s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0013BB34
+[t+113.845097s][T12484] [BOARD] Azera timer event nowNs=39463073735 pc=D3857C48 cpsr=8000001F
+[t+113.869969s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+114.534341s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+114.535249s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+114.535367s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+114.536182s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+114.536352s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+114.536413s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+114.547659s][T12484] [NKDBG] UART1: {\x16zB\x01\x86\xBF\x16{\x01z\x16{\x90\x02b\x90\x1B\x16|\x01}\x16|\x90\x02c\x90\x1D\x16}\x01|\x16}q\x02Iq6\x16~\x01\x7F\x16~q\x02Jq6\x16\x7F\x01~\x16\x7Fq\x02Iq4\x16\x80\x01\x81\x16\x80q\x02Jq\xC8\x16\x81\x01\x80\x16\x81q\x02Iq\xCA\x16\x82\x01\x83\x16\x82q
+[t+114.547770s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+114.902150s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+114.902234s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+114.902299s][T12484] [NKDBG] UART3: Soft_Reset
+[t+114.902329s][T12484] [NKDBG] UART3: ISP1504_reset 2
+[t+115.636912s][T12484] [BOARD] Azera emulated input sequence=6 action=PENDOWN x=100 y=72
+[t+115.686763s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+115.687633s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+115.687752s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+115.688557s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+115.688714s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+115.688771s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+116.142095s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+116.142180s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+116.843496s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+116.844366s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+116.844483s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+116.845293s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+116.845445s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+116.845500s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+117.081912s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00143B54
+[t+117.081952s][T12484] [BOARD] Azera timer event nowNs=40464050308 pc=84022460 cpsr=6000019F
+[t+117.215815s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+117.215896s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+117.598908s][T12484] [BOARD] Azera emulated input sequence=7 action=PENUP x=100 y=72
+[t+117.814947s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+117.815806s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+117.815917s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+117.816690s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+117.816840s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+117.816897s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+118.171253s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+118.171341s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+118.603935s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+118.604820s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+118.604944s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+118.606633s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+118.606801s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+118.606862s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+118.607555s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+118.839966s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+119.054842s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+119.054935s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+119.266087s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+119.719170s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+119.720030s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+119.720145s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+119.720953s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+119.721104s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+119.721160s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+119.832489s][T12484] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+119.832525s][T12484] [BOARD] Azera timer event nowNs=41403259301 pc=C0122C74 cpsr=6000011F
+[t+119.832592s][T12484] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+119.832616s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+119.832675s][T12484] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+119.832707s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+119.832728s][T12484] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+119.832745s][T12484] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+119.832763s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+119.833183s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+120.031256s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+120.050469s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0014BB54
+[t+120.050510s][T12484] [BOARD] Azera timer event nowNs=41464050313 pc=C011D1AC cpsr=6000011F
+[t+120.187345s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+120.187427s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+120.942872s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+120.943758s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+120.943881s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+120.944702s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+120.944856s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+120.944916s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+121.274866s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+121.274955s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+122.083043s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+122.083971s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+122.084095s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+122.084902s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+122.085056s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+122.085112s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+122.351425s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+122.351519s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+122.499167s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+122.920967s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+122.921863s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+122.921977s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+122.924265s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+122.924445s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+122.924505s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+122.959438s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+123.002065s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00153B75
+[t+123.002100s][T12484] [BOARD] Azera timer event nowNs=42465057373 pc=D3857C48 cpsr=A000011F
+[t+123.175001s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+123.175098s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+123.294914s][T12484] [NKDBG] UART1: \x02Jq\xCA\x16\x83\x01\x82\x16\x83q\x02Iq\xC8\x16\x84\x01\x85\x16\x84q\x02Jq\xCC\x16\x85\x01\x84\x16\x85\x90\x02c\x90\xE4\x16\x86\x01\x87\x16\x86\x90\x02b\x90\xE6\x16\x87\x01\x86\x16\x87q\x02Iq\xCC\x16\x88\x01\x89\x16\x88q\x02Jq\xC0\x16\x89\x01\x88\x16\x89
+[t+123.295050s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+123.691988s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+124.006075s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+124.006973s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+124.007090s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+124.007902s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+124.008058s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+124.008117s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+124.270505s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+124.270597s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+124.566466s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+124.781488s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+124.782391s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+124.782507s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+124.830440s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+124.830632s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+124.830712s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+125.134154s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+125.189244s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+125.189332s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+125.773850s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+125.774881s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+125.775022s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+125.775885s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+125.776048s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+125.776107s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+125.804478s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0015BBB7
+[t+125.804534s][T12484] [BOARD] Azera timer event nowNs=43467071535 pc=D3858CD8 cpsr=A000011F
+[t+126.005297s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+126.005387s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+126.154544s][T12484] [NKDBG] UART3: $$$$$$$$$$ [T].[M].[U]...[Request!!EcoCoach ] !$$$$$$$$$
+[t+126.214786s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+126.550467s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+126.551332s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+126.551450s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+126.552536s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+126.552702s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+126.552769s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+126.714695s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+126.946929s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+126.988823s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+126.988908s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+127.881468s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+127.882361s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+127.882481s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+127.883287s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+127.883444s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+127.883505s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+128.270905s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+128.270995s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+128.933380s][T12484] [NKDBG] UART3: Soft_Reset
+[t+128.933434s][T12484] [NKDBG] UART3: ISP1504_reset 2
+[t+129.089930s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+129.090822s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+129.090938s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+129.091765s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+129.091913s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+129.091971s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+129.106449s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00163BD8
+[t+129.106479s][T12484] [BOARD] Azera timer event nowNs=44468078615 pc=840211C0 cpsr=6000011F
+[t+129.555488s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+129.555586s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+130.123869s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+130.124766s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+130.124881s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+130.125713s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+130.125869s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+130.125927s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+130.141649s][T12484] [NKDBG] UART1: q\x02Iq\xC2\x16\x8A\x01\x8B\x16\x8Aq\x02Jq\xC2\x16\x8B\x01\x8A\x16\x8B\x90\x02b\x90\xEB\x16\x8C\x01\x8D\x16\x8C\x90\x02c\x90\xED\x16\x8D\x01\x8C\x16\x8Dq\x02Iq\xC6\x16\x8E\x01\x8F\x16\x8Eq\x02Jq\xC6\x16\x8F\x01\x8E\x16\x8FB\x01\x86J\x16\x90\x01\x91\x16\x90
+[t+130.141785s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+130.496730s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+130.496819s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+130.820980s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+131.176036s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+131.286055s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+131.286954s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+131.287070s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+131.287875s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+131.288029s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+131.288088s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+131.755045s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+131.755129s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+131.762760s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+132.312735s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0016BBF9
+[t+132.312776s][T12484] [BOARD] Azera timer event nowNs=45469085695 pc=D38575F8 cpsr=8000001F
+[t+132.376726s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+132.377631s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+132.377747s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+132.378581s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+132.378736s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+132.378794s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+132.450818s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+132.617142s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+132.666131s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+132.666220s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+133.362346s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+133.363209s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+133.363320s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+133.364106s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+133.364256s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+133.364312s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+133.515427s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+133.515521s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+133.978059s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+133.978940s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+133.979059s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+133.979849s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+133.980008s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+133.980068s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+134.329274s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+134.329361s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+134.456727s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+134.513335s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00173C19
+[t+134.513375s][T12484] [BOARD] Azera timer event nowNs=46470062260 pc=8403D8E0 cpsr=6000011F
+[t+134.949076s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+134.949977s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+134.950103s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+134.950949s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+134.951103s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+134.951160s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+135.161508s][T12484] [NKDBG] UART1: q\x02Iq\xDB\x16\x91\x01\x90\x16\x91q\x02Jq\xD9\x16\x92\x01\x93\x16\x92\x90\x02c\x90\xF3\x16\x93\x01\x92\x16\x93\x90\x02b\x90\xF3\x16\x94\x01\x95\x16\x94q\x02Iq\xDF\x16\x95\x01\x94\x16\x95q\x02Jq\xDD\x16\x96\x01\x97\x16\x96q\x02Iq\xDD\x16\x97\x01\x96\x16\x97
+[t+135.161636s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+135.313112s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+135.313200s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+135.931688s][T12484] [BOARD] Azera emulated input sequence=8 action=PENDOWN x=700 y=450
+[t+136.236926s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+136.237826s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+136.237943s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+136.238750s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+136.238902s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+136.238960s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+136.243243s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+136.712513s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+136.712592s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+137.154688s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+137.192468s][T12484] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+137.192501s][T12484] [BOARD] Azera timer event nowNs=47233337406 pc=C0102C58 cpsr=6000011F
+[t+137.192537s][T12484] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+137.192548s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+137.192554s][T12484] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+137.192560s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+137.192566s][T12484] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+137.192572s][T12484] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+137.192577s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+137.193006s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+137.540322s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+137.541210s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+137.541334s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+137.542726s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+137.542901s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+137.542961s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+138.007507s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+138.007596s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+138.075511s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0017BC3A
+[t+138.075550s][T12484] [BOARD] Azera timer event nowNs=47471069353 pc=84024C58 cpsr=6000011F
+[t+138.189914s][T12484] [BOARD] Azera emulated input sequence=9 action=PENUP x=700 y=450
+[t+138.816050s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+138.816925s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+138.817044s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+138.817849s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+138.818001s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+138.818056s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+139.311228s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+139.311320s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+139.792497s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+139.793355s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+139.793466s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+139.794239s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+139.794394s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+139.794450s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+140.145642s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+140.145734s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+140.471409s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+140.472275s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+140.472388s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+140.473161s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+140.473311s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+140.473367s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+140.545990s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00183C5B
+[t+140.546030s][T12484] [BOARD] Azera timer event nowNs=48472076420 pc=D3857C48 cpsr=8000001F
+[t+140.708697s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+140.708784s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+140.990014s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+141.296630s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+141.297497s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+141.297610s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+141.298410s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+141.298564s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+141.298620s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+141.750071s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+141.793863s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+141.793943s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+142.436636s][T12484] [NKDBG] UART3: Soft_Reset
+[t+142.436686s][T12484] [NKDBG] UART3: ISP1504_reset 2
+[t+142.437229s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+142.438078s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+142.438190s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+142.438940s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+142.439068s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+142.439124s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+142.899846s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+142.899944s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+143.640692s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+143.641586s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+143.641703s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+143.642511s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+143.642663s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+143.642721s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+143.801000s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0018BC7B
+[t+143.801034s][T12484] [BOARD] Azera timer event nowNs=49473052980 pc=8405130C cpsr=6000011F
+[t+144.120686s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+144.120776s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+144.453324s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+144.454194s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+144.454313s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+144.455145s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+144.455300s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+144.455358s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+144.603518s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+144.603607s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+145.241707s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+145.242614s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+145.242752s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+145.243664s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+145.243839s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+145.243899s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+145.408468s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+145.408559s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+145.838099s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+145.839010s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+145.839138s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+145.839994s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+145.840153s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+145.840212s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+145.863864s][T12484] [NKDBG] UART3: $$$$$$$$$$ [T].[M].[U]...[Request!!EcoCoach ] !$$$$$$$$$
+[t+145.914812s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00193C9C
+[t+145.914857s][T12484] [BOARD] Azera timer event nowNs=50474060068 pc=84029780 cpsr=60000013
+[t+145.915101s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+146.219986s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+146.220076s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+146.813604s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+146.982069s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+146.982937s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+146.983056s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+146.983877s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+146.984034s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+146.984092s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+147.280635s][T12484] [NKDBG] UART1: q\x02Jq\xDF\x16\x98\x01\x99\x16\x98\x90\x02b\x90\xF8\x16\x99\x01\x98\x16\x99\x90\x02c\x90\xF8\x16\x9A\x01\x9B\x16\x9Aq\x02Iq\xD1\x16\x9B\x01\x9A\x16\x9Bq\x02Jq\xD3\x16\x9C\x01\x9D\x16\x9CB\x01\x86Y\x16\x9D\x01\x9C\x16\x9D\x90\x02c\x90\xFC\x16\x9E\x01\x9F\x16
+[t+147.280863s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+147.429033s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+147.429123s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+147.596515s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+148.212704s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+148.213561s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+148.213678s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+148.214786s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+148.214946s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+148.215004s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+148.647735s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+148.659307s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+148.659391s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+149.317812s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+149.318696s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+149.318812s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+149.319607s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+149.319771s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+149.319829s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+149.329434s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0019BCBD
+[t+149.329457s][T12484] [BOARD] Azera timer event nowNs=51475067145 pc=D3857C48 cpsr=A000011F
+[t+149.452674s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+149.452776s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+150.002326s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+150.003215s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+150.003333s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+150.004226s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+150.004382s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+150.004440s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+150.132495s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+150.132587s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+150.686833s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+150.687694s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+150.687810s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+150.688604s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+150.688761s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+150.688817s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+151.068797s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+151.068890s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+151.541896s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001A3CDE
+[t+151.541940s][T12484] [BOARD] Azera timer event nowNs=52476074245 pc=84041200 cpsr=6000011F
+[t+151.595446s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+151.596322s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+151.596442s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+151.597263s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+151.597422s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+151.597482s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+151.846947s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+152.010244s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+152.010335s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+152.540686s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+152.623692s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+152.784415s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+152.785303s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+152.785431s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+152.786297s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+152.786454s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+152.786510s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+153.227834s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+153.227927s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+153.376577s][T12484] [NKDBG] UART3: MIM:ACK FRAME RCV
+[t+153.402390s][T12484] [NKDBG] UART1: \x9E\x90\x02b\x90\xFE\x16\x9F\x01\x9E\x16\x9Fq\x02Iq\xD4\x16\xA0\x01\xA1\x16\xA0q\x02Jq\xE8\x16\xA1\x01\xA0\x16\xA1\x90\x02b\x90\xC1\x16\xA2\x01\xA3\x16\xA2\x90\x02c\x90\xC3\x16\xA3\x01\xA2\x16\xA3q\x02Iq\xE8\x16\xA4\x01\xA5\x16\xA4q\x02Jq\xEC\x16\xA5\x01\xA4
+[t+153.535839s][T12484] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+153.535882s][T12484] [BOARD] Azera timer event nowNs=53063415528 pc=D3857C48 cpsr=A000011F
+[t+153.535934s][T12484] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+153.535950s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+153.535959s][T12484] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+153.535965s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+153.535971s][T12484] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+153.535984s][T12484] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+153.535993s][T12484] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+153.536419s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+153.763303s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+153.764168s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+153.764287s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+153.765093s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+153.765245s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+153.765300s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+154.189909s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 0 (1) 
+[t+154.189998s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 200 
+[t+154.438607s][T12484] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001ABCFF
+[t+154.438646s][T12484] [BOARD] Azera timer event nowNs=53477081306 pc=FFFFCBAC cpsr=6000011F
+[t+154.883640s][T12484] [NKDBG] UART3: [HACO_DBG] IOCTL_GET_EPSON_RTC: EPSON RTC Getting!! 
+[t+154.884536s][T12484] [NKDBG] UART3: I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 I2C Read failed Slave addr=0x51 ReadEPS Error: ret : 0x0
+[t+154.884656s][T12484] [NKDBG] UART3: [DrFish] ID_READ_RTC COMMAND FAILED. 31 
+[t+154.885465s][T12484] [NKDBG] UART3: [DrFish][errRpt] backupErrorReport_GpsReset (GPS Reset Code : 1)
+[t+154.885619s][T12484] [NKDBG] UART3: [DrFish] [navResetGpsHwClbk] 1 (1) 
+[t+154.885675s][T12484] [NKDBG] UART3: [DrFish] [navDelay] 100 
+[t+155.000939s][T32700] [CERF] run timeout expired after 155 s
+[t+155.000972s][T32700] [CERF] CERF is exiting (code = 124)
