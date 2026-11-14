@@ -378,3 +378,11 @@ ARM groups and a native original-ROM exchange match independent Python proofs
 and keys. See `../integration-lab/STATUS-carplay-srp.md` and `verify-srp.py`.
 Pair-setup TLV M1–M6, durable enrollment and RTSP integration remain required;
 the endpoint is not enabled by this arithmetic checkpoint.
+
+`pair-setup.c/.h` now implements standard persistent M1–M6 enrollment around that
+SRP backend. Twelve ARM groups and an original-ROM CE test prove independent
+signed/encrypted messages, durable trust, store reload and subsequent pair
+verification of the newly enrolled fixture phone. See
+`../integration-lab/STATUS-carplay-pair-setup.md` and `verify-pair-setup.py`.
+RTSP/USB and normal-app enrollment policy remain unintegrated; `/pair-setup`
+is still disabled. MFi4/transient mode and physical phone acceptance are pending.

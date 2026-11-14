@@ -1,5 +1,10 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay enrollment work:** [standard M1–M6 and durable trust](STATUS-carplay-pair-setup.md)
+now pass independent ARM and original-ROM tests, including pair verification
+after enrolling an unknown fixture phone and reloading storage. RTSP/USB and
+normal-app integration, MFi4 and physical phone acceptance remain unfinished.
+
 **Latest CarPlay enrollment work:** [SRP-3072 backend](STATUS-carplay-srp.md)
 passes independent ARM and original-ROM challenge/proof/key comparisons with
 bounded workspace and no heap. Pair-setup TLV and its integration with trusted
