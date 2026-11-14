@@ -345,3 +345,11 @@ handshakes plus seven failure/lifecycle groups pass on production ARM. See
 `../integration-lab/STATUS-carplay-pair-verify.md` and
 `tests/validate_pair_verify.py`. RTSP upgrade, persistent identity, enrollment,
 real entropy and native USB pairing remain required before phone acceptance.
+
+`control-cipher.c/.h` now implement bounded authenticated record framing and a
+one-time key transfer from committed pair verification. Fourteen ARM groups and
+an original-ROM native pair/cipher probe pass against independent PC bytes.
+See `../integration-lab/STATUS-carplay-control-cipher.md` and
+`verify-control-cipher.py`. These CPU/file tests do not yet upgrade the RTSP
+network connection or carry encrypted control over USB; that boundary and the
+remaining enrollment, credential, media and app work are still required.

@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Based on LIVI control_cipher.rs by Lasse Heitgres. Bounded stream adaptation. */
+#include "control-cipher.h"
+static void cipher_copy(uint8_t*d,const uint8_t*s,uint32_t n){uint32_t i;for(i=0;i<n;i++)d[i]=s[i];}
+static void cipher_nonce(uint8_t out[12],uint64_t n){uint32_t i;for(i=0;i<4;i++)out[i]=0;for(i=0;i<8;i++)out[i+4]=(uint8_t)(n>>(8*i));}
+void cp_cipher_stop(CP_CONTROL_CIPHER*c){uint32_t token;if(!c)return;token=c->next_token;cp_crypto_wipe(c,sizeof(*c));c->next_token=token;}
+static uint32_t cipher_fail(CP_CONTROL_CIPHER*c,uint32_t error){cp_cipher_stop(c);c->error=error;return error;}
+static uint32_t cipher_current(CP_CONTROL_CIPHER*c,uint32_t epoch){return c&&c->active&&epoch&&c->epoch==epoch;}
+uint32_t cp_cipher_begin(CP_CONTROL_CIPHER*c,uint32_t epoch,const uint8_t*read,const uint8_t*write){if(!c||c->active||!epoch||!read||!write)return CP_CIPHER_INVALID;cp_cipher_stop(c);if(c->next_token==0xffffffffu)return cipher_fail(c,CP_CIPHER_LIMIT);cipher_copy(c->read_key,read,32);cipher_copy(c->write_key,write,32);c->epoch=epoch;c->active=1;return 0;}
+uint32_t cp_cipher_from_pair(CP_CONTROL_CIPHER*c,CP_PAIR_VERIFY*p,uint32_t epoch){uint8_t read[32],write[32];uint32_t r;if(!c||c->active)return CP_CIPHER_INVALID;r=cp_pair_verify_claim_keys(p,epoch,read,write);if(!r)r=cp_cipher_begin(c,epoch,read,write);else r=CP_CIPHER_STALE;cp_crypto_wipe(read,32);cp_crypto_wipe(write,32);return r;}
+uint32_t cp_cipher_tick(CP_CONTROL_CIPHER*c,uint32_t now){if(!c||!c->active)return CP_CIPHER_INVALID;if(((c->rx_have||c->rx_ready)&&(int32_t)(now-c->rx_deadline)>=0)||(c->tx_bytes&&(int32_t)(now-c->tx_deadline)>=0))return cipher_fail(c,CP_CIPHER_TIMEOUT);return 0;}
+uint32_t cp_cipher_feed(CP_CONTROL_CIPHER*c,uint32_t epoch,const uint8_t*p,uint32_t bytes,uint32_t*consumed,uint32_t now){uint32_t r,n,i;uint8_t nonce[12];if(consumed)*consumed=0;if(!cipher_current(c,epoch))return CP_CIPHER_STALE;if(!consumed||(!p&&bytes))return cipher_fail(c,CP_CIPHER_INVALID);r=cp_cipher_tick(c,now);if(r)return r;if(c->rx_ready)return CP_CIPHER_WAIT;if(!bytes)return CP_CIPHER_WAIT;if(c->input_closed)return cipher_fail(c,CP_CIPHER_INVALID);if(c->read_exhausted)return cipher_fail(c,CP_CIPHER_LIMIT);
+ if(!c->rx_have){c->rx_need=2;c->rx_deadline=now+8000;}
+ while(*consumed<bytes){n=c->rx_need-c->rx_have;if(n>bytes-*consumed)n=bytes-*consumed;for(i=0;i<n;i++)c->wire[c->rx_have++]=p[(*consumed)++];
+  if(c->rx_have<c->rx_need)return CP_CIPHER_WAIT;if(c->rx_need==2){c->rx_need=18+(uint32_t)c->wire[0]+((uint32_t)c->wire[1]<<8);continue;}
+  cipher_nonce(nonce,c->read_counter);r=cp_crypto_open(c->plain,sizeof c->plain,&c->plain_bytes,c->read_key,nonce,c->wire,2,c->wire+2,c->rx_need-2);cp_crypto_wipe(nonce,12);if(r)return cipher_fail(c,CP_CIPHER_AUTH);
+  if(c->next_token==0xffffffffu)return cipher_fail(c,CP_CIPHER_LIMIT);c->rx_token=++c->next_token;if(c->read_counter==~(uint64_t)0)c->read_exhausted=1;else c->read_counter++;
+  cp_crypto_wipe(c->wire,sizeof c->wire);c->rx_have=c->rx_need=0;c->rx_ready=1;c->rx_deadline=now+10000;return 0;
+ }return CP_CIPHER_WAIT;
+}
+uint32_t cp_cipher_plain(CP_CONTROL_CIPHER*c,uint32_t epoch,const uint8_t**p,uint32_t*n,uint32_t*token,uint32_t now){uint32_t r;if(p)*p=0;if(n)*n=0;if(token)*token=0;if(!cipher_current(c,epoch))return CP_CIPHER_STALE;if(!p||!n||!token)return CP_CIPHER_INVALID;r=cp_cipher_tick(c,now);if(r)return r;if(!c->rx_ready)return CP_CIPHER_WAIT;*p=c->plain;*n=c->plain_bytes;*token=c->rx_token;return 0;}
+uint32_t cp_cipher_consume(CP_CONTROL_CIPHER*c,uint32_t epoch,uint32_t token,uint32_t now){uint32_t r;if(!cipher_current(c,epoch))return CP_CIPHER_STALE;r=cp_cipher_tick(c,now);if(r)return r;if(!c->rx_ready||!token||token!=c->rx_token)return CP_CIPHER_STALE;cp_crypto_wipe(c->plain,sizeof c->plain);c->plain_bytes=c->rx_token=c->rx_ready=c->rx_deadline=0;return 0;}
+uint32_t cp_cipher_seal(CP_CONTROL_CIPHER*c,uint32_t epoch,const uint8_t*p,uint32_t bytes,uint32_t now){uint8_t nonce[12];uint32_t r,n;if(!cipher_current(c,epoch))return CP_CIPHER_STALE;r=cp_cipher_tick(c,now);if(r)return r;if(c->tx_bytes)return CP_CIPHER_WAIT;if(bytes>CP_CIPHER_TX_MAX||(!p&&bytes))return CP_CIPHER_INVALID;if(c->write_exhausted||c->next_token==0xffffffffu)return cipher_fail(c,CP_CIPHER_LIMIT);
+ c->output[0]=(uint8_t)bytes;c->output[1]=(uint8_t)(bytes>>8);cipher_nonce(nonce,c->write_counter);r=cp_crypto_seal(c->output+2,sizeof(c->output)-2,&n,c->write_key,nonce,c->output,2,p,bytes);cp_crypto_wipe(nonce,12);if(r)return cipher_fail(c,CP_CIPHER_INVALID);
+ c->tx_bytes=n+2;c->tx_offset=0;c->tx_token=++c->next_token;c->tx_deadline=now+10000;if(c->write_counter==~(uint64_t)0)c->write_exhausted=1;else c->write_counter++;return 0;
+}
+uint32_t cp_cipher_output(CP_CONTROL_CIPHER*c,uint32_t epoch,const uint8_t**p,uint32_t*n,uint32_t*token,uint32_t now){uint32_t r;if(p)*p=0;if(n)*n=0;if(token)*token=0;if(!cipher_current(c,epoch))return CP_CIPHER_STALE;if(!p||!n||!token)return CP_CIPHER_INVALID;r=cp_cipher_tick(c,now);if(r)return r;if(!c->tx_bytes)return CP_CIPHER_WAIT;*p=c->output+c->tx_offset;*n=c->tx_bytes-c->tx_offset;*token=c->tx_token;return 0;}
+uint32_t cp_cipher_advance(CP_CONTROL_CIPHER*c,uint32_t epoch,uint32_t token,uint32_t bytes,uint32_t now){uint32_t r;if(!cipher_current(c,epoch))return CP_CIPHER_STALE;r=cp_cipher_tick(c,now);if(r)return r;if(!c->tx_bytes||!token||token!=c->tx_token)return CP_CIPHER_STALE;if(bytes>c->tx_bytes-c->tx_offset)return CP_CIPHER_INVALID;c->tx_offset+=bytes;if(c->tx_offset==c->tx_bytes){cp_crypto_wipe(c->output,sizeof c->output);c->tx_bytes=c->tx_offset=c->tx_token=c->tx_deadline=0;}return 0;}
+uint32_t cp_cipher_eof(CP_CONTROL_CIPHER*c,uint32_t epoch,uint32_t now){uint32_t r;if(!cipher_current(c,epoch))return CP_CIPHER_STALE;r=cp_cipher_tick(c,now);if(r)return r;if(c->rx_have)return cipher_fail(c,CP_CIPHER_INVALID);c->input_closed=1;return c->rx_ready?CP_CIPHER_WAIT:0;}

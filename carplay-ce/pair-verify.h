@@ -5,7 +5,7 @@
 #include "tlv8.h"
 #include "crypto.h"
 enum {CP_PV_OK,CP_PV_WAIT,CP_PV_INVALID,CP_PV_STALE,CP_PV_AUTH,CP_PV_TIMEOUT,CP_PV_LIMIT};
-enum {CP_PV_OFF,CP_PV_READY,CP_PV_M3,CP_PV_REPLY4,CP_PV_VERIFIED,CP_PV_FAILED};
+enum {CP_PV_OFF,CP_PV_READY,CP_PV_M3,CP_PV_REPLY4,CP_PV_VERIFIED,CP_PV_FAILED,CP_PV_CLAIMED};
 typedef struct {uint32_t id_bytes;uint8_t id[96],seed[32];} CP_PAIR_IDENTITY;
 typedef uint32_t (*CP_PAIR_RANDOM)(void*,uint8_t*out,uint32_t bytes);
 typedef uint32_t (*CP_PAIR_LOOKUP)(void*,const uint8_t*id,uint32_t bytes,uint8_t public_key[32]);
@@ -28,6 +28,11 @@ uint32_t cp_pair_verify_output(CP_PAIR_VERIFY*,uint32_t epoch,const uint8_t**,ui
  * delivery implementation; its caller must maintain that exact boundary. */
 uint32_t cp_pair_verify_sent(CP_PAIR_VERIFY*,uint32_t epoch,uint32_t token,uint32_t now);
 uint32_t cp_pair_verify_keys(CP_PAIR_VERIFY*,uint32_t epoch,uint8_t read[32],uint8_t write[32]);
+/* One-time transfer to a connection cipher. Erases the pairing owner's control
+ * keys and disables further exports/restarts; transcript/shared secret remain
+ * for later mutual-authentication proofs until stop. A new cipher after failure
+ * requires a new handshake, never the same keys with reset record counters. */
+uint32_t cp_pair_verify_claim_keys(CP_PAIR_VERIFY*,uint32_t epoch,uint8_t read[32],uint8_t write[32]);
 uint32_t cp_pair_verify_tick(CP_PAIR_VERIFY*,uint32_t now);
 /* Erases all secrets/output/transcript; preserves only monotonic token counter. */
 void cp_pair_verify_stop(CP_PAIR_VERIFY*);

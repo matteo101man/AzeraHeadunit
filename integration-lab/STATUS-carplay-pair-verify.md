@@ -35,3 +35,9 @@ native USB pairing, persistent identity/controller storage, target entropy
 integration, pair-setup SRP/enrollment and MFi mutual authentication remain open.
 Only deterministic test identities and synchronous fixtures were used; no real
 phone/car or normal application integration is claimed.
+
+The subsequent control-cipher checkpoint adds one-time `claim_keys` after M4
+commit and a CLAIMED state that refuses key re-export/restart. The pairing owner
+erases its control-key copies while retaining transcript/shared material until
+stop. See `STATUS-carplay-control-cipher.md` for current ARM and original-ROM
+pair/cipher interoperability evidence. Actual TCP/USB upgrade remains open.

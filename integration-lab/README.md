@@ -1,5 +1,9 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay work:** [encrypted record ownership and pair handoff](STATUS-carplay-control-cipher.md)
+now pass ARM and original-ROM native interoperability checks. TCP/USB upgrade,
+enrollment/credentials, media and physical phone acceptance remain unfinished.
+
 **Additional PC access scope:** [keyboard and native file backend](STATUS-pc-access.md)
 now have ARM and original-ROM evidence. The private GitHub source repository is
 https://github.com/matteo101man/AzeraHeadunit. PC connection/drag-drop/remote
