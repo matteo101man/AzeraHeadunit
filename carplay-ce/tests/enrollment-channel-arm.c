@@ -10,7 +10,11 @@ static uint32_t store_random(void*u,uint8_t*p,uint32_t n){uint32_t i;(void)u;for
 static uint32_t setup_random(void*u,uint8_t*p,uint32_t n){uint32_t i;(void)u;setup_random_calls++;for(i=0;i<n;i++)p[i]=(uint8_t)i;return 0;}
 static uint32_t save_phone(void*u,const uint8_t*id,uint32_t n,const uint8_t*key){save_calls++;return save_fail?1:cp_store_enroll(u,id,n,key);}
 static uint32_t enable(uint32_t mismatch){CP_SETUP_CONFIG cfg;CP_PAIR_IDENTITY other=store.identity;static const uint8_t code[]="3939";if(mismatch)other.seed[0]^=1;cfg=(CP_SETUP_CONFIG){&other,code,4,setup_random,save_phone,&store};return cp_channel_ip6_enroll(&connection,&cfg,now);}
-uint32_t Run(uint32_t op){uint32_t i,any=0;CP_CHANNEL_CONFIG cfg;const uint8_t*p,*a,*b,*c,*d;static const uint8_t phone[]="phone";switch(op){
+
+#ifndef ENROLL_ENTRY
+#define ENROLL_ENTRY Run
+#endif
+uint32_t ENROLL_ENTRY(uint32_t op){uint32_t i,any=0;CP_CHANNEL_CONFIG cfg;const uint8_t*p,*a,*b,*c,*d;static const uint8_t phone[]="phone";switch(op){
  case 0:cfg=(CP_CHANNEL_CONFIG){&profile,&store.identity,random_bytes,cp_store_lookup,&store};return cp_channel_ip6_begin(&connection,epoch,1,&lease,&cfg);
  case 9:if(connection.active||connection.owned||connection.lease)return 0;p=(const uint8_t*)&connection.protocol;a=(const uint8_t*)&connection.protocol.next_token;b=(const uint8_t*)&connection.protocol.pair.next_token;c=(const uint8_t*)&connection.protocol.cipher.next_token;d=(const uint8_t*)&connection.protocol.setup.next_token;
   for(i=0;i<sizeof(connection.protocol);i++)if(!((p+i>=a&&p+i<a+4)||(p+i>=b&&p+i<b+4)||(p+i>=c&&p+i<c+4)||(p+i>=d&&p+i<d+4)))any|=p[i];for(i=0;i<sizeof connection.rx;i++)any|=connection.rx[i];return !any;

@@ -11,9 +11,15 @@ typedef struct {
  const CP_RECEIVER_INFO*info;const CP_PAIR_IDENTITY*identity;
  CP_PAIR_RANDOM random;CP_PAIR_LOOKUP lookup;void*user;
 } CP_CHANNEL_CONFIG;
+
+/* Optional worker-owned admission callback, invoked only for a new plaintext
+ * POST /pair-setup. Zero fills a valid config; rejection sends 470 without SRP.
+ * Config/callback user storage remains owned by the caller through stop. */
+typedef uint32_t (*CP_CHANNEL_ENROLL_GATE)(void*,uint32_t epoch,uint32_t now,CP_SETUP_CONFIG*);
 typedef struct {
  uint32_t epoch,active,error,encrypted,input_closed,next_token,token,response_offset,deadline,pair_token,close_after_response,plain_offset,pending_plain,requests,responses,upgrades,has_identity,setup_token,enrollment_opened,enrollments;
  CP_PAIR_RANDOM random;CP_PAIR_LOOKUP lookup;void*user;
+ CP_CHANNEL_ENROLL_GATE enroll_gate;void*enroll_user;
  CP_RECEIVER_INFO info;CP_PAIR_IDENTITY identity;
  CP_RTSP_STREAM stream;CP_RTSP_BUILD response;CP_PAIR_VERIFY pair;CP_CONTROL_CIPHER cipher;CP_BP_BUILD info_build;CP_PAIR_SETUP setup;
 } CP_CONTROL_CHANNEL;
@@ -33,6 +39,9 @@ uint32_t cp_channel_begin(CP_CONTROL_CHANNEL*,uint32_t epoch,const CP_CHANNEL_CO
  * M6 persistence precedes output. Full plaintext RTSP M6 commit erases the
  * setup owner and permits normal pair verification, never a cipher upgrade. */
 uint32_t cp_channel_enroll(CP_CONTROL_CHANNEL*,uint32_t epoch,const CP_SETUP_CONFIG*,uint32_t now);
+/* Install before input/output; mutually exclusive with manual enrollment.
+ * Trusted-phone pair verification does not invoke or consume this gate. */
+uint32_t cp_channel_enroll_gate(CP_CONTROL_CHANNEL*,uint32_t epoch,CP_CHANNEL_ENROLL_GATE,void*);
 /* Exact consumed prefix. Preserve raw suffix after each request; WAIT with zero
  * consumed is backpressure while output is pending. Feed zero bytes to process
  * previously authenticated pipelined plaintext after output has drained.

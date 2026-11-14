@@ -36,6 +36,9 @@
 #include "control-cipher.c"
 #include "control-channel.c"
 #include "control-channel-ip6.c"
+#include "app-control.c"
+#include "ce-app-control.c"
+#include "app-channel.c"
 typedef uint32_t U32;typedef uint16_t W;typedef void*H;
 #define L(s) ((const W*)L##s)
 /* @NETWORK_HELPERS@ */
@@ -49,6 +52,7 @@ static CP_SESSION_CONTROL projected;static CP_SESSION_LISTENER endpoint_owner;
 static CP_SESSION_LISTENER_CONFIG endpoint_config={0,1,7000,&generation,"AZERA-LAB-ONLY","","0.1-lab"};
 static U32 projection_received,projection_written,projection_done,rtsp_started;static CP_CHANNEL_IP6 rtsp;
 static CP_RECEIVER_INFO info_profile={"Azera Headunit","AzeraCE","Community","AZERA-LAB-ONLY","0.1-lab",0,0};
+static CP_APP_CONTROL app_policy;static CP_CE_APP_CONTROL app_publisher;static CP_APP_CHANNEL app_binding;static U32 app_record[32];
 static CP_PAIR_STORE pair_store;static CP_CE_PAIR_STORE store_files;static U32 enrollment_status[32],save_calls,setup_random_calls,store_random_calls;
 /* Deterministic lab entropy; trust is loaded from the actual CE file backend. */
 static U32 fixture_pair_random(void*u,uint8_t*out,U32 n){U32 i;(void)u;if(n!=32)return 1;for(i=0;i<n;i++)out[i]=(uint8_t)(71+i+epoch*7);return 0;}
@@ -63,6 +67,7 @@ static H network_mapping,network_mutex,network_event;static CP_NET_SHARED*networ
 static U32 network_stats[32];static uint8_t notifications[16];
 static int pump(void){U32 r,n=0;U32 now=GetTickCount();
  if(cp_ce_owner_stopped(&owner))return 0;
+ if(app_publisher.active){r=cp_ce_app_poll(&app_publisher,&app_policy,now);/* Public command rejection is an acknowledgement, not a USB error. */if(r>CP_APP_NOT_READY)return 0;}
  r=cp_ceio_interrupt_read(&notify_io,notifications,sizeof notifications,1,&n);
  if(r!=CPIO_OK&&r!=CPIO_TIMEOUT)return 0;
  if(!r&&n){r=cp_ncm_link_feed(&ncm_link,epoch,notifications,n,now);if(r!=CP_LINK_OK&&r!=CP_LINK_PARTIAL)return 0;}
@@ -95,8 +100,9 @@ static void store_end(void){uint8_t key[32];W path[80];enrollment_status[9]=save
  name(path,L("\\DiskB\\enrollment-trusted-"),epoch);if(!write(path,key,32))enrollment_status[25]=1;cp_crypto_wipe(key,sizeof key);cp_store_stop(&pair_store);enrollment_status[15]=store_erased(&pair_store,sizeof pair_store);if(cp_ce_store_close(&store_files))enrollment_status[25]=2;enrollment_status[17]=store_erased(&store_files,sizeof store_files);save_cycle(L("\\DiskB\\enrollment-store-"),enrollment_status);
 }
 static U32 network(void*unused,U32 now){U32 r,state;CP_CHANNEL_CONFIG cfg={&info_profile,&pair_store.identity,fixture_pair_random,cp_store_lookup,&pair_store};int32_t error;(void)unused;(void)now;if(!pump())return CP_CSM_DEAD;if(!endpoint_owner.active)return 0;r=cp_session_listener_step(&endpoint_owner);if(r)return r;
- state=cp_ip6_tcp_state(1,&error);if((state==CP_TCP_CONNECTED||state==CP_TCP_EOF)&&!rtsp_started){if(cp_channel_ip6_begin(&rtsp,epoch,1,&generation,&cfg))return CP_CSM_INVALID;if(epoch==1){static const uint8_t code[]="3939";CP_SETUP_CONFIG setup_cfg={&pair_store.identity,code,4,fixture_setup_random,fixture_store_save,&pair_store};if(cp_channel_ip6_enroll(&rtsp,&setup_cfg,GetTickCount()))return CP_CSM_INVALID;enrollment_status[7]=1;}rtsp_started=1;}
- if(rtsp_started&&!projection_done){r=cp_channel_ip6_step(&rtsp,GetTickCount());if(r==CP_CHANNEL_CLOSED)projection_done=1;else if(r!=CP_CHANNEL_OK&&r!=CP_CHANNEL_WAIT)return CP_CSM_DEAD;
+ state=cp_ip6_tcp_state(1,&error);if((state==CP_TCP_CONNECTED||state==CP_TCP_EOF)&&!rtsp_started){if(cp_channel_ip6_begin(&rtsp,epoch,1,&generation,&cfg))return CP_CSM_INVALID;{static const uint8_t code[]="3939";CP_SETUP_CONFIG setup_cfg={&pair_store.identity,code,4,fixture_setup_random,fixture_store_save,&pair_store};if(cp_app_channel_bind(&app_binding,&app_policy,&rtsp.protocol,epoch,&setup_cfg))return CP_CSM_INVALID;}rtsp_started=1;}
+ if(rtsp_started&&!projection_done){/* Fixture peer waits for the independently queued app command on epoch one. */if(epoch==1&&!app_policy.last_sequence)return 0;r=cp_channel_ip6_step(&rtsp,GetTickCount());if(r==CP_CHANNEL_CLOSED)projection_done=1;else if(r!=CP_CHANNEL_OK&&r!=CP_CHANNEL_WAIT)return CP_CSM_DEAD;
+  if(cp_app_channel_sync(&app_binding,pair_store.count,GetTickCount()))return CP_CSM_DEAD;if(rtsp.protocol.enrollment_opened||rtsp.enrollments)enrollment_status[7]=1;app_record[3]=app_policy.attempts;app_record[4]|=1u<<app_policy.state;app_record[5]=app_policy.trusted;app_record[6]=app_policy.last_sequence;app_record[7]=app_policy.last_result;app_record[8]=!app_policy.window_until;
   projection_received=rtsp.received;projection_written=rtsp.sent;
  }return 0;}
 static H bulk(H pipe,void*callback,void*context,U32 flags,U32 count,void*buffer,U32 physical){H transfer;
@@ -115,6 +121,7 @@ static U32 run(CP_CE_OWNER*owned,void*unused){U32 r=0,i,n=0,pending=0,start,read
  fixture_zero(&link,sizeof link);fixture_zero(&usb,sizeof usb);fixture_zero(&control,sizeof control);fixture_zero(&csm,sizeof csm);fixture_zero(&client,sizeof client);fixture_zero(&tcp,sizeof tcp);fixture_zero(&provider,sizeof provider);fixture_zero(&receiver,sizeof receiver);fixture_zero(details,sizeof details);fixture_zero(closed,sizeof closed);random_failed=0;exchange_ready=ready_written=0;
  fixture_zero(&projected,sizeof projected);fixture_zero(&endpoint_owner,sizeof endpoint_owner);projection_received=projection_written=projection_done=0;
  cp_channel_ip6_stop(&rtsp);rtsp_started=0;if(!store_begin()){closed[24]=19;goto finish;}
+ fixture_zero(app_record,sizeof app_record);app_record[0]=0x50415a41;app_record[1]=1;app_record[2]=epoch;if((app_policy.session?cp_app_rebind(&app_policy,71+epoch,GetTickCount()):cp_app_begin(&app_policy,71+epoch,GetTickCount()))){closed[24]=20;goto finish;}cp_app_update(&app_policy,CP_APP_WAITING,pair_store.count,epoch,0,0,1);if(cp_ce_app_open(&app_publisher,&app_policy,GetTickCount())){closed[24]=21;goto finish;}
  fixture_zero(&ncm,sizeof ncm);fixture_zero(&ipv6,sizeof ipv6);fixture_zero(network_stats,sizeof network_stats);
  if(!network_begin()){closed[24]=1;goto finish;}
  if(cp_mfi_ip6_transport(&tcp,0,peer,45333,&generation,&ops)||cp_mfi_bind(&client,&ops,epoch)){closed[24]=2;goto finish;}
@@ -137,7 +144,7 @@ static U32 run(CP_CE_OWNER*owned,void*unused){U32 r=0,i,n=0,pending=0,start,read
 finish:
  closed[0]=0x43575a41;closed[1]=1;closed[2]=epoch;closed[3]=usb.last_io;closed[4]=ready_written;closed[5]=provider.completed;closed[6]=cp_ce_owner_stopped(owned);
  cp_receiver_control_stop(&receiver);cp_mfi_control_stop(&provider);cp_mfi_stop(&client);cp_csm_iap_stop(&csm);cp_control_stop(&control);cp_ce_iap_stop(&usb);
- cp_channel_ip6_stop(&rtsp);closed[30]=!rtsp.active&&!rtsp.owned&&!rtsp.lease;closed[31]=secure_retired();store_end();
+ cp_channel_ip6_stop(&rtsp);app_record[9]=cp_app_channel_stop(&app_binding)==0;while(cp_ce_app_close(&app_publisher))Sleep(20);app_record[10]=!app_publisher.mapping&&!app_publisher.mutex&&!app_publisher.shared;app_record[11]=app_policy.attempts;save_cycle(L("\\DiskB\\app-policy-"),app_record);closed[30]=!rtsp.active&&!rtsp.owned&&!rtsp.lease;closed[31]=secure_retired();store_end();
  cp_session_listener_stop(&endpoint_owner);closed[22]=!projected.active&&!projected.control&&!projected.output.bytes;closed[23]=!endpoint_owner.active&&!endpoint_owner.opened&&!endpoint_owner.bridge&&!endpoint_owner.session;closed[25]=cp_ip6_tcp_state(1,&tcp_error)==CP_TCP_UNUSED;
  closed[7]=!receiver.active&&!receiver.usb&&!receiver.csm&&!receiver.provider&&!receiver.pump;
  closed[8]=!provider.active&&!provider.control&&!provider.client&&!provider.job.kind;

@@ -12,7 +12,11 @@ Its exported legal-notice string is available for the eventual About screen.
 The [app pairing controls checkpoint](../integration-lab/STATUS-carplay-app-controls.md)
 documents the 128-byte public mailbox, 60-second enrollment policy, rate budget,
 ARM fault tests and native app/publisher proof. Receiver enrollment integration
-remains pending; the policy publisher in that proof is a private fixture.
+in that earlier proof is a private fixture. The newer
+[receiver policy checkpoint](../integration-lab/STATUS-carplay-receiver-policy.md)
+connects permission to actual RTSP setup and native USB enrollment/reconnects.
+The headunit UI and USB receiver still require a combined run and production
+startup; real accessory authentication and media remain unfinished.
 
 The pinned upstream is f-io/LIVI commit
 dc1a302909f754c86be7c3e56bf36871f6aa382b,

@@ -1,5 +1,10 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay receiver work (November 14):** [policy-gated USB enrollment](STATUS-carplay-receiver-policy.md)
+uses app mailbox permission at the real RTSP setup boundary, then verifies two
+trusted reconnects with one retained attempt. Production app/receiver startup,
+their combined UI/USB test, actual authentication and media remain unfinished.
+
 **Latest CarPlay app work (November 14):** [pairing controls and public status](STATUS-carplay-app-controls.md)
 pass 13 policy and 10 UI ARM groups plus native original-ROM app/publisher IPC.
 Pair and Cancel now work with the managed policy fixture. Wiring that policy to

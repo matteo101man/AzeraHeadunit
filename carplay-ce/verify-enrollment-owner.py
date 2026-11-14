@@ -25,6 +25,20 @@ assert len(proof['ready'])==len(proof['closed'])==len(proof['networkRecords'])==
 assert proof['nativeRTSPRequests']==24 and proof['receiverInfoResponses']==3 and not proof['unimplementedMediaAdvertised']
 assert proof['nativePairVerifyHandshakes']==3 and proof['encryptedRTSPRequests']==9 and proof['nativeUSBEncryptedControlTested']
 assert proof['nativeUSBEnrollmentTested'] and proof['nativeEnrollments']==1 and proof['storeReloadsOnReconnect']==2 and proof['storeExpectedBytesMatched']
+assert proof['receiverAppPolicyIntegrated'] and proof['appEnrollmentCommandAcknowledged'] and not proof['normalAppUIAndUSBTogetherTested']
+app_path=HERE/'build/app-channel-tests/validation.json';app=json.loads(app_path.read_text())
+assert app['passed'] and app['compiledARM'] and app['groups']==9 and app['policyEnrollmentHookIntegrated'] and app['trustedReconnectWithoutPair']
+for name,digest in app['sourceSHA256'].items():assert sha(ROOT/name)==digest,'Stale app hook evidence: '+name
+assert sha(app_path.parent/'harness.elf')==app['armSHA256']
+assert sha(app_path.parent/'wire.bin')==app['wireSHA256'] and (app_path.parent/'wire.bin').read_bytes()==(HERE/'build/enrollment-channel-tests/wire.bin').read_bytes()
+assert proof['malformedAppCommandDidNotStopUSB'] and proof['results'][20]==1
+assert proof['results'][19]==1 and len(proof['appPolicyRecords'])==3
+for epoch,record in enumerate(proof['appPolicyRecords'],1):
+ assert record==list(struct.unpack('<32I',(share/f'app-policy-{epoch}.bin').read_bytes()))
+ mask=28 if epoch==1 else 24
+ assert record[:4]==[0x50415a41,1,epoch,1] and record[4]&mask==mask
+ assert record[5:12]==[1,2 if epoch==1 else 0,0,1,1,1,1] and not any(record[12:])
+
 vm=json.loads((share/'enrollment-vectors.json').read_text());assert vm==proof['vectors'] and vm['requests']==24 and vm['requestBytes']==2369 and vm['responseBytes']==3928 and vm['setupMessages']==3 and vm['encryptedRequests']==9
 expected_body=(share/'info-expected-body.bin').read_bytes()
 assert len(expected_body)==281 and plistlib.loads(expected_body)==PROFILE
@@ -32,7 +46,7 @@ assert PROFILE['features']==0 and PROFILE['displays']==PROFILE['hidDevices']==PR
 assert 'audioFormats' not in PROFILE and 'supportsHEVC' not in PROFILE
 def raw(name,count=32):return list(struct.unpack('<'+'I'*count,(share/name).read_bytes()))
 assert raw('receiver-owner-info.bin')==proof['results'] and raw('receiver-final.bin')==proof['final']
-assert proof['results'][:2]==[0x4e575a41,1] and all(v==1 for v in proof['results'][2:15]) and not any(proof['results'][15:])
+assert proof['results'][:2]==[0x4e575a41,1] and all(v==1 for v in proof['results'][2:15]) and not any(proof['results'][15:19]) and proof['results'][19:21]==[1,1] and not any(proof['results'][21:])
 assert proof['final'][:7]==[0x46575a41,1,3,1,1,1,1]
 for epoch,(ready,closed) in enumerate(zip(proof['ready'],proof['closed']),1):
  assert raw(f'receiver-ready-{epoch}.bin')==ready and raw(f'receiver-closed-{epoch}.bin')==closed
@@ -98,5 +112,5 @@ for epoch in [1,2,3]:
  if epoch==1:
   for seq,phase in [(3,'M2'),(4,'M4'),(5,'M6')]:assert parse_rtsp((share/f'channel-expected-1-{seq}.bin').read_bytes())==v[phase]
   m6=decode(parse_rtsp((share/'channel-expected-1-5.bin').read_bytes()));sub=decode(ChaCha20Poly1305(v['encrypt']).decrypt(bytes(4)+b'PS-Msg06',m6[5],b''));assert sub[1]==v['identifier'] and sub[3]==public(ed25519.Ed25519PrivateKey.from_private_bytes(v['seed']));ed25519.Ed25519PublicKey.from_public_bytes(sub[3]).verify(sub[10],hkdf(v['key'],b'Pair-Setup-Accessory-Sign-Salt',b'Pair-Setup-Accessory-Sign-Info')+sub[1]+sub[3])
-report=dict(passed=True,producerSHA256=sha(Path(__file__)),nativeProofSHA256=sha(path),nativeRun=proof['run'],ARMProofSHA256=arm_proofs,enrollmentChannelCheckpointSHA256=sha(HERE/'build/enrollment-channel-tests/checkpoint.json'),completeUSBProtocolEpochs=3,nativeEnrollments=1,storeReloadsOnReconnect=2,initialControllerUnknown=True,noControllerPreseedFile=True,CETrustFilesVerified=True,CETrustStoreRetiredEachEpoch=True,nativeUSBEnrollmentTested=True,nativePairVerifyHandshakes=3,encryptedRTSPRequests=9,RTSPRequests=24,RTSPRequestBytes=2369,RTSPResponseBytes=3928,independentSRPAndAccessorySignatureVerified=True,referenceResponseBytesVerified=True,nativeUSBEncryptedControlTested=True,USBChannelsPerOwner=3,NCMFramesTransmitted=sum(v[10] for v in proof['networkRecords']),NCMFramesReceived=sum(v[11] for v in proof['networkRecords']),providerJobs=6,providerTCPConnectionsClosed=6,nonControlEchoes=9,secretAndHandleRetirementVerified=True,originalROMUnchanged=True,normalHostsUnchanged=6,realCredentialsUsed=False,accessoryAuthenticationEstablished=False,nativeCarPlaySessionEstablished=False,normalAppIntegrated=False,physicalPhoneTested=False,powerLossTested=False,providerOperationsInFlightAtUnplugTested=False)
+report=dict(passed=True,producerSHA256=sha(Path(__file__)),nativeProofSHA256=sha(path),nativeRun=proof['run'],ARMProofSHA256=arm_proofs,enrollmentChannelCheckpointSHA256=sha(HERE/'build/enrollment-channel-tests/checkpoint.json'),appChannelARMProofSHA256=sha(app_path),receiverAppPolicyIntegrated=True,appEnrollmentCommandAcknowledged=True,malformedAppCommandDidNotStopUSB=True,rateBudgetPreservedAcrossReconnects=True,normalAppUIAndUSBTogetherTested=False,completeUSBProtocolEpochs=3,nativeEnrollments=1,storeReloadsOnReconnect=2,initialControllerUnknown=True,noControllerPreseedFile=True,CETrustFilesVerified=True,CETrustStoreRetiredEachEpoch=True,nativeUSBEnrollmentTested=True,nativePairVerifyHandshakes=3,encryptedRTSPRequests=9,RTSPRequests=24,RTSPRequestBytes=2369,RTSPResponseBytes=3928,independentSRPAndAccessorySignatureVerified=True,referenceResponseBytesVerified=True,nativeUSBEncryptedControlTested=True,USBChannelsPerOwner=3,NCMFramesTransmitted=sum(v[10] for v in proof['networkRecords']),NCMFramesReceived=sum(v[11] for v in proof['networkRecords']),providerJobs=6,providerTCPConnectionsClosed=6,nonControlEchoes=9,secretAndHandleRetirementVerified=True,originalROMUnchanged=True,normalHostsUnchanged=6,realCredentialsUsed=False,accessoryAuthenticationEstablished=False,nativeCarPlaySessionEstablished=False,normalAppIntegrated=False,physicalPhoneTested=False,powerLossTested=False,providerOperationsInFlightAtUnplugTested=False)
 (BUILD/'checkpoint.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

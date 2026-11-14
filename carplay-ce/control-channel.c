@@ -12,13 +12,15 @@ uint32_t cp_channel_begin(CP_CONTROL_CHANNEL*c,uint32_t epoch,const CP_CHANNEL_C
  if(cfg->identity){channel_copy(&c->identity,cfg->identity,sizeof c->identity);c->has_identity=1;}c->random=cfg->random;c->lookup=cfg->lookup;c->user=cfg->user;c->epoch=epoch;c->active=1;
  if(cp_rtsp_begin(&c->stream,epoch))return channel_fail(c,CP_CHANNEL_INVALID);return 0;
 }
-uint32_t cp_channel_enroll(CP_CONTROL_CHANNEL*c,uint32_t epoch,const CP_SETUP_CONFIG*cfg,uint32_t now){uint32_t i,different=0,r;
+static uint32_t channel_enroll(CP_CONTROL_CHANNEL*c,uint32_t epoch,const CP_SETUP_CONFIG*cfg,uint32_t now){uint32_t i,different=0,r;
  if(!channel_current(c,epoch))return CP_CHANNEL_STALE;
- if(!cfg||!cfg->identity||!c->has_identity||c->encrypted||c->input_closed||c->pair.epoch||c->setup.epoch||c->enrollment_opened||c->stream.bytes||c->response.bytes)return CP_CHANNEL_INVALID;
+ if(!cfg||!cfg->identity||!c->has_identity||c->encrypted||c->input_closed||c->pair.epoch||c->setup.epoch||c->enrollment_opened||c->response.bytes)return CP_CHANNEL_INVALID;
  if(cfg->identity->id_bytes!=c->identity.id_bytes)return CP_CHANNEL_INVALID;
  for(i=0;i<c->identity.id_bytes;i++)different|=cfg->identity->id[i]^c->identity.id[i];for(i=0;i<32;i++)different|=cfg->identity->seed[i]^c->identity.seed[i];if(different)return CP_CHANNEL_INVALID;
  r=cp_setup_begin(&c->setup,epoch,cfg,now);if(r)return r==CP_PS_LIMIT?CP_CHANNEL_LIMIT:CP_CHANNEL_INVALID;c->enrollment_opened=1;return 0;
 }
+uint32_t cp_channel_enroll(CP_CONTROL_CHANNEL*c,uint32_t epoch,const CP_SETUP_CONFIG*cfg,uint32_t now){if(!channel_current(c,epoch))return CP_CHANNEL_STALE;if(c->stream.bytes||c->enroll_gate)return CP_CHANNEL_INVALID;return channel_enroll(c,epoch,cfg,now);}
+uint32_t cp_channel_enroll_gate(CP_CONTROL_CHANNEL*c,uint32_t epoch,CP_CHANNEL_ENROLL_GATE gate,void*user){if(!channel_current(c,epoch))return CP_CHANNEL_STALE;if(!gate||c->enroll_gate||c->stream.bytes||c->response.bytes||c->pair.epoch||c->setup.epoch||c->encrypted||c->input_closed||c->enrollment_opened)return CP_CHANNEL_INVALID;c->enroll_gate=gate;c->enroll_user=user;return 0;}
 uint32_t cp_channel_tick(CP_CONTROL_CHANNEL*c,uint32_t now){uint32_t r;if(!c||!c->active)return c&&c->error?c->error:CP_CHANNEL_INVALID;
  if(c->response.bytes&&(int32_t)(now-c->deadline)>=0)return channel_fail(c,CP_CHANNEL_TIMEOUT);
  r=cp_rtsp_tick(&c->stream,c->epoch,now);if(r)return channel_fail(c,r==CP_RTSP_DEAD?CP_CHANNEL_TIMEOUT:CP_CHANNEL_INVALID);
@@ -44,11 +46,13 @@ static uint32_t channel_dispatch(CP_CONTROL_CHANNEL*c,uint32_t now){const uint8_
   }
  }else if(channel_path(p,v.path,"/pair-setup",11)){
   if(c->encrypted||c->pair.epoch||!channel_equal(p+v.method.offset,v.method.bytes,"POST",0))status=400;
-  else if(!c->setup.epoch)status=500;
   else{
+   if(!c->setup.epoch&&c->enroll_gate&&!c->enrollment_opened){CP_SETUP_CONFIG cfg;cp_crypto_wipe(&cfg,sizeof cfg);r=c->enroll_gate(c->enroll_user,c->epoch,now,&cfg);if(!r)r=channel_enroll(c,c->epoch,&cfg,now);cp_crypto_wipe(&cfg,sizeof cfg);if(r){status=470;goto setup_done;}}
+   if(!c->setup.epoch){status=c->enroll_gate?470:500;goto setup_done;}
    r=cp_setup_handle(&c->setup,c->epoch,p+v.body.offset,v.body.bytes,now);if(r)return channel_fail(c,r==CP_PS_TIMEOUT?CP_CHANNEL_TIMEOUT:r==CP_PS_LIMIT?CP_CHANNEL_LIMIT:CP_CHANNEL_AUTH);
    r=cp_setup_output(&c->setup,c->epoch,&body,&bytes,&c->setup_token,now);if(r)return channel_fail(c,CP_CHANNEL_AUTH);
    status=200;f=&pairing;fields=1;c->close_after_response=c->setup.state==CP_PS_FAILED;
+setup_done:;
   }
  }else if(channel_path(p,v.path,"/info",5)){
   if(v.body.bytes||(!channel_equal(p+v.method.offset,v.method.bytes,"GET",0)&&!channel_equal(p+v.method.offset,v.method.bytes,"POST",0)))status=400;
