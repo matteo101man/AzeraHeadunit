@@ -5,25 +5,34 @@
 #include "rtsp.h"
 #include "receiver-info.h"
 #include "control-cipher.h"
+#include "pair-setup.h"
 enum {CP_CHANNEL_OK,CP_CHANNEL_WAIT,CP_CHANNEL_INVALID,CP_CHANNEL_STALE,CP_CHANNEL_AUTH,CP_CHANNEL_TIMEOUT,CP_CHANNEL_LIMIT,CP_CHANNEL_CLOSED};
 typedef struct {
  const CP_RECEIVER_INFO*info;const CP_PAIR_IDENTITY*identity;
  CP_PAIR_RANDOM random;CP_PAIR_LOOKUP lookup;void*user;
 } CP_CHANNEL_CONFIG;
 typedef struct {
- uint32_t epoch,active,error,encrypted,input_closed,next_token,token,response_offset,deadline,pair_token,close_after_response,plain_offset,pending_plain,requests,responses,upgrades,has_identity;
+ uint32_t epoch,active,error,encrypted,input_closed,next_token,token,response_offset,deadline,pair_token,close_after_response,plain_offset,pending_plain,requests,responses,upgrades,has_identity,setup_token,enrollment_opened,enrollments;
  CP_PAIR_RANDOM random;CP_PAIR_LOOKUP lookup;void*user;
  CP_RECEIVER_INFO info;CP_PAIR_IDENTITY identity;
- CP_RTSP_STREAM stream;CP_RTSP_BUILD response;CP_PAIR_VERIFY pair;CP_CONTROL_CIPHER cipher;CP_BP_BUILD info_build;
+ CP_RTSP_STREAM stream;CP_RTSP_BUILD response;CP_PAIR_VERIFY pair;CP_CONTROL_CIPHER cipher;CP_BP_BUILD info_build;CP_PAIR_SETUP setup;
 } CP_CONTROL_CHANNEL;
 /* One connection owner. Config identity/info are copied; callbacks and user
  * storage must remain valid through stop. Allocate context outside a small CE
  * stack. Caller authenticates/owns its underlying accessory/network transport.
- * This core owns no sockets or USB handles and does not enroll controllers.
+ * This core owns no sockets or USB handles. Enrollment is off by default.
  * Initially zeroed/retired storage. Inputs/out-parameter storage are disjoint
  * from this context. Returned wire views borrow it only until advance/stop.
  * No plaintext body, identity seed, callback pointer or key survives stop. */
 uint32_t cp_channel_begin(CP_CONTROL_CHANNEL*,uint32_t epoch,const CP_CHANNEL_CONFIG*);
+/* Explicit caller-authorized enrollment window, at most once per connection.
+ * Call before any pending input/output or pair verification. Identity must
+ * match the connection identity; save must persist to the store used by lookup.
+ * Config is copied by setup; its callback/user lifetime follows pair-setup.h.
+ * Caller supplies enrollment policy/rate limiting and worker scheduling.
+ * M6 persistence precedes output. Full plaintext RTSP M6 commit erases the
+ * setup owner and permits normal pair verification, never a cipher upgrade. */
+uint32_t cp_channel_enroll(CP_CONTROL_CHANNEL*,uint32_t epoch,const CP_SETUP_CONFIG*,uint32_t now);
 /* Exact consumed prefix. Preserve raw suffix after each request; WAIT with zero
  * consumed is backpressure while output is pending. Feed zero bytes to process
  * previously authenticated pipelined plaintext after output has drained.

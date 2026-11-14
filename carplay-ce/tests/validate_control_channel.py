@@ -13,6 +13,7 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from info_native_vectors import PROFILE,tree
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 meta_path=HERE/'build/crypto/build.json';meta=json.loads(meta_path.read_text());assert meta['passed'];pins=dict(meta['sourceSHA256']);archive=Path(meta['archive']);assert sha(archive)==meta['archiveSHA256']
+srp_meta_path=HERE/'build/srp/build.json';srp_meta=json.loads(srp_meta_path.read_text());assert srp_meta['passed'];pins.update(srp_meta['sourceSHA256']);srp_archive=Path(srp_meta['archive']);assert sha(srp_archive)==srp_meta['archiveSHA256'];pins[str(srp_meta_path.relative_to(ROOT))]=sha(srp_meta_path);pins[str(srp_archive.relative_to(ROOT))]=sha(srp_archive)
 oracles={}
 for name in ['rtsp','bplist']:
  path=HERE/'build'/f'{name}-tests/validation.json';j=json.loads(path.read_text());exe=path.parent/'oracle.exe';assert j['passed'] and sha(exe)==j['oracleSHA256'];oracles[name]=exe
@@ -20,8 +21,8 @@ for name in ['rtsp','bplist']:
 manifest_path=ROOT/'analysis/carplay-research/projection-reference/manifest.json';manifest=json.loads(manifest_path.read_text());pins[str(manifest_path.relative_to(ROOT))]=sha(manifest_path)
 for name in ['stack/control.rs','stack.rs','pair_verify.rs']:
  p=manifest_path.parent/'native/crates/livi-cp/src'/name;assert sha(p)==manifest['files']['native/crates/livi-cp/src/'+name]['sha256'];pins[str(p.relative_to(ROOT))]=sha(p)
-sources=[HERE/n for n in ['control-channel.c','rtsp.c','receiver-info.c','bplist.c','pair-verify.c','tlv8.c','control-cipher.c','tests/control-channel-arm.c']]
-for p in sources+[HERE/n for n in ['control-channel.h','rtsp.h','receiver-info.h','bplist.h','pair-verify.h','tlv8.h','control-cipher.h','tests/info_native_vectors.py']]+[Path(__file__),meta_path,archive]:pins[str(p.relative_to(ROOT))]=sha(p)
+sources=[HERE/n for n in ['control-channel.c','rtsp.c','receiver-info.c','bplist.c','pair-verify.c','pair-setup.c','tlv8.c','control-cipher.c','tests/control-channel-arm.c']]
+for p in sources+[HERE/n for n in ['control-channel.h','rtsp.h','receiver-info.h','bplist.h','pair-verify.h','pair-setup.h','tlv8.h','control-cipher.h','tests/info_native_vectors.py']]+[Path(__file__),meta_path,archive]:pins[str(p.relative_to(ROOT))]=sha(p)
 for name,digest in pins.items():assert sha(ROOT/name)==digest,name
 zig=ROOT/'analysis/collector-tools/ziglang/zig.exe';objects=[]
 def run(cmd):
@@ -29,7 +30,7 @@ def run(cmd):
 for p in sources:
  obj=OUT/(p.stem+'.o');run([zig,'cc','-target','arm-freestanding-eabi','-mcpu=arm7tdmi','-marm','-O2','-ffreestanding','-fno-builtin','-I',HERE,'-c',p,'-o',obj]);objects.append(obj)
 (OUT/'layout.ld').write_text('ENTRY(Run)\nSECTIONS { . = 0x10000; .text : { *(.text*) *(.rodata*) } .data : { *(.data*) } .bss : { *(.bss*) *(COMMON) } /DISCARD/ : { *(.ARM.exidx*) *(.ARM.extab*) } }')
-run([zig,'build-exe',*objects,archive,'-target','arm-freestanding-eabi','-mcpu=arm7tdmi','-T',OUT/'layout.ld','-fentry=Run','-femit-bin='+str(OUT/'harness.elf')])
+run([zig,'build-exe',*objects,srp_archive,archive,'-target','arm-freestanding-eabi','-mcpu=arm7tdmi','-T',OUT/'layout.ld','-fentry=Run','-femit-bin='+str(OUT/'harness.elf')])
 u=Uc(UC_ARCH_ARM,UC_MODE_ARM);u.mem_map(0x10000,0x500000);u.mem_map(0x700000,0x100000)
 with (OUT/'harness.elf').open('rb') as f:
  e=ELFFile(f);symbols={s.name:s['st_value'] for s in e.get_section_by_name('.symtab').iter_symbols()}

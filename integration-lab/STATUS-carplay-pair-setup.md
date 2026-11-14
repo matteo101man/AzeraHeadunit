@@ -1,5 +1,10 @@
 # Standard CarPlay enrollment exchange and durable trust
 
+Later integration: [the enrollment channel checkpoint](STATUS-carplay-enrollment-channel.md)
+now enables this core explicitly on RTSP/TCP and tests its send-queue boundaries
+on ARM. The native original-ROM file proof below remains scoped as recorded;
+native USB enrollment and normal-app policy are still pending.
+
 `carplay-ce/pair-setup.c/.h` now implements the standard persistent M1–M6
 pair-setup exchange, combining the SRP backend, TLV8, Ed25519 signatures,
 ChaCha20-Poly1305 and durable controller storage. Independent ARM and original

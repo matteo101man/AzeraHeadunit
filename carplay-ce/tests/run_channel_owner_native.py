@@ -13,6 +13,7 @@ assert all(sha(TOOLS/name)==digest for name,digest in host_meta['inputSHA256'].i
 rom_meta=checked(HERE/'build/hcd-abort-fix/build.json');rom=HERE/'build/hcd-abort-fix/emulator-only-abort-fix.nb0';assert sha(rom)==rom_meta['privateROM_SHA256']
 ip6=checked(HERE/'build/ip6/build.json');archive=Path(ip6['archive']);assert sha(archive)==ip6['archiveSHA256'];pin(archive)
 crypto=checked(HERE/'build/crypto/build.json');crypto_archive=Path(crypto['archive']);assert sha(crypto_archive)==crypto['archiveSHA256'];pin(crypto_archive)
+srp=checked(HERE/'build/srp/build.json');srp_archive=Path(srp['archive']);assert sha(srp_archive)==srp['archiveSHA256'];pin(srp_archive)
 checked(HERE/'build/control-channel-ip6-tests/validation.json');checked(HERE/'build/control-channel-tests/validation.json')
 iap=checked(HERE/'build/session-owner-peer/build.json');iap_exe=HERE/'build/session-owner-peer/session-owner-peer.exe';assert sha(iap_exe)==iap['executableSHA256'];pin(iap_exe)
 mfi=checked(HERE/'build/mfi-tests/reference-build.json');mfi_exe=HERE/'build/mfi-tests/mfi-reference.exe';assert sha(mfi_exe)==mfi['executableSHA256'];pin(mfi_exe)
@@ -38,7 +39,7 @@ def make(source,template,output,dll=False):
  code=re.sub(r'^assert not .*pe\.get_warnings.*$',"assert not [w for w in pe.get_warnings() if w.startswith('Invalid') or w.startswith('Corrupt')],pe.get_warnings()",code,flags=re.M)
  code=re.sub(r'^\(SRC\.parent/[^\n]*\)\.write_text.*$',lambda _:"(SRC/'packer-validation.json').write_text(json.dumps(report,indent=2)+'\\n')",code,flags=re.M)
  if dll:
-  assert "'imports.o','-target'" in code;code=code.replace("'imports.o','-target'","'imports.o',"+repr(str(archive))+","+repr(str(crypto_archive))+",'-target'");code=code.replace('MatM_WndProc','USBDeviceAttach').replace('MatMessage.dll',output)
+  assert "'imports.o','-target'" in code;code=code.replace("'imports.o','-target'","'imports.o',"+repr(str(archive))+","+repr(str(srp_archive))+","+repr(str(crypto_archive))+",'-target'");code=code.replace('MatM_WndProc','USBDeviceAttach').replace('MatMessage.dll',output)
  (folder/'build.py').write_text(code);r=subprocess.run([sys.executable,str(folder/'build.py')],capture_output=True);assert r.returncode==0,r.stderr.decode(errors='replace')[-6000:]
  pe=pefile.PE(str(share/output));assert all(i.name in available for d in pe.DIRECTORY_ENTRY_IMPORT for i in d.imports)
  if dll:assert [e.name for e in pe.DIRECTORY_ENTRY_EXPORT.symbols]==[b'USBDeviceAttach']

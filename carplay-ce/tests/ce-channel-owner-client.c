@@ -30,6 +30,7 @@
 #include "receiver-info.c"
 #include "tlv8.c"
 #include "pair-verify.c"
+#include "pair-setup.c"
 #include "control-cipher.c"
 #include "control-channel.c"
 #include "control-channel-ip6.c"
@@ -49,8 +50,8 @@ static CP_RECEIVER_INFO info_profile={"Azera Headunit","AzeraCE","Community","AZ
 /* Lab fixture entropy/authorized-controller lookup, not production credentials. */
 static U32 fixture_pair_random(void*u,uint8_t*out,U32 n){U32 i;(void)u;if(n!=32)return 1;for(i=0;i<n;i++)out[i]=(uint8_t)(71+i+epoch*7);return 0;}
 static U32 fixture_pair_lookup(void*u,const uint8_t*id,U32 n,uint8_t*out){U32 i;(void)u;if(n!=5)return 1;for(i=0;i<5;i++)if(id[i]!=(uint8_t)"phone"[i])return 1;for(i=0;i<32;i++)out[i]=controller_key[i];return 0;}
-static int secure_retired(void){const uint8_t*p=(const uint8_t*)&rtsp.protocol,*a=(const uint8_t*)&rtsp.protocol.next_token,*b=(const uint8_t*)&rtsp.protocol.pair.next_token,*c=(const uint8_t*)&rtsp.protocol.cipher.next_token;U32 i;if(rtsp.active||rtsp.owned||rtsp.lease)return 0;
- for(i=0;i<sizeof rtsp.protocol;i++)if(!((p+i>=a&&p+i<a+4)||(p+i>=b&&p+i<b+4)||(p+i>=c&&p+i<c+4))&&p[i])return 0;for(i=0;i<sizeof rtsp.rx;i++)if(rtsp.rx[i])return 0;return 1;}
+static int secure_retired(void){const uint8_t*p=(const uint8_t*)&rtsp.protocol,*a=(const uint8_t*)&rtsp.protocol.next_token,*b=(const uint8_t*)&rtsp.protocol.pair.next_token,*c=(const uint8_t*)&rtsp.protocol.cipher.next_token,*d=(const uint8_t*)&rtsp.protocol.setup.next_token;U32 i;if(rtsp.active||rtsp.owned||rtsp.lease)return 0;
+ for(i=0;i<sizeof rtsp.protocol;i++)if(!((p+i>=a&&p+i<a+4)||(p+i>=b&&p+i<b+4)||(p+i>=c&&p+i<c+4)||(p+i>=d&&p+i<d+4))&&p[i])return 0;for(i=0;i<sizeof rtsp.rx;i++)if(rtsp.rx[i])return 0;return 1;}
 static CP_CE_IO ncm_io,notify_io;static CP_CE_NCM_DISCOVERY discovery;static CP_CE_NCM_STATE negotiated;static CP_CE_NCM_MAC reported_mac;
 static CP_CE_NET_NCM ncm;static CP_CE_IP6_NET ipv6;static CP_NCM_LINK ncm_link;
 static H network_mapping,network_mutex,network_event;static CP_NET_SHARED*network_shared;

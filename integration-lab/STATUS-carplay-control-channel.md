@@ -1,5 +1,10 @@
 # Paired encrypted RTSP over native USB — November 14
 
+Later integration: [opt-in enrollment on RTSP/TCP](STATUS-carplay-enrollment-channel.md)
+extends the channel owner and revalidates the native USB control proof. Sizes,
+run and hashes below describe the earlier checkpoint; the copied channel JSON
+reports now reflect the updated regression. New native USB enrollment is pending.
+
 `carplay-ce/control-channel.c/.h` now join the actual RTSP parser/response
 builder, receiver profile, pair verification and record cipher. The channel
 owns copied identity/configuration, retained request/response buffers and

@@ -386,3 +386,12 @@ verification of the newly enrolled fixture phone. See
 `../integration-lab/STATUS-carplay-pair-setup.md` and `verify-pair-setup.py`.
 RTSP/USB and normal-app enrollment policy remain unintegrated; `/pair-setup`
 is still disabled. MFi4/transient mode and physical phone acceptance are pending.
+
+`control-channel.c` now supports explicit, once-per-connection standard
+enrollment through `cp_channel_enroll` / `cp_channel_ip6_enroll`. Eleven ARM
+groups exercise enrollment, durable trust, complete M6 queue ownership, pair
+verification and encrypted info on one TCP connection; the updated receiver
+also passes the prior three-reconnect native USB control regression. See
+`../integration-lab/STATUS-carplay-enrollment-channel.md` and
+`verify-enrollment-channel.py`. Enrollment remains disabled by default; enabling
+it in the normal app and testing new enrollment through native USB are pending.

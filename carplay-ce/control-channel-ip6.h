@@ -5,7 +5,7 @@
 #include "ip6.h"
 #define CP_CHANNEL_DEAD 8u
 typedef struct {
- const uint32_t*lease;uint32_t epoch,generation,slot,active,owned,error,closing,deadline,rx_bytes,rx_offset,received,sent,requests,responses,last_token,upgrades;
+ const uint32_t*lease;uint32_t epoch,generation,slot,active,owned,error,closing,deadline,rx_bytes,rx_offset,received,sent,requests,responses,last_token,upgrades,enrollments;
  CP_CONTROL_CHANNEL protocol;uint8_t rx[1024];
 } CP_CHANNEL_IP6;
 /* Single network thread, accepted TCP connection only. Listener and USB device
@@ -13,6 +13,10 @@ typedef struct {
  * and stop this owner before another layer closes/reuses the connection. Config
  * copied by protocol begin; callback/user lifetimes follow control-channel.h. */
 uint32_t cp_channel_ip6_begin(CP_CHANNEL_IP6*,uint32_t epoch,uint32_t slot,const uint32_t*lease,const CP_CHANNEL_CONFIG*);
+/* Enable caller-authorized standard enrollment on this accepted connection.
+ * Lease is checked before touching the underlying protocol. Same constraints
+ * as cp_channel_enroll; no endpoint is enabled by a normal begin. */
+uint32_t cp_channel_ip6_enroll(CP_CHANNEL_IP6*,const CP_SETUP_CONFIG*,uint32_t now);
 /* Four bounded passes. OK/WAIT live; CLOSED orderly completion; other values
  * terminal. Raw TCP suffix remains owned across the plaintext/encrypted switch.
  * Sent/received count actual TCP wire bytes, not decrypted plaintext lengths. */
