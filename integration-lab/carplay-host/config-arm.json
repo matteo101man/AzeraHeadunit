@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "groups": 7,
+  "checks": [
+    "missing key produces disabled configuration without writes or fallback paths",
+    "valid typed enabled configuration accepts its bounded absolute private-store path and closes the key",
+    "unknown version, invalid enable/backend bits and malformed DWORD types/sizes fail closed",
+    "relative, UNC, traversal, empty/trailing components and unsafe separators are rejected",
+    "odd, oversized, unterminated, embedded-NUL and mistyped strings cannot supply a truncated directory",
+    "registry access failures retain disabled output and retire the opened key",
+    "failed registry close retains the handle and refuses reuse until cooperative cleanup succeeds"
+  ],
+  "sourceSHA256": {
+    "carplay-ce\\host-config.c": "109183b029c47a0f8ef92285209aea6c3d8ab2a89df1eae7cd75411642850bd0",
+    "carplay-ce\\tests\\host-config-arm.c": "8416861d7a6dea6f7a9fae5a44136c62b5167bae0492613d4932b241aa621e18",
+    "carplay-ce\\host-config.h": "0e04122eb37390099e7f3180b38780675e7100f477d00753895904736007bf4e",
+    "carplay-ce\\tests\\validate_host_config.py": "27845ad2b3067ca0ff4830bf0c8b3b7d0e9096705bf54fef548336e2c01c2fa0"
+  },
+  "armSHA256": "ca525904068fc1acf8d65052cd5f5f4906b64fcc5492091257076b3646f14fe1",
+  "configBytes": 448,
+  "defaultEnabled": false,
+  "automaticProvisioning": false,
+  "nativeCETested": false
+}

@@ -1,5 +1,11 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay startup work (November 14):** [standalone host and manual launcher](STATUS-carplay-host-launcher.md)
+builds three CE executables and a manual development bundle. Seven configuration
+ARM groups and 14 native original-ROM startup checks pass. Actual-host/USB
+configuration handoff, automatic installation, authentication and media remain
+unfinished.
+
 **Latest CarPlay receiver integration (November 14):** [resident service and USB](STATUS-carplay-resident-usb.md)
 passes actual touch Pair before USB attachment, one enrollment and two trusted
 reconnects through the persistent cross-process service, with its original

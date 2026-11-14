@@ -1,5 +1,10 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [standalone host/manual launcher checkpoint](../integration-lab/STATUS-carplay-host-launcher.md)
+adds tested CE service/start/stop executables and a manual development ZIP.
+[STARTUP.md](STARTUP.md) describes its default-disabled configuration and remaining
+USB/configuration handoff, installation, authentication and media work.
+
 The [resident service foundation](../integration-lab/STATUS-carplay-resident-service.md)
 adds a persistent policy/CE publisher worker and cross-process bus. ARM and
 original-ROM UI/backend-process tests pass. The newer
