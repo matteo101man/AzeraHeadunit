@@ -371,3 +371,10 @@ corruption-refusal checks pass. See
 This backend still requires authenticated pair-setup enrollment, a private
 production storage policy, target entropy/power-loss validation and normal-app/
 USB integration; the database checksum does not protect against hostile edits.
+
+`srp.c/.h` adds the bounded SRP-3072/SHA512 server needed for new-phone
+enrollment. The unchanged pinned BearSSL i15 subset builds with no heap; eight
+ARM groups and a native original-ROM exchange match independent Python proofs
+and keys. See `../integration-lab/STATUS-carplay-srp.md` and `verify-srp.py`.
+Pair-setup TLV M1–M6, durable enrollment and RTSP integration remain required;
+the endpoint is not enabled by this arithmetic checkpoint.

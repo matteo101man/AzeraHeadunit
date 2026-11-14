@@ -1,5 +1,10 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay enrollment work:** [SRP-3072 backend](STATUS-carplay-srp.md)
+passes independent ARM and original-ROM challenge/proof/key comparisons with
+bounded workspace and no heap. Pair-setup TLV and its integration with trusted
+phone storage/RTSP remain unfinished; this does not enable enrollment yet.
+
 **Latest CarPlay backend:** [persistent identity and trusted phones](STATUS-carplay-pair-store.md)
 passes 17 ARM groups and original-ROM file reload, actual pair verification,
 revocation and corruption refusal. New-phone enrollment, production private
