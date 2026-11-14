@@ -1,0 +1,43 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Based on LIVI control.rs/pair_verify.rs by Lasse Heitgres; see LICENSE/NOTICE. */
+#ifndef CP_CONTROL_CHANNEL_H
+#define CP_CONTROL_CHANNEL_H
+#include "rtsp.h"
+#include "receiver-info.h"
+#include "control-cipher.h"
+enum {CP_CHANNEL_OK,CP_CHANNEL_WAIT,CP_CHANNEL_INVALID,CP_CHANNEL_STALE,CP_CHANNEL_AUTH,CP_CHANNEL_TIMEOUT,CP_CHANNEL_LIMIT,CP_CHANNEL_CLOSED};
+typedef struct {
+ const CP_RECEIVER_INFO*info;const CP_PAIR_IDENTITY*identity;
+ CP_PAIR_RANDOM random;CP_PAIR_LOOKUP lookup;void*user;
+} CP_CHANNEL_CONFIG;
+typedef struct {
+ uint32_t epoch,active,error,encrypted,input_closed,next_token,token,response_offset,deadline,pair_token,close_after_response,plain_offset,pending_plain,requests,responses,upgrades,has_identity;
+ CP_PAIR_RANDOM random;CP_PAIR_LOOKUP lookup;void*user;
+ CP_RECEIVER_INFO info;CP_PAIR_IDENTITY identity;
+ CP_RTSP_STREAM stream;CP_RTSP_BUILD response;CP_PAIR_VERIFY pair;CP_CONTROL_CIPHER cipher;CP_BP_BUILD info_build;
+} CP_CONTROL_CHANNEL;
+/* One connection owner. Config identity/info are copied; callbacks and user
+ * storage must remain valid through stop. Allocate context outside a small CE
+ * stack. Caller authenticates/owns its underlying accessory/network transport.
+ * This core owns no sockets or USB handles and does not enroll controllers.
+ * Initially zeroed/retired storage. Inputs/out-parameter storage are disjoint
+ * from this context. Returned wire views borrow it only until advance/stop.
+ * No plaintext body, identity seed, callback pointer or key survives stop. */
+uint32_t cp_channel_begin(CP_CONTROL_CHANNEL*,uint32_t epoch,const CP_CHANNEL_CONFIG*);
+/* Exact consumed prefix. Preserve raw suffix after each request; WAIT with zero
+ * consumed is backpressure while output is pending. Feed zero bytes to process
+ * previously authenticated pipelined plaintext after output has drained.
+ * At most four cipher records are processed per call. */
+uint32_t cp_channel_feed(CP_CONTROL_CHANNEL*,uint32_t epoch,const uint8_t*,uint32_t bytes,uint32_t*consumed,uint32_t now);
+uint32_t cp_channel_output(CP_CONTROL_CHANNEL*,uint32_t epoch,const uint8_t**,uint32_t*bytes,uint32_t*token,uint32_t now);
+/* Acknowledge only wire bytes copied into the network's owned send queue.
+ * Full M4 RTSP reply completion commits pairing, claims keys once, and enables
+ * encryption before any unread raw suffix is consumed. Never commit just the
+ * TLV body or a partially written RTSP header. */
+uint32_t cp_channel_advance(CP_CONTROL_CHANNEL*,uint32_t epoch,uint32_t token,uint32_t bytes,uint32_t now);
+/* Call EOF only after every raw byte already read from TCP was offered through
+ * feed (including any backpressured suffix). Pending responses drain first. */
+uint32_t cp_channel_eof(CP_CONTROL_CHANNEL*,uint32_t epoch,uint32_t now);
+uint32_t cp_channel_tick(CP_CONTROL_CHANNEL*,uint32_t now);
+void cp_channel_stop(CP_CONTROL_CHANNEL*);
+#endif

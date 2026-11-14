@@ -353,3 +353,12 @@ See `../integration-lab/STATUS-carplay-control-cipher.md` and
 `verify-control-cipher.py`. These CPU/file tests do not yet upgrade the RTSP
 network connection or carry encrypted control over USB; that boundary and the
 remaining enrollment, credential, media and app work are still required.
+
+`control-channel.c/.h` and `control-channel-ip6.c/.h` now implement that RTSP/TCP
+upgrade and owned stream policy. Three native shared-USB reconnects pass 21
+requests, including actual pair verification and nine encrypted requests, with
+independent Linux crypto and unchanged Rust wire/plist comparisons. See
+`../integration-lab/STATUS-carplay-control-channel.md` and
+`verify-channel-owner.py`. The prior CPU-only limitation is closed for the lab
+USB path; real enrollment/credentials, media and normal-app/phone acceptance
+remain unfinished.

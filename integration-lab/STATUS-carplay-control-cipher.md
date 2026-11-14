@@ -89,3 +89,8 @@ persistent identity/controller records and target entropy; pair-setup SRP/
 enrollment and mutual authentication; stream SETUP, video/audio/touch; normal
 application integration and physical phone/car acceptance. PC access, Android,
 ESP32 Wi-Fi, SSD/Bluetooth and interface work remain part of the overall goal.
+
+The next checkpoint, `STATUS-carplay-control-channel.md`, now proves the full
+RTSP M4 boundary and encrypted control over three native emulated USB epochs.
+The CPU/file evidence above remains scoped as recorded; the subsequent channel
+proof supersedes its missing TCP/USB integration.

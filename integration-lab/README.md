@@ -1,5 +1,10 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay integration:** [paired encrypted RTSP over native USB](STATUS-carplay-control-channel.md)
+passes three reconnects, 21 requests and nine encrypted exchanges with the Linux
+peer. This supersedes the CPU-only transport limitation below. Real enrollment/
+credentials, media, normal-app integration and physical phone acceptance remain.
+
 **Latest CarPlay work:** [encrypted record ownership and pair handoff](STATUS-carplay-control-cipher.md)
 now pass ARM and original-ROM native interoperability checks. TCP/USB upgrade,
 enrollment/credentials, media and physical phone acceptance remain unfinished.
