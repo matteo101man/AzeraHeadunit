@@ -1,5 +1,11 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay receiver integration (November 14):** [resident service and USB](STATUS-carplay-resident-usb.md)
+passes actual touch Pair before USB attachment, one enrollment and two trusted
+reconnects through the persistent cross-process service, with its original
+deadline and attempt budget retained. Production startup, actual authentication,
+media and physical acceptance remain unfinished.
+
 **Latest CarPlay lifecycle work (November 14):** [resident service foundation](STATUS-carplay-resident-service.md)
 passes 14 ARM groups and original-ROM actual-UI/separate-process bus tests,
 including Pair before a backend exists and readiness after detach. Migrating

@@ -31,4 +31,5 @@ uint32_t Run(uint32_t op){switch(op){
  case 18:return cp_ce_service_close(&client);
  case 19:return cp_service_ready(&state,ready,trusted,now);
  case 20:return cp_ce_service_claim(&client,session,now);
+ case 21:return cp_ce_service_detach(&client,epoch,now);
  }return 99;}

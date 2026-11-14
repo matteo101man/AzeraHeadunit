@@ -19,6 +19,7 @@ uint32_t cp_ce_service_claim(CP_CE_SERVICE_BUS*c,uint32_t session,uint32_t now){
 }
 uint32_t cp_ce_service_join(CP_CE_SERVICE_BUS*c,uint32_t now){uint32_t r=csb_open(c);if(r)return r;if(!cp_service_valid(c->shared)||(uint32_t)(now-c->shared->heartbeat)>=CP_SERVICE_TIMEOUT)return csb_result(c,CP_APP_NOT_READY);c->session=c->shared->policy.session;return csb_result(c,0);}
 uint32_t cp_ce_service_enter(CP_CE_SERVICE_BUS*c,uint32_t now){uint32_t r;if(!c||!c->shared||!c->mutex||!c->session)return CP_APP_NOT_READY;r=csb_lock(c);if(r)return r;if(!cp_service_valid(c->shared)||c->shared->policy.session!=c->session)return csb_result(c,CP_APP_STALE);if(!c->owner&&(uint32_t)(now-c->shared->heartbeat)>=CP_SERVICE_TIMEOUT)return csb_result(c,CP_APP_STALE);return 0;}
+uint32_t cp_ce_service_detach(CP_CE_SERVICE_BUS*c,uint32_t epoch,uint32_t now){uint32_t r;if(!c||!c->shared||!c->mutex||!c->session||c->owner)return CP_APP_INVALID;r=csb_lock(c);if(r)return r;if(!cp_service_valid(c->shared)||c->shared->policy.session!=c->session)return csb_result(c,CP_APP_STALE);r=cp_service_detach(c->shared,c->session,epoch,now);return csb_result(c,r);}
 uint32_t cp_ce_service_close(CP_CE_SERVICE_BUS*c){if(!c)return CP_APP_INVALID;if(cp_ce_service_leave(c))return CP_APP_BUSY;
  if(c->owner&&c->shared&&c->shared->magic&&c->shared->policy.session==c->session)return CP_APP_BUSY;
  if(c->shared){if(!UnmapViewOfFile(c->shared))return CP_APP_BUSY;c->shared=0;}

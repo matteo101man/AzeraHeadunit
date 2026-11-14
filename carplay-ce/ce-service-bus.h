@@ -17,6 +17,10 @@ uint32_t cp_ce_service_join(CP_CE_SERVICE_BUS*,uint32_t now);
  * enter; never recursively acquire or transfer held mutex ownership. */
 uint32_t cp_ce_service_enter(CP_CE_SERVICE_BUS*,uint32_t now);
 uint32_t cp_ce_service_leave(CP_CE_SERVICE_BUS*);
+/* Retired backend cleanup only. Checks gate/layout/session/epoch but allows a
+ * stale publisher heartbeat, so a crashed service cannot trap a retired USB
+ * lease forever. Never use this entry point to admit work or refresh state. */
+uint32_t cp_ce_service_detach(CP_CE_SERVICE_BUS*,uint32_t epoch,uint32_t now);
 /* Owner must withdraw public publisher and dispose shared state first.
  * A client closes only its own view/handles; it never erases shared state. */
 uint32_t cp_ce_service_close(CP_CE_SERVICE_BUS*);

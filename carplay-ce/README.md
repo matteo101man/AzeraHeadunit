@@ -2,8 +2,11 @@
 
 The [resident service foundation](../integration-lab/STATUS-carplay-resident-service.md)
 adds a persistent policy/CE publisher worker and cross-process bus. ARM and
-original-ROM UI/backend-process tests pass. USB migration and production startup
-remain separate unfinished work; this does not add authentication or media.
+original-ROM UI/backend-process tests pass. The newer
+[resident USB checkpoint](../integration-lab/STATUS-carplay-resident-usb.md)
+passes pre-attachment touch Pair, real protocol enrollment and trusted reconnects
+through the bus in the native USB lab. Production startup, actual accessory
+authentication and media remain unfinished.
 
 Based on LIVI by Lasse Heitgres (https://github.com/f-io/LIVI)
 

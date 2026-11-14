@@ -57,6 +57,7 @@ reset(False);put('wait_result',0x80);assert call(11)==2 and word('held')==0 and 
 cases.append('creation and cleanup failures retain handles; abandoned private gates are released and refused')
 reset(False);assert call(11)==0;put('now',4000);assert call(12)==5;assert call(13)==0 and call(6)==0 and call(15)==0 and call(18)==0;assert call(12)==0;put('state',72,40);assert call(14)==2 and word('held')==0
 cases.append('subscribers refuse expired publisher heartbeats and replacement service sessions')
+reset(False);assert call(11)==0 and call(12)==0 and call(19)==0 and call(2)==0;put('now',4000);assert call(14)==2 and call(21)==0 and word('state',24)==0
 reset(False);assert call(11)==0;put('session',72);before=raw('state',128);assert call(20)==3 and raw('state',128)==before and call(18)==0;put('now',4000);assert call(20)==0 and policy(0)==72 and call(13)==2 and call(17)==0
 cases.append('live duplicate service is refused; a stale idle owner can be replaced with a fresh session without letting the old context clear it')
 for offset,value in [(0,99),(4,2),(8,127),(16,2),(20,2),(92,2),(96,1)]:
