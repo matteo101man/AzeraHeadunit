@@ -1,5 +1,10 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay app work (November 14):** [pairing controls and public status](STATUS-carplay-app-controls.md)
+pass 13 policy and 10 UI ARM groups plus native original-ROM app/publisher IPC.
+Pair and Cancel now work with the managed policy fixture. Wiring that policy to
+the USB receiver, production startup, authentication and media remain unfinished.
+
 **Latest CarPlay USB proof:** [native enrollment and persisted-trust reconnects](STATUS-carplay-native-enrollment.md)
 passes one unknown-phone enrollment, two CE file reloads, three pair-verifications
 and nine encrypted requests through the shared USB lab. Normal-app integration,

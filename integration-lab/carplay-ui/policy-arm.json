@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "groups": 13,
+  "checks": [
+    "unknown phone cannot open enrollment; explicit 60-second window is consumed only once",
+    "three attempts per five minutes survive publisher rebind/USB reconnect and reset only when budget interval elapses",
+    "cancel closes an open window, busy blocks opening, and unavailable backend never grants enrollment",
+    "stale generation/revision, replayed sequence and invalid command payload cannot authorize a window",
+    "one-slot command queue acknowledges once and replay cannot extend the window or overwrite the prior acknowledgement",
+    "window expiry is exact and safe at ordinary time, tick wrap and the zero-deadline sentinel edge",
+    "snapshot validation rejects malformed public fields, stale heartbeat and reserved data; heartbeat handles clock wrap",
+    "revision and request sequence never wrap; explicit retirement clears the complete policy",
+    "CE publisher claims an empty mapping, rejects a live duplicate and withdraws capability before clean retirement",
+    "stale publisher cannot poll or clear a replacement generation",
+    "failed mutex release retains ownership and retries without recursively reacquiring the mutex",
+    "mapping/view/handle creation and cleanup failures keep ownership until cooperative cleanup succeeds",
+    "abandoned mutex is refused and released; no unsafe command is consumed"
+  ],
+  "sharedBytes": 128,
+  "policyBytes": 56,
+  "publisherBytes": 28,
+  "sourceSHA256": {
+    "carplay-ce\\app-control.c": "0a60396d668457edb5342155d15c2237df2f72b169323ff37fb2e7c69588d6c9",
+    "carplay-ce\\ce-app-control.c": "2abec1e7ceb5ec032f32cc0b0e67c9ec8cd4a24deff063a70eceb8366e7995e1",
+    "carplay-ce\\tests\\app-control-arm.c": "16830a2d0627c9cf6375ac116fe256b0eb64cf89ae6a56ad6b9f84de2405d4f0",
+    "carplay-ce\\app-control.h": "639c6edf5b2896cd94f56073fda2a1ee1bcf3e567a1676897182eaa0685ed2a5",
+    "carplay-ce\\ce-app-control.h": "cb6bfc9bb5e89f410165dae0d567f2172788e08079849fd3458a5daf39073c40",
+    "carplay-ce\\tests\\validate_app_control.py": "da238704bf2093d382cbe8234a09c99acff673508253b93aede006cdb65193e8"
+  },
+  "armSHA256": "6aecbc663b87c8fc3303842b546535d28d3a9015a217c0e4a6fee8507c1fef8b",
+  "windowMilliseconds": 60000,
+  "attemptBudget": 3,
+  "budgetMilliseconds": 300000,
+  "nativeCETested": false,
+  "receiverPolicyHookIntegrated": false,
+  "physicalPhoneTested": false,
+  "scope": "Production enrollment-window policy and CE public mailbox publisher on ARM with explicit API faults. No crypto/USB work under mailbox lock, no receiver readiness invented; native receiver and UI integration are separate evidence."
+}

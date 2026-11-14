@@ -67,6 +67,16 @@ static int gm_controller_proc(H h,U32 m,U32 w,U32 l){
   else if(w==232)value=gm_microphone_source;
   else if(w==233)value=gm_microphone_closing;
   else if(w==234)value=gm_microphone_thread?0xffffffffu:gm_microphone_job.capture.phase;
+  else if(w==240)value=gm_carplay_thread!=0;
+  else if(w==241)value=gm_carplay_ready();
+  else if(w==242)value=gm_carplay_result;
+  else if(w==243)value=gm_carplay_view.state;
+  else if(w==244)value=gm_carplay_view.window_until;
+  else if(w==245)value=gm_carplay_view.trusted;
+  else if(w==246)value=gm_carplay_unconfirmed!=0;
+  else if(w==247)value=gm_carplay_closing;
+  else if(w==248)value=gm_carplay_sequence;
+  else if(w==249)value=gm_carplay_view.session;
 #ifdef GM_VEHICLE_UI_FIXTURE
   else if(w==202)value=gm_tuner_valid;
   else if(w==203)value=gm_tuner_view.capable;
@@ -184,6 +194,7 @@ void CollectorEntry(void){WC c={0};MSG message={0};
  bluetooth_workers_shutdown();
  while(!bluetooth_workers_drained()){bluetooth_workers_shutdown();bluetooth_menu_poll();Sleep(10);}
  gm_brightness_close();while(!gm_brightness_drained()){gm_brightness_poll();Sleep(10);}
+ gm_carplay_close();while(!gm_carplay_drained()){gm_carplay_poll();Sleep(10);}
  gm_runtime_close();ExitThread(0);return;
 failed:
  gm_runtime_close();ExitThread(2);

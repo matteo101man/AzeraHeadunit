@@ -17,6 +17,8 @@ OUT=SRC.parent/'GMarket-replacement-v1-candidate';OUT.mkdir(exist_ok=True)
 ZIG=ROOT/'analysis'/'collector-tools'/'ziglang'/'zig.exe'
 for wire in ('shared/bridge_protocol.h','shared/file_transfer.h','shared/wifi_control.h','ce/mailbox.h','ce/wifi_mailbox.h','network/service-api.h'):
     assert (SRC/'runtime/phone-bridge'/wire).read_bytes()==(ROOT/'phone-bridge'/wire).read_bytes(), 'Run sync-phone-wire.py before building: '+wire
+for name in ('app-control.h','app-control.c'):
+    assert (SRC/'runtime/carplay'/name).read_bytes()==(ROOT/'carplay-ce'/name).read_bytes(), 'CarPlay control mirror differs: '+name
 BASE=0x10000
 def align(n,a):return (n+a-1)&~(a-1)
 def source_tree(path,seen=None):

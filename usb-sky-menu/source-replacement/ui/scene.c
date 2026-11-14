@@ -1684,7 +1684,7 @@ static void gm_redraw_request(H h,int force){
 }
 #ifdef AZERA_STANDALONE
 static U32 voice_close_pending;
-static void gm_app_request_close(H h){GM_U32 e=gm_ui_voice_shutdown();gm_dimmer_control_disable();gm_brightness_close();gm_storage_close();gm_files_close();gm_wifi_close();gm_microphone_shutdown();bluetooth_workers_shutdown();voice_close_pending=1;if(e==GM_OK&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_microphone_drained()&&bluetooth_workers_drained())DestroyWindow(h);}
+static void gm_app_request_close(H h){GM_U32 e=gm_ui_voice_shutdown();gm_dimmer_control_disable();gm_brightness_close();gm_storage_close();gm_files_close();gm_wifi_close();gm_carplay_close();gm_microphone_shutdown();bluetooth_workers_shutdown();voice_close_pending=1;if(e==GM_OK&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_microphone_drained()&&bluetooth_workers_drained())DestroyWindow(h);}
 #else
 static void gm_app_request_close(H h){DestroyWindow(h);}
 #endif
@@ -1705,10 +1705,10 @@ static int appproc(H h,U32 m,U32 w,U32 l){
  if(m==0x8053){status_update();gm_redraw_request(h,1);return 0;}
  if(m==0x113&&w==7){if(gm_pen.active&&(!gm_pen_ready(h)||!gm_pen_current(&gm_pen,GetTickCount(),gm_pen_mode())))gm_pen_drop(h);earcon_update(GetTickCount());beat_update(GetTickCount());voice_poll(GetTickCount(),beat_available());
 #ifdef AZERA_STANDALONE
- gm_brightness_poll();gm_storage_poll();gm_files_poll();gm_wifi_poll();gm_microphone_poll();
+ gm_brightness_poll();gm_storage_poll();gm_files_poll();gm_wifi_poll();gm_carplay_poll();gm_microphone_poll();
  gm_runtime_snapshot();gm_dimmer_control_poll();
  bluetooth_menu_poll();
- if(voice_close_pending&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_microphone_drained()&&bluetooth_workers_drained()){DestroyWindow(h);return 0;}
+ if(voice_close_pending&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_microphone_drained()&&bluetooth_workers_drained()){DestroyWindow(h);return 0;}
 #endif
  /* Polling stays on every tick; only painting is paced on static pages. */homebrew_foreground_sync();if(GetTickCount()-status_polled>=120)status_update();beat_bob=0;gaze_update();frame=(GetTickCount()-started)/40;gm_redraw_request(h,0);return 0;}
  if(m==0x202){int x=gm_pen.x,y=gm_pen.y,i,accept=gm_pen_ready(h)&&gm_pen_end(&gm_pen,(short)(l&65535),(short)(l>>16),GetTickCount(),gm_pen_mode());W trace[100],*out;

@@ -5,8 +5,14 @@ Based on LIVI by Lasse Heitgres (https://github.com/f-io/LIVI)
 This component translates portable parts of the public receiver to bounded C
 for the headunit's actual CE ARM target. It is GPL-3.0-or-later; retain LICENSE,
 NOTICE, attribution in documentation and appropriate legal notices when linking
-or distributing it. The current normal headunit app does not link this component.
+or distributing it. The normal headunit app now links the public app-control
+policy/client helpers, but does not yet link or start the USB/media receiver.
 Its exported legal-notice string is available for the eventual About screen.
+
+The [app pairing controls checkpoint](../integration-lab/STATUS-carplay-app-controls.md)
+documents the 128-byte public mailbox, 60-second enrollment policy, rate budget,
+ARM fault tests and native app/publisher proof. Receiver enrollment integration
+remains pending; the policy publisher in that proof is a private fixture.
 
 The pinned upstream is f-io/LIVI commit
 dc1a302909f754c86be7c3e56bf36871f6aa382b,

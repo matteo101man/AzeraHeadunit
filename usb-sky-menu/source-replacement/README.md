@@ -1,5 +1,10 @@
 # G Market standalone replacement development
 
+November 14 adds Phone → CarPlay with centered icon controls and a bounded
+worker for public receiver status/pairing commands. ARM tests and an original-ROM
+native app/policy-publisher run pass. The publisher is still separate from USB
+receiver startup and projection; see [current evidence and remaining work](../../integration-lab/STATUS-carplay-app-controls.md).
+
 November 13 continuation adds a native Phone → File transfers inbox through the
 existing ESP32 BLE/USB mailbox, plus the USB/SSD browser and larger centered
 navigation. See [the latest integration checkpoint](../../integration-lab/STATUS-file-transfer.md)
