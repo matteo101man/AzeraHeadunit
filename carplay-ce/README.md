@@ -15,8 +15,9 @@ ARM fault tests and native app/publisher proof. Receiver enrollment integration
 in that earlier proof is a private fixture. The newer
 [receiver policy checkpoint](../integration-lab/STATUS-carplay-receiver-policy.md)
 connects permission to actual RTSP setup and native USB enrollment/reconnects.
-The headunit UI and USB receiver still require a combined run and production
-startup; real accessory authentication and media remain unfinished.
+The newer [combined app/USB checkpoint](../integration-lab/STATUS-carplay-app-usb.md)
+passes actual touch-driven pairing and trusted reconnects with the app open.
+Production startup, real accessory authentication and media remain unfinished.
 
 The pinned upstream is f-io/LIVI commit
 dc1a302909f754c86be7c3e56bf36871f6aa382b,

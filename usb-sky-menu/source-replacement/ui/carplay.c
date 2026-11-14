@@ -66,7 +66,10 @@ static void gm_carplay_draw(H dc){const W*note;W line[100],*p;U32 remaining=gm_c
  else if(open)note=L("Pairing is open. Connect the new phone.");
  else if(gm_carplay_view.state==CP_APP_ENROLLING)note=L("Pairing phone...");else if(gm_carplay_view.state==CP_APP_VERIFYING)note=L("Verifying phone...");
  else if(gm_carplay_view.state==CP_APP_VERIFIED)note=L("Phone verified. Projection unavailable until media support is ready.");else if(gm_carplay_view.state==CP_APP_ERROR)note=L("CarPlay error. Refresh status for a new connection.");else note=L("Connect a phone, or open pairing for a new phone.");
- gm_status_label(dc,note,100,161,600,34,17,rgb(29,61,99),0);
+ if(ready&&!busy&&!gm_carplay_result&&gm_carplay_view.state==CP_APP_VERIFIED){
+  gm_status_badge(dc,GM_ICON_ACCEPT,L("Phone verified. Encrypted control is connected."),340,156,48);
+  gm_status_badge(dc,GM_ICON_UNAVAILABLE,L("Projection unavailable. Video and audio are not ready."),412,156,48);
+ }else gm_status_label(dc,note,100,161,600,34,17,rgb(29,61,99),0);
  if(ready){p=controller_copy(line,L("Saved phones: "));p=controller_number(p,gm_carplay_view.trusted);if(open){p=controller_copy(p,L("     Pairing: "));p=controller_number(p,(int32_t)remaining>0?(remaining+999)/1000:0);controller_copy(p,L(" s"));}label(dc,line,110,213,580,28,18,rgb(29,61,99),0);}
  gm_puffy_button(dc,142,300,146,64,can_pair,0);if(can_pair)gm_aero_icon(dc,GM_AERO_PHONE,187,303+gm_aero_bounce(142,300,146,64),56);else gm_action_icon(dc,GM_ICON_IPHONE,142,300,146,64,0);gm_symbol(dc,GM_ICON_PLUS,244,317,24,can_pair);
  gm_puffy_button(dc,327,300,146,64,!busy,0);gm_action_icon(dc,GM_ICON_REFRESH,327,300,146,64,!busy);

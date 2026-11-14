@@ -1,5 +1,10 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay integration (November 14):** [touchscreen app and USB receiver together](STATUS-carplay-app-usb.md)
+passes touch-driven enrollment and two trusted reconnects in the native USB lab,
+with verified/disconnected UI observations and separate control/projection icons.
+Production startup, real accessory authentication and media remain unfinished.
+
 **Latest CarPlay receiver work (November 14):** [policy-gated USB enrollment](STATUS-carplay-receiver-policy.md)
 uses app mailbox permission at the real RTSP setup boundary, then verifies two
 trusted reconnects with one retained attempt. Production app/receiver startup,

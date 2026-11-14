@@ -19,7 +19,7 @@ assert policy['passed'] and policy['compiledARM'] and policy['groups']==13
 pins(policy,'sourceSHA256',ROOT)
 assert sha(policy_path.parent/'harness.elf')==policy['armSHA256']
 ui=read(BUILD/'validation.json')
-assert ui['passed'] and ui['compiledARM'] and ui['groups']==10
+assert ui['passed'] and ui['compiledARM'] and ui['groups']==11
 pins(ui,'source_sha256',HERE)
 assert sha(HERE/'validate-carplay-ui.py')==ui['producerSHA256']
 assert sha(HERE/'validate-phone-ui.py')==ui['baseValidatorSHA256']
@@ -72,7 +72,7 @@ assert native['guestCompletedSettingsChecks'].startswith('PASS') and native['gue
 probe=(archive/'probe.c').read_text()
 assert 'cp_publish_worker' in probe and 'cp_ce_app_poll' in probe and 'cp_commands!=2' in probe
 
-report=dict(passed=True,policyGroups=13,uiGroups=10,nativeCarPlayUIPolicyTested=True,
+report=dict(passed=True,policyGroups=13,uiGroups=11,nativeCarPlayUIPolicyTested=True,
     nativeUSBReceiverIntegrated=False,physicalPhoneTested=False,projectionTested=False,
     originalROM=boot['romSha256'],executableSHA256=build['sha256'],
     policyReportSHA256=sha(policy_path),uiReportSHA256=sha(BUILD/'validation.json'),

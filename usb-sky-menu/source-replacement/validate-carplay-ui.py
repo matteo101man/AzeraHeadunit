@@ -76,5 +76,11 @@ class Advancing(UI):
   return super().hook(u,pc,size,data)
 x=Advancing();x.open();x.put(symbols['gm_carplay_view']+28,x.clock+2);labels=x.paint();assert '429496' not in labels and ('Pairing: 1 s' in labels or 'Pairing:' not in labels)
 cases.append('countdown cannot underflow if the pairing deadline passes during a paint')
+x=UI();x.open();m=x.shared();m[6]=4;m[8]=1;m[11]=1;x.publish(m);x.touch(400,330);x.finish();x.set('gm_status_present',0);x.paint()
+assert x.word('gm_status_present')==2
+assert x.call('gm_status_tap',365,180)==1 and x.word('gm_status_modal')==1 and x.wide(symbols['gm_status_detail']).startswith('Phone verified.')
+assert x.call('gm_status_tap',10,10)==1 and not x.word('gm_status_modal')
+assert x.call('gm_status_tap',435,180)==1 and x.wide(symbols['gm_status_detail']).startswith('Projection unavailable')
+cases.append('verified control and unavailable projection have separate animated 48-pixel status targets with distinct tappable explanations')
 report=dict(passed=True,compiledARM=True,groups=len(cases),checks=cases,producerSHA256=base.sha(Path(__file__)),baseValidatorSHA256=base.sha(HERE/'validate-phone-ui.py'),source_sha256=base.pins,fixtureELFSHA256=base.sha(base.BUILD/'collector.elf'),CarPlayUIClientImplemented=True,receiverPolicyHookIntegrated=False,nativeCETested=False,physicalPhoneTested=False,scope='Actual standalone collector UI, touch, mailbox worker and cooperative close on ARM. Public IPC, threads, clock and GDI boundaries mocked; no native receiver startup or real phone authority is created by these tests.')
 dest=HERE/'build/carplay-ui-tests';dest.mkdir(parents=True,exist_ok=True);(dest/'validation.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items() if k!='source_sha256'},indent=2))
