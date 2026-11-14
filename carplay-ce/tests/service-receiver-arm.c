@@ -24,6 +24,8 @@ uint32_t Run(uint32_t op){uint32_t r;if(op==2){r=EnrollmentBaseRun(op);cp_servic
  case 48:return cp_service_backend_touch(&backend,now);
  case 49:resident.policy.session=92;return 0;
  case 50:cp_channel_ip6_stop(&connection);return 0;
+ case 52:r=cp_service_begin(&resident,91,1,store.count,now);if(r)return r;return cp_ce_service_join(&backend.bus,now);
+ case 53:return cp_service_backend_activate(&backend,epoch,store.count,now);
  case 51:return cp_service_backend_open(&backend,epoch,store.count,now);
  }
  return EnrollmentBaseRun(op);

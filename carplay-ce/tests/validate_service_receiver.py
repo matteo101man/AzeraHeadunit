@@ -43,5 +43,8 @@ start(True);assert call(43)==3 and call(47)==3 and sm()[8]==1;call(49);push(lab.
 cases.append('live channel prevents client retirement; replacement service session cannot authorize an old hook')
 start(True);put('gate_wait',258);push(lab.requests[1]);pump(lambda:meta()[8]==1);assert captured()==base.expected(lab.requests[1],470) and sm()[2]==0;put('gate_wait',0);assert sm()[13]==0
 cases.append('private gate contention denies setup without consuming permission or leaking ownership')
+lab.setup(False);assert call(52)==0;call(49);assert call(53)==2 and sm()[6:9]==[0,0,0]
+lab.setup(False);assert call(52)==0 and call(45)==0 and call(53)==5 and sm()[6:9]==[0,0,0]
+cases.append('a generation joined before store loading cannot activate after resident replacement or shutdown')
 report=dict(passed=True,compiledARM=True,groups=len(cases),checks=cases,sourceSHA256=pins,armSHA256=base.sha(OUT/'harness.elf'),wireSHA256=base.sha(OUT/'wire.bin'),wireBytes=len(lab.full_expected),backendContextBytes=sm()[11],channelContextBytes=sm()[12],residentRTSPAdmissionIntegrated=True,nativeUSBTested=False,physicalPhoneTested=False,scope='Production resident-bus receiver adapter with actual RTSP/TCP/SRP/store/pair/cipher and independent phone. CE gate/queues/files/entropy mocked; no native USB claim here.')
 (OUT/'validation.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items() if k!='sourceSHA256'},indent=2))

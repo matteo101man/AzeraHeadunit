@@ -28,7 +28,7 @@ Validation passed:
   and backend bits, path/string bounds, registry failures and retained key-close
   ownership.
 - Three standalone ARM executables build with original-ROM exports verified:
-  host 340,480 bytes; stop helper 3,072 bytes; startup launcher 3,584 bytes.
+  current host 342,528 bytes; stop helper 3,072 bytes; startup launcher 3,584 bytes.
 - All 14 native original-ROM startup observations pass: launcher, absent-stop,
   duplicate refusal, UI restart with service retained, clean stop, missing store
   without provisioning, valid stored trust, pre-backend Pair, invalid version,
@@ -49,11 +49,12 @@ verify/package with `verify-service-host.py` and `package-service-host.py`.
 See [startup/configuration instructions](../carplay-ce/STARTUP.md).
 
 The backend configuration bits are operator declarations, not proof of working
-drivers or accessory authentication. The standalone host has not yet run with
-the actual USB owner: the separate [resident USB test](STATUS-carplay-resident-usb.md)
-still starts its worker through the private controller. The production USB owner
-must consume the same immutable configuration and store path. That handoff,
-automatic startup/installation, real accessory authentication, video/audio,
+drivers or accessory authentication. The newer
+[standalone-service USB test](STATUS-carplay-host-usb.md) now connects the actual
+host executable, session-bound configuration and private store to native USB
+enrollment and reconnects. That combined test starts the UI and service
+independently; this original-ROM run covers the directory-relative launcher.
+Automatic startup/installation, real accessory authentication, video/audio,
 CarPlay input and physical phone/car acceptance remain unfinished. Android,
 ESP32, PC access and native vehicle-service work remain open too.
 

@@ -1,7 +1,8 @@
 #include "app-control.c"
 #include "service-state.c"
 #include "ce-service-bus.c"
-#include "host-config.h"
+#include "host-config.c"
+#include "host-binding.c"
 typedef uint32_t U32;typedef uint16_t W;typedef void*H;
 #define L(s) ((const W*)L##s)
 extern H CreateEventW(void*,int,int,const W*);extern U32 GetLastError(void);extern int EventModify(H,U32);
@@ -16,7 +17,7 @@ static int launch(const W*path,U32*pi){return CreateProcessW(path,0,0,0,0,0,0,0,
 static int joined(U32*pi,U32 expected){U32 code=259;int ok=WaitForSingleObject((H)pi[0],12000)==0&&GetExitCodeProcess((H)pi[0],&code)&&code==expected;if(!CloseHandle((H)pi[0]))ok=0;if(!CloseHandle((H)pi[1]))ok=0;pi[0]=pi[1]=0;return ok;}
 static int run(const W*path,U32 expected){U32 pi[4]={0};return launch(path,pi)&&joined(pi,expected);}
 static int snapshot(U32 capable,U32 trusted,U32*session){CP_CE_SERVICE_BUS b={0};U32 at=GetTickCount(),r;int ok=0;
- while(GetTickCount()-at<14000){r=cp_ce_service_join(&b,GetTickCount());if(!r){r=cp_ce_service_enter(&b,GetTickCount());if(!r){ok=b.shared->policy.capable==capable&&b.shared->policy.trusted==trusted;if(ok&&session)*session=b.session;while(cp_ce_service_leave(&b))Sleep(20);}}while(cp_ce_service_close(&b))Sleep(20);if(ok)return 1;Sleep(40);}return 0;}
+ while(GetTickCount()-at<14000){r=cp_ce_service_join(&b,GetTickCount());if(!r){r=cp_ce_service_enter(&b,GetTickCount());if(!r){ok=b.shared->policy.capable==capable&&b.shared->policy.trusted==trusted;if(ok){CP_CE_HOST_BINDING binding={0};CP_HOST_CONFIG config={0};U32 br=cp_ce_host_binding_read(&binding,b.session,&config),i;ok=br==(capable?CP_APP_OK:CP_APP_NOT_READY);if(ok&&capable){const W*expected=L("\\DiskB\\private-identity");for(i=0;i<220;i++){if(config.store_directory[i]!=expected[i]){ok=0;break;}if(!expected[i])break;}}if(ok){info[19]|=capable?2:1;if(cp_ce_host_binding_read(&binding,b.session^0x80000000u,&config)==CP_APP_STALE)info[19]|=4;else ok=0;}while(cp_ce_host_binding_close(&binding))Sleep(20);}if(ok&&session)*session=b.session;while(cp_ce_service_leave(&b))Sleep(20);}}while(cp_ce_service_close(&b))Sleep(20);if(ok)return 1;Sleep(40);}return 0;}
 static int service_gone(void){H mutex;U32 r,at=GetTickCount();while(GetTickCount()-at<14000){mutex=CreateMutexW(0,0,CP_HOST_MUTEX);if(!mutex)return 0;r=WaitForSingleObject(mutex,0);if(r==0||r==0x80){ReleaseMutex(mutex);CloseHandle(mutex);return r==0;}CloseHandle(mutex);Sleep(40);}return 0;}
 static int stop_host(void){int r=run(L("\\DiskB\\AzeraCarPlayStop.exe"),0)&&service_gone();if(host_pi[0])r=joined(host_pi,0)&&r;return r;}
 static int start_host(U32 capable,U32 trusted,U32*session){H event;U32 at=GetTickCount(),existed;int started=0;if(!launch(L("\\DiskB\\AzeraCarPlayService.exe"),host_pi))return 0;host_requested=1;while(GetTickCount()-at<14000){event=CreateEventW(0,1,0,CP_HOST_STARTED);existed=GetLastError();if(event){started=existed==183&&WaitForSingleObject(event,0)==0;CloseHandle(event);if(started)break;}Sleep(40);}return started&&snapshot(capable,trusted,session);}

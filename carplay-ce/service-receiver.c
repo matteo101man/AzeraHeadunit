@@ -3,7 +3,9 @@
 extern void Sleep(uint32_t);
 static void csr_unlock(CP_CE_SERVICE_BUS*b){while(cp_ce_service_leave(b))Sleep(20);}
 uint32_t cp_service_backend_open(CP_SERVICE_BACKEND*c,uint32_t epoch,uint32_t trusted,uint32_t now){uint32_t r;if(!c||!epoch||trusted>8||c->active||c->bus.shared||c->bus.mapping||c->bus.mutex||c->channels)return CP_APP_INVALID;
- r=cp_ce_service_join(&c->bus,now);if(r)return r;r=cp_ce_service_enter(&c->bus,now);if(r)return r;r=cp_service_attach(c->bus.shared,c->bus.session,epoch,now);if(!r){c->epoch=epoch;c->active=1;c->state=CP_APP_WAITING;c->trusted=trusted;c->error=c->busy=0;r=cp_service_update(c->bus.shared,c->bus.session,epoch,c->state,trusted,0,0,now);}csr_unlock(&c->bus);return r;
+ r=cp_ce_service_join(&c->bus,now);if(r)return r;return cp_service_backend_activate(c,epoch,trusted,now);
+}
+uint32_t cp_service_backend_activate(CP_SERVICE_BACKEND*c,uint32_t epoch,uint32_t trusted,uint32_t now){uint32_t r;if(!c||!epoch||trusted>8||c->active||c->channels||!c->bus.session||!c->bus.shared||c->bus.owner)return CP_APP_INVALID;r=cp_ce_service_enter(&c->bus,now);if(r)return r;r=cp_service_attach(c->bus.shared,c->bus.session,epoch,now);if(!r){c->epoch=epoch;c->active=1;c->state=CP_APP_WAITING;c->trusted=trusted;c->error=c->busy=0;r=cp_service_update(c->bus.shared,c->bus.session,epoch,c->state,trusted,0,0,now);}csr_unlock(&c->bus);return r;
 }
 uint32_t cp_service_backend_touch(CP_SERVICE_BACKEND*c,uint32_t now){uint32_t r,closing;if(!c||!c->active)return CP_APP_NOT_READY;r=cp_ce_service_enter(&c->bus,now);if(r)return r;r=cp_service_update(c->bus.shared,c->bus.session,c->epoch,c->state,c->trusted,c->error,c->busy,now);closing=c->bus.shared->closing;csr_unlock(&c->bus);return !r&&closing?CP_APP_NOT_READY:r;}
 uint32_t cp_service_backend_retire(CP_SERVICE_BACKEND*c,uint32_t now){uint32_t r;if(!c)return CP_APP_INVALID;if(c->channels)return CP_APP_BUSY;csr_unlock(&c->bus);

@@ -33,8 +33,12 @@ functionality or successful accessory authentication. The actual receiver still
 enforces its protocol and authentication boundaries. Stop the host before
 changing configuration; configuration writers must acquire
 `AzeraCarPlay.Host.Configuration.v1`. The host holds that mutex for its lifetime.
-The production USB owner must consume the same configuration; that installation
-and configuration handoff is still unfinished.
+The service publishes a bounded, pointer-free configuration descriptor tied to
+its resident session. The receiver joins that generation, reads the descriptor,
+loads the existing store at its configured path, then activates the same backend
+bus. Stale sessions and disabled configuration cannot authorize activation.
+The descriptor is withdrawn before cooperative shutdown. Production driver
+installation remains unfinished; this bundle does not contain a USB driver.
 
 When enabled, the host validates the path, loads the existing two-slot pairing
 store, obtains its controller count, then erases loaded identity material before
@@ -48,10 +52,13 @@ The original-ROM test covers actual executable launches, default-disabled mode,
 duplicate refusal, UI restart with the service retained, cooperative stop,
 missing identity without provisioning, valid stored trust, and invalid-version
 and corrupted-store rejection. A separate synthetic CE backend exercises the
-private bus. Real USB enrollment/reconnects are covered by a separate resident
-receiver test; this launcher has not yet been tested together with that USB
-owner. Real accessory authentication, video/audio and physical acceptance remain
-unfinished.
+private bus. A combined native USB test now uses the actual service executable
+and the configured private store for touchscreen Pair, one enrollment and two
+trusted reconnects. That run uses a private emulator USB host/ROM, explicit
+fixture identity seeding and a synthetic authentication provider. It starts the
+UI and service independently; the directory-relative launcher is tested in the
+separate original-ROM startup run. Real accessory authentication, video/audio,
+production driver installation and physical acceptance remain unfinished.
 
 The stop helper uses CE's named `CreateEvent` behavior and signals only an
 already-existing event. Stopping an absent service cannot leave a stop request

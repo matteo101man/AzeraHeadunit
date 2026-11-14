@@ -3,7 +3,10 @@
 The [standalone host/manual launcher checkpoint](../integration-lab/STATUS-carplay-host-launcher.md)
 adds tested CE service/start/stop executables and a manual development ZIP.
 [STARTUP.md](STARTUP.md) describes its default-disabled configuration and remaining
-USB/configuration handoff, installation, authentication and media work.
+installation, authentication and media work. The newer
+[standalone-service USB checkpoint](../integration-lab/STATUS-carplay-host-usb.md)
+connects the actual service executable and its session-bound store configuration
+to native USB enrollment and two trusted reconnects.
 
 The [resident service foundation](../integration-lab/STATUS-carplay-resident-service.md)
 adds a persistent policy/CE publisher worker and cross-process bus. ARM and
