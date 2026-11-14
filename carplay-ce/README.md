@@ -1,5 +1,11 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [native TCP screen checkpoint](../integration-lab/STATUS-carplay-screen-tcp.md)
+adds accepted-connection ownership, decoder backpressure and safe retirement.
+Nine ARM groups and an original-ROM/real-Linux TCP run pass, including six exact
+video frames and a fresh-key tamper/reset test. RTSP/key handoff, USB media,
+native decoding/display and complete projection remain unfinished.
+
 The [encrypted screen receiver checkpoint](../integration-lab/STATUS-carplay-screen-stream.md)
 adds bounded native screen framing/key derivation/decryption. Eleven ARM groups
 and original-ROM decryption of six real H.264 frames pass; host-decoded pixels

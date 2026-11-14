@@ -1,5 +1,10 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay screen transport (November 14):** [native TCP receiver](STATUS-carplay-screen-tcp.md)
+passes nine ARM groups and actual CE-to-Linux TCP video receipt, consumer
+backpressure, orderly close and tampered-stream reset. RTSP/key handoff, USB
+media, native decoding/display and complete projection remain unfinished.
+
 **Latest CarPlay media work (November 14):** [encrypted screen receiver](STATUS-carplay-screen-stream.md)
 passes eleven ARM groups and actual original-ROM decryption of six real 800x480
 H.264 frames. PC decoding reproduces the source pixels exactly. Screen setup,
