@@ -1,5 +1,10 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay USB proof:** [native enrollment and persisted-trust reconnects](STATUS-carplay-native-enrollment.md)
+passes one unknown-phone enrollment, two CE file reloads, three pair-verifications
+and nine encrypted requests through the shared USB lab. Normal-app integration,
+real MFi credentials, media and physical phone acceptance remain unfinished.
+
 **Latest CarPlay transport:** [opt-in RTSP/TCP enrollment](STATUS-carplay-enrollment-channel.md)
 passes unknown-phone enrollment, durable trust, pair verification and encrypted
 info on ARM, including partial M6/M4 output. The updated receiver retains the

@@ -1,5 +1,10 @@
 # Standard enrollment on the RTSP/TCP control connection
 
+Later proof: [native USB enrollment](STATUS-carplay-native-enrollment.md) now
+closes the native enrollment gap described below, including two reconnects from
+the actual CE trust files. The ARM and older USB regression evidence here stays
+scoped as recorded; normal-app integration remains pending.
+
 The CarPlay control owner now supports caller-authorized standard enrollment
 over RTSP/TCP, then pair verification and encrypted control on the same
 connection. This integrates the previously separate M1–M6 enrollment core into

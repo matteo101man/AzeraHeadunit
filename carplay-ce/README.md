@@ -395,3 +395,11 @@ also passes the prior three-reconnect native USB control regression. See
 `../integration-lab/STATUS-carplay-enrollment-channel.md` and
 `verify-enrollment-channel.py`. Enrollment remains disabled by default; enabling
 it in the normal app and testing new enrollment through native USB are pending.
+
+The native USB enrollment gap now passes in the private receiver lab: an unknown
+fixture phone enrolls once into actual CE files, and two USB reconnects reload
+that trusted key before pairing and encrypted control. The run verifies 24 RTSP
+requests and nine encrypted requests with an independent live Linux phone peer.
+See `../integration-lab/STATUS-carplay-native-enrollment.md` and
+`verify-enrollment-owner.py`. Normal-app controls, target entropy/private storage,
+MFi/media and physical phone acceptance remain unfinished.
