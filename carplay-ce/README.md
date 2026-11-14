@@ -1,5 +1,11 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [encrypted screen receiver checkpoint](../integration-lab/STATUS-carplay-screen-stream.md)
+adds bounded native screen framing/key derivation/decryption. Eleven ARM groups
+and original-ROM decryption of six real H.264 frames pass; host-decoded pixels
+match the source. RTSP/TCP screen integration, native decoding/display and
+complete projection remain unfinished.
+
 The [standalone host/manual launcher checkpoint](../integration-lab/STATUS-carplay-host-launcher.md)
 adds tested CE service/start/stop executables and a manual development ZIP.
 [STARTUP.md](STARTUP.md) describes its default-disabled configuration and remaining

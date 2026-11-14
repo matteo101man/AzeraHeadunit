@@ -1,5 +1,11 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay media work (November 14):** [encrypted screen receiver](STATUS-carplay-screen-stream.md)
+passes eleven ARM groups and actual original-ROM decryption of six real 800x480
+H.264 frames. PC decoding reproduces the source pixels exactly. Screen setup,
+native TCP/USB media, hardware decoding/display and complete projection remain
+unfinished.
+
 **Latest CarPlay host/USB integration (November 14):** [standalone service with USB](STATUS-carplay-host-usb.md)
 passes touchscreen Pair, one native USB enrollment and two trusted reconnects
 using the actual resident executable and its configured private store. Eight
