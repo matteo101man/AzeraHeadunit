@@ -1,5 +1,10 @@
 # Replacement continuation — November 13, 2026
 
+**Additional PC access scope:** [keyboard and native file backend](STATUS-pc-access.md)
+now have ARM and original-ROM evidence. The private GitHub source repository is
+https://github.com/matteo101man/AzeraHeadunit. PC connection/drag-drop/remote
+desktop and physical keyboard/mouse acceptance remain open alongside CarPlay.
+
 **November 14 wired receiver update:** [native receiver information](STATUS-carplay-receiver-info.md)
 passes twelve RTSP requests over three shared iAP2/NCM USB reconnects, with exact
 reference response bytes and independent capability decoding. The

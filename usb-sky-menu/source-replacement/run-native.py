@@ -151,7 +151,7 @@ void CollectorEntry(void){U32 pi[4]={0},second[4]={0},session,start,q[8]={0x4752
  step=14;{
   ST saved,before,actual;OSVER os={0};U32 y,month,day,hour,minute,total,available;
   pen_tap(app,(438u<<16)|540u);
-  pen_tap(app,(100u<<16)|500u);
+  pen_tap(app,(100u<<16)|585u);
   Sleep(700);
   OutputDebugStringW(L("CLOCK PAGE DIRTY"));number(SendMessageW(controller,0x8401,17,0));number(SendMessageW(controller,0x8401,18,0));step=21;
   if(SendMessageW(controller,0x8401,17,0)!=5||SendMessageW(controller,0x8401,18,0)!=0){finish(0);return;}
@@ -184,7 +184,7 @@ void CollectorEntry(void){U32 pi[4]={0},second[4]={0},session,start,q[8]={0x4752
   checks|=2;OutputDebugStringW(L("GM SYSTEM INFORMATION UI OS RAM REFRESH PASS"));
   /* Time-zone changes are explicit, use real CE APIs, and restore guest rules. */
   step=27;{ZONE actual;
-   pen_tap(app,(438u<<16)|540u);pen_tap(app,(100u<<16)|500u);pen_tap(app,(408u<<16)|200u);
+   pen_tap(app,(438u<<16)|540u);pen_tap(app,(100u<<16)|585u);pen_tap(app,(408u<<16)|200u);
    detail[0]=SendMessageW(controller,0x8401,17,0);detail[1]=SendMessageW(controller,0x8401,36,0);
    detail[2]=(U32)GetForegroundWindow();detail[3]=(U32)app;
    if(SendMessageW(controller,0x8401,17,0)!=7||SendMessageW(controller,0x8401,36,0)!=0){finish(0);return;}
@@ -204,7 +204,7 @@ void CollectorEntry(void){U32 pi[4]={0},second[4]={0},session,start,q[8]={0x4752
    if(!SetTimeZoneInformation(&saved_zone)||GetTimeZoneInformation(&actual)>2||!zone_equal(&saved_zone,&actual)){finish(0);return;}
    checks|=4;OutputDebugStringW(L("GM TIME ZONE UI CANCEL APPLY DST READBACK RESTORE PASS"));
   }
-  step=30;pen_tap(app,(438u<<16)|540u);pen_tap(app,(100u<<16)|500u);pen_tap(app,(408u<<16)|585u);
+  step=30;pen_tap(app,(438u<<16)|540u);pen_tap(app,(100u<<16)|585u);pen_tap(app,(408u<<16)|585u);
   if(SendMessageW(controller,0x8401,17,0)!=8||SendMessageW(controller,0x8401,30,0)!=1||SendMessageW(controller,0x8401,35,0)!=1){finish(0);return;}
   pen_tap(app,(148u<<16)|200u);
   if(SendMessageW(controller,0x8401,31,0)!=0||SendMessageW(controller,0x8401,32,0)!=1||!format_read(1)){finish(0);return;}
@@ -257,7 +257,7 @@ void CollectorEntry(void){U32 pi[4]={0},second[4]={0},session,start,q[8]={0x4752
  step=32;if(!CreateProcessW(L("\\DiskB\\GMarket.exe"),0,0,0,0,0,0,0,0,pi)){finish(0);return;}
  controller=app=0;start=GetTickCount();while(GetTickCount()-start<12000){controller=FindWindowW(L("GMarketController-v1"),0);app=FindWindowW(L("AzeraMenuAppWindow"),0);if(controller&&app)break;Sleep(100);}
  if(!controller||!app||SendMessageW(controller,0x8401,30,0)!=0||SendMessageW(controller,0x8401,35,0)!=1||!format_read(0)){finish(0);return;}
- pen_tap(app,(438u<<16)|540u);pen_tap(app,(100u<<16)|500u);Sleep(700);
+ pen_tap(app,(438u<<16)|540u);pen_tap(app,(100u<<16)|585u);Sleep(700);
  {int hour=SendMessageW(controller,0x8401,23,0),shown=SendMessageW(controller,0x8401,42,0);if(shown!=(hour%12?hour%12:12)){finish(0);return;}}
  SendMessageW(app,0x10,0,0);
  if(WaitForSingleObject((H)pi[0],5000)!=0||!GetExitCodeProcess((H)pi[0],&exitcode)||exitcode!=0||!format_write(1)||!format_read(1)||!owners_absent()){finish(0);return;}

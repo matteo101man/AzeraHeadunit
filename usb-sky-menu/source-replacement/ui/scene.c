@@ -1690,12 +1690,17 @@ static void gm_app_request_close(H h){DestroyWindow(h);}
 #endif
 static int appproc(H h,U32 m,U32 w,U32 l){
  if(m==0x14)return 1;
+ if(m==0x101&&w==16){gm_key_focus.shift=0;return 0;}
+ if(m==0x100){int x=0,y=0,action;gm_pen_drop(h);if(!IsWindowVisible(h)||GetForegroundWindow()!=h){gm_key_cancel();return 0;}action=gm_key_press((int)w,gm_pen_mode(),(l>>30)&1,&x,&y);
+  if(action==2){U32 point=(U32)x|((U32)y<<16);appproc(h,0x201,1,point);appproc(h,0x202,0,point);gm_key_focus.visible=0;}
+  if(action){InvalidateRect(h,0,0);return 0;}}
  if(m==0x201){int x=(short)(l&65535),y=(short)(l>>16);
+  gm_key_focus.visible=0;
   if(!IsWindowVisible(h)||GetForegroundWindow()!=h){gm_pen_drop(h);return 0;}
   if(gm_pen_begin(&gm_pen,x,y,GetTickCount(),gm_pen_mode())){SetCapture(h);if(GetCapture()!=h)gm_pen_drop(h);}
   else gm_pen_drop(h);return 0;}
  if(m==0x200){if(gm_pen.active&&(!(w&1)||!gm_pen_ready(h)||!gm_pen_move(&gm_pen,(short)(l&65535),(short)(l>>16),GetTickCount(),gm_pen_mode())))gm_pen_drop(h);return 0;}
- if(m==0x1f||m==8||m==0x215||(m==6&&!(w&65535))||(m==0x18&&!w)){gm_pen_drop(h);return DefWindowProcW(h,m,w,l);}
+ if(m==0x1f||m==8||m==0x215||(m==6&&!(w&65535))||(m==0x18&&!w)){gm_pen_drop(h);gm_key_cancel();return DefWindowProcW(h,m,w,l);}
  if(m==0x100||m==0x10||m==2)gm_pen_drop(h);
  if(m==0x8053){status_update();gm_redraw_request(h,1);return 0;}
  if(m==0x113&&w==7){if(gm_pen.active&&(!gm_pen_ready(h)||!gm_pen_current(&gm_pen,GetTickCount(),gm_pen_mode())))gm_pen_drop(h);earcon_update(GetTickCount());beat_update(GetTickCount());voice_poll(GetTickCount(),beat_available());
@@ -1735,7 +1740,9 @@ InvalidateRect(h,0,0);return 0;}
  else if(w==37||w==39){light_control(w==37?0:1);look_at(w==37?300:714,318);selection_sound(w==37?2:3);bluetooth_poll();if(bluetooth_source_active()){if(w==37)bluetooth_previous();else bluetooth_next();controller_status=bluetooth_request_text();}else controller_action(w==37?2:3);}
  else if(w==27){if(bt_menu_open){bt_menu_open=0;InvalidateRect(h,0,0);return 0;}logline(L("Homebrew close: Escape pressed."));gm_app_request_close(h);return 0;}InvalidateRect(h,0,0);return 0;}
  if(m==0xf){unsigned char ps[64] __attribute__((aligned(8)))={0};H dc=BeginPaint(h,ps);if(dc){if(!surface){surface=CreateCompatibleDC(dc);if(surface){bitmap=CreateCompatibleBitmap(dc,800,480);if(bitmap)oldbitmap=SelectObject(surface,bitmap);else release_surface();}}
-  scene(surface?surface:dc);if(surface)BitBlt(dc,0,0,800,480,surface,0,0,0x00cc0020);EndPaint(h,ps);gm_redraw_mark(&gm_redraw,GetTickCount(),gm_redraw_mode());if(frame<3)logline(L("Azera native sky paint complete."));}return 0;}
+  gm_key_begin(gm_pen_mode());scene(surface?surface:dc);gm_key_end();
+  if(gm_key_focus.visible){GM_KEY_RECT r=gm_key_focus.chosen;H target=surface?surface:dc;U32 color=rgb(72,117,171);gm_icon_line(target,r.x+8,r.y+5,r.w-16,0,1,color);gm_icon_line(target,r.x+8,r.y+r.h-7,r.w-16,0,1,color);}
+  if(surface)BitBlt(dc,0,0,800,480,surface,0,0,0x00cc0020);EndPaint(h,ps);gm_redraw_mark(&gm_redraw,GetTickCount(),gm_redraw_mode());if(frame<3)logline(L("Azera native sky paint complete."));}return 0;}
  if(m==0x10){logline(L("Homebrew close: WM_CLOSE from window system."));gm_app_request_close(h);return 0;}
  if(m==6){logline(w?L("Homebrew window activated."):L("Homebrew window deactivated; OEM foreground changed."));}
  if(m==2){bt_diag_enabled=0;if(bt_diag_window)KillTimer(bt_diag_window,91);logline(L("Homebrew window destroyed; private voice/mic closing."));if(timer)KillTimer(h,timer);timer=0;bluetooth_route_close();music_close();voice_close();earcon_close();beat_close();release_surface();app=0;PostQuitMessage(0);

@@ -1,4 +1,5 @@
 #include "touch-layout.h"
+#include "keyboard-policy.h"
 #include "aero-icons.c"
 #include "action-icons.c"
 static int gm_page; /* 0 retains the original sky/K.K. scene */

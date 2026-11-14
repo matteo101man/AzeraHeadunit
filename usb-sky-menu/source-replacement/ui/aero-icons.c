@@ -18,6 +18,7 @@ static void gm_aero_icon(H dc,int id,int x,int y,int size){int index=size>=56,so
 }
 static void gm_aero_release(void){int i,j;for(i=0;i<2;i++)for(j=0;j<GM_AERO_COUNT;j++)cache_free(&gm_aero_cache[i][j]);}
 static void gm_puffy_button(H dc,int x,int y,int w,int h,int enabled,int selected){int radius=h*2/3;U32 edge=enabled?rgb(72,117,171):rgb(130,157,177),body=!enabled?rgb(219,230,235):selected?rgb(249,232,189):rgb(193,246,246),shine=!enabled?rgb(233,240,242):selected?rgb(255,249,224):rgb(227,255,251);
+ gm_key_target(x,y,w,h,enabled);
  shape(dc,1,x+1,y+3,w-2,h-3,radius,rgb(110,160,197),rgb(110,160,197),1);
  shape(dc,1,x,y,w,h-3,radius,body,edge,2);
  shape(dc,1,x+5,y+4,w-10,h/2-4,radius-4,shine,shine,1);
