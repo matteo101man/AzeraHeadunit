@@ -1,5 +1,10 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay backend:** [persistent identity and trusted phones](STATUS-carplay-pair-store.md)
+passes 17 ARM groups and original-ROM file reload, actual pair verification,
+revocation and corruption refusal. New-phone enrollment, production private
+storage/entropy and integration with the app/USB owner remain required.
+
 **Latest CarPlay integration:** [paired encrypted RTSP over native USB](STATUS-carplay-control-channel.md)
 passes three reconnects, 21 requests and nine encrypted exchanges with the Linux
 peer. This supersedes the CPU-only transport limitation below. Real enrollment/

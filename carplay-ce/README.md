@@ -362,3 +362,12 @@ independent Linux crypto and unchanged Rust wire/plist comparisons. See
 `verify-channel-owner.py`. The prior CPU-only limitation is closed for the lab
 USB path; real enrollment/credentials, media and normal-app/phone acceptance
 remain unfinished.
+
+`pair-store.c/.h` and `ce-pair-store.c/.h` add bounded accessory identity and
+trusted-controller persistence with original-ROM file/RNG adapters. Seventeen
+ARM test groups and native store reload, pair verification, revocation and
+corruption-refusal checks pass. See
+`../integration-lab/STATUS-carplay-pair-store.md` and `verify-pair-store.py`.
+This backend still requires authenticated pair-setup enrollment, a private
+production storage policy, target entropy/power-loss validation and normal-app/
+USB integration; the database checksum does not protect against hostile edits.
