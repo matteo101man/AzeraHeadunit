@@ -1,12 +1,12 @@
 """Independent artifact, original ARM, private host and PCM packet verification."""
 from pathlib import Path
 import hashlib,json,struct,sys
-ROOT=Path(__file__).resolve().parents[1];HERE=ROOT/'carplay-ce';BUILD=HERE/'build/audio-clock-native-tests';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+ROOT=Path(__file__).resolve().parents[1];HERE=ROOT/'carplay-ce';BUILD=globals().get('NATIVE_AUDIO_PROOF_DIR',HERE/'build/audio-clock-native-tests');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def checked(path):
  j=json.loads(path.read_text());assert j['passed'],path
  for n,h in j.get('sourceSHA256',{}).items():assert sha(ROOT/n)==h,n
  return j
-proof_path=BUILD/'native-validation.json';proof=checked(proof_path);driver=checked(HERE/'build/audio-clock-tests/validation.json');model_path=HERE/'build/audio-clock-model-tests/validation.json';model=checked(model_path);host_path=HERE/'build/audio-clock-host/build-validation.json';host=checked(host_path);ghidra_path=HERE/'build/audio-clock-tests/ghidra-validation.json';ghidra=checked(ghidra_path)
+proof_path=BUILD/'native-validation.json';proof=checked(proof_path);driver=checked(HERE/'build/audio-clock-tests/validation.json');model_path=HERE/'build/audio-clock-model-tests/validation.json';model=checked(model_path);host_path=globals().get('NATIVE_AUDIO_HOST_BUILD',HERE/'build/audio-clock-host/build-validation.json');host=checked(host_path);ghidra_path=HERE/'build/audio-clock-tests/ghidra-validation.json';ghidra=checked(ghidra_path)
 assert driver['originalARMExecuted'] and driver['nominalPCMRate']==44100 and driver['physicalClockMeasured']==False
 assert model['checks']==672 and model['unknownProfilesSelectNoOverride'] and model['nominalPCMRate']==44100
 assert sha(model_path)==proof['clockModelARMProofSHA256'] and sha(host_path)==proof['clockHostBuildSHA256']

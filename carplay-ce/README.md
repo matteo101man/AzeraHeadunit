@@ -1,5 +1,10 @@
 # Windows CE CarPlay receiver port, in progress
 
+Latest USB integration: [audio coordinator in the USB worker](../integration-lab/STATUS-carplay-usb-audio.md)
+binds native audio admission, the write gate and atomic ownership handling to
+the real network loop. Three screen/touch reconnect cycles pass with factory
+audio and microphone grants absent. Negotiated audio over USB is still pending.
+
 Latest ownership: [paired audio resources and local authority](../integration-lab/STATUS-carplay-audio-resource.md)
 require both phone ownership and a separate factory grant. Native tests verify
 audio withdrawal with queued buffers while screen ownership/RECORD persist.
