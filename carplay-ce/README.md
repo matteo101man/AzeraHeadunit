@@ -1,5 +1,16 @@
 # Windows CE CarPlay receiver port, in progress
 
+Visible emulator demo: [recognizable dashboard preview](../integration-lab/STATUS-carplay-phone-preview.md)
+replaces the unlabeled rainbow decoder pattern in new visible integration runs.
+It uses the existing Aero artwork and clearly says **SIMULATED PHONE**.
+On this computer, [Start-CarPlay-Preview.bat](../integration-lab/Start-CarPlay-Preview.bat)
+runs the native USB/H264 preview. Real iPhone projection remains in development.
+
+Latest lifecycle: [queued audio ownership loss and USB detach](../integration-lab/STATUS-carplay-usb-audio-lifecycle.md)
+passes paired audio withdrawal while screen/RECORD stay active, and real native
+buffers still queued at unplug. Independent PCM/DMA checks and cleanup pass;
+the visible scenario uses the labeled dashboard preview.
+
 Latest transport milestone: [negotiated audio and video over USB](../integration-lab/STATUS-carplay-usb-audio-live.md)
 passes three native CE reconnect cycles with 36 PCM packets, 18 displayed frames
 and encrypted touch/events. Independent audits verify 25,344 signed samples and
