@@ -1,5 +1,11 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [main-window touch checkpoint](../integration-lab/STATUS-carplay-main-touch.md)
+adds a bounded input worker tied to the displayed frame identity and viewport.
+Native CE window tests verify drag/release, focus/capture cancellation, page
+changes, stale geometry and a stalled-UI watchdog. Nine raw input messages and
+all video pixels verify. Encrypted phone HID delivery is the next integration.
+
 The [live USB main-page checkpoint](../integration-lab/STATUS-carplay-usb-main-video.md)
 now feeds the actual interface through native CE USB, pairing, timing/events,
 ARM decoding and the frame writer. All 18 main-window captures across enrollment

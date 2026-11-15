@@ -84,6 +84,15 @@ static int gm_controller_proc(H h,U32 m,U32 w,U32 l){
   else if(w==254)value=gm_carplay_video_starts;
   else if(w==255)value=gm_carplay_video_frames;
   else if(w==256)value=gm_carplay_video_drained();
+  else if(w==257)value=gm_carplay_touch_thread!=0;
+  else if(w==258)value=gm_carplay_touch.ready&&!gm_carplay_touch.stop;
+  else if(w==259)value=gm_carplay_touch.forwarded;
+  else if(w==260)value=gm_carplay_touch.cancel_serial;
+  else if(w==261)value=gm_carplay_touch_token;
+  else if(w==262)value=gm_carplay_touch_contact;
+  else if(w==263)value=gm_carplay_touch_drained();
+  else if(w==264)value=gm_carplay_touch.ui_heartbeat;
+
 
 #ifdef GM_VEHICLE_UI_FIXTURE
   else if(w==202)value=gm_tuner_valid;

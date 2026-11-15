@@ -1689,6 +1689,7 @@ static void gm_app_request_close(H h){GM_U32 e=gm_ui_voice_shutdown();gm_dimmer_
 static void gm_app_request_close(H h){DestroyWindow(h);}
 #endif
 static int appproc(H h,U32 m,U32 w,U32 l){
+ if(gm_carplay_touch_event(h,m,w,l))return 0;
  if(m==0x14)return 1;
  if(m==0x101&&w==16){gm_key_focus.shift=0;return 0;}
  if(m==0x100){int x=0,y=0,action;gm_pen_drop(h);if(!IsWindowVisible(h)||GetForegroundWindow()!=h){gm_key_cancel();return 0;}action=gm_key_press((int)w,gm_pen_mode(),(l>>30)&1,&x,&y);

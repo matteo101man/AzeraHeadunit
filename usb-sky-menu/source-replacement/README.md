@@ -1,5 +1,11 @@
 # G Market standalone replacement development
 
+The [main-window touch checkpoint](../../integration-lab/STATUS-carplay-main-touch.md)
+adds projection contact capture and a bounded input worker, matched to the
+currently displayed video. Native tests verify gesture/cancel behavior and a
+stalled-UI release watchdog. The matching encrypted HID backend and actual
+phone-side interaction still need integration.
+
 The [live USB main-page integration](../../integration-lab/STATUS-carplay-usb-main-video.md)
 now delivers video through the emulated USB receiver to this actual interface
 across one enrollment and two trusted reconnects. All 18 GDI captures are

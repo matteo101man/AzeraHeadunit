@@ -1,6 +1,12 @@
 # Replacement continuation - November 14, 2026
 
-**Current CarPlay USB/UI:** [live USB video in the main page](STATUS-carplay-usb-main-video.md)
+**Current CarPlay input UI:** [main-window touch routing](STATUS-carplay-main-touch.md)
+passes four binding ARM groups, four actual-UI queue/capture groups and native
+CE window tests. Drag/release, page changes, mismatched geometry, video loss
+and a 511ms stalled-UI release pass. This is raw input IPC; encrypted HID
+delivery and phone-side interaction remain unfinished.
+
+**CarPlay USB/video checkpoint:** [live USB video in the main page](STATUS-carplay-usb-main-video.md)
 composes the resident service, real CE USB/protocol path, native decoder and
 actual GMarket page across three epochs. It checks 18 main-window captures,
 stream withdrawal, held-picture unplug and UI/USB ownership retirement. This

@@ -10,6 +10,7 @@ typedef struct {
  U32 valid,validated_at;unsigned char pixels[768000] __attribute__((aligned(4)));
 } GM_CARPLAY_VIDEO;
 static GM_CARPLAY_VIDEO gm_carplay_video;
+static CP_VIDEO_FRAME_META gm_carplay_video_present;static U32 gm_carplay_video_validated;
 static unsigned char gm_carplay_video_scratch[768000] __attribute__((aligned(4)));
 static H gm_carplay_video_thread,gm_carplay_video_dc,gm_carplay_video_bitmap,gm_carplay_video_old;
 static unsigned char*gm_carplay_video_pixels;
@@ -42,7 +43,7 @@ static U32 gm_carplay_video_run(void*unused){CP_VIDEO_FRAME_META meta;U32 r,now;
 }
 /* Retryable UI-thread GDI cleanup. Retain each object on failure. */
 static int gm_carplay_video_surface_close(void){
- gm_carplay_video_presented=0;
+ gm_carplay_video_presented=0;gm_carplay_video_validated=0;gm_carplay_video_zero(&gm_carplay_video_present,sizeof gm_carplay_video_present);
  if(gm_carplay_video_selected){if(!SelectObject(gm_carplay_video_dc,gm_carplay_video_old))return 0;gm_carplay_video_selected=0;gm_carplay_video_old=0;}
  if(gm_carplay_video_pixels)gm_carplay_video_zero(gm_carplay_video_pixels,gm_carplay_video_width*gm_carplay_video_height*2);
  if(gm_carplay_video_bitmap){if(!DeleteObject(gm_carplay_video_bitmap))return 0;gm_carplay_video_bitmap=0;gm_carplay_video_pixels=0;}
@@ -78,18 +79,24 @@ static int gm_carplay_video_drained(void){return !gm_carplay_video_thread&&!gm_c
 static int gm_carplay_video_current(U32 now){CP_VIDEO_FRAME_META*m=&gm_carplay_video.meta;
  return gm_carplay_video.valid&&!gm_carplay_video.stop&&now-gm_carplay_video.validated_at<1500&&m->session==gm_carplay_view.session&&m->epoch==gm_carplay_view.usb_epoch&&m->top>=60&&m->left>=0&&m->view_width<=800&&m->left==(int32_t)((800-m->view_width)/2)&&m->view_height<=364&&m->top+m->view_height<=424;
 }
-static int gm_carplay_video_draw(H dc){CP_VIDEO_FRAME_META meta;int valid;
+/* A contended handoff may reuse the UI-owned image only within its existing
+ * validated lease. It cannot extend freshness or change the input identity. */
+static int gm_carplay_video_cached_draw(H dc){CP_VIDEO_FRAME_META*m=&gm_carplay_video_present;
+ if(!gm_carplay_video_wanted()||!gm_carplay_video_thread||gm_carplay_video.stop||gm_carplay_video_locked||!gm_carplay_video_selected||!gm_carplay_video_pixels||GetTickCount()-gm_carplay_video_validated>=1500||m->session!=gm_carplay_view.session||m->epoch!=gm_carplay_view.usb_epoch||m->revision!=gm_carplay_video_revision||m->sequence!=gm_carplay_video_sequence)return 0;
+ if(!StretchBlt(dc,m->left,m->top,m->view_width,m->view_height,gm_carplay_video_dc,0,0,m->width,m->height,0x00cc0020))return 0;gm_carplay_video_presented=1;return 1;
+}
+static int gm_carplay_video_draw(H dc){CP_VIDEO_FRAME_META meta;U32 validated=0;int valid;
  gm_carplay_video_presented=0;
  if(!gm_carplay_video_wanted()||!gm_carplay_video_thread||!gm_carplay_video.lock||gm_carplay_video.stop)return 0;
- if(!gm_carplay_video_lock())return 0;
+ if(!gm_carplay_video_lock())return gm_carplay_video_cached_draw(dc);
  valid=gm_carplay_video_current(GetTickCount());meta=gm_carplay_video.meta;
  if(!gm_carplay_video_unlock())return 0;
  if(!valid){gm_carplay_video_surface_close();return 0;}
  if(gm_carplay_video_width!=meta.width||gm_carplay_video_height!=meta.height){if(!gm_carplay_video_surface_close())return 0;if(!gm_carplay_video_surface_open(dc,meta.width,meta.height))return 0;}
- if(!gm_carplay_video_selected||!gm_carplay_video_pixels||!gm_carplay_video_lock())return 0;
+ if(!gm_carplay_video_selected||!gm_carplay_video_pixels)return 0;if(!gm_carplay_video_lock())return gm_carplay_video_cached_draw(dc);
  valid=gm_carplay_video_current(GetTickCount())&&gm_carplay_video.meta.width==meta.width&&gm_carplay_video.meta.height==meta.height;
- if(valid){meta=gm_carplay_video.meta;if(meta.sequence!=gm_carplay_video_sequence||meta.revision!=gm_carplay_video_revision){gm_carplay_video_copy(gm_carplay_video_pixels,gm_carplay_video.pixels,meta.pixel_bytes);gm_carplay_video_sequence=meta.sequence;gm_carplay_video_revision=meta.revision;gm_carplay_video_frames++;}}
+ if(valid){meta=gm_carplay_video.meta;validated=gm_carplay_video.validated_at;if(meta.sequence!=gm_carplay_video_sequence||meta.revision!=gm_carplay_video_revision){gm_carplay_video_copy(gm_carplay_video_pixels,gm_carplay_video.pixels,meta.pixel_bytes);gm_carplay_video_sequence=meta.sequence;gm_carplay_video_revision=meta.revision;gm_carplay_video_frames++;}}
  if(!gm_carplay_video_unlock()||!valid)return 0;
  if(!StretchBlt(dc,meta.left,meta.top,meta.view_width,meta.view_height,gm_carplay_video_dc,0,0,meta.width,meta.height,0x00cc0020))return 0;
- gm_carplay_video_presented=1;return 1;
+ gm_carplay_video_present=meta;gm_carplay_video_validated=validated;gm_carplay_video_presented=1;return 1;
 }
