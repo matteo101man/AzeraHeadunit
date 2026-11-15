@@ -1,5 +1,10 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [validated screen-offer checkpoint](../integration-lab/STATUS-carplay-screen-offer.md)
+adds bounded plist parsing and stream-ID reservations tied to verified control.
+Ten ARM groups and an original-ROM pairing-to-screen-key/video test pass.
+The actual RTSP SETUP route and screen-listener commit/teardown remain pending.
+
 The [native TCP screen checkpoint](../integration-lab/STATUS-carplay-screen-tcp.md)
 adds accepted-connection ownership, decoder backpressure and safe retirement.
 Nine ARM groups and an original-ROM/real-Linux TCP run pass, including six exact

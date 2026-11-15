@@ -1,5 +1,10 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay session preparation (November 14):** [validated screen offer/key handoff](STATUS-carplay-screen-offer.md)
+passes ten ARM groups and actual CE pairing-to-derived-key video recovery,
+including partial-M4 denial and duplicate-ID rejection after local restart.
+RTSP setup/listener integration and complete projection remain unfinished.
+
 **Latest CarPlay screen transport (November 14):** [native TCP receiver](STATUS-carplay-screen-tcp.md)
 passes nine ARM groups and actual CE-to-Linux TCP video receipt, consumer
 backpressure, orderly close and tampered-stream reset. RTSP/key handoff, USB
