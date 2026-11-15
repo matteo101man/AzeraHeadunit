@@ -1,5 +1,9 @@
 # Windows CE CarPlay receiver port, in progress
 
+Latest audio transport: [native IPv6/UDP to CE audio](../integration-lab/STATUS-carplay-audio-ip6.md) passes
+36 encrypted Ethernet packets through the original driver and DMA capture.
+Authenticated RTSP audio binding remains the next integration step.
+
 Latest admission work: [audio SETUP parser and shared stream-key ledger](../integration-lab/STATUS-carplay-audio-offer.md).
 Eleven ARM groups pass; RTSP/UDP integration remains open.
 

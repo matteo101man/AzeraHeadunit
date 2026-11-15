@@ -1,5 +1,9 @@
 # Replacement continuation - November 15, 2026
 
+Latest audio transport: [native IPv6/UDP to CE audio](STATUS-carplay-audio-ip6.md) passes
+36 encrypted Ethernet packets through the original driver and DMA capture.
+Authenticated RTSP audio binding remains the next integration step.
+
 Latest admission work: [audio SETUP parser and shared stream-key ledger](STATUS-carplay-audio-offer.md).
 Eleven ARM groups pass; RTSP/UDP integration remains open.
 
