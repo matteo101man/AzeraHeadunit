@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "groups": 6,
+  "checks": [
+    "real-size RGB565 writer lifecycle, static-frame heartbeat, stop erasure and sequence preservation",
+    "nonblocking contention, malformed raster and abandoned mutex do not expose an incomplete frame",
+    "failed publish unlock retains one committed transaction and returns its acknowledgement once without duplicating the sequence",
+    "failed open/unlock/unmap/handle close retain all resource ownership until cleanup succeeds",
+    "old or conflicting publishers cannot claim, update or erase a replacement map",
+    "sequence exhaustion retires the writer instead of wrapping"
+  ],
+  "contextBytes": 76,
+  "sourceSHA256": {
+    "carplay-ce\\tests\\frame-writer-arm.c": "7fe18c224338d377386b97ada16c3f9406f59da72ca0b242089ef6e068325101",
+    "carplay-ce\\tests\\video-frame-arm.c": "5f8628d1b4d9175976c6da5fe5fe96334d6ef8a2184d72bd59e93aca26ac3b0a",
+    "carplay-ce\\video-frame.c": "f2de981ea59d62d815b4fae017eb6c2ad9b18cd88d0265a0dc06d0aa15dd2f5f",
+    "carplay-ce\\video-frame.h": "67bb33b80529d72727e44535aaba045c25a7c11a5c4455c1ace6c22bdb83e542",
+    "carplay-ce\\ce-frame-reader.c": "91dd0c5a4a064a40f4d6a9c54bd261806f3be02bb3bbf836c8c3dc8f0f8fc579",
+    "carplay-ce\\ce-frame-reader.h": "1eb5e622699cab3388d7cd26f0b34ed483edc391b057b0408b6bcd62fa3949a0",
+    "carplay-ce\\ce-frame-writer.c": "9df7868a787d3dfda639046a0e54acd275fb4d5f9cdfdf2e84170a717bdced67",
+    "carplay-ce\\ce-frame-writer.h": "85a7be472f7ec05cd46c0ee8272088041366c5d956e7952f32fcb5397207ff4d",
+    "carplay-ce\\tests\\validate_frame_writer.py": "d4096027bd5188579f2dadf5b76a68dcd426c832745255608832f22ce2a7fe12",
+    "carplay-ce\\tests\\validate_video_frame.py": "69214f0a2c79f4746679709b4d7552d72020f278c3e6c8a7e77479c6252ca607"
+  },
+  "armSHA256": "ab782093a0c2dd5e39e8fd7e7b967b333cac2bbc87b4f94062c599604f25aad2",
+  "OSFailuresInjected": true,
+  "nativeUSBTested": false
+}

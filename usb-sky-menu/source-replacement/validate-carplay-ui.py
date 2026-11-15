@@ -8,7 +8,7 @@ with contextlib.redirect_stdout(io.StringIO()):spec.loader.exec_module(base)
 symbols=base.symbols
 class UI(base.UI):
  def __init__(self,available=True):
-  super().__init__();self.address=0x7a0000;self.acks=True;self.commands=[];self.resource_closes=[];self.locked=0;self.cleanup_fail=0;self.join_fault=None
+  super().__init__();self.address=0x7a0000;self.acks=True;self.commands=[];self.resource_closes=[];self.locked=0;self.cleanup_fail=0;self.join_fault=None;self.video_locked=0
   words=[0x43505a41,1,128,71,2,self.clock,1,0,0,1,0,0,0,0]+[0]*18
   words[20]=1
   if not available:words=[0]*32
@@ -24,6 +24,10 @@ class UI(base.UI):
  def hook(self,u,pc,size,data):
   if pc not in self.hooks:return
   name=self.hooks[pc];a=[u.reg_read(r) for r in base.REGS];sp=u.reg_read(base.UC_ARM_REG_SP)
+  if name=='CreateMutexW' and not a[2]:return self.ret(602)
+  if name=='WaitForSingleObject' and a[0]==602:assert a[1]==0 and not self.video_locked;self.video_locked=1;return self.ret(0)
+  if name=='ReleaseMutex' and a[0]==602:assert self.video_locked;self.video_locked=0;return self.ret(1)
+  if name=='CloseHandle' and a[0]==602:assert not self.video_locked;return self.ret(1)
   if name=='CreateMutexW':assert self.wide(a[2])=='AzeraCarPlay.Control.Lock.v1';return self.ret(600)
   if name=='CreateFileMappingW':assert self.words(sp,2)[0]==128 and self.wide(self.words(sp,2)[1])=='AzeraCarPlay.Control.v1';return self.ret(601)
   if name=='MapViewOfFile':return self.ret(self.address)
@@ -78,6 +82,7 @@ x=Advancing();x.open();x.put(symbols['gm_carplay_view']+28,x.clock+2);labels=x.p
 cases.append('countdown cannot underflow if the pairing deadline passes during a paint')
 x=UI();x.open();m=x.shared();m[6]=4;m[8]=1;m[11]=1;x.publish(m);x.touch(400,330);x.finish();x.set('gm_status_present',0);x.paint()
 assert x.word('gm_status_present')==2
+assert x.word('gm_carplay_video_thread') and x.word('gm_carplay_video_starts')==1 and not x.word('gm_carplay_video_presented')
 assert x.call('gm_status_tap',365,180)==1 and x.word('gm_status_modal')==1 and x.wide(symbols['gm_status_detail']).startswith('Phone verified.')
 assert x.call('gm_status_tap',10,10)==1 and not x.word('gm_status_modal')
 assert x.call('gm_status_tap',435,180)==1 and x.wide(symbols['gm_status_detail']).startswith('Projection unavailable')

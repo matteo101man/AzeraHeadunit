@@ -1,6 +1,12 @@
 # Replacement continuation - November 14, 2026
 
-**Current CarPlay UI:** [video in the actual main page](STATUS-carplay-main-video.md)
+**Current CarPlay USB/UI:** [live USB video in the main page](STATUS-carplay-usb-main-video.md)
+composes the resident service, real CE USB/protocol path, native decoder and
+actual GMarket page across three epochs. It checks 18 main-window captures,
+stream withdrawal, held-picture unplug and UI/USB ownership retirement. This
+is an integration fixture; production startup, touch/HID, audio and real MFi remain open.
+
+**Earlier CarPlay UI component:** [video in the actual main page](STATUS-carplay-main-video.md)
 uses a persistent reader worker and centered UI-thread drawing. Six native
 viewport captures match independent pixel references; pen page changes,
 withdrawal and app shutdown pass on the original ROM. Live receiver publication

@@ -1,16 +1,23 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [live USB main-page checkpoint](../integration-lab/STATUS-carplay-usb-main-video.md)
+now feeds the actual interface through native CE USB, pairing, timing/events,
+ARM decoding and the frame writer. All 18 main-window captures across enrollment
+and two trusted reconnects match independent pixels; unplug clears a held
+nineteenth picture. This remains an explicit integration fixture. Shipping USB
+startup, actual touchscreen/HID, audio, real MFi and physical acceptance remain open.
+
 The [main CarPlay page](../integration-lab/STATUS-carplay-main-video.md) now
 consumes decoded frames through a persistent worker and paints centered video
-above the navigation icons. The actual GMarket executable passes original-ROM
-frame readback, page leave/reopen, withdrawal and shutdown checks. Live USB
-publication into this channel, actual touch/HID, audio and MFi remain open.
+above the navigation icons. Its earlier original-ROM fixture checks frame
+readback, page leave/reopen, withdrawal and shutdown. The live USB fixture
+above now exercises this component with the paired receiver.
 
 The [cross-process frame channel](../integration-lab/STATUS-carplay-frame-channel.md)
 now transfers decoded RGB565 to a separate native CE viewer. Seven ARM groups
 and an original-ROM run verify ownership/freshness, all six frame copies,
 every pixel of a centered GDI viewport and cleanup. The main page above now
-uses this channel; the resident network receiver still needs wiring.
+uses this channel; the live USB integration above also publishes it.
 
 The [native USB video checkpoint](../integration-lab/STATUS-carplay-usb-h264.md)
 combines the actual resident service/UI, paired control/timing/events and native

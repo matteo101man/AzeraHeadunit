@@ -1,5 +1,11 @@
 # G Market standalone replacement development
 
+The [live USB main-page integration](../../integration-lab/STATUS-carplay-usb-main-video.md)
+now delivers video through the emulated USB receiver to this actual interface
+across one enrollment and two trusted reconnects. All 18 GDI captures are
+checked against independent pixels. The installed receiver package, touchscreen
+forwarding, audio, real MFi and physical acceptance remain unfinished.
+
 The [main CarPlay video checkpoint](../../integration-lab/STATUS-carplay-main-video.md)
 adds a persistent frame worker and centered 600x360 video above the existing
 navigation icons. Original-ROM tests exercise the actual app and pixel readback.
