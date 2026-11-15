@@ -1,5 +1,9 @@
 # Replacement continuation - November 15, 2026
 
+Latest admission: [authenticated audio session router](STATUS-carplay-audio-session.md) passes
+18 ARM groups, including negotiated-key Ethernet/UDP and final-reply-byte gates.
+Combining this router with native CE playback remains the next step.
+
 Latest audio transport: [native IPv6/UDP to CE audio](STATUS-carplay-audio-ip6.md) passes
 36 encrypted Ethernet packets through the original driver and DMA capture.
 Authenticated RTSP audio binding remains the next integration step.
