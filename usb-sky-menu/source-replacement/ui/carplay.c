@@ -57,8 +57,8 @@ static void gm_carplay_poll(void){U32 result=259;
  gm_carplay_video_poll();gm_carplay_touch_poll();gm_carplay_screen_poll();
  if(gm_carplay_visible&&!gm_carplay_closing&&!gm_carplay_thread&&(U32)(GetTickCount()-gm_carplay_at)>=1000)gm_carplay_start(0);
 }
-static void gm_carplay_open(void){gm_carplay_visible=1;gm_carplay_screen_request(CP_SC_RETURN);if(!gm_carplay_closing&&!gm_carplay_thread)gm_carplay_start(0);}
-static void gm_carplay_leave(void){gm_carplay_screen_request(CP_SC_BORROW);gm_carplay_visible=0;gm_carplay_video_stop();gm_carplay_touch_stop();}
+static void gm_carplay_open(void){gm_carplay_visible=1;gm_carplay_screen_request(CP_SC_UNTAKE);if(!gm_carplay_closing&&!gm_carplay_thread)gm_carplay_start(0);}
+static void gm_carplay_leave(void){gm_carplay_screen_request(CP_SC_TAKE);gm_carplay_visible=0;gm_carplay_video_stop();gm_carplay_touch_stop();}
 static void gm_carplay_close(void){gm_carplay_closing=1;gm_carplay_visible=0;gm_carplay_video_stop();gm_carplay_touch_stop();}
 static int gm_carplay_drained(void){return !gm_carplay_thread&&gm_carplay_video_drained()&&gm_carplay_touch_drained()&&gm_carplay_screen_drained();}
 static void gm_carplay_draw(H dc){const W*note;W line[100],*p;U32 remaining=gm_carplay_view.window_until-GetTickCount();int ready=gm_carplay_ready(),busy=gm_carplay_thread!=0,open=ready&&gm_carplay_view.window_until,can_pair=ready&&!busy&&!open&&!gm_carplay_view.busy&&gm_carplay_view.attempts<3&&!gm_carplay_unconfirmed;

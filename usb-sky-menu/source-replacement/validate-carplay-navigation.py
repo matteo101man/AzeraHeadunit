@@ -40,12 +40,12 @@ class Navigation(UI):
   h=self.word('gm_carplay_screen_thread');assert h;self.jobs[h]['result']=self.call(self.jobs[h]['fn'],0);self.call('gm_carplay_screen_poll');return h
 cases=[]
 x=Navigation();x.open();assert not x.word('gm_carplay_screen_thread') and not x.screen_commands
-x.live();x.leave();assert x.word('gm_carplay_screen_thread') and not x.screen_commands;x.sfinish();assert x.screen_commands==[(1,1,71,1,9)] and x.sm()[9]==1
-x.clock+=5000;x.ack();x.reopen();x.sfinish();assert x.screen_commands==[(1,1,71,1,9),(2,2,71,1,9)] and x.sm()[9]==1
-cases.append('normal footer leave and Phone/CarPlay reopen queue borrow/return on a worker, including after pairing status expires; ACK never supplies ownership')
+x.live();x.leave();assert x.word('gm_carplay_screen_thread') and not x.screen_commands;x.sfinish();assert x.screen_commands==[(1,3,71,1,9)] and x.sm()[9]==1
+x.clock+=5000;x.ack();x.reopen();x.sfinish();assert x.screen_commands==[(1,3,71,1,9),(2,4,71,1,9)] and x.sm()[9]==1
+cases.append('normal footer leave and Phone/CarPlay reopen queue permanent Take/Untake on a worker, including after pairing status expires; ACK never supplies ownership')
 x=Navigation();x.live();x.leave();x.screen_final=False;x.sfinish();assert x.word('gm_carplay_screen_unknown')==1 and len(x.screen_commands)==1
 x.reopen();x.clock+=250;x.call('gm_carplay_screen_poll');x.sfinish();assert len(x.screen_commands)==1 and x.word('gm_carplay_screen_unknown')==1
-x.screen_final=True;x.ack();x.clock+=250;x.call('gm_carplay_screen_poll');x.sfinish();assert not x.word('gm_carplay_screen_unknown') and x.word('gm_carplay_screen_thread');x.sfinish();assert [c[1] for c in x.screen_commands]==[1,2]
+x.screen_final=True;x.ack();x.clock+=250;x.call('gm_carplay_screen_poll');x.sfinish();assert not x.word('gm_carplay_screen_unknown') and x.word('gm_carplay_screen_thread');x.sfinish();assert [c[1] for c in x.screen_commands]==[3,4]
 cases.append('rapid reopen preserves the latest intent while a queued request is uncertain; status-only jobs never duplicate it and final correlation releases return')
 x=Navigation();x.live();x.leave();x.screen_acks=False;x.sfinish();assert x.word('gm_carplay_screen_unknown')==1 and not x.screen_commands
 x.clock+=250;x.call('gm_carplay_screen_poll');x.sfinish();assert not x.screen_commands and x.sm()[17]==1

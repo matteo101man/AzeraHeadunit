@@ -3,6 +3,7 @@
 #define CP_SCREEN_CONTROL_OWNER_H
 #include "screen-control.h"
 #include "screen-transfer.h"
+#include "screen-permanent.h"
 typedef struct {
  CP_SCREEN_RESOURCE*resource;
  uint32_t session,epoch,generation,active,ready,known,entity,permanent,resource_revision;
@@ -16,7 +17,8 @@ typedef struct {
  * response correlation belongs to the existing event ledger's 8s deadline.
  * Call response from the paired event callback, refresh after every service
  * step and before publishing. A 200 is only acknowledgment, not ownership.
- * This channel always uses receiver-owned borrowID AzeraNativeUI, priority500.
+ * Borrow/return use receiver-owned borrowID AzeraNativeUI. Permanent Take and
+ * Untake carry no borrow ID; Take uses explicit user priority/constraints.
  * Stop before freeing resource, invalidate the owned mapping under its mutex.
  * No automatic startup negotiation, OS handles or app navigation here. */
 uint32_t cp_screen_control_begin(CP_SCREEN_CONTROL_OWNER*,CP_SCREEN_RESOURCE*,uint32_t session);

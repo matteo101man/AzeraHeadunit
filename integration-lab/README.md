@@ -1,6 +1,14 @@
 # Replacement continuation - November 15, 2026
 
-**Current CarPlay startup:** [screen policy and RECORD](STATUS-carplay-startup.md)
+**Current CarPlay screen transfers:** [permanent UI handoff](STATUS-carplay-permanent.md)
+uses Take/Untake for ordinary page navigation and retains temporary borrow/return.
+Seven new ARM groups and three native USB sessions pass with an unmodified
+independent phone resource model; the full wire/pixel audit and existing
+UI/touch/service checks pass. Current and permanent ownership remain separate.
+First-entry focus, audio/microphone routing, full factory arbitration, real MFi
+and physical acceptance remain open.
+
+**Earlier CarPlay startup:** [screen policy and RECORD](STATUS-carplay-startup.md)
 adds explicit screen-only initial modes and authenticated RECORD with full-reply
 commit. Seven RECORD, six profile encoder and six profile connection ARM groups
 pass, along with sixteen refreshed regression suites, three native USB sessions

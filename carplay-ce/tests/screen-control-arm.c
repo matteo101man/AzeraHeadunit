@@ -33,4 +33,7 @@ uint32_t Mode(uint32_t op){switch(op){
  case 34:return cp_ce_screen_control_close(&second_bridge);
  case 35:return sizeof(screen_bridge);
  case 36:return cp_ce_screen_control_beat(&screen_bridge,&screen_owner,now);
+ case 37:return cp_screen_permanent(&resource,sc_operation,now,&sc_cseq);
+ case 38:return cp_screen_permanent(0,sc_operation,now,&sc_cseq);
+ case 39:return cp_screen_permanent(&resource,sc_operation,now,0);
  }return 99;}

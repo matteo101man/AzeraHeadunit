@@ -3,11 +3,11 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parents[1]
 parent=HERE/'tests/validate_screen_resource.py';code=parent.read_text().split('\nchecks=[]',1)[0]
 anchor="exec(compile(code,str(parent),'exec'))"
-insert="""code=code.replace('screen-resource-tests','screen-control-tests').replace('screen-resource-arm.c','screen-control-arm.c').replace("HERE/'screen-resource.c']","HERE/'screen-resource.c',HERE/'screen-transfer.c',HERE/'screen-control.c',HERE/'screen-control-owner.c',HERE/'ce-screen-control.c']")
+insert="""code=code.replace('screen-resource-tests','screen-control-tests').replace('screen-resource-arm.c','screen-control-arm.c').replace("HERE/'screen-resource.c']","HERE/'screen-resource.c',HERE/'screen-transfer.c',HERE/'screen-permanent.c',HERE/'screen-control.c',HERE/'screen-control-owner.c',HERE/'ce-screen-control.c']")
 code=code.replace(".replace('return handler_status;','return cp_screen_resource_request(&resource,&resource_parser,p,v);')", ".replace('return handler_status;','return cp_screen_resource_request(&resource,&resource_parser,p,v);').replace('uint32_t i,n=v->bytes;', 'uint32_t i,n=v->bytes;cp_screen_control_response(&screen_owner,e,seq,status);')")
 """
 assert code.count(anchor)==1;code=code.replace(anchor,insert+anchor);exec(compile(code,str(parent),'exec'))
-for p in [parent,Path(__file__),HERE/'screen-control.h',HERE/'screen-control-owner.h',HERE/'ce-screen-control.h',HERE/'screen-transfer.h',HERE/'tests/screen-control-arm.c']:pins[str(p.relative_to(ROOT))]=base.sha(p)
+for p in [parent,Path(__file__),HERE/'screen-control.h',HERE/'screen-control-owner.h',HERE/'ce-screen-control.h',HERE/'screen-transfer.h',HERE/'screen-permanent.h',HERE/'tests/screen-control-arm.c']:pins[str(p.relative_to(ROOT))]=base.sha(p)
 old_start=start
 def start():
  mode(29);old_start();assert mode(20)==0
@@ -52,7 +52,7 @@ checks.append('event timeout and replacement generation withdraw readiness and p
 start();publish();setm(12,0xffffffff);assert queue()==4
 for i,v in [(23,1),(8,2),(9,3),(10,3),(11,1),(7,2)]:
  start();publish();setm(i,v);assert mode(27)==0 and queue()==3
-start();publish();assert queue(1,3)==2;put('now',4000);assert mode(27)==0 and queue()==3
+start();publish();assert queue(1,5)==2;put('now',4000);assert mode(27)==0 and queue()==3
 checks.append('counter exhaustion, reserved words, invalid ownership snapshots, unknown operations and stale heartbeat reject without issuing commands')
 # CE bridge: all protocol work must occur after a successfully released mutex.
 start();assert mode(30)==0 and queue()==0;put('release_fail',1);assert mode(31)==1 and meta()[2]==0 and base.word('held')==1

@@ -22,10 +22,10 @@ uint32_t cp_screen_control_take(const CP_SCREEN_CONTROL_OWNER*c,const CP_SCREEN_
 uint32_t cp_screen_control_apply(CP_SCREEN_CONTROL_OWNER*c,const CP_SCREEN_CONTROL_WORK*w,uint32_t now){uint32_t r,seq=0;
  if(!w||!sc_identity(c,w->session,w->epoch,w->generation)||!w->sequence||w->sequence<=c->last_sequence)return CP_SC_STALE;
  if(cp_screen_control_refresh(c))return CP_SC_STALE;if(c->last_result==CP_SC_PENDING)return CP_SC_WAIT;
- if(w->operation!=CP_SC_BORROW&&w->operation!=CP_SC_RETURN)r=CP_SC_INVALID;
+ if(w->operation<CP_SC_BORROW||w->operation>CP_SC_UNTAKE)r=CP_SC_INVALID;
  else if(now-w->at>=1500)r=CP_SC_TIMEOUT;
- else{r=cp_screen_transfer(c->resource,w->operation==CP_SC_BORROW,"AzeraNativeUI",now,&seq);if(r==CP_EVENT_WAIT)return CP_SC_WAIT;if(r==CP_EVENT_OK)r=CP_SC_PENDING;else if(r==CP_EVENT_LIMIT)r=CP_SC_LIMIT;else if(r==CP_EVENT_STALE)r=CP_SC_STALE;else r=CP_SC_INVALID;}
- c->last_sequence=w->sequence;c->last_operation=w->operation<=CP_SC_RETURN?w->operation:0;c->last_result=r;c->last_cseq=seq;c->last_status=0;return r;
+ else{r=w->operation>=CP_SC_TAKE?cp_screen_permanent(c->resource,w->operation==CP_SC_TAKE,now,&seq):cp_screen_transfer(c->resource,w->operation==CP_SC_BORROW,"AzeraNativeUI",now,&seq);if(r==CP_EVENT_WAIT)return CP_SC_WAIT;if(r==CP_EVENT_OK)r=CP_SC_PENDING;else if(r==CP_EVENT_LIMIT)r=CP_SC_LIMIT;else if(r==CP_EVENT_STALE)r=CP_SC_STALE;else r=CP_SC_INVALID;}
+ c->last_sequence=w->sequence;c->last_operation=w->operation<=CP_SC_UNTAKE?w->operation:0;c->last_result=r;c->last_cseq=seq;c->last_status=0;return r;
 }
 uint32_t cp_screen_control_ack(const CP_SCREEN_CONTROL_OWNER*c,CP_SCREEN_CONTROL_SHARED*m,const CP_SCREEN_CONTROL_WORK*w,uint32_t result,uint32_t now){if(!m||!w||result>CP_SC_PENDING)return CP_SC_INVALID;
  if(m->magic!=CP_SCREEN_CONTROL_MAGIC||m->version!=1||m->bytes!=sizeof(*m))return CP_SC_STALE;
