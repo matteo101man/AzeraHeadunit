@@ -1,5 +1,10 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay session work (November 14):** [integer timing clock](STATUS-carplay-timing.md)
+passes nine ARM groups and 2,083 original-ROM CE timing records against an
+independent oracle. It uses 144 bytes and no floating point. Timing UDP ownership,
+the event port and initial encrypted session SETUP remain pending.
+
 **Latest CarPlay USB media checkpoint (November 14):** [screen reception and live unplug](STATUS-carplay-usb-screen.md)
 combines the actual resident service and UI with USB enrollment, two trusted
 reconnects, encrypted screen negotiation and 18 authenticated H.264 frames.

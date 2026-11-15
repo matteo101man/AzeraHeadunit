@@ -1,5 +1,11 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [session timing clock checkpoint](../integration-lab/STATUS-carplay-timing.md)
+adds the integer clock needed before screen negotiation. Nine ARM groups and
+2,083 original-ROM CE results match an independent oracle, including delay
+filtering, clock correction, expiry and rollover. UDP ownership, the event port
+and initial encrypted session SETUP remain the next integration steps.
+
 The [native USB screen checkpoint](../integration-lab/STATUS-carplay-usb-screen.md)
 combines the resident service/UI, one enrollment and two trusted reconnects with
 encrypted screen setup and 18 authenticated H.264 frames over CE USB/NCM/TCP.

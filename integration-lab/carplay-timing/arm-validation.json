@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "groups": 9,
+  "checks": [
+    "epoch checks, duplicate begin, inactive calls and complete stop erasure",
+    "in-place exact 32-byte request reply, origin echo and malformed header/length rejection",
+    "two-sample initial clock step followed by an eighth-gain small correction without setting the system clock",
+    "minimum-delay history rejects a higher RTT correction",
+    "unexpired requests cannot be overwritten; stale origin, expired, negative RTT and excessive skew replies do not synchronize",
+    "2036 NTP-era and 32-bit millisecond rollover support signed corrections",
+    "excessive monotonic gap or backward clock retires the old clock",
+    "one thousand 1ms ticks preserve one exact NTP second without accumulated truncation",
+    "500 deterministic independently modeled delay/skew samples with malformed packet interleaving"
+  ],
+  "contextBytes": 144,
+  "commands": 2083,
+  "vectors": {
+    "commands": 2083,
+    "commandBytes": 64,
+    "resultBytes": 128,
+    "contextBytes": 144,
+    "groups": 9,
+    "checks": [
+      "epoch checks, duplicate begin, inactive calls and complete stop erasure",
+      "in-place exact 32-byte request reply, origin echo and malformed header/length rejection",
+      "two-sample initial clock step followed by an eighth-gain small correction without setting the system clock",
+      "minimum-delay history rejects a higher RTT correction",
+      "unexpired requests cannot be overwritten; stale origin, expired, negative RTT and excessive skew replies do not synchronize",
+      "2036 NTP-era and 32-bit millisecond rollover support signed corrections",
+      "excessive monotonic gap or backward clock retires the old clock",
+      "one thousand 1ms ticks preserve one exact NTP second without accumulated truncation",
+      "500 deterministic independently modeled delay/skew samples with malformed packet interleaving"
+    ],
+    "commandsSHA256": "8a14ac739bb32f873697b4d04cf7a0ead18cabd9c3aa096391e70bd94f0b8874",
+    "expectedSHA256": "5dd145462015b28863f860104876ea4e6ac6579b8e1b6ac62c3674bd243f3f4a",
+    "fixtureOnly": true
+  },
+  "sourceSHA256": {
+    "carplay-ce\\timing.c": "496f377ff02c3d1bf11f031c09a97531476081edc525382db6413c2f841f82ec",
+    "carplay-ce\\tests\\timing-fixture.c": "e36efae4784e58113e9769806608a38babc3e9aac0f58df510aea4682c61fe69",
+    "carplay-ce\\timing.h": "5df3de8081adfbebeb13edaf3d07ee473c46e38618c88cce04ab86cc05c6adbf",
+    "carplay-ce\\tests\\timing_vectors.py": "a836a0dedec2f1a07f8ac3447c5926ab817b533116787e660bb38d4bd553ff7c",
+    "carplay-ce\\tests\\validate_timing.py": "012e3765ab5694423667a3bb3f044dfdae339ec0a944b783fd063619509490b5",
+    "carplay-ce\\tests\\reference\\livi-timing.rs": "c1f42d73eb8febadf0e90e41f2ace49bb3168a31273ee3578976aa4e9251d70e",
+    "carplay-ce\\tests\\reference\\livi-timing_sync.rs": "6c517c944278c488067e9e76a4aefe728ae7e4478fda060e11ea53b39668fe62",
+    "carplay-ce\\tests\\reference\\timing-source.json": "b69c02063ed3e760729b7e91420981f48314ac44b13bdcc362b0ce774540909c"
+  },
+  "armSHA256": "0683cb4d751b83f61a29662e60a848de2024da30346c0dad2e3e8daaa180b66a",
+  "actualSHA256": "5dd145462015b28863f860104876ea4e6ac6579b8e1b6ac62c3674bd243f3f4a",
+  "noFloatingPoint": true,
+  "OSClockChanged": false,
+  "UDPTransportTested": false,
+  "RTSPIntegrated": false,
+  "physicalPhoneTested": false
+}
