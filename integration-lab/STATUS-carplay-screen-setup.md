@@ -1,5 +1,9 @@
 # Encrypted RTSP screen setup and lifetime — November 14, 2026
 
+The newer [initial-session checkpoint](STATUS-carplay-initial-session.md)
+adds the encrypted initial SETUP, timing and event owners around this screen
+backend. Its separate native TCP proof covers all three channels together.
+
 The newer [combined USB screen checkpoint](STATUS-carplay-usb-screen.md) adds
 actual CE USB/NCM media to the resident service/UI enrollment and reconnect path,
 including unplug with a borrowed authenticated frame. This page records the

@@ -1,5 +1,11 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay session checkpoint (November 14):** [initial session/timing/events/screen](STATUS-carplay-initial-session.md)
+passes twenty new ARM groups and actual original-ROM CE/Linux pairing,
+encrypted initial negotiation, timing synchronization, event AEAD and video.
+Full teardown erases a borrowed event; stream teardown retains the session.
+USB initial negotiation, application event/HID dispatch and native playback remain pending.
+
 **Latest CarPlay timing work (November 14):** [native UDP owner](STATUS-carplay-timing-udp.md)
 passes ten ARM groups and actual original-ROM CE/Linux timing exchange across
 two socket lifetimes. Commit gating, peer filtering, real queue backpressure,

@@ -38,7 +38,7 @@ void CollectorEntry(void){uint32_t epoch,r;static const CPNW done[]=L"\xfeffnati
  for(epoch=1;epoch<=2;epoch++){
   if(cp_ip6_start(mac,GetTickCount(),random_number)){info[26]=100+epoch;break;}info[2]++;
   if(!preferred()){info[26]=200+epoch;break;}info[3]++;
-  if(cp_ip6_tcp_listen(2,7000,1)!=CP_IP6_INVALID||cp_ip6_tcp_listen(0,0,1)!=CP_IP6_INVALID||cp_ip6_tcp_listen(0,7000,4)!=CP_IP6_INVALID||cp_ip6_tcp_unlisten(2)!=CP_IP6_INVALID){info[26]=300+epoch;break;}info[15]++;
+  if(cp_ip6_tcp_listen(3,7000,1)!=CP_IP6_INVALID||cp_ip6_tcp_listen(0,0,1)!=CP_IP6_INVALID||cp_ip6_tcp_listen(0,7000,4)!=CP_IP6_INVALID||cp_ip6_tcp_unlisten(3)!=CP_IP6_INVALID){info[26]=300+epoch;break;}info[15]++;
   r=serve(epoch);if(r){info[26]=epoch*1000+r;break;}cp_ip6_stop();
  }
  cp_ip6_stop();info[21]=1;info[22]=tx;info[23]=rx;

@@ -1,5 +1,10 @@
 # CarPlay timing over native CE UDP — November 14, 2026
 
+The newer [initial-session checkpoint](STATUS-carplay-initial-session.md)
+binds this timing owner to encrypted SETUP alongside events and screen. This
+page retains the earlier standalone UDP proof; its pending-integration statements
+describe that proof's scope.
+
 The integer timing clock now has a serialized UDP owner in `timing-ip6.c/.h`.
 It reserves a bounded lwIP UDP slot and accepts an explicit phone address from
 the future authenticated session owner. It copies configuration and retains a

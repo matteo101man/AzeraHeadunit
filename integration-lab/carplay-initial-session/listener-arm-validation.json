@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "cases": [
+    "Pre-DAD listener waits without reserving; invalid listener/port/connection/peer arguments are rejected",
+    "Close/abort invalidate an unread prior-client suffix without disturbing the listener reservation (owned queue fixture)",
+    "128 listener lifecycles reserve three ports, release the event slot, retain control/screen reservations and preserve outbound slots; 64 include complete network stop/restart",
+    "Stopped backend refuses new listeners"
+  ],
+  "cycles": 128,
+  "networkRestarts": 64,
+  "nativeListenerProofSHA256": "afb3793830b12b10185b7ba07a00ff46dfe725e543e48bc399daff84b13f46f4",
+  "nativeOutboundProofSHA256": "2374fefa9d0967fdc94c9e81d79808109e5c5c88c530195f645e69a3c25f522e",
+  "baselineARMProofSHA256": "55c6966bc722d1a4f719bb7be3c6c5521a47194387f87726dbbd639cd56c2adb",
+  "producerSHA256": "7eb6c0a9a6a3b0e6454d367bdc9bcfe5eaf08145ae2187b3ad687814b4b9dd8b",
+  "baselineProducerSHA256": "f6112ecd54d79878d49fd8c0bf4d417a4a40ea12a1c42229fb1dfba7669c11fb",
+  "ELFSHA256": "c1a6dbef34f7666dd09efb101c49ae4f9f0ba4f5dbb4fe98bf5983cfd198a728",
+  "scope": "Production native-linked ARM lwIP/wrapper with explicit entropy fixture; listener reservation, bind failure rollback and PCB reuse. Native kernel interoperability is proved separately."
+}

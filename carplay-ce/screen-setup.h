@@ -19,6 +19,10 @@ typedef struct {
  * Keep stepping until final cleanup retires; never free while opened/closing.
  * Increment the lease before slot reuse; stale cleanup never touches new IO. */
 uint32_t cp_screen_setup_bind(CP_SCREEN_SETUP*,CP_CONTROL_CHANNEL*,uint32_t epoch,const CP_SCREEN_SETUP_CONFIG*);
+/* Composite session owner: initialize the same backend before any control
+ * input, without installing its callbacks. Caller installs its own router,
+ * retains returned static ops and forwards stop/commit/teardown correctly. */
+uint32_t cp_screen_setup_attach(CP_SCREEN_SETUP*,CP_CONTROL_CHANNEL*,uint32_t epoch,const CP_SCREEN_SETUP_CONFIG*,const CP_CHANNEL_MEDIA**ops);
 uint32_t cp_screen_setup_step(CP_SCREEN_SETUP*,uint32_t now);
 uint32_t cp_screen_setup_output(CP_SCREEN_SETUP*,const uint8_t**,uint32_t*bytes,uint32_t*token,uint32_t now);
 uint32_t cp_screen_setup_consume(CP_SCREEN_SETUP*,uint32_t token,uint32_t now);

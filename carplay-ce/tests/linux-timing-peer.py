@@ -32,6 +32,10 @@ def clients():
      wire.append(dict(epoch=epoch,direction='fromCE',source=source[0],port=source[1],label='timing',hex=p.hex()))
      _,kind,_,_,t1,t2,t3=struct.unpack('>BBHIQQQ',p)
      if kind==210:
+      # Keep rejection probes serialized: the bounded CE UDP receive slot can
+      # drop a probe if a periodic clock reply is injected in the same pump.
+      # Unanswered clock requests expire normally; resume replies after probes.
+      if stage<4:continue
       # Independent synthetic phone clock: 5s ahead with 20ms one-way delay.
       timestamp=t3+5*(1<<32)+(1<<32)//50;send(phone,packet(211,t3,timestamp,timestamp),epoch,'matchedResponse');answered+=1;counts['requestsAnswered']+=1
      else:

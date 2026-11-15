@@ -15,7 +15,7 @@
 #define IP6_QUEUE 16u
 #define IP6_TCP_SLOTS 4u
 #define IP6_UDP_SLOTS 4u
-#define IP6_LISTEN_SLOTS 2u
+#define IP6_LISTEN_SLOTS 3u
 #define IP6_RX 16384u
 typedef struct{uint32_t bytes;uint8_t data[1516];} IPV6_FRAME;
 typedef struct{struct udp_pcb*pcb;uint32_t ready,bytes,dropped;uint8_t data[1452],peer[16];uint16_t port;} IPV6_UDP;

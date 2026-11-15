@@ -1,5 +1,11 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [initial-session checkpoint](../integration-lab/STATUS-carplay-initial-session.md)
+composes encrypted session SETUP, timing UDP, separately encrypted event TCP and
+screen setup. Twenty new ARM groups and a live original-ROM/Linux run pass
+negotiation, timing synchronization, event/stream teardown and six video frames.
+USB initial negotiation, event/HID application dispatch and native playback remain pending.
+
 The [timing UDP owner checkpoint](../integration-lab/STATUS-carplay-timing-udp.md)
 adds commit-gated, peer-bound timing traffic and per-session socket retirement.
 Ten ARM groups and a live original-ROM CE/Linux UDP test pass two lifetimes,

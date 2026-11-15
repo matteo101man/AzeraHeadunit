@@ -22,7 +22,7 @@ uint32_t cp_ip6_udp_send(uint32_t slot,const uint8_t peer[16],uint16_t remote_po
 uint32_t cp_ip6_udp_read(uint32_t slot,uint8_t*data,uint32_t capacity,uint32_t*bytes,uint8_t peer[16],uint16_t*port);
 uint32_t cp_ip6_join(const uint8_t multicast[16]);
 uint32_t cp_ip6_tcp_connect(uint32_t slot,const uint8_t peer[16],uint16_t port);
-/* Two bounded listeners, each reserving one of the four TCP connection slots.
+/* Three bounded listeners, each reserving one of the four TCP connection slots.
  * Bind only the preferred local link-local address on this network interface.
  * A busy connection refuses additional accepts without replacing its owner.
  * Closing/aborting that connection re-arms its listener. Closing a listener

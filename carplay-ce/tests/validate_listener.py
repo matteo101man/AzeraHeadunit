@@ -14,8 +14,8 @@ symbols=g['symbols'];assert 'cp_ip6_tcp_listen' in symbols
 cases=[];x=VM();x.start()
 assert x.call('cp_ip6_tcp_listen',0,7000,1)==1
 x.call('cp_ip6_tick',11001);x.call('cp_ip6_tick',12001);x.drain()
-for listener,port,slot in [(2,7000,1),(0,0,1),(0,7000,4)]:assert x.call('cp_ip6_tcp_listen',listener,port,slot)==2
-assert x.call('cp_ip6_tcp_unlisten',2)==2
+for listener,port,slot in [(3,7000,1),(0,0,1),(0,7000,4)]:assert x.call('cp_ip6_tcp_listen',listener,port,slot)==2
+assert x.call('cp_ip6_tcp_unlisten',3)==2
 assert x.call('cp_ip6_tcp_peer',0,OUT,0)==2
 cases.append('Pre-DAD listener waits without reserving; invalid listener/port/connection/peer arguments are rejected')
 # Explicit owned receive-queue fixture. Retiring a connection must make an
@@ -39,6 +39,8 @@ for cycle in range(128):
  assert x.call('cp_ip6_tcp_connect',1,ADDR,45333)==2
  assert x.call('cp_ip6_tcp_listen',1,7000,2)==4
  assert x.call('cp_ip6_tcp_listen',1,7001,2)==0
+ assert x.call('cp_ip6_tcp_listen',2,7002,3)==0 and x.call('cp_ip6_tcp_state',3,ERR)==5
+ assert x.call('cp_ip6_tcp_unlisten',2)==0 and x.call('cp_ip6_tcp_state',3,ERR)==0
  for slot in [1,2]:
   assert x.call('cp_ip6_tcp_state',slot,ERR)==5
   assert x.call('cp_ip6_tcp_close',slot)==0
@@ -57,7 +59,7 @@ for cycle in range(128):
    assert x.call('cp_ip6_tcp_unlisten',listener)==0
    assert x.call('cp_ip6_tcp_state',slot,ERR)==0
  for slot in range(4):assert x.call('cp_ip6_tcp_state',slot,ERR)==0
-cases.append('128 two-listener lifecycles retain reservations, reject duplicate ports, preserve outbound slots and release both PCB pools; 64 include complete network stop/restart')
+cases.append('128 listener lifecycles reserve three ports, release the event slot, retain control/screen reservations and preserve outbound slots; 64 include complete network stop/restart')
 x.call('cp_ip6_stop');assert x.call('cp_ip6_tcp_listen',0,7000,1)==2
 cases.append('Stopped backend refuses new listeners')
 report=dict(passed=True,compiledARM=True,cases=cases,cycles=128,networkRestarts=64,nativeListenerProofSHA256=sha(native_path),nativeOutboundProofSHA256=sha(HERE/'build/ip6-tests/native-validation.json'),baselineARMProofSHA256=sha(HERE/'build/ip6-tests/arm-validation.json'),producerSHA256=sha(Path(__file__)),baselineProducerSHA256=sha(base_path),ELFSHA256=sha(g['elf_path']),scope='Production native-linked ARM lwIP/wrapper with explicit entropy fixture; listener reservation, bind failure rollback and PCB reuse. Native kernel interoperability is proved separately.')
