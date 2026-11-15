@@ -33,7 +33,6 @@ source=source.replace('host-usb','usb-screen')
 source=source.replace('import enrollment_native_vectors as vectors','import usb_screen_vectors as vectors')
 start=source.index("assert [(e['requestBytes']");end=source.index(";pin(share/'info-expected-body.bin')",start)
 source=source[:start]+"assert [e['requests'] for e in vector_meta['epochs']]==[12,9,8] and vector_meta['requests']==29 and vector_meta['infoBodyBytes']==281"+source[end:]
-source=source.replace("linux_source=HERE/'tests/linux-enrollment-peer.py'","linux_source=HERE/'tests/linux-enrollment-peer.py'")
 anchor='linux_text=linux_source.read_text();';assert source.count(anchor)==1
 source=source.replace(anchor,"from build_usb_screen_peer import compose\npin(HERE/'tests/build_usb_screen_peer.py');linux_text=compose(linux_source.read_text());")
 source=source.replace("for path in sorted(share.glob('channel-*.bin')):","for path in sorted((share/'screen-fixture').glob('*')):pin(path)\nfor path in sorted(share.glob('channel-*.bin')):")
@@ -52,4 +51,3 @@ for epoch,r in enumerate(screen_records,1):
 passed=passed and screen_ok;report['passed']=bool(passed);report['screenRecords']=screen_records;report['nativeUSBScreenReceiverTested']=bool(screen_ok);report['heldFrameUnplugTested']=bool(screen_ok);report['nativeCarPlaySessionEstablished']=False;report['scope']='Native CE resident service and UI, USB iAP2/NCM, SRP enrollment and two trusted reconnects, 29 RTSP requests, three committed screen SETUP connections and 18 authenticated H264 frames. Third USB unplug occurs with a seventh authenticated frame held and control still active. Private ROM/USB host, synthetic MFi and deterministic phone credentials. File consumer; no CE video decoder, physical phone or production CarPlay claim.'
 """+anchor)
 exec(compile(source,str(Path(__file__)),'exec'))
-

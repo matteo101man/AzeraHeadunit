@@ -1,5 +1,11 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [timing UDP owner checkpoint](../integration-lab/STATUS-carplay-timing-udp.md)
+adds commit-gated, peer-bound timing traffic and per-session socket retirement.
+Ten ARM groups and a live original-ROM CE/Linux UDP test pass two lifetimes,
+request/reply exchange, invalid-peer rejection and shutdown with a blocked send.
+Initial session SETUP binding and the event listener remain pending.
+
 The [session timing clock checkpoint](../integration-lab/STATUS-carplay-timing.md)
 adds the integer clock needed before screen negotiation. Nine ARM groups and
 2,083 original-ROM CE results match an independent oracle, including delay

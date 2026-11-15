@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "cases": [
+    "Reject zero/multicast MAC, missing entropy and duplicate starts; derive EUI-64 and complete DAD using timer input",
+    "Reject invalid Ethernet bounds/type; enforce IPv6 UDP checksum, retain short-buffer datagram and preserve output sentinels",
+    "UDP close is bounded/idempotent, releases the port and discards an unread datagram before same-slot reopening",
+    "16-frame transmit capacity returns backpressure without overwrite; verify multicast MAC, complete UDP payload and independently calculated checksum",
+    "Four TCP slots abort and restart across eight lifecycles without exhausting pools; inactive interfaces refuse input/output"
+  ],
+  "nativeProofSHA256": "2618bf28046faf1e10b781f56fa1c9fbd4c9339bf2b8ccda8870d3ba7a1fde92",
+  "ELFSHA256": "f1986bee83d6fd40519f7e628e8d177ae917d2bfe72a51077977be1215d56c6a",
+  "producerSHA256": "f6112ecd54d79878d49fd8c0bf4d417a4a40ea12a1c42229fb1dfba7669c11fb",
+  "scope": "Production ARM lwIP/wrapper from native proof, explicit entropy fixture and independent Ethernet/IPv6/UDP checksum oracle. Native Linux TCP interoperability remains separate."
+}

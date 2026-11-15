@@ -1,5 +1,11 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay timing work (November 14):** [native UDP owner](STATUS-carplay-timing-udp.md)
+passes ten ARM groups and actual original-ROM CE/Linux timing exchange across
+two socket lifetimes. Commit gating, peer filtering, real queue backpressure,
+pending-send erasure and same-port reopening pass. Initial session SETUP and
+event-listener integration remain pending.
+
 **Latest CarPlay session work (November 14):** [integer timing clock](STATUS-carplay-timing.md)
 passes nine ARM groups and 2,083 original-ROM CE timing records against an
 independent oracle. It uses 144 bytes and no floating point. Timing UDP ownership,

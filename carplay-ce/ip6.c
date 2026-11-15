@@ -58,6 +58,7 @@ static void udp_receive(void*arg,struct udp_pcb*pcb,struct pbuf*p,const ip_addr_
 uint32_t cp_ip6_udp_open(uint32_t slot,uint16_t port){IPV6_UDP*s;err_t e;if(!active||slot>=IP6_UDP_SLOTS)return CP_IP6_INVALID;s=&udp_slots[slot];if(s->pcb)return CP_IP6_INVALID;
  s->pcb=udp_new_ip_type(IPADDR_TYPE_V6);if(!s->pcb)return CP_IP6_WAIT;e=udp_bind(s->pcb,IP6_ADDR_ANY,port);if(e){udp_remove(s->pcb);s->pcb=0;return result(e);}
  s->ready=0;udp_recv(s->pcb,udp_receive,s);return CP_IP6_OK;}
+uint32_t cp_ip6_udp_close(uint32_t slot){IPV6_UDP*s;if(slot>=IP6_UDP_SLOTS)return CP_IP6_INVALID;s=&udp_slots[slot];if(s->pcb)udp_remove(s->pcb);memset(s,0,sizeof(*s));return CP_IP6_OK;}
 uint32_t cp_ip6_udp_send(uint32_t slot,const uint8_t*peer,uint16_t port,const uint8_t*data,uint32_t n){ip_addr_t dest;struct pbuf*p;err_t e;
  if(!active||slot>=IP6_UDP_SLOTS||!udp_slots[slot].pcb||!peer||!port||(!data&&n))return CP_IP6_INVALID;if(n>1452)return CP_IP6_LIMIT;
  address(&dest,peer);p=pbuf_alloc(PBUF_TRANSPORT,(u16_t)n,PBUF_RAM);if(!p)return CP_IP6_WAIT;if(n)pbuf_take(p,data,(u16_t)n);

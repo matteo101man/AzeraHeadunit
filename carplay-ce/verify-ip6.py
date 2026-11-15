@@ -20,7 +20,7 @@ assert native['boot']['romSha256']==native['boot']['originalROMSha256']=='3e71b7
 v=native['results'];assert v[6]==v[17]==3 and v[10]==v[11]==20000 and v[19]==v[20]==7777 and v[26]==0 and v[27]>0
 linux=native['linuxPeer'];assert linux['error'] is None and linux['udpEchoes']==6 and linux['tcpConnections']==linux['tcpClosed']==2 and linux['tcpReceived']==linux['tcpEchoed']==27777 and linux['neighborSolicitations']>=2
 assert [i['ifname'] for i in linux['interfacesAfterStop']]==['lo']
-assert arm['passed'] and arm['compiledARM'] and len(arm['cases'])==4 and arm['nativeProofSHA256']==sha(native_path) and arm['producerSHA256']==sha(HERE/'tests/validate_ip6.py')
+assert arm['passed'] and arm['compiledARM'] and len(arm['cases'])==5 and arm['nativeProofSHA256']==sha(native_path) and arm['producerSHA256']==sha(HERE/'tests/validate_ip6.py')
 elf=Path(native['run'])/'build/collector.elf';assert arm['ELFSHA256']==sha(elf)
 report=dict(passed=True,producerSHA256=sha(Path(__file__)),capabilityProofSHA256=sha(cap_path),backendBuildSHA256=sha(build_path),nativeProofSHA256=sha(native_path),armProofSHA256=sha(arm_path),nativeRun=native['run'],ROMWinsockIPv6Supported=False,receiverIPv6TCPUDPBackendImplemented=True,nativeCEAgainstLinuxIPv6Verified=True,UDPExchanges=6,TCPSessions=2,TCPPayloadBytes=27777,EUI64AndDADVerified=True,restartAndCleanupVerified=True,probeBytes=native['probeBytes'],probeDataVirtualBytes=native['probeDataVirtualBytes'],USBIPv6TransportIntegrated=False,iAP2SessionEstablished=False,nativeCarPlaySessionEstablished=False,physicalPhoneTested=False)
 (HERE/'build/ip6-tests/checkpoint.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

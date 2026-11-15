@@ -15,6 +15,9 @@ uint32_t cp_ip6_address(uint8_t address[16],uint32_t*preferred);
 uint32_t cp_ip6_input(const uint8_t*ethernet,uint32_t bytes);
 uint32_t cp_ip6_output(uint8_t*ethernet,uint32_t capacity,uint32_t*bytes);
 uint32_t cp_ip6_udp_open(uint32_t slot,uint16_t local_port);
+/* Serialized owner only. Idempotent, including after network stop; removes the
+ * PCB and erases queued payload/peer state before this slot can be reopened. */
+uint32_t cp_ip6_udp_close(uint32_t slot);
 uint32_t cp_ip6_udp_send(uint32_t slot,const uint8_t peer[16],uint16_t remote_port,const uint8_t*,uint32_t);
 uint32_t cp_ip6_udp_read(uint32_t slot,uint8_t*data,uint32_t capacity,uint32_t*bytes,uint8_t peer[16],uint16_t*port);
 uint32_t cp_ip6_join(const uint8_t multicast[16]);

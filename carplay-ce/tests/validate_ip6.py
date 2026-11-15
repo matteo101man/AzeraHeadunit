@@ -71,6 +71,12 @@ for bad in [True,False]:
   assert bytes(x.u.mem_read(OUT,220))==bytes(range(200))+b'\xa5'*20 and bytes(x.u.mem_read(FROM,16))==peer
   assert struct.unpack('<H',x.u.mem_read(PORT,2))[0]==45123
 cases.append('Reject invalid Ethernet bounds/type; enforce IPv6 UDP checksum, retain short-buffer datagram and preserve output sentinels')
+frame=udp_frame(b'queued before close');x.u.mem_write(FRAME,frame);assert x.call('cp_ip6_input',FRAME,len(frame))==0
+assert x.call('cp_ip6_udp_close',4)==2 and x.call('cp_ip6_udp_close',0)==0 and x.call('cp_ip6_udp_close',0)==0
+assert x.call('cp_ip6_udp_open',0,45200)==0 and x.call('cp_ip6_udp_read',0,OUT,200,N,FROM,PORT)==1 and x.word(N)==0
+frame=udp_frame(b'fresh after reopen');x.u.mem_write(FRAME,frame);assert x.call('cp_ip6_input',FRAME,len(frame))==0
+assert x.call('cp_ip6_udp_read',0,OUT,200,N,FROM,PORT)==0 and bytes(x.u.mem_read(OUT,x.word(N)))==b'fresh after reopen'
+cases.append('UDP close is bounded/idempotent, releases the port and discards an unread datagram before same-slot reopening')
 x.u.mem_write(ADDR,ipaddress.IPv6Address('ff02::fb').packed);x.u.mem_write(PAYLOAD,b'bounded IPv6')
 assert x.call('cp_ip6_udp_send',0,ADDR,5353,PAYLOAD,1453)==3
 x.drain()
@@ -91,6 +97,7 @@ for cycle in range(8):
   r=x.call('cp_ip6_tcp_connect',slot,ADDR,45124);assert r==0,(cycle,slot,r)
  for slot in range(4):x.call('cp_ip6_tcp_abort',slot);assert x.call('cp_ip6_tcp_state',slot,ERR)==0
 x.call('cp_ip6_stop');assert x.call('cp_ip6_output',FRAME,1514,N)==2 and x.call('cp_ip6_input',FRAME,60)==2
+assert x.call('cp_ip6_udp_close',0)==0
 cases.append('Four TCP slots abort and restart across eight lifecycles without exhausting pools; inactive interfaces refuse input/output')
 out=HERE/'build/ip6-tests';report=dict(passed=True,compiledARM=True,cases=cases,nativeProofSHA256=sha(native_path),ELFSHA256=sha(elf_path),producerSHA256=sha(Path(__file__)),scope='Production ARM lwIP/wrapper from native proof, explicit entropy fixture and independent Ethernet/IPv6/UDP checksum oracle. Native Linux TCP interoperability remains separate.')
 (out/'arm-validation.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

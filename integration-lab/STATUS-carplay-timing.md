@@ -1,5 +1,9 @@
 # CarPlay session timing clock — November 14, 2026
 
+The newer [native UDP owner checkpoint](STATUS-carplay-timing-udp.md) connects
+this core to real CE/Linux UDP and tests commit gating, peer filtering and
+socket retirement. This page records the earlier clock-only evidence.
+
 The CE port now has an integer CarPlay timing clock, `timing.c/.h`, adapted from
 LIVI's timing implementation. This is the clock needed by initial session setup,
 which negotiates a timing UDP port and an event TCP port before screen setup.
