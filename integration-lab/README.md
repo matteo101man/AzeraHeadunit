@@ -1,9 +1,15 @@
 # Replacement continuation - November 15, 2026
 
-**Current CarPlay audio work:** [packet and CE PCM port](STATUS-carplay-audio.md)
+**Current CarPlay audio:** [native clock correction](STATUS-carplay-audio-clock.md)
+passes original-ROM playback on a separate emulator using the original driver
+clock contract. The audit verifies 36 encrypted packets across voice/stereo
+formats and native cleanup. Timing limits and other hosts are unchanged. Audio
+negotiation, microphone capture and factory routing remain open.
+
+**Earlier CarPlay audio work:** [packet and CE PCM port](STATUS-carplay-audio.md)
 adds duplex authenticated RTP and a bounded playback owner. Nine packet and six
-playback ARM groups, plus 20 upstream Rust packet tests, pass. Native low-latency
-playback fails; original-ROM measurements and an emulator codec-clock mismatch
+playback ARM groups, plus 20 upstream Rust packet tests, pass. That checkpoint
+recorded native playback failures; original-ROM measurements and an emulator codec-clock mismatch
 are documented. Installed CarPlay audio remains unavailable.
 
 **Current CarPlay startup:** [first screen activation](STATUS-carplay-admission.md)

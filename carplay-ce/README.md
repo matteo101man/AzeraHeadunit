@@ -1,10 +1,16 @@
 # Windows CE CarPlay receiver port, in progress
 
-The [audio port](../integration-lab/STATUS-carplay-audio.md) now has native C
+The [audio clock checkpoint](../integration-lab/STATUS-carplay-audio-clock.md)
+now passes original-ROM waveOut delivery/cleanup on an emulator matched to the
+original driver. The audit verifies 36 encrypted voice/stereo packets, native
+callbacks and cleanup, with unchanged production timing limits. RTSP/UDP audio
+admission, codecs, microphone capture and factory routing remain unfinished.
+
+The earlier [audio port](../integration-lab/STATUS-carplay-audio.md) now has native C
 playback/microphone RTP packets and a bounded CE PCM playback owner. Nine packet
-and six playback ARM groups plus 20 upstream Rust packet tests pass. Native
-low-latency playback currently fails; the EVM codec clock model differs from
-the Azera SAF7730 path and needs investigation. Audio is not advertised yet.
+and six playback ARM groups plus 20 upstream Rust packet tests pass. That checkpoint
+recorded native playback failures, now addressed by the private clock model
+above. Audio is not advertised yet.
 
 The [first screen activation checkpoint](../integration-lab/STATUS-carplay-admission.md)
 now lets the verified UI request the screen before video starts. Three native

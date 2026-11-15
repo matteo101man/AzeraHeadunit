@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "originalARMExecuted": true,
+  "interruptLoop": "0xc0878148",
+  "renderer": "0xc0877f48",
+  "halfBytes": 8320,
+  "halfInterruptBit": 4,
+  "frameInterruptBit": 8,
+  "cases": [
+    {
+      "CSR": 4,
+      "sourceCounterOffset": 8320,
+      "renderedHalves": [
+        0
+      ],
+      "APIs": [
+        "WaitForSingleObject",
+        "DmaInterruptDone",
+        "EnterCriticalSection",
+        "LeaveCriticalSection",
+        "WaitForSingleObject"
+      ]
+    },
+    {
+      "CSR": 8,
+      "sourceCounterOffset": 0,
+      "renderedHalves": [
+        1
+      ],
+      "APIs": [
+        "WaitForSingleObject",
+        "DmaInterruptDone",
+        "EnterCriticalSection",
+        "LeaveCriticalSection",
+        "WaitForSingleObject"
+      ]
+    },
+    {
+      "CSR": 12,
+      "sourceCounterOffset": 8320,
+      "renderedHalves": [
+        0
+      ],
+      "APIs": [
+        "WaitForSingleObject",
+        "DmaInterruptDone",
+        "EnterCriticalSection",
+        "LeaveCriticalSection",
+        "WaitForSingleObject"
+      ]
+    },
+    {
+      "CSR": 12,
+      "sourceCounterOffset": 0,
+      "renderedHalves": [
+        1
+      ],
+      "APIs": [
+        "WaitForSingleObject",
+        "DmaInterruptDone",
+        "EnterCriticalSection",
+        "LeaveCriticalSection",
+        "WaitForSingleObject"
+      ]
+    },
+    {
+      "CSR": 0,
+      "sourceCounterOffset": 0,
+      "renderedHalves": [],
+      "APIs": [
+        "WaitForSingleObject",
+        "DmaInterruptDone",
+        "WaitForSingleObject"
+      ]
+    }
+  ],
+  "sourceSHA256": {
+    "analysis\\firmware\\os-extracted\\fs\\Windows\\CEDDK.dll": "cb00f9042cf10237eb73f60dd14fb1a4c4567aeea21fb4c71092d683e8d14f4d",
+    "analysis\\firmware\\os-extracted\\fs\\Windows\\COREDLL.dll": "a1a788cf29999206faa6219faa7ea8e804c0e51b9076087ef6dfeec567c3d9e5",
+    "carplay-ce\\tests\\validate_audio_dma_halves.py": "b93fcdf4226da75bcebb5eb67768c18f4fc2a3253d446f6be40a653bc7ca5d2a",
+    "carplay-ce\\tests\\validate_audio_clock.py": "8e2769a078b8ae76c3695d19abb138dc506dff7cd13470a6e75a0aecf9f3e6de",
+    "analysis\\firmware\\os-extracted\\fs\\Windows\\saf7730wav.dll": "ebbe4d73617c054eb06705bfcace52f4a4a4d3c09690093019ea6818b0cbd33a",
+    "analysis\\internal-audio\\corpus\\saf7730wav.dll\\functions\\c0878148.asm": "fde4fe70204f5cb19a18e8fe95bd04d801add6bfbc0a49bd52a275cf2f6801a0",
+    "analysis\\internal-audio\\corpus\\saf7730wav.dll\\functions\\c0877f48.asm": "e23ca9ed8b9d6b18537b718b590135ac56014472b3d4859228ee63eb043731bb",
+    "analysis\\emulator-tools\\cerf-source\\cerf\\socs\\omap3530\\omap3530_audio_player.cpp": "b58703546884d95c80286cd22354c9d19b328c3bc722553ebbf7fce646b1be4c",
+    "analysis\\emulator-tools\\cerf-source\\cerf\\socs\\omap3530\\omap3530_sdma_base.cpp": "11597f764fdada5e8b7097c18254fb3963f25774de5c916669afe623e557fba5"
+  },
+  "postDriverPCMVerified": false,
+  "scope": "Unchanged original interrupt-loop instructions, with event/critical-section APIs and rendering explicitly mocked to observe half selection. Source review shows the generic audio player delivers full-frame events; exact half/frame cadence and post-driver PCM need a separate emulator test."
+}

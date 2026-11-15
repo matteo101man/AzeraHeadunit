@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "driverUnchanged": true,
+  "readOnlyProject": true,
+  "metadataSHA256": "6dd981f86bb47d4309891001e5fca7d0923dffdf1d15edcee2236022004f5c80",
+  "sourceSHA256": {
+    "carplay-ce\\tests\\run_audio_clock_ghidra.py": "f10a36af2a46b0a6fe433fdb5752d6e3d3f3510038edb2051fc5f828caefb2d0",
+    "carplay-ce\\tests\\InspectAudioClock.java": "224e1994670f2599acc235c497236fe43cba509e8b19360aecde542f32734635",
+    "analysis\\firmware\\os-extracted\\fs\\Windows\\saf7730wav.dll": "ebbe4d73617c054eb06705bfcace52f4a4a4d3c09690093019ea6818b0cbd33a",
+    "analysis\\bluetooth-re\\tools\\ghidra_12.1.4_PUBLIC\\support\\analyzeHeadless.bat": "dd7b9d17d32ed70a71df82a43a21cdaed6c4ce67064e30f8642c149f81c2ae07"
+  },
+  "command": [
+    "C:\\Users\\Matteo\\Desktop\\AzeraHeadunit\\analysis\\bluetooth-re\\tools\\ghidra_12.1.4_PUBLIC\\support\\analyzeHeadless.bat",
+    "C:\\Users\\Matteo\\Desktop\\AzeraHeadunit\\analysis\\internal-audio\\projects",
+    "AzeraInternalAudio",
+    "-process",
+    "saf7730wav.dll",
+    "-noanalysis",
+    "-readOnly",
+    "-scriptPath",
+    "C:\\Users\\Matteo\\Desktop\\AzeraHeadunit\\carplay-ce\\tests",
+    "-postScript",
+    "InspectAudioClock.java",
+    "C:\\Users\\Matteo\\Desktop\\AzeraHeadunit\\carplay-ce\\build\\audio-clock-tests\\ghidra-metadata.json",
+    "C:\\Users\\Matteo\\Desktop\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\saf7730wav.dll",
+    "-max-cpu",
+    "1"
+  ]
+}

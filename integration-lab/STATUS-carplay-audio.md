@@ -1,5 +1,9 @@
 # CarPlay audio port in progress - November 15, 2026
 
+The [new clock checkpoint](STATUS-carplay-audio-clock.md) now passes native PCM
+playback on a separate emulator. This page preserves the earlier failures and
+its original scope.
+
 The native C port now has a duplex authenticated RTP packet layer, PCM16 byte
 conversion and a bounded Windows CE playback owner. Audio is not yet connected
 to RTSP SETUP or the installed application, and native low-latency playback
