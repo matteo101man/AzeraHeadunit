@@ -1,126 +1,129 @@
-# Replacement continuation — November 13, 2026
+# Replacement continuation - November 14, 2026
 
-**Latest CarPlay USB integration (November 14):** [initial session, timing, events and video](STATUS-carplay-usb-session.md)
-combines the actual service/UI and USB receiver across one enrollment and two
-trusted reconnects. Timing, six encrypted event acknowledgments and 18 video
-frames are checked together; the third unplug holds event and video output.
-Native playback/audio, application event/HID dispatch and real phone acceptance remain pending.
+**Current CarPlay USB checkpoint:** [native CE decode/display](STATUS-carplay-usb-h264.md)
+runs inside the resident service/UI USB path across one enrollment and two
+trusted reconnects. It verifies 18 displayed frames, a nineteenth decoded
+picture held at unplug, paired control/timing/events, exact display pixels
+and cleanup before backend lease release. Normal GMarket projection UI, audio,
+actual MFi and physical phone/car acceptance remain unfinished.
 
-**Latest CarPlay session checkpoint (November 14):** [initial session/timing/events/screen](STATUS-carplay-initial-session.md)
+Earlier checkpoints retain the limits of their respective test scopes.
+
+**Earlier CarPlay session checkpoint (November 14):** [initial session/timing/events/screen](STATUS-carplay-initial-session.md)
 passes twenty new ARM groups and actual original-ROM CE/Linux pairing,
 encrypted initial negotiation, timing synchronization, event AEAD and video.
 Full teardown erases a borrowed event; stream teardown retains the session.
 USB initial negotiation, application event/HID dispatch and native playback remain pending.
 
-**Latest CarPlay timing work (November 14):** [native UDP owner](STATUS-carplay-timing-udp.md)
+**Earlier CarPlay timing work (November 14):** [native UDP owner](STATUS-carplay-timing-udp.md)
 passes ten ARM groups and actual original-ROM CE/Linux timing exchange across
 two socket lifetimes. Commit gating, peer filtering, real queue backpressure,
 pending-send erasure and same-port reopening pass. Initial session SETUP and
 event-listener integration remain pending.
 
-**Latest CarPlay session work (November 14):** [integer timing clock](STATUS-carplay-timing.md)
+**Earlier CarPlay session work (November 14):** [integer timing clock](STATUS-carplay-timing.md)
 passes nine ARM groups and 2,083 original-ROM CE timing records against an
 independent oracle. It uses 144 bytes and no floating point. Timing UDP ownership,
 the event port and initial encrypted session SETUP remain pending.
 
-**Latest CarPlay USB media checkpoint (November 14):** [screen reception and live unplug](STATUS-carplay-usb-screen.md)
+**Earlier CarPlay USB media checkpoint (November 14):** [screen reception and live unplug](STATUS-carplay-usb-screen.md)
 combines the actual resident service and UI with USB enrollment, two trusted
 reconnects, encrypted screen negotiation and 18 authenticated H.264 frames.
 The third unplug clears a borrowed seventh frame and live control connection.
 Native CE decoding/display, actual MFi and physical iPhone acceptance remain pending.
 
-**Latest CarPlay screen setup (November 14):** [encrypted RTSP setup/lifetime](STATUS-carplay-screen-setup.md)
+**Earlier CarPlay screen setup (November 14):** [encrypted RTSP setup/lifetime](STATUS-carplay-screen-setup.md)
 passes ten ARM groups and live CE/Linux TCP pairing, screen negotiation, video,
 replay rejection and teardown. Existing standalone-service USB enrollment and
 two reconnects also pass with the new default-disabled control backend.
 Initial timing/events, USB media and native decoding/display remain unfinished.
 
-**Latest CarPlay session preparation (November 14):** [validated screen offer/key handoff](STATUS-carplay-screen-offer.md)
+**Earlier CarPlay session preparation (November 14):** [validated screen offer/key handoff](STATUS-carplay-screen-offer.md)
 passes ten ARM groups and actual CE pairing-to-derived-key video recovery,
 including partial-M4 denial and duplicate-ID rejection after local restart.
 RTSP setup/listener integration and complete projection remain unfinished.
 
-**Latest CarPlay screen transport (November 14):** [native TCP receiver](STATUS-carplay-screen-tcp.md)
+**Earlier CarPlay screen transport (November 14):** [native TCP receiver](STATUS-carplay-screen-tcp.md)
 passes nine ARM groups and actual CE-to-Linux TCP video receipt, consumer
 backpressure, orderly close and tampered-stream reset. RTSP/key handoff, USB
 media, native decoding/display and complete projection remain unfinished.
 
-**Latest CarPlay media work (November 14):** [encrypted screen receiver](STATUS-carplay-screen-stream.md)
+**Earlier CarPlay media work (November 14):** [encrypted screen receiver](STATUS-carplay-screen-stream.md)
 passes eleven ARM groups and actual original-ROM decryption of six real 800x480
 H.264 frames. PC decoding reproduces the source pixels exactly. Screen setup,
 native TCP/USB media, hardware decoding/display and complete projection remain
 unfinished.
 
-**Latest CarPlay host/USB integration (November 14):** [standalone service with USB](STATUS-carplay-host-usb.md)
+**Earlier CarPlay host/USB integration (November 14):** [standalone service with USB](STATUS-carplay-host-usb.md)
 passes touchscreen Pair, one native USB enrollment and two trusted reconnects
 using the actual resident executable and its configured private store. Eight
 configuration-handoff and nine receiver ARM groups pass. Real authentication,
 media, production installation and physical acceptance remain unfinished.
 
-**Latest CarPlay startup work (November 14):** [standalone host and manual launcher](STATUS-carplay-host-launcher.md)
+**Earlier CarPlay startup work (November 14):** [standalone host and manual launcher](STATUS-carplay-host-launcher.md)
 builds three CE executables and a manual development bundle. Seven configuration
 ARM groups and 14 native original-ROM startup checks pass. The newer combined
 test above covers actual-host/USB configuration handoff. Automatic installation,
 authentication and media remain unfinished.
 
-**Latest CarPlay receiver integration (November 14):** [resident service and USB](STATUS-carplay-resident-usb.md)
+**Earlier CarPlay receiver integration (November 14):** [resident service and USB](STATUS-carplay-resident-usb.md)
 passes actual touch Pair before USB attachment, one enrollment and two trusted
 reconnects through the persistent cross-process service, with its original
 deadline and attempt budget retained. Production startup, actual authentication,
 media and physical acceptance remain unfinished.
 
-**Latest CarPlay lifecycle work (November 14):** [resident service foundation](STATUS-carplay-resident-service.md)
+**Earlier CarPlay lifecycle work (November 14):** [resident service foundation](STATUS-carplay-resident-service.md)
 passes 14 ARM groups and original-ROM actual-UI/separate-process bus tests,
 including Pair before a backend exists and readiness after detach. Migrating
 the USB receiver to this worker and production startup remain pending.
 
-**Latest CarPlay integration (November 14):** [touchscreen app and USB receiver together](STATUS-carplay-app-usb.md)
+**Earlier CarPlay integration (November 14):** [touchscreen app and USB receiver together](STATUS-carplay-app-usb.md)
 passes touch-driven enrollment and two trusted reconnects in the native USB lab,
 with verified/disconnected UI observations and separate control/projection icons.
 Production startup, real accessory authentication and media remain unfinished.
 
-**Latest CarPlay receiver work (November 14):** [policy-gated USB enrollment](STATUS-carplay-receiver-policy.md)
+**Earlier CarPlay receiver work (November 14):** [policy-gated USB enrollment](STATUS-carplay-receiver-policy.md)
 uses app mailbox permission at the real RTSP setup boundary, then verifies two
 trusted reconnects with one retained attempt. Production app/receiver startup,
 their combined UI/USB test, actual authentication and media remain unfinished.
 
-**Latest CarPlay app work (November 14):** [pairing controls and public status](STATUS-carplay-app-controls.md)
+**Earlier CarPlay app work (November 14):** [pairing controls and public status](STATUS-carplay-app-controls.md)
 pass 13 policy and 10 UI ARM groups plus native original-ROM app/publisher IPC.
 Pair and Cancel now work with the managed policy fixture. Wiring that policy to
 the USB receiver, production startup, authentication and media remain unfinished.
 
-**Latest CarPlay USB proof:** [native enrollment and persisted-trust reconnects](STATUS-carplay-native-enrollment.md)
+**Earlier CarPlay USB proof:** [native enrollment and persisted-trust reconnects](STATUS-carplay-native-enrollment.md)
 passes one unknown-phone enrollment, two CE file reloads, three pair-verifications
 and nine encrypted requests through the shared USB lab. Normal-app integration,
 real MFi credentials, media and physical phone acceptance remain unfinished.
 
-**Latest CarPlay transport:** [opt-in RTSP/TCP enrollment](STATUS-carplay-enrollment-channel.md)
+**Earlier CarPlay transport:** [opt-in RTSP/TCP enrollment](STATUS-carplay-enrollment-channel.md)
 passes unknown-phone enrollment, durable trust, pair verification and encrypted
 info on ARM, including partial M6/M4 output. The updated receiver retains the
 three-reconnect native USB control proof. New enrollment over native USB and
 normal-app integration remain pending.
 
-**Latest CarPlay enrollment work:** [standard M1–M6 and durable trust](STATUS-carplay-pair-setup.md)
+**Earlier CarPlay enrollment work:** [standard M1–M6 and durable trust](STATUS-carplay-pair-setup.md)
 now pass independent ARM and original-ROM tests, including pair verification
 after enrolling an unknown fixture phone and reloading storage. RTSP/USB and
 normal-app integration, MFi4 and physical phone acceptance remain unfinished.
 
-**Latest CarPlay enrollment work:** [SRP-3072 backend](STATUS-carplay-srp.md)
+**Earlier CarPlay enrollment work:** [SRP-3072 backend](STATUS-carplay-srp.md)
 passes independent ARM and original-ROM challenge/proof/key comparisons with
 bounded workspace and no heap. Pair-setup TLV and its integration with trusted
 phone storage/RTSP remain unfinished; this does not enable enrollment yet.
 
-**Latest CarPlay backend:** [persistent identity and trusted phones](STATUS-carplay-pair-store.md)
+**Earlier CarPlay backend:** [persistent identity and trusted phones](STATUS-carplay-pair-store.md)
 passes 17 ARM groups and original-ROM file reload, actual pair verification,
 revocation and corruption refusal. New-phone enrollment, production private
 storage/entropy and integration with the app/USB owner remain required.
 
-**Latest CarPlay integration:** [paired encrypted RTSP over native USB](STATUS-carplay-control-channel.md)
+**Earlier CarPlay integration:** [paired encrypted RTSP over native USB](STATUS-carplay-control-channel.md)
 passes three reconnects, 21 requests and nine encrypted exchanges with the Linux
 peer. This supersedes the CPU-only transport limitation below. Real enrollment/
 credentials, media, normal-app integration and physical phone acceptance remain.
 
-**Latest CarPlay work:** [encrypted record ownership and pair handoff](STATUS-carplay-control-cipher.md)
+**Earlier CarPlay work:** [encrypted record ownership and pair handoff](STATUS-carplay-control-cipher.md)
 now pass ARM and original-ROM native interoperability checks. TCP/USB upgrade,
 enrollment/credentials, media and physical phone acceptance remain unfinished.
 

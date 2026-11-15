@@ -1,10 +1,14 @@
 # Windows CE CarPlay receiver port, in progress
 
-The [full USB session checkpoint](../integration-lab/STATUS-carplay-usb-session.md)
-combines the actual resident service/UI with initial session SETUP, timing,
-encrypted events and video across enrollment and two trusted reconnects.
-Unplug cleanup retires a held video frame and event together. Production
-event/HID dispatch, native playback/audio and physical iPhone acceptance remain pending.
+The [native USB video checkpoint](../integration-lab/STATUS-carplay-usb-h264.md)
+combines the actual resident service/UI, paired control/timing/events and native
+CE decoding/display across enrollment and two trusted reconnects. All 18
+displayed frames and a nineteenth picture held at unplug match source pixels.
+Protocol closure retires video windows; unplug clears decoder, GDI, socket and
+USB ownership before the backend lease drops. Normal GMarket projection UI,
+audio, real MFi and physical phone acceptance remain unfinished.
+
+Earlier checkpoints below describe their scope at the time they were recorded.
 
 The [initial-session checkpoint](../integration-lab/STATUS-carplay-initial-session.md)
 composes encrypted session SETUP, timing UDP, separately encrypted event TCP and
@@ -535,3 +539,8 @@ GDI readback. The paired run also keeps timing/events and separate-process
 input active. See `../integration-lab/STATUS-carplay-h264-native.md`,
 `verify-h264-video.py` and `verify-h264-session.py`. USB decoder and normal
 projection UI integration, audio/MFi and physical acceptance remain open.
+
+The native decoder also passes the complete resident USB test across three
+connections, including protocol-close window retirement and unplug with a
+borrowed decoded picture. See `verify-usb-h264.py` and
+`../integration-lab/STATUS-carplay-usb-h264.md`.
