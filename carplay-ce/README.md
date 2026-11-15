@@ -525,3 +525,13 @@ vanished-window lease release over the encrypted event channel, with video
 and timing still active. See `../integration-lab/STATUS-carplay-projection-cross.md`
 and `verify-projection-cross.py`. Normal GMarket/rendered-surface integration
 and full CarPlay media/authentication acceptance remain open.
+
+`h264-software.c/.h` adds a bounded plain-C ARM video decoder;
+`yuv-rgb565.c/.h` and `ce-video-surface.c/.h` convert and display it on CE.
+Six ARM groups match independent FFmpeg pixels and cover malformed input,
+limits, pool exhaustion and borrowed-frame lifetime. Original-ROM standalone
+and paired TCP tests now decode/display all six WVGA frames on CE, with exact
+GDI readback. The paired run also keeps timing/events and separate-process
+input active. See `../integration-lab/STATUS-carplay-h264-native.md`,
+`verify-h264-video.py` and `verify-h264-session.py`. USB decoder and normal
+projection UI integration, audio/MFi and physical acceptance remain open.

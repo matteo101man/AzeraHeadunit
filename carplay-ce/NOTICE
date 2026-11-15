@@ -35,3 +35,11 @@ from https://www.bearssl.org/git/BearSSL. BearSSL is MIT-licensed. Its copyright
 notice, permission notice and disclaimer are retained in
 third_party/bearssl/LICENSE.txt and the source headers; they must accompany
 binary distributions that include this backend. No BearSSL TLS stack is linked.
+
+The optional software video backend links unmodified h264bsd C sources from
+https://github.com/oneam/h264bsd at commit
+42bcb5d753ad86d84903354bf3c68423c28adb7b. Its AOSP/Hantro decoder is
+Apache-2.0 licensed; additional standalone wrapper code is MIT licensed.
+Copyright notices and terms are retained in third_party/h264bsd/LICENSE.md,
+APACHE-LICENSE-2.0.txt and the individual source headers. This backend uses
+plain ARM C with a caller-owned bounded pool, not the platform DSP decoder.
