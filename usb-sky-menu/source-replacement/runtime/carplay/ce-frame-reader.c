@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+#include "ce-frame-reader.h"
+extern void* CreateMutexW(void*,int,const uint16_t*);
+extern uint32_t WaitForSingleObject(void*,uint32_t);
+extern int ReleaseMutex(void*);
+extern void* CreateFileMappingW(void*,void*,uint32_t,uint32_t,uint32_t,const uint16_t*);
+extern void* MapViewOfFile(void*,uint32_t,uint32_t,uint32_t,uint32_t);
+extern int UnmapViewOfFile(void*);
+extern int CloseHandle(void*);
+static uint32_t fr_unlock(CP_CE_FRAME_READER*c){if(!c->locked)return 0;if(!ReleaseMutex(c->mutex))return CP_FRAME_WAIT;c->locked=0;return 0;}
+static uint32_t fr_lock(CP_CE_FRAME_READER*c){uint32_t r;if(c->locked)return c->abandoned?CP_FRAME_STALE:0;r=WaitForSingleObject(c->mutex,0);if(r==0||r==0x80){c->locked=1;if(r==0x80){c->abandoned=1;c->active=0;c->closing=1;return CP_FRAME_STALE;}return 0;}return CP_FRAME_WAIT;}
+uint32_t cp_ce_frame_close(CP_CE_FRAME_READER*c){if(!c)return CP_FRAME_INVALID;c->active=0;c->closing=1;if(fr_unlock(c))return CP_FRAME_WAIT;if(c->view){if(!UnmapViewOfFile(c->view))return CP_FRAME_WAIT;c->view=0;}if(c->mapping){if(!CloseHandle(c->mapping))return CP_FRAME_WAIT;c->mapping=0;}if(c->mutex){if(!CloseHandle(c->mutex))return CP_FRAME_WAIT;c->mutex=0;}c->session=c->epoch=c->revision=c->sequence=c->closing=c->abandoned=c->validated_at=0;return 0;}
+uint32_t cp_ce_frame_open(CP_CE_FRAME_READER*c,uint32_t session,uint32_t epoch,uint32_t revision,uint32_t now){uint32_t r;if(!c||!session||!epoch)return CP_FRAME_INVALID;if(c->active||c->closing||c->mutex||c->mapping||c->view)return CP_FRAME_WAIT;c->mutex=CreateMutexW(0,0,CP_VIDEO_FRAME_LOCK);if(!c->mutex)goto unavailable;c->mapping=CreateFileMappingW((void*)0xffffffffu,0,4,0,sizeof(*c->view),CP_VIDEO_FRAME_MAP);if(!c->mapping)goto unavailable;c->view=MapViewOfFile(c->mapping,2,0,0,sizeof(*c->view));if(!c->view)goto unavailable;r=fr_lock(c);if(r)goto unavailable;if(!cp_video_frame_valid(c->view,now)||c->view->meta.session!=session||c->view->meta.epoch!=epoch||(revision&&c->view->meta.revision!=revision))goto unavailable;c->session=session;c->epoch=epoch;c->revision=c->view->meta.revision;c->sequence=0;c->validated_at=now;c->active=1;if(fr_unlock(c)){c->active=0;c->closing=1;return CP_FRAME_WAIT;}return 0;
+unavailable:cp_ce_frame_close(c);return CP_FRAME_WAIT;}
+uint32_t cp_ce_frame_read(CP_CE_FRAME_READER*c,uint8_t*out,uint32_t capacity,CP_VIDEO_FRAME_META*meta,uint32_t now){uint32_t r,u,i;if(meta)for(i=0;i<sizeof(*meta);i++)((uint8_t*)meta)[i]=0;if(!c||!out||!meta)return CP_FRAME_INVALID;if(!c->active||c->closing)return CP_FRAME_STALE;if(now-c->validated_at>=1500){c->active=0;c->closing=1;return CP_FRAME_STALE;}r=fr_lock(c);if(r){if(r!=CP_FRAME_WAIT)fr_unlock(c);return r;}r=cp_video_frame_read(c->view,c->session,c->epoch,c->revision,c->sequence,out,capacity,meta,now);if(r==CP_FRAME_STALE){c->active=0;c->closing=1;}u=fr_unlock(c);if(!u&&(r==CP_FRAME_OK||r==CP_FRAME_WAIT))c->validated_at=now;if(!r&&!u)c->sequence=meta->sequence;if(u)for(i=0;i<sizeof(*meta);i++)((uint8_t*)meta)[i]=0;return u?u:r;}

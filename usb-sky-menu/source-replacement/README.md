@@ -1,6 +1,12 @@
 # G Market standalone replacement development
 
-November 14 adds Phone → CarPlay with centered icon controls and a bounded
+The [main CarPlay video checkpoint](../../integration-lab/STATUS-carplay-main-video.md)
+adds a persistent frame worker and centered 600x360 video above the existing
+navigation icons. Original-ROM tests exercise the actual app and pixel readback.
+The resident receiver still needs to publish this channel; touch/HID, audio,
+real MFi and physical phone acceptance remain open.
+
+Earlier November 14 work adds Phone → CarPlay with centered icon controls and a bounded
 worker for public receiver status/pairing commands. ARM tests and an original-ROM
 native app/policy-publisher run pass. The [combined app/USB test](../../integration-lab/STATUS-carplay-app-usb.md)
 also passes touch-driven pairing and trusted reconnects. Verified control and

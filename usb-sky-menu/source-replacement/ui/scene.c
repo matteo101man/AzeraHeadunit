@@ -1679,7 +1679,7 @@ static GM_REDRAW_POLICY gm_redraw;
 static int gm_redraw_mode(void){return gm_page*2+(bt_menu_open?1:0);}
 static void gm_redraw_request(H h,int force){
  int visible=IsWindowVisible(h)&&GetForegroundWindow()==h;
- int animated=(tap_active&&(U32)(GetTickCount()-tap_started)<480)||(!gm_page&&!bt_menu_open)||(gm_page==19&&gm_microphone_thread&&!gm_microphone_closing);
+ int animated=(tap_active&&(U32)(GetTickCount()-tap_started)<480)||(!gm_page&&!bt_menu_open)||(gm_page==19&&gm_microphone_thread&&!gm_microphone_closing)||(gm_page==20&&gm_carplay_video_thread);
  if(gm_redraw_due(&gm_redraw,GetTickCount(),gm_redraw_mode(),visible,animated,force))InvalidateRect(h,0,0);
 }
 #ifdef AZERA_STANDALONE

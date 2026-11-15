@@ -77,6 +77,14 @@ static int gm_controller_proc(H h,U32 m,U32 w,U32 l){
   else if(w==247)value=gm_carplay_closing;
   else if(w==248)value=gm_carplay_sequence;
   else if(w==249)value=gm_carplay_view.session;
+  else if(w==250)value=gm_carplay_video_thread!=0;
+  else if(w==251)value=gm_carplay_video_presented;
+  else if(w==252)value=gm_carplay_video_sequence;
+  else if(w==253)value=gm_carplay_video_revision;
+  else if(w==254)value=gm_carplay_video_starts;
+  else if(w==255)value=gm_carplay_video_frames;
+  else if(w==256)value=gm_carplay_video_drained();
+
 #ifdef GM_VEHICLE_UI_FIXTURE
   else if(w==202)value=gm_tuner_valid;
   else if(w==203)value=gm_tuner_view.capable;

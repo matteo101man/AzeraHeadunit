@@ -1,6 +1,12 @@
 # Replacement continuation - November 14, 2026
 
-**Current CarPlay frame channel:** [separate native CE video consumer](STATUS-carplay-frame-channel.md)
+**Current CarPlay UI:** [video in the actual main page](STATUS-carplay-main-video.md)
+uses a persistent reader worker and centered UI-thread drawing. Six native
+viewport captures match independent pixel references; pen page changes,
+withdrawal and app shutdown pass on the original ROM. Live receiver publication
+into the channel, actual touch/HID, audio and MFi remain unfinished.
+
+**Earlier CarPlay frame channel:** [separate native CE video consumer](STATUS-carplay-frame-channel.md)
 passes seven ARM groups and an original-ROM two-process run. Six decoded
 RGB565 frames and every pixel of a centered 640x384 GDI readback match
 independent references. Ownership, stale-frame expiry and cleanup pass.
