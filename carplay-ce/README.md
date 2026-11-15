@@ -499,3 +499,11 @@ out-of-order replies and unplug with an unanswered command plus partial message
 and video frame held. See `../integration-lab/STATUS-carplay-usb-event-service.md`
 and `verify-usb-event-service.py`. This closes the USB dispatcher integration
 step; native input routing, CE playback/audio and real-phone acceptance remain.
+
+`hid-touch.c/.h` and `touch-input.c/.h` add explicit touch-device metadata,
+integer viewport mapping, a bounded/coalescing pen queue and focus-loss release.
+Eight ARM groups match unchanged Rust HID bytes. An original-ROM test routes
+real CE window messages through this adapter into independently decrypted TCP
+event reports while timing and video remain active. See
+`../integration-lab/STATUS-carplay-touch-input.md` and `verify-touch-input.py`.
+The normal projection UI and receiver display/HID capability wiring remain open.
