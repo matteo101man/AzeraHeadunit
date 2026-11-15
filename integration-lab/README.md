@@ -1,5 +1,10 @@
 # Replacement continuation - November 15, 2026
 
+Latest: [PC maintenance, audio and actual iOS capture](STATUS-pc-audio-iphone.md)
+adds the paired desktop/file client, PCM jitter, microphone/Opus components and
+real ReplayKit/CryptoKit USBmux tests. Native CE live phone transport and factory
+audio acquisition remain open; the report states each test boundary.
+
 Latest ownership: [paired audio resources and local authority](STATUS-carplay-audio-resource.md)
 require both phone ownership and a separate factory grant. Native tests verify
 audio withdrawal with queued buffers while screen ownership/RECORD persist.

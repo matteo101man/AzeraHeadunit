@@ -9,7 +9,7 @@ anchor="assert 'cp_channel_advance(&channel,71,token,n-1,GetTickCount())||!sessi
 source=source.replace(anchor,"assert 'control_budget=header[2]-1;' in collector and 'control_budget=1;r=cp_channel_ip6_step_gated(' in collector and 'control_budget=(kind>=10&&kind<=12)?header[2]:0' in collector")
 exec(compile(source,str(parent),'exec'))
 assert proof['nativeReceiverCoordinationTested'] and proof['playbackWarmupBeforeSetupReply'] and proof['productionGatedTCPUsed']
-model=checked(HERE/'build/audio-receiver-tests/validation.json');assert model['groups']==12 and model['nonblockingReplyGate'] and model['nativeWaveBoundaryMocked'] and model['TCPBoundaryMocked']
+model=checked(HERE/'build/audio-receiver-tests/validation.json');assert model['groups']==13 and model['jitterIntegrated'] and model['nonblockingReplyGate'] and model['nativeWaveBoundaryMocked'] and model['TCPBoundaryMocked']
 assert sha(HERE/'build/audio-receiver-tests/harness.elf')==model['armSHA256']
 tcp=checked(HERE/'build/control-channel-ip6-tests/validation.json')
 assert 'cp_channel_ip6_step_gated(&connection,GetTickCount(),cp_audio_receiver_output_ready,&receiver)' in collector

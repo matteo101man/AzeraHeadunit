@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import CoreBluetooth
 import UniformTypeIdentifiers
 
@@ -128,6 +129,7 @@ final class BridgeLink: NSObject, ObservableObject, CBCentralManagerDelegate, CB
 @main struct AzeraBridgeLabApp: App {
     @StateObject private var bridge = BridgeLink()
     @StateObject private var microphone = AzeraMicrophoneCapture()
+    @StateObject private var mirror = AzeraMirrorCapture()
     @Environment(\.scenePhase) private var scenePhase
     @State private var text = "Hello from iPhone 13"
     @State private var choosingFile = false
@@ -135,6 +137,16 @@ final class BridgeLink: NSObject, ObservableObject, CBCentralManagerDelegate, CB
         WindowGroup {
             NavigationStack {
                 Form {
+                    Section("App screen mirroring") {
+                        Text(mirror.status)
+                        Button("Start app mirroring") { mirror.start() }.disabled(mirror.running)
+                        Button("Stop app mirroring") { mirror.stop() }.disabled(!mirror.running)
+                        if !mirror.pairingKey.isEmpty {
+                            SecureField("Receiver pairing key", text: .constant(mirror.pairingKey)).disabled(true)
+                            Button("Copy receiver key") { UIPasteboard.general.string=mirror.pairingKey }
+                        }
+                        Text("Shares this app's video after iOS capture consent. Whole-screen broadcast and audio are separate features.")
+                    }
                     Section("Connection") { Text(bridge.status); Button("Scan for bridge") { bridge.scan() }; Button("Disconnect") { bridge.disconnect() } }
                     Section("Transport test") {
                         Button("Send round-trip ping") { bridge.send(kind: 1, text: UUID().uuidString) }.disabled(!bridge.ready)
@@ -160,7 +172,11 @@ final class BridgeLink: NSObject, ObservableObject, CBCentralManagerDelegate, CB
                         if case .success(let url) = result { bridge.files.start(url) }
                     }
             }
-            .onChange(of: scenePhase) { if $0 != .active { microphone.stop() } }
+            .onChange(of: scenePhase) {
+                if $0 != .active { microphone.stop() }
+                if $0 == .background { mirror.stop() }
+            }
+            .onChange(of: mirror.running) { UIApplication.shared.isIdleTimerDisabled=$0 }
         }
     }
 }

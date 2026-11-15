@@ -20,6 +20,11 @@ Tests cover corruption, duplicate retries, sequence wrap/gaps, queue backpressur
 
 ## Hardware and build
 
+For the Hosyond ESP32-S3 N16R8 dual-USB-C board (Amazon B0F5QCK6X5), see
+[the N16R8 compatibility and bring-up notes](HARDWARE-N16R8.md). Named N16R8
+build targets use the existing 8 MB flash layout with PSRAM disabled; physical
+USB, phone and car acceptance are still pending.
+
 Use an ESP32-S3 board with **native USB OTG and BLE**, such as the configured ESP32-S3-DevKitC-1 N8. The board's USB-to-UART connector is for programming/logging; the **native USB connector** is the bridge data connection. Check the board's power-source requirements before connecting separate USB hosts; avoid backfeeding host power. No hardware has been purchased or flashed by this work.
 
 From the repository root, build CE with `python phone-bridge/ce/build-ce.py`. This reuses the local Zig toolchain and PE packer already in the workspace. Run `python phone-bridge/tests/driver_arm_test.py`. The protocol test is a standalone C program, compilable with the local Zig compiler.

@@ -1,5 +1,10 @@
 # PC access to the Azera headunit
 
+November 15 implementation: the explicit-start encrypted CE agent, PC file and
+desktop client, and current test boundaries are documented in
+[USING-PC-ACCESS.md](USING-PC-ACCESS.md). The older inventory below describes
+the starting point; it is not the current implementation status.
+
 Requested scope: connect a desktop or laptop to the car; browse every accessible
 CE filesystem and mounted drive; transfer files both directions with drag/drop;
 view/control the actual CE desktop using the PC keyboard and mouse; also support

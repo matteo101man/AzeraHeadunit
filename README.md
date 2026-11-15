@@ -1,5 +1,7 @@
 # AzeraHeadunit
 
+Latest continuation: [PC maintenance, audio and actual iOS capture evidence](integration-lab/STATUS-pc-audio-iphone.md).
+
 Private development workspace for a native Windows CE replacement headunit
 interface and phone/network integration for a Hyundai Azera. The active
 application is `usb-sky-menu/source-replacement`; current integration notes are

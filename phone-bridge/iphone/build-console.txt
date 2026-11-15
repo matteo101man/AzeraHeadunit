@@ -1,16 +1,99 @@
 Building for production...
-[Using on-disk description]
 [1 / 3] AzeraBridgeLab
 [2 / 4] AzeraBridgeLab
-[3 / 4] AzeraBridgeLab
-[4 / 4] AzeraBridgeLab
-[6 / 10] AzeraBridgeLab-App-product
-[7 / 10] AzeraBridgeLab-App-product
-[8 / 10] AzeraBridgeLab-App-product
-[9 / 10] AzeraBridgeLab-App-product
-[10 / 10] AzeraBridgeLab-App-product
-Build complete! (29.60 secs)
+[8 / 11] AzeraBridgeLab-App-product
+[10 / 11] AzeraBridgeLab-App-product
+[11 / 11] AzeraBridgeLab-App-product
+Build complete! (8.07 secs)
 Planning...
 
 Packaging...
-Wrote to /mnt/c/Users/Matteo/Desktop/AzeraHeadunit/phone-bridge/iphone/xtool/AzeraBridgeLab.ipa
+Wrote to /opt/vphone/azera-companion-source/xtool/AzeraBridgeLab.ipa
+warning: 'azera-companion-source': Invalid Exclude '/opt/vphone/azera-companion-source/BUILD-LINUX.md': File not found.
+warning: 'azera-companion-source': Invalid Exclude '/opt/vphone/azera-companion-source/BUILD-LINUX.md': File not found.
+/opt/vphone/azera-companion-source/AzeraMirrorCapture.swift:73:57: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+ [0;36m57 |[0;0m         guard !running else { return }
+ [0;36m58 |[0;0m         running = true
+ [0;36m59 |[0;0m         queue.async {
+    [0;36m|[0;0m                     |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+ [0;36m60 |[0;0m             self.generation = UUID(); self.frameIndex = 0; self.diagnosticFrames = 0
+ [0;36m61 |[0;0m             self.capturedFrames=0; self.submittedFrames=0; self.encodedFrames=0
+    [0;36m:[0;0m
+ [0;36m71 |[0;0m                 let listener = try NWListener(using: .tcp, on: 32414)
+ [0;36m72 |[0;0m                 self.listener = listener
+ [0;36m73 |[0;0m                 listener.newConnectionHandler = { [weak self] connection in self?.accept(connection) }
+    [0;36m|[0;0m                                                         |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                         `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+ [0;36m74 |[0;0m                 listener.stateUpdateHandler = { [weak self] state in
+ [0;36m75 |[0;0m                     if case .failed(let error) = state { self?.show("Mirror listener failed: \(error.localizedDescription)"); self?.stop() }
+
+/opt/vphone/azera-companion-source/AzeraMirrorCapture.swift:74:55: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+ [0;36m57 |[0;0m         guard !running else { return }
+ [0;36m58 |[0;0m         running = true
+ [0;36m59 |[0;0m         queue.async {
+    [0;36m|[0;0m                     |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+ [0;36m60 |[0;0m             self.generation = UUID(); self.frameIndex = 0; self.diagnosticFrames = 0
+ [0;36m61 |[0;0m             self.capturedFrames=0; self.submittedFrames=0; self.encodedFrames=0
+    [0;36m:[0;0m
+ [0;36m72 |[0;0m                 self.listener = listener
+ [0;36m73 |[0;0m                 listener.newConnectionHandler = { [weak self] connection in self?.accept(connection) }
+ [0;36m74 |[0;0m                 listener.stateUpdateHandler = { [weak self] state in
+    [0;36m|[0;0m                                                       |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                       `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+ [0;36m75 |[0;0m                     if case .failed(let error) = state { self?.show("Mirror listener failed: \(error.localizedDescription)"); self?.stop() }
+ [0;36m76 |[0;0m                 }
+
+/opt/vphone/azera-companion-source/AzeraMirrorCapture.swift:87:56: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+ [0;36m57 |[0;0m         guard !running else { return }
+ [0;36m58 |[0;0m         running = true
+ [0;36m59 |[0;0m         queue.async {
+    [0;36m|[0;0m                     |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+ [0;36m60 |[0;0m             self.generation = UUID(); self.frameIndex = 0; self.diagnosticFrames = 0
+ [0;36m61 |[0;0m             self.capturedFrames=0; self.submittedFrames=0; self.encodedFrames=0
+    [0;36m:[0;0m
+ [0;36m85 |[0;0m                 }
+ [0;36m86 |[0;0m                 recorder.isMicrophoneEnabled = false
+ [0;36m87 |[0;0m                 recorder.startCapture(handler: { [weak self] sample, type, error in
+    [0;36m|[0;0m                                                        |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                        `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+ [0;36m88 |[0;0m                     guard let self else { return }
+ [0;36m89 |[0;0m                     self.queue.async {
+
+/opt/vphone/azera-companion-source/AzeraMirrorCapture.swift:98:47: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+ [0;36m57 |[0;0m         guard !running else { return }
+ [0;36m58 |[0;0m         running = true
+ [0;36m59 |[0;0m         queue.async {
+    [0;36m|[0;0m                     |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+ [0;36m60 |[0;0m             self.generation = UUID(); self.frameIndex = 0; self.diagnosticFrames = 0
+ [0;36m61 |[0;0m             self.capturedFrames=0; self.submittedFrames=0; self.encodedFrames=0
+    [0;36m:[0;0m
+ [0;36m96 |[0;0m                         }
+ [0;36m97 |[0;0m                     }
+ [0;36m98 |[0;0m                 }, completionHandler: { [weak self] error in
+    [0;36m|[0;0m                                               |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                               `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+ [0;36m99 |[0;0m                     guard let self else { return }
+[0;36m100 |[0;0m                     self.queue.async {
+
+/opt/vphone/azera-companion-source/AzeraMirrorCapture.swift:110:80: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+ [0;36m98 |[0;0m                 }, completionHandler: { [weak self] error in
+ [0;36m99 |[0;0m                     guard let self else { return }
+[0;36m100 |[0;0m                     self.queue.async {
+    [0;36m|[0;0m                                      |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                                      `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m101 |[0;0m                         guard self.active,self.generation==started else {
+[0;36m102 |[0;0m                             DispatchQueue.main.async { if recorder.isRecording { recorder.stopCapture { _ in } } }
+    [0;36m:[0;0m
+[0;36m108 |[0;0m                             // Consent can remain open indefinitely. Measure lack of video
+[0;36m109 |[0;0m                             // only after ReplayKit has actually completed starting.
+[0;36m110 |[0;0m                             self.queue.asyncAfter(deadline: .now()+30) { [weak self] in
+    [0;36m|[0;0m                                                                                |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                                                `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m111 |[0;0m                                 guard let self,self.active,self.generation==started,self.encodedFrames+self.rawFrames==0 else { return }
+[0;36m112 |[0;0m                                 let message=self.capturedFrames==0 ? "Capture started but iOS supplied no video frames." : "iOS supplied video, but its encoder produced no frames."
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>

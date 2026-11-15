@@ -1,13 +1,17 @@
 {
-  "time": 1794603559.7326136,
-  "ipaSHA256": "5503df04842437fe5159682a2af7a68e248d78059227e0e95c75464816222745",
+  "time": 1794772515.2295215,
+  "ipaSHA256": "ec0ac1d0f95af20ce1c225824de37baf3f1c87af833c7ae8a4d5708ff38b9f4d",
   "sourceSHA256": {
-    "Package.swift": "f9302c2719783afd9ccbffe1dcc5d66d0f487dc9c44d3fb9a078e05b282645ae",
-    "Info.plist": "177facd888c5c97f8b9bd280d6d432b2135f1f5699c7977a99c0915d3582203b",
+    "Package.swift": "78d4901fb9ced67d9e7a8c8cc65e697604e0b1a7296e4b85ec788dbf3397ec0e",
+    "Info.plist": "ca31099e74f1eee972d64b8e8abf91fe09a2b85f27f658b8eb216ab5260d6ce2",
     "xtool.yml": "b5f1ee0d36654cb48b6c8416f2f3162cc231120c35634e766c09662241341a9d",
-    "AzeraBridgeLab.swift": "2d68126e23144a0c2fbc542affb76f12a12f0831a6b59111894b2a44249c212e",
+    "project.yml": "4e4e449d0bf881b16f6de53eb4fab75be37b81388c4ac7b78159a074e2d10d0f",
+    "AzeraBridgeLab.swift": "7bee39812c05c8d89ba2f698429df731eacbbe928a436402f15ab6634cd3e634",
     "AzeraBridgeWire.swift": "c847bbe2e8514b3c12d960e52f6a0160fb2249f04dae6af8f56a66dc22e54ff6",
-    "AzeraFileSender.swift": "cc883a55a1b5c9d1cfd20d92174754e0d24f0ed0fd563cafd4993bd93e10f826"
+    "AzeraFileSender.swift": "cc883a55a1b5c9d1cfd20d92174754e0d24f0ed0fd563cafd4993bd93e10f826",
+    "AzeraMicrophoneWire.swift": "212cf00f35b6c5bc7fa6b95e71597f42eafac1d2790fa457b0827b1b6e012b19",
+    "AzeraMicrophoneCapture.swift": "3715ef7352af9da3b861f260f1fce3f33c9fd7a61d8f00092af157d2ec31b3d3",
+    "AzeraMirrorCapture.swift": "87b38b5f83fc1615ca657dc54d6e66e1fdb67f0faa2c429be4cb4df1ddabac79"
   },
   "producerSHA256": "e5f153c64651dfc1fba478cfde64079d56160c84c9c64ff46df7af66c80473fe",
   "installed": true,
@@ -42,23 +46,138 @@
   },
   "launch": {
     "frontmost_verified": true,
-    "pid": 695
+    "pid": 1915
   },
   "foreground": {
     "bundle_id": "local.azera.BridgeLab",
     "name": "Azera Bridge Lab",
-    "pid": 695,
+    "pid": 1915,
     "source": "runningboard",
     "verified": true
   },
-  "uiSnapshotError": "TimeoutError: timed out",
+  "ui": {
+    "action_eligible": false,
+    "count": 1,
+    "elapsed_ms": 670.8219999996945,
+    "filtering_applied": false,
+    "foreground_after": {
+      "bundle_id": "local.azera.BridgeLab",
+      "pid": 1915,
+      "source": "runningboard",
+      "verified": true
+    },
+    "foreground_before": {
+      "bundle_id": "local.azera.BridgeLab",
+      "pid": 1915,
+      "source": "runningboard",
+      "verified": true
+    },
+    "format": "nested",
+    "limits": {
+      "max_depth": 20,
+      "max_elements": 120,
+      "max_queries": 960,
+      "timeout_ms": 5000
+    },
+    "parent_checks": {
+      "mismatch": 0,
+      "unavailable": 0,
+      "verified": 0
+    },
+    "pid": 1915,
+    "queries": 6,
+    "readiness": {
+      "initial_query_errors": [
+        {
+          "attribute": 2001,
+          "error_code": -25215,
+          "value_present": 0
+        }
+      ],
+      "max_wait_ms": 400,
+      "retry_attempted": true,
+      "retry_resolved": false,
+      "switches_enabled_for_invocation": true,
+      "wait_ms": 405.4290000000037
+    },
+    "relationship_source": "AXUIElementCopyAttributeValue:5001",
+    "roots": [
+      {
+        "children": [],
+        "children_status": "unavailable",
+        "depth": 0,
+        "frame": null,
+        "id": "ax-0",
+        "identifier": "",
+        "label": "",
+        "parent_verified": null,
+        "query_errors": [
+          {
+            "attribute": 2001,
+            "error_code": -25215,
+            "value_present": 0
+          },
+          {
+            "attribute": 2001,
+            "error_code": -25215,
+            "value_present": 0
+          },
+          {
+            "attribute": 5019,
+            "error_code": -25215,
+            "value_present": 0
+          },
+          {
+            "attribute": 5003,
+            "error_code": -25215,
+            "value_present": 0
+          },
+          {
+            "attribute": 2003,
+            "error_code": -25215,
+            "value_present": 0
+          },
+          {
+            "attribute": 5001,
+            "error_code": -25215,
+            "value_present": 0
+          }
+        ],
+        "role": ""
+      }
+    ],
+    "runtime": {
+      "daemon_binary_hash": "344a3b391f7b4409bcb6179ec3b5176f702d1b3365df71a559ce1729dc318c71",
+      "pid": 99
+    },
+    "source": "ax",
+    "status": "partial",
+    "switches_after_restore": {
+      "application": 0,
+      "automation": 0
+    },
+    "switches_before": {
+      "application": false,
+      "automation": false
+    },
+    "symbols": {
+      "copy_attribute": 1,
+      "create_application": 1,
+      "element_type_id": 1,
+      "requesting_client": 0,
+      "requesting_client_override": 0,
+      "set_timeout": 1
+    },
+    "truncated": false,
+    "truncation_reasons": []
+  },
   "vmState": {
     "return": {
       "status": "running",
       "running": true
     }
   },
-  "screenshot": "/mnt/d/AzeraEmulators/ios-companion/1794603559731729770/screen.png",
-  "screenshotSHA256": "187d448c8dcffe4b679bbb2158fec3e7ffc96d09f88dc75f9a75b8afc84e4c85",
+  "screenshot": "/mnt/d/AzeraEmulators/ios-companion/1794772515221328035/screen.png",
+  "screenshotSHA256": "b78efb513f837118e36696a29d7790a3706b5a0d16de1287bf27d4361a87f9df",
   "passed": true
 }

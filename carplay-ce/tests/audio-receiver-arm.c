@@ -1,4 +1,7 @@
 #include "audio-receiver.h"
+static CP_AUDIO_JITTER test_jitter;
+uint32_t jitter_ms;
+uint32_t jitter_bytes=sizeof test_jitter;
 #define Run CoreRun
 /* Deterministic pairing/storage and byte-stream fixtures only. */
 #include "control-channel.h"
@@ -53,7 +56,7 @@ uint32_t cp_ip6_udp_close(uint32_t slot){udp_closes++;if(audio_close_error&&slot
 uint32_t cp_ip6_udp_send(uint32_t slot,const uint8_t*p,uint16_t port,const uint8_t*b,uint32_t n){(void)slot;(void)p;(void)port;(void)b;(void)n;udp_sends++;return 0;}
 uint32_t cp_ip6_udp_read(uint32_t slot,uint8_t*p,uint32_t cap,uint32_t*n,uint8_t*peer,uint16_t*port){uint32_t i;*n=0;if(slot==1&&audio_read_error)return 4;if(slot!=0||!udp_queued)return 1;if(cap<audio_input_bytes)return 3;for(i=0;i<audio_input_bytes;i++)p[i]=audio_input[i];for(i=0;i<16;i++)peer[i]=0;peer[0]=0xfe;peer[1]=0x80;peer[15]=audio_bad_peer?2:1;*n=audio_input_bytes;*port=audio_from_port;udp_queued=0;return 0;}
 static uint64_t ntp(void*u,uint32_t now){(void)u;(void)now;return UINT64_C(3890000000)<<32;}
-static uint32_t bind(void){CP_SESSION_SETUP_CONFIG cfg={{1,2,1,45400,&lease,screen_body,screen_plain,sizeof screen_body},{2,3,1,45403,&lease},2,45401,ntp,0};CP_AUDIO_SESSION_CONFIG ac={0,1,45500,45501,&input_lease,audio_plain,sizeof audio_plain};CP_AUDIO_RECEIVER_CONFIG rc={&wave_api,&output_lease,1};return cp_audio_receiver_bind(&receiver,&audio_session,&session,&channel,epoch,&cfg,&ac,&rc);}
+static uint32_t bind(void){CP_SESSION_SETUP_CONFIG cfg={{1,2,1,45400,&lease,screen_body,screen_plain,sizeof screen_body},{2,3,1,45403,&lease},2,45401,ntp,0};CP_AUDIO_SESSION_CONFIG ac={0,1,45500,45501,&input_lease,audio_plain,sizeof audio_plain};CP_AUDIO_RECEIVER_CONFIG rc={&wave_api,&output_lease,1,jitter_ms?&test_jitter:0,jitter_ms};return cp_audio_receiver_bind(&receiver,&audio_session,&session,&channel,epoch,&cfg,&ac,&rc);}
 static uint32_t erased(void){uint32_t i;for(i=0;i<32;i++)if(session.event.read_key[i]||session.event.write_key[i]||session.screen.key[i])return 0;for(i=0;i<sizeof session.timing.clock;i++)if(((uint8_t*)&session.timing.clock)[i])return 0;return !session.bound&&!session.control&&!session.timing.active&&!session.event.active&&!session.screen.bound;}
 static uint32_t SessionRun(uint32_t op){uint32_t i,r;switch(op){
 case 0:r=CoreRun(0);return r?r:enabled?bind():0;

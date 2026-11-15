@@ -10,7 +10,7 @@ for n,h in clock_build['generatedSHA256'].items():assert sha(Path(clock_build['s
 for n,h in clock_build['otherHostSHA256'].items():assert sha(Path(n))==h,n
 clock_model_path=HERE/'build/audio-clock-model-tests/validation.json';clock_model=json.loads(clock_model_path.read_text());assert clock_model['passed'] and clock_model['checks']==672;pin(clock_model_path)
 for n,h in clock_model['sourceSHA256'].items():assert sha(ROOT/n)==h,n;pins[n]=h
-private=Path(clock_build['privateHost']);assert sha(private)==clock_build['privateHostSHA256'];boot.HOST=private.parent;pin(HERE/'tests/run_audio_playback_native.py')
+private=Path(clock_build['privateHost']);assert sha(private)==clock_build['privateHostSHA256'];boot.HOST=private.parent;boot.DEVICE=boot.HOST/'devices/azera-test';pin(HERE/'tests/run_audio_playback_native.py')
 host=native_host.prepare(boot,'audio-clock-native-host');"""
 source=source.replace(a,setup)
 a="private_completion_marker=(result_path,'native CarPlay PCM playback'))";assert source.count(a)==1;source=source.replace(a,"private_completion_marker=(result_path,'native CarPlay PCM playback'),extra_logs=('PERIPH',))")

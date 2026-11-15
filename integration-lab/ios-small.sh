@@ -5,7 +5,7 @@ python3 "$lab/ios-cache-advisor.py" &
 advisor=$!
 cleanup(){ kill "$advisor" 2>/dev/null || true; wait "$advisor" 2>/dev/null || true; }
 trap cleanup EXIT
-export VPHONE_MEMORY=3G TB_SIZE=256
+export VPHONE_MEMORY=${AZERA_IOS_MEMORY:-3G} TB_SIZE=256
 if [[ "${1:-}" == --usb ]]; then
  limited=$(python3 "$lab/prepare-ios-usb.py" "${2:-}")
  bash "$limited" rtx

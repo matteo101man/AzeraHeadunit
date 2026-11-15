@@ -13,7 +13,7 @@ def change(s, a, b):
 
 def migrate_driver(here, expand, pin, helpers):
  s = admission_driver(here, expand, pin, helpers)
- production = '\n'.join(expand(here/n) for n in ['audio-stream.c','audio-offer.c','audio-ip6.c','audio-playback.c','ce-audio-playback.c','audio-session.c','audio-receiver.c','audio-resource.c','media-resources.c','audio-resource-gate.c'])
+ production = '\n'.join(expand(here/n) for n in ['audio-stream.c','audio-offer.c','audio-ip6.c','audio-playback.c','ce-audio-playback.c','audio-session.c','audio-jitter.c','audio-receiver.c','audio-resource.c','media-resources.c','audio-resource-gate.c'])
  s = change(s, 'typedef uint32_t U32;', production+'\ntypedef uint32_t U32;')
  s = change(s, 'static CP_SCREEN_RESOURCE screen_resource;', '')
  helper = here/'tests/ce-usb-audio-idle-helper.c';pin(helper)

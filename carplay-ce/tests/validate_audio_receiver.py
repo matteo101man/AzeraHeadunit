@@ -3,7 +3,7 @@ from pathlib import Path
 parent=Path(__file__).with_name('validate_audio_session.py');text=parent.read_text().split('\ncases=[]',1)[0]
 bootstrap=Path(__file__).with_name('validate_session_setup.py').read_text().split('\ncases=[]',1)[0]
 bootstrap=bootstrap.replace("OUT=HERE/'build/session-setup-tests'","OUT=HERE/'build/audio-receiver-tests'")
-bootstrap=bootstrap.replace("'session-setup.c','tests/session-setup-arm.c'","'session-setup.c','audio-stream.c','audio-offer.c','audio-ip6.c','audio-session.c','audio-playback.c','audio-receiver.c','control-channel-ip6.c','tests/audio-receiver-arm.c'")
+bootstrap=bootstrap.replace("'session-setup.c','tests/session-setup-arm.c'","'session-setup.c','audio-stream.c','audio-offer.c','audio-ip6.c','audio-session.c','audio-playback.c','audio-jitter.c','audio-receiver.c','control-channel-ip6.c','tests/audio-receiver-arm.c'")
 anchor="exec(compile(source,str(parent),'exec'))";assert text.count(anchor)==1;text=text.replace(anchor,"exec(compile(bootstrap,str(parent),'exec'))");exec(compile(text,str(parent),'exec'))
 for p in [parent,HERE/'tests/audio-session-arm.c',*[HERE/n for n in ['audio-receiver.h','audio-playback.h','control-channel-ip6.h']]]:pins[str(p.relative_to(ROOT))]=base.sha(p)
 def receiver():call(75);return list(struct.unpack('<32I',raw('receiver_meta',128)))
@@ -55,5 +55,16 @@ cases.append('accidental ungated output cannot commit an unready audio cookie; t
 ready_stream();expected=tcp(bp(dict(streams=[dict(type=100)])),'TEARDOWN');pump();assert not receiver()[3] and audio()[3]==0 and call(60)
 rpc(b'','TEARDOWN',out=b'');call(6);assert receiver()[0:2]==[0,0]
 cases.append('normal stream and full teardown retire playback and preserve or withdraw RECORD according to the existing session contract')
-report=dict(passed=True,compiledARM=True,groups=len(cases),checks=cases,sourceSHA256=pins,armSHA256=base.sha(OUT/'harness.elf'),contextBytes=receiver()[11],nonblockingReplyGate=True,actualPairedEncryptedRTSP=True,nativeWaveBoundaryMocked=True,TCPBoundaryMocked=True,UDPBoundaryMocked=True,nativeCETested=False,physicalPhoneTested=False,scope='Production paired audio receiver, gated TCP owner, UDP owner and copied wave playback execute together on ARM with explicit TCP/UDP/driver fault boundaries. Tests exercise real warmup/callback ownership logic, no sleeps or synthetic success paths. No resident USB, native driver, factory grant acquisition, microphone or physical CarPlay proof.')
+put('jitter_ms',40);ready_stream()
+paced_payloads=[struct.pack('>320h',*[i-160+1000*k for i in range(320)]) for k in range(3)]
+assert receive(packet(counter=0,payload=paced_payloads[0]))==0 and receiver()[6]==0
+put('now',1020);assert receive(packet(counter=2,payload=paced_payloads[2]))==0 and receive(packet(counter=1,payload=paced_payloads[1]))==0 and receiver()[6]==0
+put('now',1039);assert call(40)==0 and receiver()[6]==0
+for at,count in [(1040,1),(1060,2),(1080,3)]:
+ put('now',at);assert call(40)==0 and receiver()[6]==count
+ assert bytes(base.u.mem_read(receiver()[16+count-1],640))==struct.pack('<320h',*[i-160+1000*(count-1) for i in range(320)])
+call(73);assert call(40)==0 and receiver()[3]==0 and audio()[3]==0;assert raw('test_jitter',base.word('jitter_bytes'))==bytes(base.word('jitter_bytes'))
+call(6);put('jitter_ms',0)
+cases.append('optional jitter ring is integrated with authenticated RTSP/UDP and native wave ownership: reordered RTP packets play at 40/60/80 ms, with queue erasure on resource revocation')
+report=dict(passed=True,compiledARM=True,groups=len(cases),checks=cases,sourceSHA256=pins,armSHA256=base.sha(OUT/'harness.elf'),contextBytes=receiver()[11],nonblockingReplyGate=True,jitterIntegrated=True,actualPairedEncryptedRTSP=True,nativeWaveBoundaryMocked=True,TCPBoundaryMocked=True,UDPBoundaryMocked=True,nativeCETested=False,physicalPhoneTested=False,scope='Production paired audio receiver, gated TCP owner, UDP owner, optional PCM jitter ring and copied wave playback execute together on ARM with explicit TCP/UDP/driver fault boundaries. No physical factory route, microphone or CarPlay proof.')
 (OUT/'validation.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items() if k!='sourceSHA256'},indent=2))

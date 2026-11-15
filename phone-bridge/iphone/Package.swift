@@ -10,7 +10,7 @@ let package = Package(
             name: "AzeraBridgeLab",
             path: ".",
             exclude: ["Info.plist", "project.yml", "xtool.yml", "BUILD-LINUX.md"],
-            sources: ["AzeraBridgeLab.swift", "AzeraBridgeWire.swift", "AzeraFileSender.swift", "AzeraMicrophoneWire.swift", "AzeraMicrophoneCapture.swift"]
+            sources: ["AzeraBridgeLab.swift", "AzeraBridgeWire.swift", "AzeraFileSender.swift", "AzeraMicrophoneWire.swift", "AzeraMicrophoneCapture.swift", "AzeraMirrorCapture.swift"]
         )
     ],
     swiftLanguageModes: [.v5]

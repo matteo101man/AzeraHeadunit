@@ -1,5 +1,10 @@
 # Windows CE CarPlay receiver port, in progress
 
+New components and actual iOS alternative-capture tests:
+[PC/audio/iPhone continuation](../integration-lab/STATUS-pc-audio-iphone.md).
+This does not mark production CarPlay, native CE live iPhone mirroring, factory
+audio acquisition, full A/V synchronization or physical acceptance complete.
+
 Visible emulator demo: [recognizable dashboard preview](../integration-lab/STATUS-carplay-phone-preview.md)
 replaces the unlabeled rainbow decoder pattern in new visible integration runs.
 It uses the existing Aero artwork and clearly says **SIMULATED PHONE**.
