@@ -1,5 +1,12 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [native USB screen checkpoint](../integration-lab/STATUS-carplay-usb-screen.md)
+combines the resident service/UI, one enrollment and two trusted reconnects with
+encrypted screen setup and 18 authenticated H.264 frames over CE USB/NCM/TCP.
+The third unplug retires a still-active control connection and a borrowed seventh
+frame. Independent PC decoding checks the recovered pixels. Actual MFi, initial
+timing/events, native CE decoding/display and physical acceptance remain pending.
+
 The [encrypted RTSP screen-setup checkpoint](../integration-lab/STATUS-carplay-screen-setup.md)
 connects verified control, ID reservations and an actual screen listener. Ten
 ARM groups and an original-ROM/Linux TCP run pass pairing, setup, real video,

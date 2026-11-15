@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "groups": 8,
+  "checks": [
+    "absent publisher returns no configuration, keys or fallback directory",
+    "enabled configuration copies only to its exact resident generation",
+    "disabled host cannot supply an enabled configuration",
+    "contended or abandoned gate denies configuration and releases acquired ownership",
+    "failed gate release suppresses copied output and retains ownership for cleanup",
+    "publisher withdraws configuration before handle retirement; failed unmap/close retain retryable resources",
+    "a retained borrower mapping cannot reuse configuration across publisher replacement",
+    "malformed descriptor size, version, session, enable and backend flags fail closed"
+  ],
+  "sourceSHA256": {
+    "carplay-ce\\host-config.c": "109183b029c47a0f8ef92285209aea6c3d8ab2a89df1eae7cd75411642850bd0",
+    "carplay-ce\\host-binding.c": "ecb1e5671fc6261b3ffd413463bba5a5ff9f6bd724f53d72b224592e53bdee52",
+    "carplay-ce\\tests\\host-binding-arm.c": "f53d41ff99bcbf5418357a462d3f02baaa4795cbbab1502c6644fb100f6e980b",
+    "carplay-ce\\host-config.h": "0e04122eb37390099e7f3180b38780675e7100f477d00753895904736007bf4e",
+    "carplay-ce\\host-binding.h": "3d5c3b551b86b1994fb44c86f23fbe3ff47816714cb906fff6f2ac905a24fdae",
+    "carplay-ce\\app-control.h": "639c6edf5b2896cd94f56073fda2a1ee1bcf3e567a1676897182eaa0685ed2a5",
+    "carplay-ce\\tests\\host-config-arm.c": "8416861d7a6dea6f7a9fae5a44136c62b5167bae0492613d4932b241aa621e18",
+    "carplay-ce\\tests\\validate_host_binding.py": "401ca9bfff9f56bb18d61eafa61b8c555e78a852406b5657d30d2771adc9723e"
+  },
+  "armSHA256": "0ef2575059edc7e781e1607137e4bc668aa5940d74154c80c8a1b19782ac894c",
+  "descriptorBytes": 464,
+  "bindingContextBytes": 24,
+  "containsIdentityKeys": false,
+  "nativeCETested": false
+}

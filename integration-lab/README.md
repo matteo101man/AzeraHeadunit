@@ -1,5 +1,11 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay USB media checkpoint (November 14):** [screen reception and live unplug](STATUS-carplay-usb-screen.md)
+combines the actual resident service and UI with USB enrollment, two trusted
+reconnects, encrypted screen negotiation and 18 authenticated H.264 frames.
+The third unplug clears a borrowed seventh frame and live control connection.
+Native CE decoding/display, actual MFi and physical iPhone acceptance remain pending.
+
 **Latest CarPlay screen setup (November 14):** [encrypted RTSP setup/lifetime](STATUS-carplay-screen-setup.md)
 passes ten ARM groups and live CE/Linux TCP pairing, screen negotiation, video,
 replay rejection and teardown. Existing standalone-service USB enrollment and

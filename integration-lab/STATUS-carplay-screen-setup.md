@@ -1,5 +1,11 @@
 # Encrypted RTSP screen setup and lifetime — November 14, 2026
 
+The newer [combined USB screen checkpoint](STATUS-carplay-usb-screen.md) adds
+actual CE USB/NCM media to the resident service/UI enrollment and reconnect path,
+including unplug with a borrowed authenticated frame. This page records the
+earlier isolated TCP setup proof; its remaining-work statements describe that
+proof's scope.
+
 The control channel now has an optional serialized media backend. Without one,
 its existing media rejection behavior is unchanged. `screen-setup.c/.h` installs
 that backend explicitly, validates a main-screen offer, reserves its stream ID,
