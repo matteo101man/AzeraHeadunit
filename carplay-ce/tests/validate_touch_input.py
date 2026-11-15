@@ -8,7 +8,8 @@ reference_path=HERE/'tests/reference/hid-source.json';reference=json.loads(refer
 for name,item in reference['files'].items():
  p=reference_path.parent/name;assert base.sha(p)==item['sha256'];pins[str(p.relative_to(ROOT))]=base.sha(p)
 oracle_source=(HERE/'tests/hid-touch-oracle.rs').read_text().replace('@@NUM@@',(reference_path.parent/'livi-num.rs').as_posix()).replace('@@HID@@',(reference_path.parent/'livi-hid.rs').as_posix()).replace('@@BPLIST@@',(ROOT/'analysis/carplay-research/projection-reference/native/crates/livi-cp/src/bplist.rs').as_posix())
-(OUT/'oracle.rs').write_text(oracle_source);base.run(['rustc','--edition=2024','-Awarnings','-O',OUT/'oracle.rs','-o',OUT/'oracle.exe'])
+if not (OUT/'oracle.exe').is_file() or not (OUT/'oracle.rs').is_file() or (OUT/'oracle.rs').read_text()!=oracle_source:
+ (OUT/'oracle.rs').write_text(oracle_source);base.run(['rustc','--edition=2024','-Awarnings','-O',OUT/'oracle.rs','-o',OUT/'oracle.exe'])
 def oracle(command):
  r=subprocess.run([str(OUT/'oracle.exe')],input=(command+'\n').encode(),capture_output=True);assert r.returncode==0,r.stderr;return bytes.fromhex(r.stdout.decode().strip())
 service_fixture=(service_out/'fixture.c').read_text().replace('uint32_t Run(uint32_t op)','uint32_t ServiceRun(uint32_t op)')

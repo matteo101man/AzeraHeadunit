@@ -507,3 +507,12 @@ real CE window messages through this adapter into independently decrypted TCP
 event reports while timing and video remain active. See
 `../integration-lab/STATUS-carplay-touch-input.md` and `verify-touch-input.py`.
 The normal projection UI and receiver display/HID capability wiring remain open.
+
+`projection-input.c/.h` and `projection-input-owner.c/.h` provide the public
+480-byte input mapping protocol for the separate UI and receiver processes.
+They separate mutex-protected enqueue/snapshot/ack from backend work and retain
+a release path through queue overflow, surface exit and stale input. Ten ARM
+groups and a real CE named-mapping/window test exercise this path; normal
+GMarket and actual cross-process integration remain pending. See
+`../integration-lab/STATUS-carplay-projection-input.md` and
+`verify-projection-input.py`.
