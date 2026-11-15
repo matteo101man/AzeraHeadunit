@@ -1,6 +1,12 @@
 # Replacement continuation - November 15, 2026
 
-**Current CarPlay screen focus:** [ownership handoff](STATUS-carplay-screen-focus.md)
+**Current CarPlay screen requests:** [explicit borrow and return](STATUS-carplay-screen-transfer.md)
+send typed paired-event requests and wait for ownership notifications instead
+of assuming a 200 reply grants control. Six ARM groups, six native requests
+across three USB sessions and the independent wire/pixel audit pass. Normal
+app navigation routing, initial startup policy, factory arbitration and audio remain open.
+
+**Earlier CarPlay screen focus:** [ownership handoff](STATUS-carplay-screen-focus.md)
 withdraws native video/input and releases a held contact when the phone yields
 the screen. Restoration requires fresh video and rejects old queued contacts.
 Seven resource and six focus ARM groups pass, plus three native USB ownership
