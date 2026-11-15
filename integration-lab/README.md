@@ -1,6 +1,12 @@
 # Replacement continuation - November 14, 2026
 
-**Current CarPlay USB input:** [main-window touch over paired USB](STATUS-carplay-usb-main-touch.md)
+**Current CarPlay profile:** [explicit display/touch advertisement](STATUS-carplay-projection-profile.md)
+binds the centered video and touch capabilities into the paired control protocol.
+Five encoder and five connection ARM groups pass, plus the full native USB
+video/touch/reconnect/unplug run and independent wire/pixel audit. Physical panel
+dimensions and FPS remain synthetic test values; shipping and hardware acceptance remain open.
+
+**Earlier CarPlay USB input:** [main-window touch over paired USB](STATUS-carplay-usb-main-touch.md)
 connects the real UI worker to the production input/event owners. The native
 run delivers and acknowledges 19 pointer-derived HID reports across enrollment
 and two reconnects, with 18 displayed video frames and held-contact unplug.

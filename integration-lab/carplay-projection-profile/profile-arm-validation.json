@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "groups": 5,
+  "referenceComparisons": 160,
+  "rejectedScalarPolicies": 26,
+  "contextBytes": 68,
+  "sourceSHA256": {
+    "carplay-ce\\bplist.c": "a8d37a2e33c63f0bf7079d66401aefb841fa44c4746a9b1767586d5c9025839e",
+    "carplay-ce\\bplist.h": "7870314de8305da7e8c66d6408f30ada722040584267fe354adfb72788e89448",
+    "carplay-ce\\receiver-info.c": "ce6337733dff2b294cd512776165aa8c5d1e73227e4acf9b8977fd14c1b303d9",
+    "carplay-ce\\receiver-info.h": "49ef3ef6a25befa9fed61a8ea3310807fd354d080eee19c88f2c866266f3c89a",
+    "carplay-ce\\tests\\bplist-oracle.rs": "7970039b59197307222f8f2ca2550c5dce35901583d7e6c9afced78d666fb362",
+    "carplay-ce\\tests\\validate_projection_info.py": "cd1647c140c2f08512e1eec6e3b1a54aac8e6aa89f55bd053f1adc9af627d85b",
+    "analysis\\carplay-research\\projection-reference\\manifest.json": "22cd6c51217996843844816573e958c028fb21712062eb6d09d766c667564a7a",
+    "analysis\\carplay-research\\projection-reference\\native\\crates\\livi-cp\\src\\bplist.rs": "a4f2d2ef47a03e8b2e1ec9956251d8637d1d021ea8e27dd443f053f6ff606c65",
+    "carplay-ce\\tests\\validate_receiver_info.py": "a6ea9b397caad43ce11e6bf2aedcd419ea77279bbb0b8bb12248269cc9b26314",
+    "carplay-ce\\projection-info.c": "a5ba05fd2ba0f02fa66b5908189695d3f83575e81bfa52b43da8efb94bf81f4a",
+    "carplay-ce\\projection-info.h": "85676544752346f6bf73fd730f8c54c29bd5d50321b256a441c3f355553fd5fb",
+    "carplay-ce\\hid-touch.c": "76acac63bb7ac75d492e5db6a22a463908d6d79e63972b686705ed34ee99ae15",
+    "carplay-ce\\hid-touch.h": "f66770d94c1e87347ced27abd8c1536dc8020c887c86a42ac918812524610a20",
+    "carplay-ce\\tests\\reference\\livi-hid.rs": "dc6872e2fd49b5ed66983c8e6c81007c936e04ee1c5e8bf49e6c9560be3cca3a",
+    "analysis\\carplay-research\\projection-reference\\native\\crates\\livi-cp\\src\\info.rs": "a93ed0143eadfdd3e5820dbacd56aefadf5c59f5fa1372bfe9e5d918ea990dca",
+    "carplay-ce\\build\\touch-input-tests\\oracle.exe": "c9c3533f72e6296d961f88b721d06723a1a79a2945ee9cc19c51d9386a9e1210",
+    "carplay-ce\\build\\touch-input-tests\\validation.json": "86386817d3d7c3727066826d49bb34d2a12a6032948376316965ef5bec0709a4"
+  },
+  "armSHA256": "0e1e130bbf4b4b4bdf42420405c98a76f97e8c0be50b79cd4cee8cec38dcf13b",
+  "oracleSHA256": "773b243bd42c49ecdf78c8030f7b5760322851f30384206a2bb6a0617e7713a2",
+  "upstreamCommit": "dc1a302909f754c86be7c3e56bf36871f6aa382b",
+  "checks": [
+    "null/disabled profile exactly preserves the existing control-only bytes",
+    "160 main-display and optional-touch profiles match Rust plist bytes and independent Python decode; HID devices match unchanged Rust encoder",
+    "unknown flags, missing required backends and invalid coded/physical/FPS bounds erase old output and temporary references",
+    "malformed/nonterminated display UUIDs cannot create a mismatched HID association",
+    "invalid identity/UTF-8/boolean policy erases output; explicit Unicode identity remains valid"
+  ],
+  "productionAdvertisingEnabled": false,
+  "controlConnectionBindingTested": false,
+  "physicalPhoneTested": false,
+  "scope": "Explicit bounded main-display/optional-touch profile encoder only. No installed startup, control-channel binding, audio, real accessory authentication or physical acceptance."
+}

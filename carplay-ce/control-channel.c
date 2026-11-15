@@ -13,6 +13,7 @@ uint32_t cp_channel_begin(CP_CONTROL_CHANNEL*c,uint32_t epoch,const CP_CHANNEL_C
  if(cp_rtsp_begin(&c->stream,epoch))return channel_fail(c,CP_CHANNEL_INVALID);return 0;
 }
 uint32_t cp_channel_media_bind(CP_CONTROL_CHANNEL*c,const CP_CHANNEL_MEDIA*ops,void*user){if(!c||!c->active||!ops||!ops->prepare||!ops->commit||!ops->teardown||!ops->stop||c->media||c->stream.bytes||c->response.bytes||c->pair.epoch||c->setup.epoch||c->encrypted||c->input_closed)return CP_CHANNEL_INVALID;c->media=ops;c->media_user=user;return 0;}
+uint32_t cp_channel_info_bind(CP_CONTROL_CHANNEL*c,CP_CHANNEL_INFO_ENCODE encode,void*user){if(!c||!c->active||!encode||c->info_encode||c->requests||c->responses||c->stream.bytes||c->response.bytes||c->pair.epoch||c->setup.epoch||c->encrypted||c->input_closed)return CP_CHANNEL_INVALID;c->info_encode=encode;c->info_user=user;return 0;}
 static uint32_t channel_enroll(CP_CONTROL_CHANNEL*c,uint32_t epoch,const CP_SETUP_CONFIG*cfg,uint32_t now){uint32_t i,different=0,r;
  if(!channel_current(c,epoch))return CP_CHANNEL_STALE;
  if(!cfg||!cfg->identity||!c->has_identity||c->encrypted||c->input_closed||c->pair.epoch||c->setup.epoch||c->enrollment_opened||c->response.bytes)return CP_CHANNEL_INVALID;
@@ -57,7 +58,7 @@ setup_done:;
   }
  }else if(channel_path(p,v.path,"/info",5)){
   if(v.body.bytes||(!channel_equal(p+v.method.offset,v.method.bytes,"GET",0)&&!channel_equal(p+v.method.offset,v.method.bytes,"POST",0)))status=400;
-  else if(cp_receiver_info(&c->info_build,&c->info))status=500;
+  else if(c->info_encode?c->info_encode(&c->info_build,&c->info,c->info_user):cp_receiver_info(&c->info_build,&c->info))status=500;
   else{status=200;body=c->info_build.data;bytes=c->info_build.bytes;f=&plist;fields=1;}
  }else if(channel_equal(p+v.method.offset,v.method.bytes,"SETUP",0)&&c->encrypted&&c->media){
   uint32_t cookie=0;status=c->media->prepare(c->media_user,c->epoch,p+v.body.offset,v.body.bytes,now,&body,&bytes,&cookie);

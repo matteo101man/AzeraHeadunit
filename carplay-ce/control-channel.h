@@ -16,6 +16,9 @@ typedef struct {
  * POST /pair-setup. Zero fills a valid config; rejection sends 470 without SRP.
  * Config/callback user storage remains owned by the caller through stop. */
 typedef uint32_t (*CP_CHANNEL_ENROLL_GATE)(void*,uint32_t epoch,uint32_t now,CP_SETUP_CONFIG*);
+/* Synchronous owned /info encoder. Caller storage remains immutable/owned
+ * through stop; callback must not reenter the channel or retain builder views. */
+typedef uint32_t (*CP_CHANNEL_INFO_ENCODE)(CP_BP_BUILD*,const CP_RECEIVER_INFO*,void*);
 /* Optional serialized media backend. Prepare borrows request bytes only during
  * the call and returns an owned reply view copied before dispatch returns.
  * 200 requires a nonzero cookie, committed only after the complete encrypted
@@ -36,6 +39,7 @@ typedef struct {
  const CP_CHANNEL_MEDIA*media;void*media_user;uint32_t media_token;
  CP_RECEIVER_INFO info;CP_PAIR_IDENTITY identity;
  CP_RTSP_STREAM stream;CP_RTSP_BUILD response;CP_PAIR_VERIFY pair;CP_CONTROL_CIPHER cipher;CP_BP_BUILD info_build;CP_PAIR_SETUP setup;
+ CP_CHANNEL_INFO_ENCODE info_encode;void*info_user;
 } CP_CONTROL_CHANNEL;
 /* One connection owner. Config identity/info are copied; callbacks and user
  * storage must remain valid through stop. Allocate context outside a small CE
@@ -47,6 +51,10 @@ typedef struct {
 uint32_t cp_channel_begin(CP_CONTROL_CHANNEL*,uint32_t epoch,const CP_CHANNEL_CONFIG*);
 /* Install once, before any input, pairing or pending reply. */
 uint32_t cp_channel_media_bind(CP_CONTROL_CHANNEL*,const CP_CHANNEL_MEDIA*,void*);
+/* Optional explicit info policy, once before any input, pairing or output.
+ * Default remains the control-only receiver-info encoder. Failed encoding
+ * produces 500 with no old output; ordinary reply completion erases the builder. */
+uint32_t cp_channel_info_bind(CP_CONTROL_CHANNEL*,CP_CHANNEL_INFO_ENCODE,void*);
 /* Explicit caller-authorized enrollment window, at most once per connection.
  * Call before any pending input/output or pair verification. Identity must
  * match the connection identity; save must persist to the store used by lookup.
