@@ -1,5 +1,9 @@
 # Replacement continuation - November 15, 2026
 
+Latest coordinator: [nonblocking playback admission](STATUS-carplay-audio-receiver.md) holds SETUP
+for native driver warmup, delivers negotiated PCM and retires revoked output.
+Native audio and the three-cycle screen/USB transport regression pass.
+
 Latest native audio: [negotiated session through CE playback](STATUS-carplay-audio-session-native.md)
 passes pairing, encrypted setup/RECORD, 36 UDP packets and original-driver DMA
 checks in one run. Control transport remains a synthetic TCP/file boundary.

@@ -21,5 +21,11 @@ uint32_t cp_channel_ip6_enroll(CP_CHANNEL_IP6*,const CP_SETUP_CONFIG*,uint32_t n
  * terminal. Raw TCP suffix remains owned across the plaintext/encrypted switch.
  * Sent/received count actual TCP wire bytes, not decrypted plaintext lengths. */
 uint32_t cp_channel_ip6_step(CP_CHANNEL_IP6*,uint32_t now);
+/* Optional nonblocking output gate, evaluated before every TCP write. A false
+ * result queues no bytes and advances no protocol state. Normal deadlines,
+ * generation checks and stop callbacks still apply. Gate must not reenter or
+ * mutate the channel. Null retains the ordinary step behavior and ABI. */
+typedef uint32_t (*CP_CHANNEL_SEND_GATE)(void*user);
+uint32_t cp_channel_ip6_step_gated(CP_CHANNEL_IP6*,uint32_t now,CP_CHANNEL_SEND_GATE,void*user);
 void cp_channel_ip6_stop(CP_CHANNEL_IP6*);
 #endif

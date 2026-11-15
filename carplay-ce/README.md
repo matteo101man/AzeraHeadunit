@@ -1,5 +1,9 @@
 # Windows CE CarPlay receiver port, in progress
 
+Latest coordinator: [nonblocking playback admission](../integration-lab/STATUS-carplay-audio-receiver.md) holds SETUP
+for native driver warmup, delivers negotiated PCM and retires revoked output.
+Native audio and the three-cycle screen/USB transport regression pass.
+
 Latest native audio: [negotiated session through CE playback](../integration-lab/STATUS-carplay-audio-session-native.md)
 passes pairing, encrypted setup/RECORD, 36 UDP packets and original-driver DMA
 checks in one run. Control transport remains a synthetic TCP/file boundary.
