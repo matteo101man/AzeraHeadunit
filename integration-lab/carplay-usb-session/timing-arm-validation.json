@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "groups": 10,
+  "checks": [
+    "prepare reserves UDP but performs no traffic until one-time commit",
+    "uncommitted reservation and late commit expire and retire socket/clock",
+    "address and configured source port filter precede any clock or response processing",
+    "peer without a timing port can request answers without outbound synchronization",
+    "bounded send retry retains one packet and pauses reads; success schedules the next request",
+    "blocked stale request expires and is replaced with a fresh timestamp",
+    "real clock requests and two matched replies synchronize while malformed datagrams are ignored",
+    "fatal read/send failures immediately erase timing and retire the owned UDP slot",
+    "stale generation stops without closing, sending or reading a replacement UDP slot",
+    "idempotent stop and failed open leave no clock, peer, packet or lease ownership"
+  ],
+  "contextBytes": 1736,
+  "sourceSHA256": {
+    "carplay-ce\\timing.c": "496f377ff02c3d1bf11f031c09a97531476081edc525382db6413c2f841f82ec",
+    "carplay-ce\\timing-ip6.c": "f62ed148ab9b87f40a86b5bb825cf8715a0f50cbc16fe7609d8d197414593311",
+    "carplay-ce\\tests\\timing-ip6-arm.c": "407c52fa9709a553d6f6f00c7b9119b8b83576281783746dc245ddd8dd34d061",
+    "carplay-ce\\timing.h": "5df3de8081adfbebeb13edaf3d07ee473c46e38618c88cce04ab86cc05c6adbf",
+    "carplay-ce\\timing-ip6.h": "c36c86a8c1ca2fce795bc59d5f441a2dc068e7486c3d5458360345d53a8c50aa",
+    "carplay-ce\\ip6.h": "87376c9f76c79ae4eb86ada1d1b272f474efd304da05883fe89ba95ade7664d4",
+    "carplay-ce\\tests\\timing_vectors.py": "a836a0dedec2f1a07f8ac3447c5926ab817b533116787e660bb38d4bd553ff7c",
+    "carplay-ce\\tests\\validate_timing_ip6.py": "1c03b97e6f10f32829063d82adc03403973e28b6cbf81f517ee85b64fe461f20"
+  },
+  "armSHA256": "c62b3bc90e065a4f2a5118b9c00302efe81bf368a58bd124fabe0bab126dc09c",
+  "actualTimingCore": true,
+  "UDPAPIsMocked": true,
+  "nativeUDPTested": false,
+  "RTSPIntegrated": false,
+  "physicalPhoneTested": false
+}

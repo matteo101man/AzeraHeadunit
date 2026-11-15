@@ -1,5 +1,11 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay USB integration (November 14):** [initial session, timing, events and video](STATUS-carplay-usb-session.md)
+combines the actual service/UI and USB receiver across one enrollment and two
+trusted reconnects. Timing, six encrypted event acknowledgments and 18 video
+frames are checked together; the third unplug holds event and video output.
+Native playback/audio, application event/HID dispatch and real phone acceptance remain pending.
+
 **Latest CarPlay session checkpoint (November 14):** [initial session/timing/events/screen](STATUS-carplay-initial-session.md)
 passes twenty new ARM groups and actual original-ROM CE/Linux pairing,
 encrypted initial negotiation, timing synchronization, event AEAD and video.

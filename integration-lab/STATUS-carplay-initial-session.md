@@ -1,5 +1,10 @@
 # Paired initial session, timing, events and screen — November 14, 2026
 
+The newer [full USB session checkpoint](STATUS-carplay-usb-session.md) connects
+this router to the actual resident service/UI USB receiver, including enrollment,
+trusted reconnects and unplug with event/video outputs held together. This page
+records the earlier Ethernet-bridge proof's scope.
+
 `session-setup.c/.h` now routes the initial encrypted SETUP and later screen
 offers through one serialized owner. The initial binary-plist reply returns real
 UDP timing and TCP event ports. Both owners reserve resources during preparation

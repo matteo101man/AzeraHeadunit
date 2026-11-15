@@ -1,5 +1,11 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [full USB session checkpoint](../integration-lab/STATUS-carplay-usb-session.md)
+combines the actual resident service/UI with initial session SETUP, timing,
+encrypted events and video across enrollment and two trusted reconnects.
+Unplug cleanup retires a held video frame and event together. Production
+event/HID dispatch, native playback/audio and physical iPhone acceptance remain pending.
+
 The [initial-session checkpoint](../integration-lab/STATUS-carplay-initial-session.md)
 composes encrypted session SETUP, timing UDP, separately encrypted event TCP and
 screen setup. Twenty new ARM groups and a live original-ROM/Linux run pass

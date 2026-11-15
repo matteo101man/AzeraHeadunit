@@ -1,0 +1,8 @@
+"""Additional assertions for the composed full-session USB native run."""
+session_records=[words(f'usb-session-state-{i}.bin') for i in [1,2,3]];session_ok=True
+for epoch,r in enumerate(session_records,1):
+ live=int(epoch==3);session_ok=session_ok and r[:8]==[0x55575a41,1,epoch,1,1,1,2,live] and r[10]==2+live and r[11]>=2 and r[12]>=2 and r[14:19]==[live]*5 and r[19:25]==[1]*6 and r[25:27]==[0,203744] and r[28:30]==[3*live,live] and not any(r[30:])
+ for i in [1,2]:
+  p=share/f'usb-event-{epoch}-{i}.bin';session_ok=session_ok and p.is_file() and p.read_bytes()==(share/f'usb-event-request-{i}.bin').read_bytes()
+session_ok=session_ok and peer_result['linux'].get('timing',{}).get('replies',0)>=6
+passed=passed and session_ok;report['passed']=bool(passed);report['sessionRecords']=session_records;report['nativeUSBInitialSessionTested']=bool(session_ok);report['heldEventAndFrameUnplugTested']=bool(session_ok);report['eventApplicationDispatchImplemented']=False;report['scope']='Actual resident service/UI and CE USB iAP2/NCM, one SRP enrollment and two trusted reconnects, 34 RTSP requests including committed initial timing/events and screen setup. All epochs synchronize timing, acknowledge two encrypted lab event requests and receive six H264 frames. Third physical-host emulated USB unplug holds both an authenticated seventh screen frame and third event with control/timing still active. Private ROM/USB host, deterministic fixture credentials/time, synthetic MFi and synchronous file consumers; no production event/HID dispatcher, CE playback/audio, physical phone or complete CarPlay claim.'
