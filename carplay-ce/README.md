@@ -1,5 +1,11 @@
 # Windows CE CarPlay receiver port, in progress
 
+Latest transport milestone: [negotiated audio and video over USB](../integration-lab/STATUS-carplay-usb-audio-live.md)
+passes three native CE reconnect cycles with 36 PCM packets, 18 displayed frames
+and encrypted touch/events. Independent audits verify 25,344 signed samples and
+226 post-driver DMA reads. Factory authority is an explicit lab grant; shipping
+audio advertisement, microphone capture and physical iPhone/car acceptance remain open.
+
 Latest USB integration: [audio coordinator in the USB worker](../integration-lab/STATUS-carplay-usb-audio.md)
 binds native audio admission, the write gate and atomic ownership handling to
 the real network loop. Three screen/touch reconnect cycles pass with factory
