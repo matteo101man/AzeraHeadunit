@@ -1,11 +1,18 @@
 # Replacement continuation - November 15, 2026
 
-**Current CarPlay screen transfers:** [permanent UI handoff](STATUS-carplay-permanent.md)
+**Current CarPlay startup:** [first screen activation](STATUS-carplay-admission.md)
+requests the screen from the actual verified UI before video. Three native USB
+connections start with native screen ownership and no autonomous phone claim.
+Seven new ARM groups, 35 typed commands, 19 decoded frames, all 18 displayed
+images and 19 touch reports are checked. Audio/microphone, factory arbitration,
+real MFi, shipping installation and physical acceptance remain open.
+
+**Earlier CarPlay screen transfers:** [permanent UI handoff](STATUS-carplay-permanent.md)
 uses Take/Untake for ordinary page navigation and retains temporary borrow/return.
 Seven new ARM groups and three native USB sessions pass with an unmodified
 independent phone resource model; the full wire/pixel audit and existing
 UI/touch/service checks pass. Current and permanent ownership remain separate.
-First-entry focus, audio/microphone routing, full factory arbitration, real MFi
+Audio/microphone routing, full factory arbitration, real MFi
 and physical acceptance remain open.
 
 **Earlier CarPlay startup:** [screen policy and RECORD](STATUS-carplay-startup.md)

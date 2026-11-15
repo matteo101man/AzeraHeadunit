@@ -1,11 +1,18 @@
 # Windows CE CarPlay receiver port, in progress
 
-The [permanent screen checkpoint](../integration-lab/STATUS-carplay-permanent.md)
+The [first screen activation checkpoint](../integration-lab/STATUS-carplay-admission.md)
+now lets the verified UI request the screen before video starts. Three native
+USB connections start native-owned and wait for actual UI Untake requests;
+35 typed commands, video, touch and final unplug are independently audited.
+Audio/microphone, factory arbitration, real MFi and physical acceptance remain
+open. The phone side is an independent open-source model, not Apple iOS.
+
+The earlier [permanent screen checkpoint](../integration-lab/STATUS-carplay-permanent.md)
 now uses Take/Untake for normal native UI leave and CarPlay reopen. Seven new
 ARM groups, three native USB sessions and the independent audit pass against
 an unmodified MIT phone resource model. Existing temporary transfers remain
 supported; permanent ownership alone never grants current video/touch access.
-First-entry focus, audio/microphone, factory priorities and physical acceptance
+Audio/microphone, factory priorities and physical acceptance
 remain open.
 
 The earlier [screen startup checkpoint](../integration-lab/STATUS-carplay-startup.md)

@@ -31,8 +31,10 @@ class Navigation(UI):
    if self.screen_cleanup_fail:self.screen_cleanup_fail-=1;return self.ret(0)
    return self.ret(1)
   return super().hook(u,pc,size,data)
- def live(self):
+ def verified(self):
   self.open();m=self.shared();m[6]=4;m[8]=1;m[11]=1;self.publish(m);self.touch(400,330);self.finish()
+ def live(self):
+  self.verified();self.sfinish();assert self.screen_commands==[(1,4,71,1,9)];self.screen_commands.clear()
   self.set('gm_carplay_video_presented',1);self.u.mem_write(symbols['gm_carplay_video_present'],struct.pack('<32I',0x46565a41,1,128,71,1,1,self.clock,800,480,1600,768000,1,1,1,self.clock,100,60,600,360,*([0]*13)))
  def leave(self):self.touch(95,448);assert self.word('gm_page')==0;self.call('gm_carplay_poll')
  def reopen(self):self.touch(400,448);assert self.word('gm_page')==2;self.touch(585,273);assert self.word('gm_page')==20;self.call('gm_carplay_poll')
@@ -40,15 +42,15 @@ class Navigation(UI):
   h=self.word('gm_carplay_screen_thread');assert h;self.jobs[h]['result']=self.call(self.jobs[h]['fn'],0);self.call('gm_carplay_screen_poll');return h
 cases=[]
 x=Navigation();x.open();assert not x.word('gm_carplay_screen_thread') and not x.screen_commands
-x.live();x.leave();assert x.word('gm_carplay_screen_thread') and not x.screen_commands;x.sfinish();assert x.screen_commands==[(1,3,71,1,9)] and x.sm()[9]==1
-x.clock+=5000;x.ack();x.reopen();x.sfinish();assert x.screen_commands==[(1,3,71,1,9),(2,4,71,1,9)] and x.sm()[9]==1
+x.live();x.leave();assert x.word('gm_carplay_screen_thread') and not x.screen_commands;x.sfinish();assert x.screen_commands==[(2,3,71,1,9)] and x.sm()[9]==1
+x.clock+=5000;x.ack();x.reopen();x.sfinish();assert x.screen_commands==[(2,3,71,1,9),(3,4,71,1,9)] and x.sm()[9]==1
 cases.append('normal footer leave and Phone/CarPlay reopen queue permanent Take/Untake on a worker, including after pairing status expires; ACK never supplies ownership')
-x=Navigation();x.live();x.leave();x.screen_final=False;x.sfinish();assert x.word('gm_carplay_screen_unknown')==1 and len(x.screen_commands)==1
-x.reopen();x.clock+=250;x.call('gm_carplay_screen_poll');x.sfinish();assert len(x.screen_commands)==1 and x.word('gm_carplay_screen_unknown')==1
+x=Navigation();x.live();x.leave();x.screen_final=False;x.sfinish();assert x.word('gm_carplay_screen_unknown')==2 and len(x.screen_commands)==1
+x.reopen();x.clock+=250;x.call('gm_carplay_screen_poll');x.sfinish();assert len(x.screen_commands)==1 and x.word('gm_carplay_screen_unknown')==2
 x.screen_final=True;x.ack();x.clock+=250;x.call('gm_carplay_screen_poll');x.sfinish();assert not x.word('gm_carplay_screen_unknown') and x.word('gm_carplay_screen_thread');x.sfinish();assert [c[1] for c in x.screen_commands]==[3,4]
 cases.append('rapid reopen preserves the latest intent while a queued request is uncertain; status-only jobs never duplicate it and final correlation releases return')
-x=Navigation();x.live();x.leave();x.screen_acks=False;x.sfinish();assert x.word('gm_carplay_screen_unknown')==1 and not x.screen_commands
-x.clock+=250;x.call('gm_carplay_screen_poll');x.sfinish();assert not x.screen_commands and x.sm()[17]==1
+x=Navigation();x.live();x.leave();x.screen_acks=False;x.sfinish();assert x.word('gm_carplay_screen_unknown')==2 and not x.screen_commands
+x.clock+=250;x.call('gm_carplay_screen_poll');x.sfinish();assert not x.screen_commands and x.sm()[17]==2
 x.screen_acks=True;x.ack();x.clock+=250;x.call('gm_carplay_screen_poll');x.sfinish();assert len(x.screen_commands)==1 and not x.word('gm_carplay_screen_unknown')
 cases.append('a submitted but unconsumed slot remains uncertain through repeated refresh and is never resent under a new sequence')
 for field,value in [(3,72),(4,2),(0,0),(1,2),(2,129),(23,1)]:
