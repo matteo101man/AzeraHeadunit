@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "groups": 6,
+  "checks": [
+    "open/claim, input enqueue, idle lease refresh and leave/close retire both handles and view with identity preserved until release",
+    "mutex contention never blocks; dropped input requests cancellation and refresh retries it before new input",
+    "failed mutex release, unmap and handle close each retain the owned resource and complete on a later close retry",
+    "a replacement publisher invalidates the client and is not mutated during stale close",
+    "abandoned mutex marks the mapping untrusted, releases the lock and closes without publishing a cancellation into untrusted data",
+    "creation/map failure and absent receiver readiness close partial acquisitions without claiming a surface"
+  ],
+  "contextBytes": 64,
+  "sourceSHA256": {
+    "carplay-ce\\tests\\projection-client-arm.c": "bf9d12601dcecfa7b375d5a671f08ae2b54c4179b06cd18ca0ae4488a8d87eaa",
+    "carplay-ce\\projection-input.c": "5be157f9fac76c3f46bc5d3061b77d12380c29d58bcf9f2714769df84e324db0",
+    "carplay-ce\\projection-input.h": "47bd749dd69bbfe74d95efc96dda0798a1405045b0a34c6fd8886848c8bf0725",
+    "carplay-ce\\ce-projection-client.c": "b01059e01e2f877aa8d1dce13160548c1eb92fe9860f7f3f1039431b47e31db4",
+    "carplay-ce\\ce-projection-client.h": "788bf259a1164375640a60a250e68f8e80f2de0f1292bade88fc1232c3dc4bc9",
+    "carplay-ce\\tests\\validate_projection_client.py": "d3a9ef9c6afeef4ca79472584d5483470d53d6b6f80c40aa4afd03c1606c2170"
+  },
+  "armSHA256": "df2af47efb19621b441241b79d9038dba6f2a83f4a96606abbfcc1750fdb407f",
+  "OSFailuresInjected": true,
+  "nativeOSInThisProof": false,
+  "normalProjectionUIWired": false
+}

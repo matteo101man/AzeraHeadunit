@@ -516,3 +516,12 @@ groups and a real CE named-mapping/window test exercise this path; normal
 GMarket and actual cross-process integration remain pending. See
 `../integration-lab/STATUS-carplay-projection-input.md` and
 `verify-projection-input.py`.
+
+`ce-projection-client.c/.h` adds the 64-byte native CE window-side input
+client, nonblocking enqueue/cancellation/lease refresh and retryable cleanup.
+Six ARM groups inject OS failures. The original-ROM cross-process test runs
+separate UI and receiver executables, verifies graceful client close and
+vanished-window lease release over the encrypted event channel, with video
+and timing still active. See `../integration-lab/STATUS-carplay-projection-cross.md`
+and `verify-projection-cross.py`. Normal GMarket/rendered-surface integration
+and full CarPlay media/authentication acceptance remain open.
