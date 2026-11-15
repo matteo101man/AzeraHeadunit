@@ -1,5 +1,11 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [cross-process frame channel](../integration-lab/STATUS-carplay-frame-channel.md)
+now transfers decoded RGB565 to a separate native CE viewer. Seven ARM groups
+and an original-ROM run verify ownership/freshness, all six frame copies,
+every pixel of a centered GDI viewport and cleanup. Normal GMarket and the
+resident network receiver still need wiring to this channel.
+
 The [native USB video checkpoint](../integration-lab/STATUS-carplay-usb-h264.md)
 combines the actual resident service/UI, paired control/timing/events and native
 CE decoding/display across enrollment and two trusted reconnects. All 18

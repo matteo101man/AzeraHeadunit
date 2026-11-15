@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "compiledARM": true,
+  "groups": 7,
+  "checks": [
+    "complete WVGA RGB565 copy, exact 128-byte metadata, centered viewport and no readiness before first publication; static image survives fresh producer heartbeat",
+    "stale receiver/session/stream identities and insufficient destination capacity reject without publishing a borrowed view",
+    "CE reader pins the stream, returns owned new-frame copies and closes its resources without mutating producer storage",
+    "malformed sizes/formats/reserved words, interrupted publication and changed geometry fail closed",
+    "reader stream replacement, nonblocking contention, local freshness expiry and abandoned mutex invalidate or defer cached-frame ownership correctly",
+    "failed lock release, view unmap and handle close retain each acquired resource until a successful retry",
+    "stop erases owned pixels/metadata, preserves monotonic sequence and replacement maps, and never wraps an exhausted counter"
+  ],
+  "sharedBytes": 768128,
+  "headerBytes": 128,
+  "ownerBytes": 44,
+  "readerBytes": 48,
+  "sourceSHA256": {
+    "carplay-ce\\tests\\video-frame-arm.c": "5f8628d1b4d9175976c6da5fe5fe96334d6ef8a2184d72bd59e93aca26ac3b0a",
+    "carplay-ce\\video-frame.c": "f2de981ea59d62d815b4fae017eb6c2ad9b18cd88d0265a0dc06d0aa15dd2f5f",
+    "carplay-ce\\video-frame.h": "67bb33b80529d72727e44535aaba045c25a7c11a5c4455c1ace6c22bdb83e542",
+    "carplay-ce\\ce-frame-reader.c": "91dd0c5a4a064a40f4d6a9c54bd261806f3be02bb3bbf836c8c3dc8f0f8fc579",
+    "carplay-ce\\ce-frame-reader.h": "1eb5e622699cab3388d7cd26f0b34ed483edc391b057b0408b6bcd62fa3949a0",
+    "carplay-ce\\tests\\validate_video_frame.py": "69214f0a2c79f4746679709b4d7552d72020f278c3e6c8a7e77479c6252ca607"
+  },
+  "armSHA256": "828423bec13a99924b2f2a7f98c9df702e935d7b3d318ca2a6d9584a76a0f526",
+  "completeRGB565CopyVerified": true,
+  "OSFailuresInjected": true,
+  "nativeCrossProcessTested": false,
+  "normalGMarketWired": false
+}

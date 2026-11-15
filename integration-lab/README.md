@@ -1,5 +1,11 @@
 # Replacement continuation - November 14, 2026
 
+**Current CarPlay frame channel:** [separate native CE video consumer](STATUS-carplay-frame-channel.md)
+passes seven ARM groups and an original-ROM two-process run. Six decoded
+RGB565 frames and every pixel of a centered 640x384 GDI readback match
+independent references. Ownership, stale-frame expiry and cleanup pass.
+Normal GMarket and resident network integration of this channel remain open.
+
 **Current CarPlay USB checkpoint:** [native CE decode/display](STATUS-carplay-usb-h264.md)
 runs inside the resident service/UI USB path across one enrollment and two
 trusted reconnects. It verifies 18 displayed frames, a nineteenth decoded
