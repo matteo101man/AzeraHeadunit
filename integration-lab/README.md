@@ -1,6 +1,14 @@
 # Replacement continuation - November 15, 2026
 
-**Current CarPlay local control:** [public screen request channel](STATUS-carplay-screen-control.md)
+**Current CarPlay navigation:** [normal page handoff](STATUS-carplay-navigation.md)
+wires footer leave and Phone/CarPlay reopen to native borrow/return requests.
+Seven navigation and ten core mailbox ARM groups pass, plus the existing UI/touch
+suites, three native USB sessions and the independent wire/pixel audit. Long
+gestures keep the control channel alive while dispatch waits for touch release.
+Initial startup policy, audio/microphone arbitration, real MFi, shipping receiver
+installation and physical acceptance remain open.
+
+**Earlier CarPlay local control:** [public screen request channel](STATUS-carplay-screen-control.md)
 replaces test command marker files with a bounded named CE mailbox and production
 receiver bridge. Nine ARM groups, six actions across three native USB sessions
 and the independent wire/pixel audit pass. The faster channel exposed and fixed

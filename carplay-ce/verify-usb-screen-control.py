@@ -9,7 +9,7 @@ old="assert 'cp_screen_transfer(&screen_resource,1,\"AzeraNativeUI\"' in receive
 old="assert 'usb-local-borrow-' in guest and 'usb-local-unborrow-' in guest";assert source.count(old)==1;source=source.replace(old,"assert 'cp_screen_control_submit(m,m->session,m->epoch,m->generation,operation,operation' in guest and 'screen_ui_request(e,CP_SC_BORROW)' in guest and 'screen_ui_request(e,CP_SC_RETURN)' in guest")
 extra=r'''
 assert proof['nativeUSBScreenMailboxTested']
-p=HERE/'build/screen-control-tests/validation.json';j=json.loads(p.read_text());assert j['passed'] and j['compiledARM'] and j['groups']==9 and j['sharedBytes']==128 and j['ceBridgeBytes']==72
+p=HERE/'build/screen-control-tests/validation.json';j=json.loads(p.read_text());assert j['passed'] and j['compiledARM'] and j['groups']==10 and j['sharedBytes']==128 and j['ceBridgeBytes']==72
 for n,h in j['sourceSHA256'].items():assert sha(ROOT/n)==h,n
 assert sha(p.parent/'harness.elf')==j['armSHA256'] and sha(p)==proof['screenControlARMProofSHA256']
 captures=[]

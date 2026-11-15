@@ -37,6 +37,7 @@ done:
 static int gm_carplay_ready(void){return gm_carplay_valid&&cp_app_snapshot_valid(&gm_carplay_view,GetTickCount())&&gm_carplay_view.capable;}
 #include "carplay-video.c"
 #include "carplay-touch.c"
+#include "carplay-screen.c"
 static void gm_carplay_start(U32 operation){U32 sequence=gm_carplay_sequence+1;if(gm_carplay_thread||gm_carplay_closing)return;if(!sequence){gm_carplay_result=CP_APP_LIMIT;return;}
  if(operation&&gm_carplay_unconfirmed){gm_carplay_result=0x80000000u;return;}
  if(operation&&!gm_carplay_ready()){gm_carplay_result=CP_APP_NOT_READY;return;}
@@ -53,13 +54,13 @@ static void gm_carplay_poll(void){U32 result=259;
    else gm_carplay_result=0x80000000u;
   }
  }
- gm_carplay_video_poll();gm_carplay_touch_poll();
+ gm_carplay_video_poll();gm_carplay_touch_poll();gm_carplay_screen_poll();
  if(gm_carplay_visible&&!gm_carplay_closing&&!gm_carplay_thread&&(U32)(GetTickCount()-gm_carplay_at)>=1000)gm_carplay_start(0);
 }
-static void gm_carplay_open(void){gm_carplay_visible=1;if(!gm_carplay_closing&&!gm_carplay_thread)gm_carplay_start(0);}
-static void gm_carplay_leave(void){gm_carplay_visible=0;gm_carplay_video_stop();gm_carplay_touch_stop();}
+static void gm_carplay_open(void){gm_carplay_visible=1;gm_carplay_screen_request(CP_SC_RETURN);if(!gm_carplay_closing&&!gm_carplay_thread)gm_carplay_start(0);}
+static void gm_carplay_leave(void){gm_carplay_screen_request(CP_SC_BORROW);gm_carplay_visible=0;gm_carplay_video_stop();gm_carplay_touch_stop();}
 static void gm_carplay_close(void){gm_carplay_closing=1;gm_carplay_visible=0;gm_carplay_video_stop();gm_carplay_touch_stop();}
-static int gm_carplay_drained(void){return !gm_carplay_thread&&gm_carplay_video_drained()&&gm_carplay_touch_drained();}
+static int gm_carplay_drained(void){return !gm_carplay_thread&&gm_carplay_video_drained()&&gm_carplay_touch_drained()&&gm_carplay_screen_drained();}
 static void gm_carplay_draw(H dc){const W*note;W line[100],*p;U32 remaining=gm_carplay_view.window_until-GetTickCount();int ready=gm_carplay_ready(),busy=gm_carplay_thread!=0,open=ready&&gm_carplay_view.window_until,can_pair=ready&&!busy&&!open&&!gm_carplay_view.busy&&gm_carplay_view.attempts<3&&!gm_carplay_unconfirmed;
  if(gm_carplay_video_draw(dc)){if(!gm_carplay_touch.ready||gm_carplay_touch.stop)gm_status_badge(dc,GM_ICON_UNAVAILABLE,L("Touch control unavailable. Waiting for a matching input receiver."),24,180,48);return;}gm_carplay_touch_stop();
  shape(dc,1,80,72,640,206,22,rgb(241,251,255),rgb(72,117,171),2);gm_aero_icon(dc,GM_AERO_PHONE,368,86,64);

@@ -17,5 +17,8 @@ typedef struct {
  * No implicit opening, startup/RECORD negotiation or shipping enablement. */
 uint32_t cp_ce_screen_control_open(CP_CE_SCREEN_CONTROL*,CP_SCREEN_CONTROL_OWNER*,uint32_t now);
 uint32_t cp_ce_screen_control_poll(CP_CE_SCREEN_CONTROL*,CP_SCREEN_CONTROL_OWNER*,uint32_t now);
+/* Refresh ownership/heartbeat without taking or applying navigation work while
+ * a caller is draining input. Existing command timestamps are never renewed. */
+uint32_t cp_ce_screen_control_beat(CP_CE_SCREEN_CONTROL*,CP_SCREEN_CONTROL_OWNER*,uint32_t now);
 uint32_t cp_ce_screen_control_close(CP_CE_SCREEN_CONTROL*);
 #endif

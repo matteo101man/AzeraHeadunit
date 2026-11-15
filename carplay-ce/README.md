@@ -1,10 +1,16 @@
 # Windows CE CarPlay receiver port, in progress
 
-The [public screen request channel](../integration-lab/STATUS-carplay-screen-control.md)
+The [normal page handoff](../integration-lab/STATUS-carplay-navigation.md) now
+routes actual footer leave and Phone/CarPlay reopen through the native screen
+mailbox. Seven navigation and ten core ARM groups, the existing UI/touch suites,
+three native USB sessions and the independent audit pass. The CE heartbeat
+remains fresh while screen requests wait for touch cancellation to drain.
+
+The earlier [public screen request channel](../integration-lab/STATUS-carplay-screen-control.md)
 connects local UI actions to typed native screen borrow/return requests through
 a bounded CE mailbox. Request acknowledgment and authenticated ownership remain
 separate. Its fixture replaces command marker files with the production named
-mapping; normal installed navigation hooks are still pending.
+mapping. The normal navigation checkpoint above now uses that channel.
 
 Recent [screen focus](../integration-lab/STATUS-carplay-screen-focus.md),
 [screen requests](../integration-lab/STATUS-carplay-screen-transfer.md),

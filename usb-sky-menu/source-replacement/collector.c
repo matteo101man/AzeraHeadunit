@@ -92,6 +92,12 @@ static int gm_controller_proc(H h,U32 m,U32 w,U32 l){
   else if(w==262)value=gm_carplay_touch_contact;
   else if(w==263)value=gm_carplay_touch_drained();
   else if(w==264)value=gm_carplay_touch.ui_heartbeat;
+  else if(w==265)value=gm_carplay_screen_thread!=0;
+  else if(w==266)value=gm_carplay_screen_result;
+  else if(w==267)value=gm_carplay_screen_unknown;
+  else if(w==268)value=gm_carplay_screen_serial;
+  else if(w==269)value=gm_carplay_screen_consumed;
+  else if(w==270)value=gm_carplay_screen_generation;
 
 
 #ifdef GM_VEHICLE_UI_FIXTURE

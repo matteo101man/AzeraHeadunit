@@ -36,3 +36,8 @@ uint32_t cp_ce_screen_control_poll(CP_CE_SCREEN_CONTROL*c,CP_SCREEN_CONTROL_OWNE
  if(!ack&&c->applied){cp_crypto_wipe(&c->work,sizeof c->work);c->pending=c->applied=0;}
  if(cs_unlock(c))return CP_SC_WAIT;if(ack)return ack;return r;
 }
+uint32_t cp_ce_screen_control_beat(CP_CE_SCREEN_CONTROL*c,CP_SCREEN_CONTROL_OWNER*o,uint32_t now){uint32_t r,result;
+ if(!c||!o||!c->active||c->closing||!o->active||c->session!=o->session||c->epoch!=o->epoch||c->generation!=o->generation)return CP_SC_STALE;
+ if(cs_unlock(c))return CP_SC_WAIT;(void)cp_screen_control_refresh(o);r=cs_lock(c);if(r!=0&&r!=0x80)return CP_SC_WAIT;
+ if(r==0x80||!cs_same(c)){cs_unlock(c);return CP_SC_STALE;}result=cp_screen_control_publish(o,c->view,now);if(cs_unlock(c))return CP_SC_WAIT;return result;
+}

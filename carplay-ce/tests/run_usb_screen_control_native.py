@@ -18,7 +18,7 @@ def migrate_probe(s,here,expand):
  a='main_ui_name(path,L("\\\\DiskB\\\\usb-local-unborrow-"),e,0);return write(path,&e,4);';assert s.count(a)==1;s=s.replace(a,'return screen_ui_request(e,CP_SC_RETURN);');return s
 source=source.replace('usb-screen-transfer-tests','usb-screen-control-tests').replace("('usb-screen-transfer-'+str(time.time_ns()))","('usb-screen-control-'+str(time.time_ns()))").replace("'usb-screen-transfer-native-host'","'usb-screen-control-native-host'").replace("tag='usb-screen-transfer'","tag='usb-screen-control'").replace('azera-usb-screen-transfer-boot.log','azera-usb-screen-control-boot.log')
 source=source.replace('and not any(r[17:])','and r[17:19]==[1,1] and not any(r[19:])')
-anchor="fixture=ROOT/'analysis/prototypes/usb-startup'/";assert source.count(anchor)==1;source=source.replace(anchor,"pin(HERE/'tests/run_usb_screen_transfer_native.py');control_arm=checked(HERE/'build/screen-control-tests/validation.json');assert control_arm['groups']==9\n"+anchor)
+anchor="fixture=ROOT/'analysis/prototypes/usb-startup'/";assert source.count(anchor)==1;source=source.replace(anchor,"pin(HERE/'tests/run_usb_screen_transfer_native.py');control_arm=checked(HERE/'build/screen-control-tests/validation.json');assert control_arm['groups']==10\n"+anchor)
 anchor="for path in sorted(share.glob('usb-screen-transfer-*')):pin(path)";assert source.count(anchor)==1;source=source.replace(anchor,anchor+"\nfor path in sorted(share.glob('usb-screen-control-*')):pin(path)")
 anchor="shutil.copyfile(log,fixture/'boot.log');";assert source.count(anchor)==1
 extra="""mailbox_captures=[]

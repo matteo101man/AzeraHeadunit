@@ -62,6 +62,12 @@ checks.append('CE mapping bridge detaches work under nonblocking mutex, defers b
 start();assert mode(30)==0 and queue()==0;put('release_fail_at',3);assert mode(31)==1 and meta()[3]==1 and not sm()[17]
 put('release_fail_at',0);assert mode(31)==1 and meta()[3]==1 and base.word('held')==0;assert mode(32)==0
 checks.append('failed release after completed acknowledgment does not replay a cleared mailbox slot or strand the owner')
+start();assert mode(30)==0 and queue()==0
+for tick in [2000,3000,4000,5000]:
+ put('now',tick);assert mode(36)==0 and mode(27)==1 and sm()[6]==tick and sm()[17]==1 and sm()[22]==1000 and meta()[2]==0
+assert mode(31)==5 and sm()[12:16]==[1,5,0,0] and not sm()[17] and meta()[2]==0
+put('wait_result',258);assert mode(36)==1;put('wait_result',0);put('release_fail',1);assert mode(36)==1 and base.word('held')==1;put('release_fail',0);assert mode(36)==0 and not base.word('held');assert mode(32)==0
+checks.append('heartbeat-only input drain keeps the channel live without dispatching or renewing a queued action; expired work still never reaches transport')
 start();assert mode(30)==0;assert mode(33)==1 and mode(34)==0 and sm()[7]==1
 assert queue()==0;put('wait_result',258);assert mode(31)==1 and meta()[2]==0;put('wait_result',0);assert mode(31)==7 and meta()[3]==1
 put('unmap_fail',1);assert mode(32)==1 and not any(sm());put('unmap_fail',0);put('close_fail',101);assert mode(32)==1;put('close_fail',0);assert mode(32)==0
