@@ -1,0 +1,1 @@
+static int focus_ui_withdrawn(U32 e){W path[100];U32 data[7]={0x46555a41,1,e};if(!ui_wait(251,0,6000)||!ui_wait(258,0,6000)||ui_value(262)||ui_value(17)!=20)return 0;data[3]=ui_value(251);data[4]=ui_value(258);data[5]=ui_value(262);data[6]=ui_value(17);main_ui_name(path,L("\\DiskB\\usb-focus-withdrawn-"),e,0);return write(path,data,sizeof data);}

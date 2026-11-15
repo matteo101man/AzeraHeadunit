@@ -1,6 +1,13 @@
 # Replacement continuation - November 15, 2026
 
-**Current CarPlay touch arming:** [phone-selected default input mode](STATUS-carplay-hid-mode.md)
+**Current CarPlay screen focus:** [ownership handoff](STATUS-carplay-screen-focus.md)
+withdraws native video/input and releases a held contact when the phone yields
+the screen. Restoration requires fresh video and rejects old queued contacts.
+Seven resource and six focus ARM groups pass, plus three native USB ownership
+cycles and the independent wire/pixel audit. Outgoing focus requests, factory
+display arbitration, audio and physical acceptance remain open.
+
+**Earlier CarPlay touch arming:** [phone-selected default input mode](STATUS-carplay-hid-mode.md)
 parses the phone default-mode command and gates input publication until it is accepted.
 Seven ARM groups, the native three-session USB/video/touch test and independent
 wire/pixel audit pass. Mode state clears on TEARDOWN or unplug; unsupported
