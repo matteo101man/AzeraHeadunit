@@ -484,3 +484,11 @@ requests and nine encrypted requests with an independent live Linux phone peer.
 See `../integration-lab/STATUS-carplay-native-enrollment.md` and
 `verify-enrollment-owner.py`. Normal-app controls, target entropy/private storage,
 MFi/media and physical phone acceptance remain unfinished.
+
+`event-message.c/.h` and `event-service.c/.h` add bounded bidirectional
+event commands and replies, including typed HID and night mode. Thirteen ARM
+groups and an original-ROM TCP run pass independent AEAD, command plist,
+out-of-order reply, pipelining, timeout and teardown checks while timing/video
+remain active. See `../integration-lab/STATUS-carplay-event-service.md` and
+`verify-event-service.py`. Native UI/HID advertisement, USB runtime integration
+of this dispatcher, real accessory authentication and CE playback remain open.

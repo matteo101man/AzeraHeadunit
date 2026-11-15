@@ -1,0 +1,25 @@
+/* Native lab callbacks apply only labEvent; typed headunit commands use production service. */
+static CP_EVENT_SERVICE event_service;static CP_BP_VIEW service_parser;static uint32_t service_started,service_queued,request_count,response_count,service_record[32]={0x45565a41,1};
+static uint32_t service_erased(void){uint32_t i;const uint8_t*p=(const uint8_t*)&event_service.message,*t=(const uint8_t*)&event_service.message.next_token;for(i=0;i<sizeof event_service.message;i++)if(!(p+i>=t&&p+i<t+4)&&p[i])return 0;return !event_service.active&&!event_service.event&&!event_service.lease&&!event_service.inflight&&!event_service.config.request&&!event_service.config.response&&!event_service.config.user&&erased(&event_service.tx,sizeof event_service.tx)&&erased(&event_service.plist,sizeof event_service.plist)&&erased(event_service.pending,sizeof event_service.pending);}
+static uint32_t service_request(void*u,uint32_t epoch,const uint8_t*p,const CP_EVENT_MESSAGE_VIEW*v){uint32_t id,n,i;uint64_t value;uint8_t text[16];CPNW path[100];(void)u;(void)epoch;
+ if(v->request.method.bytes!=4||v->request.path.bytes!=8)return 404;for(i=0;i<4;i++)if(p[v->request.method.offset+i]!=(uint8_t)"POST"[i])return 404;for(i=0;i<8;i++)if(p[v->request.path.offset+i]!=(uint8_t)"/command"[i])return 404;
+ if(cp_bpv_open(&service_parser,p+v->body.offset,v->body.bytes))return 400;
+ if(cp_bpv_find(&service_parser,service_parser.root,"type",&id)||cp_bpv_ascii(&service_parser,id,text,sizeof text,&n)||n!=8){cp_bpv_stop(&service_parser);return 404;}for(i=0;i<n;i++)if(text[i]!=(uint8_t)"labEvent"[i]){cp_bpv_stop(&service_parser);return 404;}
+ if(cp_bpv_find(&service_parser,service_parser.root,"value",&id)||cp_bpv_uint(&service_parser,id,&value)||value<1||value>2){cp_bpv_stop(&service_parser);return 400;}cp_bpv_stop(&service_parser);filename(path,NW("\\DiskB\\service-request-"),(uint32_t)value,NW(".bin"));if(!write(path,p,v->bytes))return 500;request_count++;info[10]=request_count;return 200;
+}
+static void service_response(void*u,uint32_t epoch,uint32_t sequence,uint32_t status,const uint8_t*p,const CP_EVENT_MESSAGE_VIEW*v){CPNW path[100];(void)u;(void)epoch;
+ if(response_count>=2||sequence<1||sequence>2){service_record[23]=1;return;}service_record[12+response_count]=sequence;service_record[14+response_count]=status;filename(path,NW("\\DiskB\\service-response-"),sequence,NW(".bin"));if(!write(path,p,v->bytes)){service_record[23]=2;return;}response_count++;if(response_count==2)info[11]=service_record[12]==2&&service_record[13]==1&&service_record[14]==404&&service_record[15]==200;
+}
+static uint32_t service_pump(void){uint32_t r,seq;static const uint8_t hid[]={1,2,3,4,5,6,7,8};CP_EVENT_SERVICE_CONFIG cfg={service_request,service_response,0};
+ if(!service_started&&session.event.active&&session.event.started){if(cp_event_service_begin(&event_service,&session.event,&cfg))return 0;service_started=service_record[2]=1;}
+ if(!service_started)return 1;
+ if(event_service.active){r=cp_event_service_step(&event_service,GetTickCount());if(r!=CP_EVENT_OK&&r!=CP_EVENT_WAIT){if(session.event.active)return 0;if(r!=CP_EVENT_STALE&&r!=CP_EVENT_CLOSED)return 0;}}
+ if(event_service.active){
+  if(service_queued==0){r=cp_event_service_hid(&event_service,0x2a2a2a2a,hid,sizeof hid,GetTickCount(),&seq);if(r!=CP_EVENT_OK&&r!=CP_EVENT_WAIT)return 0;if(!r){if(seq!=1)return 0;service_queued++;}}
+  else if(service_queued==1){r=cp_event_service_night(&event_service,0,GetTickCount(),&seq);if(r!=CP_EVENT_OK&&r!=CP_EVENT_WAIT)return 0;if(!r){if(seq!=2)return 0;service_queued++;}}
+  else if(service_queued==2&&response_count==2&&request_count==2&&control.protocol.requests>=7&&!session.screen.prepared){r=cp_event_service_night(&event_service,1,GetTickCount(),&seq);if(r!=CP_EVENT_OK&&r!=CP_EVENT_WAIT)return 0;if(!r){if(seq!=3)return 0;service_queued++;}}
+  if(service_queued==3&&event_service.committed==3&&event_service.inflight==1&&event_service.message.bytes==21&&!event_service.message.ready&&!event_held){event_held=info[14]=1;service_record[4]=event_service.message.bytes;service_record[5]=event_service.inflight;service_record[6]=event_service.committed;service_record[7]=event_service.commands;service_record[8]=request_count;service_record[9]=response_count;service_record[10]=event_service.ignored;service_record[21]=session.committed&&session.event.active;uint32_t held=1;if(!write(NW("\\DiskB\\session-event-held.bin"),&held,4))return 0;}
+ }else if(event_held){service_record[16]=service_erased();service_record[17]=!session.event.active;service_record[20]=response_count==2;service_record[22]=event_service.message.bytes==0;}
+ service_record[3]=service_queued;return !service_record[23];
+}
+static void service_finish(void){cp_event_service_stop(&event_service);cp_bpv_stop(&service_parser);service_record[18]=sizeof event_service;service_record[19]=sizeof event_service.message;service_record[24]=event_service.next_sequence;write(NW("\\DiskB\\event-service-info.bin"),service_record,sizeof service_record);}
