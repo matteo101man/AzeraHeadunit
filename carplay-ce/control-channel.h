@@ -16,10 +16,24 @@ typedef struct {
  * POST /pair-setup. Zero fills a valid config; rejection sends 470 without SRP.
  * Config/callback user storage remains owned by the caller through stop. */
 typedef uint32_t (*CP_CHANNEL_ENROLL_GATE)(void*,uint32_t epoch,uint32_t now,CP_SETUP_CONFIG*);
+/* Optional serialized media backend. Prepare borrows request bytes only during
+ * the call and returns an owned reply view copied before dispatch returns.
+ * 200 requires a nonzero cookie, committed only after the complete encrypted
+ * RTSP reply enters the transport queue. Stop must withdraw authority and keep
+ * any retryable cleanup owned outside this context; callbacks must not reenter
+ * the control channel. All storage lives through stop. Default: no backend. */
+typedef struct {
+ uint32_t (*prepare)(void*,uint32_t,const uint8_t*,uint32_t,uint32_t,const uint8_t**,uint32_t*,uint32_t*);
+ uint32_t (*commit)(void*,uint32_t,uint32_t,uint32_t);
+ uint32_t (*teardown)(void*,uint32_t,const uint8_t*,uint32_t,uint32_t);
+ void (*stop)(void*);
+} CP_CHANNEL_MEDIA;
+
 typedef struct {
  uint32_t epoch,active,error,encrypted,input_closed,next_token,token,response_offset,deadline,pair_token,close_after_response,plain_offset,pending_plain,requests,responses,upgrades,has_identity,setup_token,enrollment_opened,enrollments;
  CP_PAIR_RANDOM random;CP_PAIR_LOOKUP lookup;void*user;
  CP_CHANNEL_ENROLL_GATE enroll_gate;void*enroll_user;
+ const CP_CHANNEL_MEDIA*media;void*media_user;uint32_t media_token;
  CP_RECEIVER_INFO info;CP_PAIR_IDENTITY identity;
  CP_RTSP_STREAM stream;CP_RTSP_BUILD response;CP_PAIR_VERIFY pair;CP_CONTROL_CIPHER cipher;CP_BP_BUILD info_build;CP_PAIR_SETUP setup;
 } CP_CONTROL_CHANNEL;
@@ -31,6 +45,8 @@ typedef struct {
  * from this context. Returned wire views borrow it only until advance/stop.
  * No plaintext body, identity seed, callback pointer or key survives stop. */
 uint32_t cp_channel_begin(CP_CONTROL_CHANNEL*,uint32_t epoch,const CP_CHANNEL_CONFIG*);
+/* Install once, before any input, pairing or pending reply. */
+uint32_t cp_channel_media_bind(CP_CONTROL_CHANNEL*,const CP_CHANNEL_MEDIA*,void*);
 /* Explicit caller-authorized enrollment window, at most once per connection.
  * Call before any pending input/output or pair verification. Identity must
  * match the connection identity; save must persist to the store used by lookup.

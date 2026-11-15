@@ -14,7 +14,8 @@ assert sha(arm_path.parent/'harness.elf')==arm['armSHA256']
 path=HERE/'build/screen-offer-native-tests/native-validation.json';proof=json.loads(path.read_text());assert proof['passed'] and proof['stableBytesVerified'] and not proof['postDispatchExceptions'] and proof['originalROMImportsVerified']
 for n,h in proof['sourceSHA256'].items():assert sha(ROOT/n)==h,n
 share=Path(proof['run'])/'share';v=proof['vectors'];values=list(struct.unpack('<32I',(share/'offer-info.bin').read_bytes()));assert values==proof['results']
-assert values[:2]==[0x4f535a41,1] and values[2:17]==[1]*15 and values[17:20]==[42008,3280,484424] and values[20:25]==[6,97756,2,1,39] and not any(values[25:])
+control_meta=json.loads((HERE/'build/control-channel-tests/validation.json').read_text());assert control_meta['passed']
+assert values[:2]==[0x4f535a41,1] and values[2:17]==[1]*15 and values[17:20]==[42008,3280,control_meta['contextBytes']] and values[20:25]==[6,97756,2,1,39] and not any(values[25:])
 def body(p):
  h,b=p.split(b'\r\n\r\n',1);fields={k.lower():v.strip() for k,v in (line.split(b':',1) for line in h.split(b'\r\n')[1:])};assert int(fields[b'content-length'])==len(b);return b
 def tlv(p):

@@ -4,6 +4,11 @@ HERE=Path(__file__).resolve().parent
 base=(HERE/'verify-service-receiver.py').read_text()
 exec(compile(base[:base.rindex('exec(compile(source')],str(Path(__file__)),'exec'))
 source=source.replace("BUILD=HERE/'build/service-receiver-native-tests'","BUILD=HERE/'build/host-usb-native-tests'")
+# This run is the current complete USB regression. The enrollment verifier
+# supplies its current ARM wire proof only, without claiming an older native run.
+source=source.replace("str(HERE/'verify-enrollment-channel.py')],", "str(HERE/'verify-enrollment-channel.py'),'--arm-only'],")
+source=source.replace("build/enrollment-channel-tests/checkpoint.json", "build/enrollment-channel-tests/checkpoint-arm.json")
+
 source=source.replace('record[12]==1 and record[14]==72 and not any(record[15:])','record[12]==1 and record[14]!=0 and not any(record[15:17]) and record[17]==1 and not any(record[18:])')
 source=source.replace("'cp_service_backend_open(&app_backend'","'cp_ce_receiver_config(&app_backend'")
 source=source.replace('resident[7:12]==[72,1,3,0,1]','resident[7]!=0 and resident[8:12]==[1,3,0,1]')

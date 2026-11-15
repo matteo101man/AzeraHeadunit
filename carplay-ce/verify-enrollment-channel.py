@@ -8,7 +8,11 @@ from info_native_vectors import PROFILE
 from cryptography.hazmat.primitives.asymmetric import ed25519,x25519
 from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-proof=json.loads((OUT/'validation.json').read_text());assert proof['passed'] and proof['compiledARM'] and proof['groups']==11 and proof['contextBytes']==485520 and proof['referenceResponseComparisons']==13
+arm_only='--arm-only' in sys.argv
+transport_path=HERE/'build/control-channel-ip6-tests/validation.json';transport=json.loads(transport_path.read_text());assert transport['passed'] and transport['compiledARM'] and transport['groups']==11
+for name,digest in transport['sourceSHA256'].items():assert sha(ROOT/name)==digest,name
+assert sha(transport_path.parent/'harness.elf')==transport['armSHA256']
+proof=json.loads((OUT/'validation.json').read_text());assert proof['passed'] and proof['compiledARM'] and proof['groups']==11 and proof['contextBytes']==transport['contextBytes'] and proof['referenceResponseComparisons']==13
 for name,digest in proof['sourceSHA256'].items():assert sha(ROOT/name)==digest,'Stale evidence: '+name
 assert sha(OUT/'harness.elf')==proof['armSHA256']
 wire=(OUT/'wire.bin').read_bytes();assert wire==(OUT/'wire.expected').read_bytes() and len(wire)==proof['wireBytes']==1637 and sha(OUT/'wire.bin')==proof['wireSHA256']==proof['expectedWireSHA256']
@@ -21,6 +25,6 @@ pv2=decode(response(7));assert pv2[6]==b'\2';client=x25519.X25519PrivateKey.from
 assert response(8)==b'\6\1\4';record=wire[offset:];assert len(record)==int.from_bytes(record[:2],'little')+18;write=hkdf(shared,b'Control-Salt',b'Control-Read-Encryption-Key');plain=ChaCha20Poly1305(write).decrypt(b'\0'*12,record[2:],record[:2]);head,body=plain.split(b'\r\n\r\n',1);assert head.startswith(b'RTSP/1.0 200 OK\r\n') and b'CSeq: 9\r\n' in head+b'\r\n' and plistlib.loads(body)==PROFILE
 for flag in ['RTSPEnrollmentIntegrated','TCPAdapterEnrollmentIntegrated','durableEnrollmentBeforeM6','fullM6ResponseBoundaryVerified','enrollmentThenPairVerifyThenEncryptedInfo','defaultEnrollmentDisabled']:assert proof[flag]
 assert not proof['nativeUSBEnrollmentTested'] and not proof['physicalPhoneTested']
-for verifier in ['verify-pair-setup.py','verify-channel-owner.py']:subprocess.run([sys.executable,str(HERE/verifier)],check=True,stdout=subprocess.DEVNULL)
-report=dict(passed=True,producerSHA256=sha(Path(__file__)),ARMProofSHA256=sha(OUT/'validation.json'),setupCheckpointSHA256=sha(HERE/'build/pair-setup-tests/checkpoint.json'),USBRegressionCheckpointSHA256=sha(HERE/'build/channel-owner-tests/checkpoint.json'),ARMGroups=11,referenceResponseComparisons=13,independentCapturedWireBytes=1637,capturedWireSHA256=sha(OUT/'wire.bin'),RTSPEnrollmentIntegrated=True,TCPAdapterEnrollmentIntegrated=True,enrollmentThenPairVerifyThenEncryptedInfo=True,fullM6SendQueueBoundaryVerified=True,defaultEnrollmentDisabled=True,contextBytes=485520,nativeUSBControlRegressionPassed=True,nativeUSBEnrollmentTested=False,normalAppIntegrated=False,physicalPhoneTested=False)
-(OUT/'checkpoint.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+for verifier in ['verify-pair-setup.py']+([] if arm_only else ['verify-channel-owner.py']):subprocess.run([sys.executable,str(HERE/verifier)],check=True,stdout=subprocess.DEVNULL)
+report=dict(passed=True,producerSHA256=sha(Path(__file__)),ARMProofSHA256=sha(OUT/'validation.json'),setupCheckpointSHA256=sha(HERE/'build/pair-setup-tests/checkpoint.json'),USBRegressionCheckpointSHA256=None if arm_only else sha(HERE/'build/channel-owner-tests/checkpoint.json'),ARMGroups=11,referenceResponseComparisons=13,independentCapturedWireBytes=1637,capturedWireSHA256=sha(OUT/'wire.bin'),RTSPEnrollmentIntegrated=True,TCPAdapterEnrollmentIntegrated=True,enrollmentThenPairVerifyThenEncryptedInfo=True,fullM6SendQueueBoundaryVerified=True,defaultEnrollmentDisabled=True,contextBytes=proof['contextBytes'],ARMOnly=arm_only,nativeUSBControlRegressionPassed=not arm_only,nativeUSBEnrollmentTested=False,normalAppIntegrated=False,physicalPhoneTested=False)
+(OUT/('checkpoint-arm.json' if arm_only else 'checkpoint.json')).write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

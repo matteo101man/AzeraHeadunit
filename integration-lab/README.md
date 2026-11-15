@@ -1,5 +1,11 @@
 # Replacement continuation — November 13, 2026
 
+**Latest CarPlay screen setup (November 14):** [encrypted RTSP setup/lifetime](STATUS-carplay-screen-setup.md)
+passes ten ARM groups and live CE/Linux TCP pairing, screen negotiation, video,
+replay rejection and teardown. Existing standalone-service USB enrollment and
+two reconnects also pass with the new default-disabled control backend.
+Initial timing/events, USB media and native decoding/display remain unfinished.
+
 **Latest CarPlay session preparation (November 14):** [validated screen offer/key handoff](STATUS-carplay-screen-offer.md)
 passes ten ARM groups and actual CE pairing-to-derived-key video recovery,
 including partial-M4 denial and duplicate-ID rejection after local restart.

@@ -2,7 +2,7 @@
  * Based on LIVI stack/control.rs by Lasse Heitgres. Serialized bounded owner. */
 #include "control-channel.h"
 static void channel_copy(void*d,const void*s,uint32_t n){uint8_t*a=d;const uint8_t*b=s;uint32_t i;for(i=0;i<n;i++)a[i]=b[i];}
-void cp_channel_stop(CP_CONTROL_CHANNEL*c){uint32_t next,pair,cipher,setup;if(!c)return;next=c->next_token;pair=c->pair.next_token;cipher=c->cipher.next_token;setup=c->setup.next_token;cp_crypto_wipe(c,sizeof(*c));c->next_token=next;c->pair.next_token=pair;c->cipher.next_token=cipher;c->setup.next_token=setup;}
+void cp_channel_stop(CP_CONTROL_CHANNEL*c){uint32_t next,pair,cipher,setup;if(!c)return;if(c->media&&c->media->stop)c->media->stop(c->media_user);next=c->next_token;pair=c->pair.next_token;cipher=c->cipher.next_token;setup=c->setup.next_token;cp_crypto_wipe(c,sizeof(*c));c->next_token=next;c->pair.next_token=pair;c->cipher.next_token=cipher;c->setup.next_token=setup;}
 static uint32_t channel_fail(CP_CONTROL_CHANNEL*c,uint32_t r){cp_channel_stop(c);c->error=r;return r;}
 static int channel_current(CP_CONTROL_CHANNEL*c,uint32_t epoch){return c&&epoch&&c->active&&c->epoch==epoch;}
 static uint32_t channel_cipher_error(CP_CONTROL_CHANNEL*c,uint32_t r){return channel_fail(c,r==CP_CIPHER_AUTH?CP_CHANNEL_AUTH:r==CP_CIPHER_TIMEOUT?CP_CHANNEL_TIMEOUT:r==CP_CIPHER_LIMIT?CP_CHANNEL_LIMIT:CP_CHANNEL_INVALID);}
@@ -12,6 +12,7 @@ uint32_t cp_channel_begin(CP_CONTROL_CHANNEL*c,uint32_t epoch,const CP_CHANNEL_C
  if(cfg->identity){channel_copy(&c->identity,cfg->identity,sizeof c->identity);c->has_identity=1;}c->random=cfg->random;c->lookup=cfg->lookup;c->user=cfg->user;c->epoch=epoch;c->active=1;
  if(cp_rtsp_begin(&c->stream,epoch))return channel_fail(c,CP_CHANNEL_INVALID);return 0;
 }
+uint32_t cp_channel_media_bind(CP_CONTROL_CHANNEL*c,const CP_CHANNEL_MEDIA*ops,void*user){if(!c||!c->active||!ops||!ops->prepare||!ops->commit||!ops->teardown||!ops->stop||c->media||c->stream.bytes||c->response.bytes||c->pair.epoch||c->setup.epoch||c->encrypted||c->input_closed)return CP_CHANNEL_INVALID;c->media=ops;c->media_user=user;return 0;}
 static uint32_t channel_enroll(CP_CONTROL_CHANNEL*c,uint32_t epoch,const CP_SETUP_CONFIG*cfg,uint32_t now){uint32_t i,different=0,r;
  if(!channel_current(c,epoch))return CP_CHANNEL_STALE;
  if(!cfg||!cfg->identity||!c->has_identity||c->encrypted||c->input_closed||c->pair.epoch||c->setup.epoch||c->enrollment_opened||c->response.bytes)return CP_CHANNEL_INVALID;
@@ -58,6 +59,11 @@ setup_done:;
   if(v.body.bytes||(!channel_equal(p+v.method.offset,v.method.bytes,"GET",0)&&!channel_equal(p+v.method.offset,v.method.bytes,"POST",0)))status=400;
   else if(cp_receiver_info(&c->info_build,&c->info))status=500;
   else{status=200;body=c->info_build.data;bytes=c->info_build.bytes;f=&plist;fields=1;}
+ }else if(channel_equal(p+v.method.offset,v.method.bytes,"SETUP",0)&&c->encrypted&&c->media){
+  uint32_t cookie=0;status=c->media->prepare(c->media_user,c->epoch,p+v.body.offset,v.body.bytes,now,&body,&bytes,&cookie);
+  if(status==200){if(!cookie||!body||!bytes||bytes>CP_RTSP_BODY_MAX)return channel_fail(c,CP_CHANNEL_INVALID);c->media_token=cookie;f=&plist;fields=1;}
+  else{if(status!=400&&status!=470&&status!=500)status=500;body=0;bytes=0;}
+ }else if(channel_equal(p+v.method.offset,v.method.bytes,"TEARDOWN",0)&&c->encrypted&&c->media){status=c->media->teardown(c->media_user,c->epoch,p+v.body.offset,v.body.bytes,now);if(status!=200&&status!=400&&status!=470&&status!=500)status=500;
  }else if(channel_path(p,v.path,"/auth-setup",11))status=500;
  r=cp_rtsp_response(&c->response,p,v.bytes,status,f,fields,body,bytes);cp_crypto_wipe(&c->info_build,sizeof c->info_build);if(r)return channel_fail(c,r==CP_RTSP_LIMIT?CP_CHANNEL_LIMIT:CP_CHANNEL_INVALID);
  c->token=++c->next_token;c->deadline=now+10000;c->requests++;return 0;
@@ -89,6 +95,7 @@ uint32_t cp_channel_advance(CP_CONTROL_CHANNEL*c,uint32_t epoch,uint32_t token,u
  else{if(bytes>c->response.bytes-c->response_offset)return CP_CHANNEL_INVALID;c->response_offset+=bytes;}
  if(c->response_offset<c->response.bytes)return 0;
  cp_crypto_wipe(c->response.data,sizeof c->response.data);c->response.bytes=c->response.error=c->response_offset=c->token=c->deadline=0;c->responses++;if(cp_rtsp_consume(&c->stream,epoch))return channel_fail(c,CP_CHANNEL_INVALID);
+ if(c->media_token){uint32_t cookie=c->media_token;c->media_token=0;if(!c->media||c->media->commit(c->media_user,epoch,cookie,now))return channel_fail(c,CP_CHANNEL_INVALID);}
  if(c->pair_token){r=cp_pair_verify_sent(&c->pair,epoch,c->pair_token,now);c->pair_token=0;if(r)return channel_fail(c,CP_CHANNEL_AUTH);if(c->pair.state==CP_PV_VERIFIED){r=cp_cipher_from_pair(&c->cipher,&c->pair,epoch);if(r)return channel_cipher_error(c,r);c->encrypted=1;c->upgrades++;}}
  if(c->setup_token){r=cp_setup_sent(&c->setup,epoch,c->setup_token,now);c->setup_token=0;if(r)return channel_fail(c,CP_CHANNEL_AUTH);if(c->setup.state==CP_PS_COMPLETE){cp_setup_stop(&c->setup);c->enrollments++;}}
  if(c->close_after_response)return channel_fail(c,CP_CHANNEL_CLOSED);r=channel_pump(c,now);if(r!=CP_CHANNEL_OK&&r!=CP_CHANNEL_WAIT)return r;if(c->input_closed){r=channel_end(c);return r==CP_CHANNEL_WAIT?0:r;}return 0;
