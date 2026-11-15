@@ -60,9 +60,10 @@ setup_done:;
   if(v.body.bytes||(!channel_equal(p+v.method.offset,v.method.bytes,"GET",0)&&!channel_equal(p+v.method.offset,v.method.bytes,"POST",0)))status=400;
   else if(c->info_encode?c->info_encode(&c->info_build,&c->info,c->info_user):cp_receiver_info(&c->info_build,&c->info))status=500;
   else{status=200;body=c->info_build.data;bytes=c->info_build.bytes;f=&plist;fields=1;}
- }else if(channel_equal(p+v.method.offset,v.method.bytes,"SETUP",0)&&c->encrypted&&c->media){
-  uint32_t cookie=0;status=c->media->prepare(c->media_user,c->epoch,p+v.body.offset,v.body.bytes,now,&body,&bytes,&cookie);
-  if(status==200){if(!cookie||!body||!bytes||bytes>CP_RTSP_BODY_MAX)return channel_fail(c,CP_CHANNEL_INVALID);c->media_token=cookie;f=&plist;fields=1;}
+ }else if(c->encrypted&&c->media&&(channel_equal(p+v.method.offset,v.method.bytes,"SETUP",0)||(c->media->record&&channel_equal(p+v.method.offset,v.method.bytes,"RECORD",0)))){
+  uint32_t cookie=0,is_record=channel_equal(p+v.method.offset,v.method.bytes,"RECORD",0);
+  status=(is_record?c->media->record:c->media->prepare)(c->media_user,c->epoch,p+v.body.offset,v.body.bytes,now,&body,&bytes,&cookie);
+  if(status==200){if(!cookie||(!is_record&&(!body||!bytes))||(bytes&&!body)||bytes>CP_RTSP_BODY_MAX)return channel_fail(c,CP_CHANNEL_INVALID);c->media_token=cookie;if(bytes){f=&plist;fields=1;}}
   else{if(status!=400&&status!=470&&status!=500)status=500;body=0;bytes=0;}
  }else if(channel_equal(p+v.method.offset,v.method.bytes,"TEARDOWN",0)&&c->encrypted&&c->media){status=c->media->teardown(c->media_user,c->epoch,p+v.body.offset,v.body.bytes,now);if(status!=200&&status!=400&&status!=470&&status!=500)status=500;
  }else if(channel_path(p,v.path,"/auth-setup",11))status=500;

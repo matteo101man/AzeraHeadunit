@@ -11,7 +11,7 @@ u.mem_write(symbols['channel'],bytes(context_bytes))
 before=wire_comparisons;cases=[]
 for p in [base,HERE/'tests/control-channel-arm.c',HERE/'projection-info.h',HERE/'projection-channel.h',HERE/'hid-touch.h']:
  pins[str(p.relative_to(ROOT))]=sha(p)
-profile_proof=HERE/'build/projection-info-tests/validation.json';j=json.loads(profile_proof.read_text());assert j['passed'] and j['groups']==5
+profile_proof=HERE/'build/projection-info-tests/validation.json';j=json.loads(profile_proof.read_text());assert j['passed'] and j['groups']==6
 for n,h in j['sourceSHA256'].items():assert sha(ROOT/n)==h,n
 pins[str(profile_proof.relative_to(ROOT))]=sha(profile_proof)
 
@@ -48,5 +48,10 @@ for partial in [False,True]:
  else:assert feed(p)==(0,len(p));drain()
  assert bind(1)==2 and not bind(2)
 cases.append('profile cannot be installed after partial input or a completed OPTIONS request')
+u.mem_write(symbols['projection'],struct.pack('<I',7));read,write=handshake();p=req('GET','/info',1);wire=record(read,p,0);assert feed(wire)==(0,len(wire));actual=drain();startup_info=actual
+plain=__import__('cryptography.hazmat.primitives.ciphers.aead',fromlist=['ChaCha20Poly1305']).ChaCha20Poly1305(write).decrypt(bytes(12),actual[2:],actual[:2])
+startup_body=plain.split(b'\r\n\r\n',1)[1];d=plistlib.loads(startup_body);assert d['modes']==dict(resources=[dict(resourceID=1,transferType=1,transferPriority=100,takeConstraint=100,borrowConstraint=100,unborrowConstraint=100)])
+assert actual==record(write,expected(p,200,startup_body,'application/x-apple-binary-plist'),0) and not bind(3)
+cases.append('explicit startup screen policy travels through the actual authenticated info provider with exact Rust response bytes and no local ownership state')
 report=dict(passed=True,compiledARM=True,groups=len(cases),baseControlGroups=14,contextBytes=call(7),referenceResponseComparisons=wire_comparisons-before,sourceSHA256=pins,armSHA256=sha(OUT/'harness.elf'),checks=cases,profileInfoSHA256=hashlib.sha256(info).hexdigest(),pairedEncryptedInfoTested=True,defaultControlOnlyPreserved=True,productionAdvertisingEnabled=False,nativeUSBProfileTested=False,physicalPhoneTested=False,scope='Explicit profile provider in actual production control-channel dispatcher on ARM. Independent phone crypto, real paired encrypted info pipeline and unchanged Rust wire oracle. Media callbacks are fixtures; native USB profile negotiation and physical acceptance remain open.')
 (OUT/'info.bin').write_bytes(info);(OUT/'validation.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items() if k!='sourceSHA256'},indent=2))

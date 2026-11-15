@@ -30,7 +30,14 @@ typedef struct {
  * may reserve a session only once, including allocation failures/teardown.
  * Event plaintext/send uses c->event API; screen output uses c->screen API.
  * Initial timingProtocol is NTP only; low-power keepalive is not implemented. */
+/* used retains the one-use reservation in bit 0 and committed RECORD in bit 1;
+ * record state adds no context/IPC ABI bytes. Stream teardown retains RECORD,
+ * while full teardown/stop withdraw it without resetting the one-use ledger. */
 uint32_t cp_session_setup_bind(CP_SESSION_SETUP*,CP_CONTROL_CHANNEL*,uint32_t epoch,const CP_SESSION_SETUP_CONFIG*);
 uint32_t cp_session_setup_step(CP_SESSION_SETUP*,uint32_t now);
+/* RECORD completion is protocol state only, never a screen/audio grant. It is
+ * false until the full authenticated reply has entered the transport queue,
+ * and after full teardown, stop, stale generation or loss of pairing. */
+uint32_t cp_session_setup_recorded(const CP_SESSION_SETUP*);
 void cp_session_setup_stop(CP_SESSION_SETUP*);
 #endif

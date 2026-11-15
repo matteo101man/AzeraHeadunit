@@ -53,6 +53,12 @@ for i in range(160):
 r=subprocess.run([str(OUT/'oracle.exe')],input=('\n'.join(refs)+'\n').encode(),capture_output=True);assert not r.returncode
 assert actual==[bytes.fromhex(s) for s in r.stdout.decode().splitlines()]
 checks.append('160 main-display and optional-touch profiles match Rust plist bytes and independent Python decode; HID devices match unchanged Rust encoder')
+for touch in [0,2]:
+ seed(enabled=5|touch,backends=7|(8 if touch else 0));r,out=encoded();assert not r;expected=plistlib.loads(out)
+ assert expected['modes']==dict(resources=[dict(resourceID=1,transferType=1,transferPriority=100,takeConstraint=100,borrowConstraint=100,unborrowConstraint=100)]) and not any(k in expected for k in ['audioFormats','audioLatencies'])
+ reference=subprocess.run([str(OUT/'oracle.exe')],input=(wiretree(tree(expected)).hex()+'\n').encode(),capture_output=True);assert not reference.returncode and out==bytes.fromhex(reference.stdout.decode().strip())
+ assert len(expected['hidDevices'])==bool(touch) and not any(u.mem_read(builder+16,word(builder+8)*48))
+checks.append('explicit startup screen-only modes match Rust plist bytes with nice-to-have Take policy and no audio/app-state or implicit default ownership')
 bad=[]
 for field,values in {0:[2,4,0xffffffff],1:[0,1,3,7,16,0xffffffff],2:[0,1,801,0xffffffff],3:[0,1,481,0xffffffff],4:[0,2001,0xffffffff],5:[0,2001,0xffffffff],6:[0,61,0xffffffff]}.items():
  for value in values:

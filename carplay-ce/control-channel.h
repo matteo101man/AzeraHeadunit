@@ -30,6 +30,9 @@ typedef struct {
  uint32_t (*commit)(void*,uint32_t,uint32_t,uint32_t);
  uint32_t (*teardown)(void*,uint32_t,const uint8_t*,uint32_t,uint32_t);
  void (*stop)(void*);
+ /* Optional RECORD prepare, same cookie/commit contract, empty reply allowed.
+  * Omitted callback retains unsupported behavior; never called unpaired. */
+ uint32_t (*record)(void*,uint32_t,const uint8_t*,uint32_t,uint32_t,const uint8_t**,uint32_t*,uint32_t*);
 } CP_CHANNEL_MEDIA;
 
 typedef struct {

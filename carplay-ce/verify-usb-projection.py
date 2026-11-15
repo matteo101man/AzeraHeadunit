@@ -11,7 +11,7 @@ assert source.count(old)==1;source=source.replace(old,new)
 checks=r'''
 assert proof['nativeUSBProjectionInfoTested'] and proof['explicitLabDisplayAndHIDAdvertised'] and proof['physicalDimensionsAreSynthetic'] and proof['profileMaxFPS']==15 and not proof['productionHIDAdvertised']
 for name in ['projection-info','projection-channel']:
- p=HERE/'build'/f'{name}-tests/validation.json';j=json.loads(p.read_text());assert j['passed'] and j['compiledARM'] and j['groups']==5
+ p=HERE/'build'/f'{name}-tests/validation.json';j=json.loads(p.read_text());assert j['passed'] and j['compiledARM'] and j['groups']==6
  for n,h in j['sourceSHA256'].items():assert sha(ROOT/n)==h,n
  assert sha(p.parent/'harness.elf')==j['armSHA256']
 assert 'cp_channel_projection_bind(&rtsp.protocol,&advertised_projection)' in receiver_source

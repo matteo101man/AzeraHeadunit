@@ -1,6 +1,13 @@
 # Replacement continuation - November 15, 2026
 
-**Current CarPlay navigation:** [normal page handoff](STATUS-carplay-navigation.md)
+**Current CarPlay startup:** [screen policy and RECORD](STATUS-carplay-startup.md)
+adds explicit screen-only initial modes and authenticated RECORD with full-reply
+commit. Seven RECORD, six profile encoder and six profile connection ARM groups
+pass, along with sixteen refreshed regression suites, three native USB sessions
+and the independent wire/pixel audit. Audio/microphone routing, runtime
+Take/Untake, real MFi, shipping installation and physical acceptance remain open.
+
+**Earlier CarPlay navigation:** [normal page handoff](STATUS-carplay-navigation.md)
 wires footer leave and Phone/CarPlay reopen to native borrow/return requests.
 Seven navigation and ten core mailbox ARM groups pass, plus the existing UI/touch
 suites, three native USB sessions and the independent wire/pixel audit. Long

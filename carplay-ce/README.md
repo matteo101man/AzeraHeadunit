@@ -1,6 +1,13 @@
 # Windows CE CarPlay receiver port, in progress
 
-The [normal page handoff](../integration-lab/STATUS-carplay-navigation.md) now
+The [screen startup checkpoint](../integration-lab/STATUS-carplay-startup.md)
+adds explicit screen resource policy and authenticated RECORD. Start state
+commits at the final reply byte and never grants screen ownership by itself.
+Seven RECORD and twelve profile ARM groups, sixteen affected regression suites,
+three native USB sessions and the independent audit pass. Audio/microphone
+routing, runtime Take/Untake, real MFi and physical compatibility remain open.
+
+The earlier [normal page handoff](../integration-lab/STATUS-carplay-navigation.md) now
 routes actual footer leave and Phone/CarPlay reopen through the native screen
 mailbox. Seven navigation and ten core ARM groups, the existing UI/touch suites,
 three native USB sessions and the independent audit pass. The CE heartbeat
