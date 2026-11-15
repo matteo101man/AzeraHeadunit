@@ -1,5 +1,9 @@
 # Replacement continuation - November 15, 2026
 
+Latest native audio: [negotiated session through CE playback](STATUS-carplay-audio-session-native.md)
+passes pairing, encrypted setup/RECORD, 36 UDP packets and original-driver DMA
+checks in one run. Control transport remains a synthetic TCP/file boundary.
+
 Latest admission: [authenticated audio session router](STATUS-carplay-audio-session.md) passes
 18 ARM groups, including negotiated-key Ethernet/UDP and final-reply-byte gates.
 Combining this router with native CE playback remains the next step.
