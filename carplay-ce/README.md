@@ -1,5 +1,8 @@
 # Windows CE CarPlay receiver port, in progress
 
+Latest admission work: [audio SETUP parser and shared stream-key ledger](../integration-lab/STATUS-carplay-audio-offer.md).
+Eleven ARM groups pass; RTSP/UDP integration remains open.
+
 Latest: [native DMA audio verification](../integration-lab/STATUS-carplay-audio-dma.md)
 checks original-driver half/frame timing and every captured post-driver buffer.
 The deliberate wrong-interrupt control detects stale audio despite successful callbacks.

@@ -1,5 +1,8 @@
 # Replacement continuation - November 15, 2026
 
+Latest admission work: [audio SETUP parser and shared stream-key ledger](STATUS-carplay-audio-offer.md).
+Eleven ARM groups pass; RTSP/UDP integration remains open.
+
 **Latest CarPlay audio:** [DMA half/frame verification](STATUS-carplay-audio-dma.md)
 passes read-only original-driver buffer comparisons; the wrong-IRQ control
 detects stale PCM despite successful callbacks. RTSP/UDP audio remains open.
