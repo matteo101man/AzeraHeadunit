@@ -1,5 +1,8 @@
 # Live USB video in the main interface — November 15, 2026
 
+Follow-up: [paired USB touch integration](STATUS-carplay-usb-main-touch.md)
+adds real window-message HID delivery using this viewport and video path.
+
 The resident USB test now publishes native decoded video into the actual
 GMarket CarPlay page. It no longer creates a separate receiver-owned video
 window. The managed resident service, its configuration/store handoff, CE

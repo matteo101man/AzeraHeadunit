@@ -1,10 +1,16 @@
 # Replacement continuation - November 14, 2026
 
-**Current CarPlay input UI:** [main-window touch routing](STATUS-carplay-main-touch.md)
+**Current CarPlay USB input:** [main-window touch over paired USB](STATUS-carplay-usb-main-touch.md)
+connects the real UI worker to the production input/event owners. The native
+run delivers and acknowledges 19 pointer-derived HID reports across enrollment
+and two reconnects, with 18 displayed video frames and held-contact unplug.
+Shipping startup, capability negotiation, audio, real MFi and physical acceptance remain open.
+
+**Earlier CarPlay input UI:** [main-window touch routing](STATUS-carplay-main-touch.md)
 passes four binding ARM groups, four actual-UI queue/capture groups and native
 CE window tests. Drag/release, page changes, mismatched geometry, video loss
-and a 511ms stalled-UI release pass. This is raw input IPC; encrypted HID
-delivery and phone-side interaction remain unfinished.
+and a 511ms stalled-UI release pass. This earlier checkpoint covers raw input IPC;
+the paired-USB follow-up above adds encrypted HID delivery to the emulator peer.
 
 **CarPlay USB/video checkpoint:** [live USB video in the main page](STATUS-carplay-usb-main-video.md)
 composes the resident service, real CE USB/protocol path, native decoder and

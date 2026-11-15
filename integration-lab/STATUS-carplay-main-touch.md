@@ -1,5 +1,8 @@
 # Main-window CarPlay touch input — November 15, 2026
 
+Follow-up: [paired USB touch integration](STATUS-carplay-usb-main-touch.md)
+connects this worker to encrypted HID/event delivery in the native integration fixture.
+
 The real GMarket window now routes pen contacts inside its displayed CarPlay
 video rectangle to a persistent input worker. The UI submits to a bounded
 local queue and never opens mappings or performs input IPC on the window
