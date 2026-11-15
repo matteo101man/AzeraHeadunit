@@ -1,6 +1,13 @@
 # Replacement continuation - November 15, 2026
 
-**Current CarPlay screen requests:** [explicit borrow and return](STATUS-carplay-screen-transfer.md)
+**Current CarPlay local control:** [public screen request channel](STATUS-carplay-screen-control.md)
+replaces test command marker files with a bounded named CE mailbox and production
+receiver bridge. Nine ARM groups, six actions across three native USB sessions
+and the independent wire/pixel audit pass. The faster channel exposed and fixed
+a return-versus-touch-release ordering race. Installed navigation hooks, initial
+startup policy, factory arbitration and audio remain open.
+
+**Earlier CarPlay screen requests:** [explicit borrow and return](STATUS-carplay-screen-transfer.md)
 send typed paired-event requests and wait for ownership notifications instead
 of assuming a 200 reply grants control. Six ARM groups, six native requests
 across three USB sessions and the independent wire/pixel audit pass. Normal

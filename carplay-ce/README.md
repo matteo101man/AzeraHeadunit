@@ -1,10 +1,26 @@
 # Windows CE CarPlay receiver port, in progress
 
-The [main-window touch checkpoint](../integration-lab/STATUS-carplay-main-touch.md)
+The [public screen request channel](../integration-lab/STATUS-carplay-screen-control.md)
+connects local UI actions to typed native screen borrow/return requests through
+a bounded CE mailbox. Request acknowledgment and authenticated ownership remain
+separate. Its fixture replaces command marker files with the production named
+mapping; normal installed navigation hooks are still pending.
+
+Recent [screen focus](../integration-lab/STATUS-carplay-screen-focus.md),
+[screen requests](../integration-lab/STATUS-carplay-screen-transfer.md),
+[input mode](../integration-lab/STATUS-carplay-hid-mode.md) and
+[USB touch](../integration-lab/STATUS-carplay-usb-main-touch.md) checkpoints
+connect actual main-window input to paired event encryption and withdraw input
+and video on ownership loss. The entries below describe earlier component work.
+Startup policy, audio/microphone arbitration, real MFi, shipping installation
+and physical iPhone/car acceptance remain open.
+
+The earlier [main-window touch checkpoint](../integration-lab/STATUS-carplay-main-touch.md)
 adds a bounded input worker tied to the displayed frame identity and viewport.
 Native CE window tests verify drag/release, focus/capture cancellation, page
 changes, stale geometry and a stalled-UI watchdog. Nine raw input messages and
-all video pixels verify. Encrypted phone HID delivery is the next integration.
+all video pixels verify. Encrypted phone HID delivery is covered by the newer
+USB touch checkpoint above.
 
 The [live USB main-page checkpoint](../integration-lab/STATUS-carplay-usb-main-video.md)
 now feeds the actual interface through native CE USB, pairing, timing/events,
