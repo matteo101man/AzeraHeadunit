@@ -1,6 +1,12 @@
-# Replacement continuation - November 14, 2026
+# Replacement continuation - November 15, 2026
 
-**Current CarPlay profile:** [explicit display/touch advertisement](STATUS-carplay-projection-profile.md)
+**Current CarPlay touch arming:** [phone-selected default input mode](STATUS-carplay-hid-mode.md)
+parses the phone default-mode command and gates input publication until it is accepted.
+Seven ARM groups, the native three-session USB/video/touch test and independent
+wire/pixel audit pass. Mode state clears on TEARDOWN or unplug; unsupported
+character/scrolling modes do not silently change touch behavior.
+
+**Earlier CarPlay profile:** [explicit display/touch advertisement](STATUS-carplay-projection-profile.md)
 binds the centered video and touch capabilities into the paired control protocol.
 Five encoder and five connection ARM groups pass, plus the full native USB
 video/touch/reconnect/unplug run and independent wire/pixel audit. Physical panel
