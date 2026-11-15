@@ -1,5 +1,9 @@
 # Replacement continuation - November 15, 2026
 
+Latest ownership: [paired audio resources and local authority](STATUS-carplay-audio-resource.md)
+require both phone ownership and a separate factory grant. Native tests verify
+audio withdrawal with queued buffers while screen ownership/RECORD persist.
+
 Latest coordinator: [nonblocking playback admission](STATUS-carplay-audio-receiver.md) holds SETUP
 for native driver warmup, delivers negotiated PCM and retires revoked output.
 Native audio and the three-cycle screen/USB transport regression pass.
