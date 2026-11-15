@@ -492,3 +492,10 @@ out-of-order reply, pipelining, timeout and teardown checks while timing/video
 remain active. See `../integration-lab/STATUS-carplay-event-service.md` and
 `verify-event-service.py`. Native UI/HID advertisement, USB runtime integration
 of this dispatcher, real accessory authentication and CE playback remain open.
+
+The event dispatcher also passes the full resident service/UI USB test across
+one enrollment and two trusted reconnects, including seven typed commands,
+out-of-order replies and unplug with an unanswered command plus partial message
+and video frame held. See `../integration-lab/STATUS-carplay-usb-event-service.md`
+and `verify-usb-event-service.py`. This closes the USB dispatcher integration
+step; native input routing, CE playback/audio and real-phone acceptance remain.
