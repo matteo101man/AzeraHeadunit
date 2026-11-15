@@ -1,5 +1,9 @@
 # Replacement continuation - November 15, 2026
 
+**Latest CarPlay audio:** [DMA half/frame verification](STATUS-carplay-audio-dma.md)
+passes read-only original-driver buffer comparisons; the wrong-IRQ control
+detects stale PCM despite successful callbacks. RTSP/UDP audio remains open.
+
 **Current CarPlay audio:** [native clock correction](STATUS-carplay-audio-clock.md)
 passes original-ROM playback on a separate emulator using the original driver
 clock contract. The audit verifies 36 encrypted packets across voice/stereo

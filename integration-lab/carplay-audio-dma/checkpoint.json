@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "producerSHA256": "4c0f19626c153637c37672baceaaaf1dcce84f13fa37cd8694eb2cd9675a0cf6",
+  "originalROMUnchanged": true,
+  "otherHostsUnchanged": true,
+  "originalARMInterruptCases": 10,
+  "encryptedPacketsVerified": 36,
+  "signedSamplesVerified": 20736,
+  "productionDeadlinesChanged": false,
+  "postDriverMemoryHandoffVerified": true,
+  "negativeControlDetected": true,
+  "runs": [
+    {
+      "control": false,
+      "playbackPassed": true,
+      "nativeRenders": [
+        20,
+        20
+      ],
+      "dmaReads": [
+        20,
+        19
+      ],
+      "nonzeroReads": [
+        9,
+        9
+      ],
+      "records": 117,
+      "captureSHA256": "fd2ea5c940182345f1c50f5d61b1c60991c633c102888a5bedabf9ad58988c42",
+      "nativeProofSHA256": "e9ccc07e3481eadf1da8e66876320f9f9196d466450b98ad6bf371371168970e"
+    },
+    {
+      "control": true,
+      "playbackPassed": false,
+      "nativeRenders": [
+        1,
+        39
+      ],
+      "dmaReads": [
+        20,
+        19
+      ],
+      "nonzeroReads": [
+        0,
+        9
+      ],
+      "records": 117,
+      "captureSHA256": "1a2688ef4231a5398a726d40a4be250940ea8cd634a51797fb2cff94fed52c73",
+      "nativeProofSHA256": "a1de764b616e2a4a06293d5eb1746f671ab5d1b909b48bcecae102834dff882a"
+    }
+  ],
+  "physicalPhoneTested": false,
+  "physicalCarTested": false,
+  "RTSPAudioNegotiated": false,
+  "audioFullFeatureComplete": false,
+  "scope": "Every DMA snapshot equals the latest original-driver rendered half; each reused half has a fresh native render. Wrong-IRQ control fails despite successful wave callbacks. Does not establish physical DAC output, resampler waveform accuracy, negotiated RTSP/UDP audio, MFi acceptance or factory audio ownership."
+}

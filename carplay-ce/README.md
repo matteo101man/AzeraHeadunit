@@ -1,5 +1,10 @@
 # Windows CE CarPlay receiver port, in progress
 
+Latest: [native DMA audio verification](../integration-lab/STATUS-carplay-audio-dma.md)
+checks original-driver half/frame timing and every captured post-driver buffer.
+The deliberate wrong-interrupt control detects stale audio despite successful callbacks.
+
+
 The [audio clock checkpoint](../integration-lab/STATUS-carplay-audio-clock.md)
 now passes original-ROM waveOut delivery/cleanup on an emulator matched to the
 original driver. The audit verifies 36 encrypted voice/stereo packets, native
