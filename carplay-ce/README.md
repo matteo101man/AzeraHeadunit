@@ -1,5 +1,11 @@
 # Windows CE CarPlay receiver port, in progress
 
+The [audio port](../integration-lab/STATUS-carplay-audio.md) now has native C
+playback/microphone RTP packets and a bounded CE PCM playback owner. Nine packet
+and six playback ARM groups plus 20 upstream Rust packet tests pass. Native
+low-latency playback currently fails; the EVM codec clock model differs from
+the Azera SAF7730 path and needs investigation. Audio is not advertised yet.
+
 The [first screen activation checkpoint](../integration-lab/STATUS-carplay-admission.md)
 now lets the verified UI request the screen before video starts. Three native
 USB connections start native-owned and wait for actual UI Untake requests;

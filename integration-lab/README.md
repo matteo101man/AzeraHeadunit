@@ -1,5 +1,11 @@
 # Replacement continuation - November 15, 2026
 
+**Current CarPlay audio work:** [packet and CE PCM port](STATUS-carplay-audio.md)
+adds duplex authenticated RTP and a bounded playback owner. Nine packet and six
+playback ARM groups, plus 20 upstream Rust packet tests, pass. Native low-latency
+playback fails; original-ROM measurements and an emulator codec-clock mismatch
+are documented. Installed CarPlay audio remains unavailable.
+
 **Current CarPlay startup:** [first screen activation](STATUS-carplay-admission.md)
 requests the screen from the actual verified UI before video. Three native USB
 connections start with native screen ownership and no autonomous phone claim.

@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "upstreamPacketCodeUnmodified": true,
+  "upstreamSocketModuleIncluded": false,
+  "upstreamCommit": "64a05b68358db52ed887169143afd5944fd6f1f7",
+  "sourceSHA256": {
+    "carplay-ce\\tests\\reference\\audio-reference.json": "9a7734726ebbaf37ae4335f41f8336cf369983a5d10c53545d145d2a093360f3",
+    "analysis\\carplay-research\\audio-reference\\native\\crates\\livi-audio\\src\\stream.rs": "090785dc07caba232300a1e9d0eeb88002ecd00ab203b679ef9dd30528f06298",
+    "analysis\\carplay-research\\audio-reference\\native\\crates\\livi-audio\\src\\uplink.rs": "36974dea204dcedc746cb337f8f7470becbca98c9b9bb37d3e28e369e8043340",
+    "analysis\\carplay-research\\audio-reference\\native\\crates\\livi-audio\\src\\player.rs": "a565a4a2ecebd1ef62c413dc6ccda583881c3abd4887e4e27ced9ee68fa18f23",
+    "analysis\\carplay-research\\audio-reference\\native\\crates\\livi-audio\\src\\lib.rs": "3e2702a0b28eff7b1db3584287fba97a8dbbea584d617883290378e26b884194",
+    "analysis\\carplay-research\\audio-reference\\native\\crates\\livi-cp\\src\\stack\\setup.rs": "7412df56ec2d2cf988d78979a1a45ead7399f2ba37ce71098114f2cc53a35106",
+    "analysis\\carplay-research\\audio-reference\\native\\crates\\livi-cp\\src\\session_keys.rs": "9b8d18baca631be690de874f04b74471fb310f80c495112eb407cd66bccb277c",
+    "analysis\\carplay-research\\audio-reference\\LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "analysis\\carplay-research\\audio-reference\\NOTICE": "fd90f4b7e5727df7df8cfd5062d51a5b635db672f0ebf046fcd27065631daa34",
+    "carplay-ce\\tests\\audio-oracle.rs": "67fbb2a72f4fa6d68049ea15f2996bc4d03081d054330a2763d76a844bd2f079",
+    "carplay-ce\\tests\\build_audio_oracle.py": "767b2658aabd8bcd37d0f669723cbef222dccb0931acd9af90ba0ca7139dffdc",
+    "carplay-ce\\tests\\reference\\audio-oracle.lock": "4bf645478443760e0e6043cb8f6449f0ed8b93d1669bc8cef46046475c801747",
+    "carplay-ce\\build\\audio-oracle\\oracle.rs": "fd47ee69cfc812921f2d418ddbd6ed73a021c4f751387eaa009a96fb0b28289e",
+    "carplay-ce\\build\\audio-oracle\\stream-packets.rs": "30271ac8d17f8e5a3ea4dbb8d80b44281b10451076525833e8d61f4bd32caa84",
+    "carplay-ce\\build\\audio-oracle\\Cargo.toml": "c9f0dc594c776e2509bca61566ccd556374681f6e5d3ca1cf7b8ea8cb9e6c6de"
+  },
+  "executableSHA256": "8199b96519f50ba35dab80c97cfdf8f2b048aabb0bccae92bf67a52469a47d77",
+  "tests": "\nrunning 20 tests\ntest stream::tests::a_datagram_too_short_for_header_and_tail_is_ignored ... ok\ntest stream::tests::a_packet_that_fails_authentication_is_dropped ... ok\ntest stream::tests::a_packet_arrives_decrypted_and_carries_its_sample_position ... ok\ntest stream::tests::the_start_is_announced_once_with_the_first_sample_position ... ok\ntest stream::wire::the_reframe_inserts_the_au_header_and_sets_marker_and_payload_type ... ok\ntest stream::tests::reset_makes_the_next_packet_the_first_again ... ok\ntest uplink::tests::the_sequence_wraps_at_sixteen_bits ... ok\ntest stream::wire::a_packet_without_a_header_is_left_alone ... ok\ntest stream::wire::carplay_samples_are_big_endian_and_handed_over_ones_are_not ... ok\ntest stream::wire::opus_caps_name_the_clock_rate_and_payload_type ... ok\ntest stream::wire::the_aac_config_holds_object_type_frequency_index_and_channels ... ok\ntest uplink::tests::an_odd_trailing_byte_is_left_alone ... ok\ntest uplink::tests::every_second_byte_leads_on_the_wire ... ok\ntest uplink::tests::the_counters_move_on_by_one_packet_and_its_samples ... ok\ntest stream::tests::airplay_decoder_configs_follow_the_sample_rate ... ok\ntest stream::tests::an_empty_payload_still_reports ... ok\ntest uplink::tests::the_header_carries_the_payload_type_sequence_and_timestamp ... ok\ntest stream::wire::aac_caps_carry_the_rfc_3640_fields_as_strings ... ok\ntest uplink::tests::a_packet_opens_again_with_the_header_as_associated_data ... ok\ntest stream::wire::an_unknown_rate_falls_back_to_the_48k_index ... ok\n\ntest result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+  "scope": "Unchanged Rust stream/uplink packet modules; crypto and host APIs supplied by fixture bindings. No upstream GStreamer, socket, decoder or physical device tested."
+}
