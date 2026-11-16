@@ -147,3 +147,16 @@ static int ce_tm[11];
 void *__gmtime64_r(const long long *t, void *out) { int i; (void)t; for (i = 0; i < 11; i++) ((int *)out)[i] = 0; return out; }
 void *__localtime64_r(const long long *t, void *out) { return __gmtime64_r(t, out); }
 long long __mktime64(void *tm) { (void)tm; return 0; }
+/* musl's isnan/isinf/isfinite macros call __fpclassify (FP_NAN 0, FP_INFINITE 1,
+ * FP_ZERO 2, FP_SUBNORMAL 3, FP_NORMAL 4). Pure bit test, no FPU state. */
+int __fpclassify(double x) { union { double d; unsigned long long u; } v; unsigned e; v.d = x; e = (unsigned)(v.u >> 52) & 0x7ff;
+    if (e == 0x7ff) return (v.u << 12) ? 0 : 1; if (!e) return (v.u << 1) ? 3 : 2; return 4; }
+int __fpclassifyf(float x) { union { float f; unsigned u; } v; unsigned e; v.f = x; e = (v.u >> 23) & 0xff;
+    if (e == 0xff) return (v.u << 9) ? 0 : 1; if (!e) return (v.u << 1) ? 3 : 2; return 4; }
+int mkdir(const char *p, unsigned m) { (void)p; (void)m; ce_errno = 1; return -1; }   /* FFmpeg never creates folders here */
+/* float variants used by the audio decoders (AAC/USAC, TX transforms) */
+extern double atan2(double, double);
+float atan2f(float y, float x) { return (float)atan2(y, x); }
+float atanf(float a) { return (float)atan(a); }
+float cbrtf(float a) { return (float)cbrt(a); }
+long long llrintf(float a) { return (long long)rint(a); }

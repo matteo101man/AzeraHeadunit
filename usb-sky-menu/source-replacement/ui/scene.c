@@ -108,6 +108,7 @@ static void controller_log_state(void);
 static W controller_freq_label[40],controller_vol_label[40];
 static const W *controller_status=L("Open Homebrew from Hyundai Radio or Sound.");
 static void *oemexport(H module,const W *name){return module?GetProcAddressW(module,name):0;}
+#include "ui-sounds.c"
 static void controller_observer_init(void);
 static void controller_observer_apply(void);
 #include "controller-client.c"
@@ -861,7 +862,7 @@ static void gaze_update(void){U32 now=GetTickCount(),dt=now-gaze_clock;int x,y;g
  if(now-gaze_started>=1600){if(gaze_x>-5&&gaze_x<5)gaze_x=0;if(gaze_y>-5&&gaze_y<5)gaze_y=0;}
  if(tap_active&&now-tap_started>=480)tap_active=0;
 }
-static void tap_feedback(int x,int y){tap_x=x;tap_y=y;tap_started=GetTickCount();tap_active=1;}
+static void tap_feedback(int x,int y){tap_x=x;tap_y=y;tap_started=GetTickCount();tap_active=1;gm_ui_sound(GM_SFX_TICK);}
 static H surface,bitmap,oldbitmap;static U32 timer;
 static const int wave[32]={0,6,12,18,23,27,30,31,32,31,30,27,23,18,12,6,0,-6,-12,-18,-23,-27,-30,-31,-32,-31,-30,-27,-23,-18,-12,-6};
 static int wobble(U32 phase,int amplitude){return wave[phase&31]*amplitude/32;}
@@ -1022,7 +1023,7 @@ static const unsigned char selection_audio[5][1004]={
 };
 static void selection_sound(int index){if(index<0||index>=5)return;
 #ifdef AZERA_STANDALONE
- int played=PlaySoundW((const W*)selection_audio[index],0,7);logline(played?L("Windows PCM accepted; amplifier unverified."):L("Selection sound unavailable; highlight remains functional."));
+ gm_ui_sound(GM_SFX_SELECT); /* synthesized UI sound through the prompt-audio route (ui-sounds.c) */
 #else
  static short pcm[2640];int i;for(i=0;i<2640;i++){int pos=i*4/11,fraction=i*4%11,a=(int)selection_audio[index][44+pos]-128,b=(int)selection_audio[index][44+(pos<959?pos+1:959)]-128;pcm[i]=(short)((a*11+(b-a)*fraction)*256/11);}earcon_request(pcm,2640);
 #endif
@@ -1536,18 +1537,15 @@ static void bluetooth_menu_draw_inner(H dc){W text[180],*out;int idle;
   gm_status_label(dc,bt_saved_status,231,339,548,27,15,rgb(72,117,171),0);
   label(dc,L("Bluetooth service unavailable. Pairing controls are not ready."),231,374,548,25,15,rgb(29,61,99),0);
   }
- }else if(bt_menu_page==2){int row,col;static const W*keys[12]={L("1"),L("2"),L("3"),L("4"),L("5"),L("6"),L("7"),L("8"),L("9"),L("*"),L("0"),L("#")};
-  label(dc,bt_dial_display[0]?bt_dial_display:L("Enter phone number"),232,166,548,28,20,rgb(29,61,99),0);
+ }else if(bt_menu_page==2){
+  label(dc,bt_dial_display[0]?bt_dial_display:L("Choose a contact to call"),232,166,548,28,20,rgb(29,61,99),0);
   gm_status_label(dc,bluetooth_call_text(),232,195,548,24,17,rgb(72,117,171),0);
-  for(row=0;row<4;row++)for(col=0;col<3;col++)bluetooth_menu_button(dc,keys[row*3+col],232+col*82,225+row*38,76,!bt_owner_thread&&!bt_owner_stopping&&(!bt_call_ready||bt_call_state!=0||gm_ui_bt_control_ready()));
-  bluetooth_menu_button(dc,L("Call"),493,225,136,gm_ui_bt_control_ready()&&bt_call_ready&&bt_call_state==255&&!bt_owner_thread);
-  bluetooth_menu_button(dc,L("Answer"),642,225,138,gm_ui_bt_control_ready()&&bt_call_ready&&(bt_call_state==4||bt_call_state==5)&&!bt_owner_thread);
-  bluetooth_menu_button(dc,L("Hang up"),493,263,136,gm_ui_bt_control_ready()&&bt_call_ready&&bt_call_state!=255&&!bt_owner_thread);
-  bluetooth_menu_button(dc,L("Contacts"),642,263,138,bt_owner_available&&!bt_owner_thread);
-  bluetooth_menu_button(dc,bt_call_mic?L("Unmute"):L("Mute"),493,301,136,gm_ui_bt_control_ready()&&bt_call_ready&&bt_call_state==0&&!bt_owner_thread);
-  bluetooth_menu_button(dc,L("Audio transfer"),642,301,138,gm_ui_bt_control_ready()&&bt_call_ready&&bt_call_state==0&&!bt_owner_thread);
-  bluetooth_menu_button(dc,L("Delete"),493,339,136,!bt_owner_thread);
-  bluetooth_menu_button(dc,L("+"),642,339,138,!bt_owner_thread);
+  bluetooth_menu_button(dc,L("Call"),362,225,136,gm_ui_bt_control_ready()&&bt_call_ready&&bt_call_state==255&&!bt_owner_thread);
+  bluetooth_menu_button(dc,L("Answer"),511,225,138,gm_ui_bt_control_ready()&&bt_call_ready&&(bt_call_state==4||bt_call_state==5)&&!bt_owner_thread);
+  bluetooth_menu_button(dc,L("Hang up"),362,263,136,gm_ui_bt_control_ready()&&bt_call_ready&&bt_call_state!=255&&!bt_owner_thread);
+  bluetooth_menu_button(dc,L("Contacts"),511,263,138,bt_owner_available&&!bt_owner_thread);
+  bluetooth_menu_button(dc,bt_call_mic?L("Unmute"):L("Mute"),362,301,136,gm_ui_bt_control_ready()&&bt_call_ready&&bt_call_state==0&&!bt_owner_thread);
+  bluetooth_menu_button(dc,L("Audio transfer"),511,301,138,gm_ui_bt_control_ready()&&bt_call_ready&&bt_call_state==0&&!bt_owner_thread);
   gm_status_label(dc,bluetooth_request_text(),231,378,548,25,14,rgb(29,61,99),0);
  }else if(bt_menu_page==3){int i;
   bluetooth_menu_button(dc,L("Previous"),232,166,150,!bt_owner_thread&&bt_contacts_page>0);
@@ -1579,11 +1577,9 @@ static int bluetooth_menu_tap_inner(int x,int y){
  if(x>=696&&y>=84&&y<122){bt_menu_open=0;logline(L("Bluetooth menu Back; audio routing preserved."));return 1;}
  /* tab row removed */
  if(bt_menu_page==2){
-  if(x>=232&&x<478&&y>=225&&y<377){static const unsigned char keys[12]="123456789*0#";int row=(y-225)/38,col=(x-232)/82;if(col<3)bluetooth_dial_key(keys[row*3+col]);return 1;}
-  if(y>=225&&y<263){if(x>=493&&x<629)bluetooth_owner_call(AB_DIAL,0);else if(x>=642&&x<780)bluetooth_owner_call(AB_ANSWER,0);return 1;}
-  if(y>=263&&y<301){if(x>=493&&x<629)bluetooth_owner_call(AB_HANGUP,0);else if(x>=642&&x<780&&!bt_owner_thread&&bt_owner_available){bt_menu_page=3;bt_contacts_page=0;bt_contacts_ready=0;bluetooth_owner_start(BT_OWNER_CONTACTS);}return 1;}
-  if(y>=301&&y<339){if(x>=493&&x<629)bluetooth_owner_call(AB_MIC,!bt_call_mic);else if(x>=642&&x<780)bluetooth_owner_call(AB_TRANSFER,bt_call_audio==0?1:0);return 1;}
-  if(y>=339&&y<377){if(x>=493&&x<629)bluetooth_dial_key(8);else if(x>=642&&x<780)bluetooth_dial_key('+');return 1;}
+  if(y>=225&&y<263){if(x>=362&&x<498)bluetooth_owner_call(AB_DIAL,0);else if(x>=511&&x<649)bluetooth_owner_call(AB_ANSWER,0);return 1;}
+  if(y>=263&&y<301){if(x>=362&&x<498)bluetooth_owner_call(AB_HANGUP,0);else if(x>=511&&x<649&&!bt_owner_thread&&bt_owner_available){bt_menu_page=3;bt_contacts_page=0;bt_contacts_ready=0;bluetooth_owner_start(BT_OWNER_CONTACTS);}return 1;}
+  if(y>=301&&y<339){if(x>=362&&x<498)bluetooth_owner_call(AB_MIC,!bt_call_mic);else if(x>=511&&x<649)bluetooth_owner_call(AB_TRANSFER,bt_call_audio==0?1:0);return 1;}
  }
  if(bt_menu_page==3){
   if(y>=166&&y<204){if(x>=662){bt_menu_page=2;bt_call_at=0;}else if(!bt_owner_thread&&bt_owner_available){if(x>=232&&x<382&&bt_contacts_page)bt_contacts_page--;else if(x>=392&&x<522&&bt_contacts_more)bt_contacts_page++;else if(x<532||x>=652)return 1;bt_contacts_ready=0;bluetooth_owner_start(BT_OWNER_CONTACTS);}return 1;}
@@ -1791,12 +1787,12 @@ static void gm_home_partial(H h){U32 now=GetTickCount()-started,key;RECT d[6];in
 }
 static void gm_redraw_request(H h,int force){
  int visible=IsWindowVisible(h)&&GetForegroundWindow()==h;
- int animated=(tap_active&&(U32)(GetTickCount()-tap_started)<480)||(!gm_page&&!bt_menu_open)||(gm_page==21&&gm_lyrics_thread)||(gm_page==19&&gm_microphone_thread&&!gm_microphone_closing)||(gm_page==22&&gm_iphone_armed)||(gm_page==20&&gm_carplay_video_thread);
+ int animated=(tap_active&&(U32)(GetTickCount()-tap_started)<480)||(!gm_page&&!bt_menu_open)||(gm_page==21&&gm_lyrics_thread)||(gm_page==19&&gm_microphone_thread&&!gm_microphone_closing)||(gm_page==22&&gm_iphone_armed&&gm_iphone_needs_paint())||(gm_page==20&&gm_carplay_video_thread);
  if(gm_redraw_due(&gm_redraw,GetTickCount(),gm_redraw_mode(),visible,animated,force)){if(!force&&animated&&gm_home_partial_ok())gm_home_partial(h);else InvalidateRect(h,0,0);}
 }
 #ifdef AZERA_STANDALONE
 static U32 voice_close_pending;
-static void gm_app_request_close(H h){GM_U32 e=gm_ui_voice_shutdown();gm_dimmer_control_disable();gm_brightness_close();gm_storage_close();gm_lyrics_close();gm_files_close();gm_wifi_close();gm_carplay_close();gm_iphone_close();gm_microphone_shutdown();bluetooth_workers_shutdown();voice_close_pending=1;if(e==GM_OK&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_lyrics_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_iphone_drained()&&gm_microphone_drained()&&bluetooth_workers_drained())DestroyWindow(h);}
+static void gm_app_request_close(H h){GM_U32 e=gm_ui_voice_shutdown();gm_dimmer_control_disable();gm_brightness_close();gm_storage_close();gm_lyrics_close();gm_files_close();gm_wifi_close();gm_carplay_close();gm_iphone_close();gm_music_close();gm_fx_close();gm_sfx_close();gm_microphone_shutdown();bluetooth_workers_shutdown();voice_close_pending=1;if(e==GM_OK&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_lyrics_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_iphone_drained()&&gm_fx_drained()&&gm_microphone_drained()&&bluetooth_workers_drained())DestroyWindow(h);}
 #else
 static void gm_app_request_close(H h){DestroyWindow(h);}
 #endif
@@ -1818,10 +1814,10 @@ static int appproc(H h,U32 m,U32 w,U32 l){
  if(m==0x8053){status_update();gm_redraw_request(h,1);return 0;}
  if(m==0x113&&w==7){if(gm_pen.active&&(!gm_pen_ready(h)||!gm_pen_current(&gm_pen,GetTickCount(),gm_pen_mode())))gm_pen_drop(h);earcon_update(GetTickCount());beat_update(GetTickCount());voice_poll(GetTickCount(),beat_available());
 #ifdef AZERA_STANDALONE
- gm_brightness_poll();gm_storage_poll();gm_files_poll();gm_wifi_poll();gm_carplay_poll();gm_iphone_poll();gm_microphone_poll();
+ gm_brightness_poll();gm_storage_poll();gm_files_poll();gm_wifi_poll();gm_carplay_poll();gm_iphone_poll();gm_microphone_poll();gm_fx_poll();gm_music_poll(GetTickCount());gm_events_poll(GetTickCount());gm_sfx_poll(GetTickCount());
  gm_runtime_snapshot();gm_dimmer_control_poll();if(!gm_lyrics_started)gm_lyrics_open();if(gm_lyrics_poll())gm_redraw_request(h,1);
  bluetooth_menu_poll();
- if(voice_close_pending&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_lyrics_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_iphone_drained()&&gm_microphone_drained()&&bluetooth_workers_drained()){DestroyWindow(h);return 0;}
+ if(voice_close_pending&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_lyrics_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_iphone_drained()&&gm_fx_drained()&&gm_microphone_drained()&&bluetooth_workers_drained()){DestroyWindow(h);return 0;}
 #endif
  /* Polling stays on every tick; only painting is paced on static pages. */homebrew_foreground_sync();if(GetTickCount()-status_polled>=120)status_update();beat_bob=0;gaze_update();frame=(GetTickCount()-started)/40;gm_redraw_request(h,0);return 0;}
  if(m==0x202){int x=gm_pen.x,y=gm_pen.y,i,accept=gm_pen_ready(h)&&gm_pen_end(&gm_pen,(short)(l&65535),(short)(l>>16),GetTickCount(),gm_pen_mode());W trace[100],*out;

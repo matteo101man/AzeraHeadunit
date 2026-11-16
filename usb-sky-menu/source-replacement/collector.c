@@ -224,7 +224,7 @@ void CollectorEntry(void){WC c={0};MSG message={0};
  while(!bluetooth_workers_drained()){bluetooth_workers_shutdown();bluetooth_menu_poll();Sleep(10);}
  gm_brightness_close();while(!gm_brightness_drained()){gm_brightness_poll();Sleep(10);}
  gm_carplay_close();while(!gm_carplay_drained()){gm_carplay_poll();Sleep(10);}
- gm_runtime_close();ExitThread(0);return;
+ gm_runtime_close();ExitThread(gm_exit_code);return;   /* 0x4155: GMarketBoot installs a waiting update, then restarts us */
 failed:
  gm_runtime_close();ExitThread(2);
 }

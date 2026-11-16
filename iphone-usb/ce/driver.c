@@ -9,6 +9,7 @@
 #include "../core/qt.h"
 #include "mirror.h"
 #include "video.h"
+#include "audio.h"
 static HANDLE module,pin,mutex,mapping,device,in_pipe,out_pipe,abandoned;
 static IPStatus *status;static CEUSB api;static unsigned abandoned_transfer;
 static volatile int32_t running,stopping;static unsigned generation;
@@ -471,6 +472,38 @@ static void video_put(uint32_t at,const uint8_t *p,unsigned n){
     uint32_t pos=at%IP_VIDEO_RING,first=IP_VIDEO_RING-pos;if(first>n)first=n;
     ip_copy(video->ring+pos,p,first);if(n>first)ip_copy(video->ring,p+first,n-first);
 }
+/* ---- Live audio (continuous capture only): AFMT announces the format; each
+ * EAT ("eat!") carries interleaved LPCM in its 'sdat' atom, like FEED video. */
+static HANDLE audio_mapping;static IPAudio *audio;static uint32_t audio_rate=48000,audio_channels=2,audio_bits=16;
+static void audio_open(void){
+    if(!audio_mapping)audio_mapping=CreateFileMappingW((HANDLE)0xffffffffu,0,4,0,sizeof(IPAudio),IP_AUDIO_NAME);
+    if(!audio&&audio_mapping)audio=(IPAudio*)MapViewOfFile(audio_mapping,2,0,0,sizeof(IPAudio));
+    if(!audio)return;
+    audio->state=0;audio->magic=IP_AUDIO_MAGIC;audio->size=sizeof(IPAudio);audio->session++;audio->packets=audio->dropped=0;
+    audio->rate=audio_rate;audio->channels=audio_channels;audio->bits=audio_bits;audio->heartbeat=GetTickCount();audio->state=1;
+}
+static void audio_close(void){if(audio){audio->state=0;audio->heartbeat=GetTickCount();}}
+/* AFMT: ... double sample rate, 'lpcm' (stored "mcpl"), flags, bytes/packet,
+ * frames/packet, bytes/frame, channels, bits. The double is decoded by hand. */
+static void audio_format(const uint8_t *m,unsigned n){unsigned i;
+    for(i=28;i+28<=n;i++)if(m[i]=='m'&&m[i+1]=='c'&&m[i+2]=='p'&&m[i+3]=='l'){
+        uint32_t lo=ip_le32(m+i-8),hi=ip_le32(m+i-4),e=(hi>>20)&0x7ffu,rate=0,ch=ip_le32(m+i+20),bits=ip_le32(m+i+24);
+        if(e>=1023u&&e<1023u+20u){uint32_t mant=(hi&0xfffffu)|0x100000u;unsigned sh=e-1023u; /* rate = 1.mant * 2^sh */
+            rate=sh>=20u?mant<<(sh-20u):(mant>>(20u-sh));(void)lo;}
+        if(rate>=8000&&rate<=96000&&ch>=1&&ch<=2&&bits==16){audio_rate=rate;audio_channels=ch;audio_bits=bits;
+            if(audio){audio->rate=rate;audio->channels=ch;audio->bits=bits;}}
+        return;}
+}
+static void audio_feed(const uint8_t *m,unsigned n){
+    unsigned at=28,size;const uint8_t *sdat=0;unsigned len=0,frame;uint32_t w,pos,first;
+    if(!audio||n<28)return;
+    while(at+8<=n){size=ip_le32(m+at);if(size<8||at+size>n)break;
+        if(m[at+4]=='t'&&m[at+5]=='a'&&m[at+6]=='d'&&m[at+7]=='s'){sdat=m+at+8;len=size-8;break;}at+=size;}
+    frame=audio_channels*2u;if(!sdat||!len||!frame)return;len-=len%frame;if(!len||len>IP_AUDIO_RING/4){audio->dropped++;return;}
+    w=audio->write;pos=w%IP_AUDIO_RING;first=IP_AUDIO_RING-pos;if(first>len)first=len;
+    ip_copy(audio->ring+pos,sdat,first);if(len>first)ip_copy(audio->ring,sdat+first,len-first);
+    audio->packets++;audio->heartbeat=GetTickCount();audio->write=w+len;
+}
 static void video_open(void){
     if(!video_mapping)video_mapping=CreateFileMappingW((HANDLE)0xffffffffu,0,4,0,sizeof(IPVideo),IP_VIDEO_NAME);
     if(!video&&video_mapping)video=(IPVideo*)MapViewOfFile(video_mapping,2,0,0,sizeof(IPVideo));
@@ -478,8 +511,9 @@ static void video_open(void){
     video->state=0;video->magic=IP_VIDEO_MAGIC;video->size=sizeof(IPVideo);video->session++;
     video->records=video->keys=video->dropped=video->width=video->height=0;video->heartbeat=GetTickCount();
     video->last_key=video->write;video_params_len=0;video_nal_len=4;video->state=1;
+    audio_open();
 }
-static void video_close(void){if(video){video->state=0;video->heartbeat=GetTickCount();}}
+static void video_close(void){if(video){video->state=0;video->heartbeat=GetTickCount();}audio_close();}
 /* avcC: version 1, profile, compat, level, 0xFC|nal_len-1, 0xE0|nsps, {be16 len, sps}..., npps, {be16 len, pps}... */
 static void video_avcc(const uint8_t *p,unsigned n){
     unsigned q=6,i,k,len,out=0,count;if(n<7||p[0]!=1)return;
@@ -497,6 +531,8 @@ static void video_feed(const uint8_t *m,unsigned n){
     unsigned at=28,size,q,len,payload,key=0,i;const uint8_t *sdat=0;unsigned sdat_len=0;uint32_t w,start;uint8_t head[12];
     if(video&&n>=20&&ip_le32(m+4)==QT_SYNC&&ip_le32(m+16)==QT_CVRP){ /* the format also arrives with CVRP */
         for(i=20;i+9<=n;i++)if(m[i]=='v'&&m[i+1]=='t'&&m[i+2]=='a'&&m[i+3]=='d'&&m[i+4]==1){video_avcc(m+i+4,n-i-4);break;}return;}
+    if(n>=20&&ip_le32(m+4)==QT_SYNC&&ip_le32(m+16)==QT_AFMT){audio_format(m,n);return;}
+    if(n>=28&&ip_le32(m+4)==QT_ASYN&&ip_le32(m+16)==QT_EAT){audio_feed(m,n);return;}
     if(!video||n<28||ip_le32(m+4)!=QT_ASYN||ip_le32(m+16)!=QT_FEED)return;
     while(at+8<=n){size=ip_le32(m+at);if(size<8||at+size>n)break;
         if(m[at+4]=='c'&&m[at+5]=='s'&&m[at+6]=='d'&&m[at+7]=='f'){ /* 'fdsc': find the avcC value ('datv') */

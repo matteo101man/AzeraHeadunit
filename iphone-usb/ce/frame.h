@@ -18,7 +18,8 @@ typedef struct {
     volatile uint32_t viewer,sequence,front;
     uint32_t dims[2];                  /* width | height << 16 of each buffer */
     uint32_t src_width,src_height,decoded,shown,resyncs,decode_ms,errors,session;
-    uint32_t reserved[8];
+    uint32_t rotate;                   /* G Market view: 0 portrait fit, 1 landscape (turned 90 degrees, phone top on the left), 2 portrait stretched to 800x480 */
+    uint32_t reserved[7];
     uint16_t pixels[2][IP_FRAME_W*IP_FRAME_H];
 } IPFrame;
 #endif

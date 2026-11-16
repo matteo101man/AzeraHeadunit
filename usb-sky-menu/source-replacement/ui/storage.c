@@ -127,7 +127,7 @@ static void gm_storage_draw(H dc){U32 i;W text[100],*out;
   out=controller_copy(text,L("Entries "));out=gm_system_info_unsigned(out,gm_storage_job.offset+gm_storage_page*4+1);out=controller_copy(out,L(" - "));
   i=(gm_storage_page+1)*4;if(i>gm_storage_job.count)i=gm_storage_job.count;out=gm_system_info_unsigned(out,gm_storage_job.offset+i);
   controller_copy(out,gm_storage_job.limited?L(". More available with Next."):L(". End of folder."));
- }else controller_copy(text,L("Read-only USB storage. Tap a file for a hex preview."));
+ }else controller_copy(text,L("Tap a song to play it. Other files show a preview."));
  label(dc,text,30,392,730,28,16,rgb(29,61,99),0);
 }
 static int gm_storage_tap(int x,int y){U32 i;W path[260];
@@ -146,6 +146,7 @@ static int gm_storage_tap(int x,int y){U32 i;W path[260];
   i=gm_storage_page*4+(U32)(y-104)/56;if(i>=gm_storage_job.count)return 1;
   if(gm_storage_join(path,gm_storage_path,gm_storage_job.entries[i].name)){
    if(gm_storage_job.entries[i].attr&16){controller_copy(gm_storage_path,path);gm_storage_open();}
+   else if(gm_music_is_audio(gm_storage_job.entries[i].name))gm_music_play(path);
    else if(!gm_lyrics_select(path))gm_storage_start(1,path);
   }
  }

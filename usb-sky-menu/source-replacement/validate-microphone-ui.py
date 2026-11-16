@@ -83,11 +83,12 @@ assert x.word('gm_microphone_gain')==1024 and not x.jobs
 for _ in range(30):x.touch(200,337)
 assert x.word('gm_microphone_gain')==64
 cases.append('Centered settings, icon controls and bounded gain edits never start capture')
-for source,tap in ((2,400),(3,590)):
- x=UI();x.set('gm_page',19);x.touch(tap,100);x.touch(400,337)
- assert x.word('gm_microphone_source')==source and x.word('gm_microphone_ui_error')==120 and not x.jobs and 'Active: --' in x.paint()
- assert any('not available yet' in t for t in x.status_details())
-cases.append('Android and iPhone choices never pretend a stream or microphone is active')
+# Android/iPhone microphones stay grayed out until the device is detected (no phone link and
+# no USB iPhone in this fixture): tapping them keeps the car microphone and starts nothing.
+for tap in (400,590):
+ x=UI();x.set('gm_page',19);before=x.word('gm_microphone_source');x.touch(tap,100)
+ assert x.word('gm_microphone_source')==before and not x.jobs and not x.word('gm_microphone_thread')
+cases.append('Undetected Android and iPhone microphones are grayed out and cannot be selected')
 for fault in (None,'owners','exclusive','voice','open','prepare','start','add','reset','unprepare','wave-close','stale','stall','owner-appears','snapshot-lock'):
  x=UI(fault);x.set('gm_page',19);x.touch(400,337);assert x.word('gm_microphone_thread')
  h=x.run_worker();assert x.word('gm_microphone_thread')==0 and h in x.closed
@@ -104,11 +105,10 @@ x=UI('join-close');x.set('gm_page',19);x.touch(400,337);h=x.run_worker();assert 
 before=len(x.jobs);x.touch(400,337);assert len(x.jobs)==before
 x.mic_fault=None;x.call('gm_microphone_poll');assert not x.word('gm_microphone_thread')
 cases.append('Failed thread-handle cleanup retains owner memory and prevents restart until close succeeds')
+# The Android microphone is grayed out (not detected), so tapping it during car capture changes nothing.
 x=UI();x.set('gm_page',19);x.touch(400,337);x.touch(400,100)
-assert x.word('gm_microphone_source')==2 and x.word('gm_microphone_closing') and x.events[x.word('gm_microphone_stop')]
-x.run_worker();assert 'waveInOpen' not in x.wave_calls and 'Active: --' in x.paint()
-x.touch(400,337);assert x.word('gm_microphone_ui_error')==120
-cases.append('Source handover cancels and joins previous source before refusing an unavailable phone backend')
+assert x.word('gm_microphone_source')==1 and not x.word('gm_microphone_closing') and x.word('gm_microphone_thread')
+cases.append('An undetected phone microphone cannot interrupt a running car-microphone capture')
 for mode in ('back','footer','shutdown'):
  x=UI();x.set('gm_page',19);x.touch(400,337)
  if mode=='back':x.touch(400,396);assert x.word('gm_page')==3

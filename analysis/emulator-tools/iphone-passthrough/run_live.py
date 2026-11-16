@@ -13,7 +13,7 @@ HOST = TOOLS / 'phys-host'; DEVICE = HOST / 'devices/azera-test'
 USBIPD = r'C:\Program Files\usbipd-win\usbipd.exe'
 ap = argparse.ArgumentParser(); ap.add_argument('--mode', default='4', choices=list('1234'))
 ap.add_argument('--minutes', type=int, default=30); ap.add_argument('--no-attach', action='store_true'); ap.add_argument('--verbose', action='store_true'); ap.add_argument('--short-fix', action='store_true', help='emulator-only HCD receive-fix ROM')
-ap.add_argument('--stage', action='append', default=[], help='extra file copied to the \DiskA3 root'); ap.add_argument('--autorun', help='CE executable to copy to \DiskA3 and start at boot (instead of the app)'); ap.add_argument('--gmarket', action='store_true', help='run G Market (with the iPhone screen page) instead of the lab test app'); ap.add_argument('--native', metavar='LIBUSB0_DLL', help='Windows-native bridge via libusb0 (no usbipd/WSL)'); ap.add_argument('--bridge-python', default=sys.executable, help='python with pyusb for --native'); ap.add_argument('--rom', help='alternate emulator-only ROM image'); ap.add_argument('--replay-capture', help='capture-mode descriptor JSON for the replay phone model'); ap.add_argument('--replay', help='descriptor JSON for replay_peer.py instead of the real phone (implies --no-attach)')
+ap.add_argument('--stage-gm', dest='stage_gm', action='append', default=[], help='extra file copied into the GMarket folder (with --gmarket)'); ap.add_argument('--stage', action='append', default=[], help='extra file copied to the \DiskA3 root'); ap.add_argument('--autorun', help='CE executable to copy to \DiskA3 and start at boot (instead of the app)'); ap.add_argument('--gmarket', action='store_true', help='run G Market (with the iPhone screen page) instead of the lab test app'); ap.add_argument('--native', metavar='LIBUSB0_DLL', help='Windows-native bridge via libusb0 (no usbipd/WSL)'); ap.add_argument('--bridge-python', default=sys.executable, help='python with pyusb for --native'); ap.add_argument('--rom', help='alternate emulator-only ROM image'); ap.add_argument('--replay-capture', help='capture-mode descriptor JSON for the replay phone model'); ap.add_argument('--replay', help='descriptor JSON for replay_peer.py instead of the real phone (implies --no-attach)')
 opt = ap.parse_args()
 if opt.replay or opt.native: opt.no_attach = True
 
@@ -50,8 +50,13 @@ if opt.gmarket:
     shutil.copyfile(dist / 'AzeraIPhone.dll', gm / 'AzeraIPhone.dll')
     video_exe = ROOT / 'iphone-usb/decoder/build/AzeraIPhoneVideo.exe'  # live picture decoder (FFmpeg H.264)
     if video_exe.exists(): shutil.copyfile(video_exe, gm / 'AzeraIPhoneVideo.exe')
+    # Emulator-only: CERF's wave device 0 model overflows the host stack; the player uses device 1 here.
+    (gm / 'AzeraMusic.device1').write_text('Emulator only. The car uses wave device 0 (factory music output).'+chr(10))
+    for helper in ('AzeraMusic.exe',):  # USB music player (FFmpeg audio)
+        if (ROOT / 'iphone-usb/decoder/build' / helper).exists(): shutil.copyfile(ROOT / 'iphone-usb/decoder/build' / helper, gm / helper)
     # Emulator-only: let G Market start its hardware transport against the simulated car.
     (gm / 'GM-TRANSPORT-EMULATOR-ONLY.marker').write_text('Emulator preview only. Never copy to the car.\n')
+    for extra in opt.stage_gm: shutil.copyfile(extra, gm / Path(extra).name)  # e.g. GMarketBoot.exe + manifest.txt (installed layout)
 
 # 3. Bridge in WSL (root, for raw USB access).
 bridge_log = (run / 'bridge.log').open('wb')

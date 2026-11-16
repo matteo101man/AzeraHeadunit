@@ -5,9 +5,12 @@
 static int gm_page; /* 0 retains the original sky/K.K. scene */
 #include "clock-format.c"
 #include "clock.c"
+#include "boot-health.c"
 #include "system-info.c"
 static int gm_lyrics_select(const W*);
+static int gm_music_is_audio(const W*);static void gm_music_play(const W*);
 #include "storage.c"
+#include "file-explorer.c"
 #include "time-zone.c"
 #include "brightness.c"
 #include "phone-files.c"
@@ -16,6 +19,8 @@ static int gm_lyrics_select(const W*);
 #include "microphone.c"
 #include "carplay.c"
 #include "iphone.c"
+#include "car-source.c"
+#include "music-player.c"
 #include "lyrics.c"
 static void gm_dimmer_control_disable(void);
 #include "brightness-preference.c"
@@ -23,13 +28,13 @@ static void gm_dimmer_control_disable(void);
 #include "vehicle-status.c"
 #include "radio-presets.c"
 #include "radio-controls.c"
-static const W*gm_page_titles[]={L("Home"),L("Sources"),L("Phone"),L("Settings"),L("Vehicle"),L("Clock / date"),L("System information"),L("Time zone / DST"),L("Clock format"),L("Display brightness"),L("Saved brightness"),L("Display dimming"),L("Radio presets"),L("USB / SSD files"),L("File transfers"),L("Wi-Fi"),L("Wi-Fi password"),L("Radio controls"),L("Sound"),L("Microphone"),L("CarPlay"),L("Lyrics"),L("iPhone screen")};
+static const W*gm_page_titles[]={L("Home"),L("Sources"),L("Phone"),L("Settings"),L("Vehicle"),L("Clock / date"),L("System information"),L("Time zone / DST"),L("Clock format"),L("Display brightness"),L("Saved brightness"),L("Display dimming"),L("Radio presets"),L("USB / SSD files"),L("File transfers"),L("Wi-Fi"),L("Wi-Fi password"),L("Radio controls"),L("Sound"),L("Microphone"),L("CarPlay"),L("Lyrics"),L("iPhone screen"),L("Head unit files"),L("Car source"),L("Now playing")};
 /* Visible Sources tiles, mapped to the original source indices so each keeps its
  * behaviour (1 FM, 3 USB, 4 CD, 6 AUX, 7 Bluetooth). AM, Satellite and iPod removed. */
 static const W*gm_sources[]={L("FM / HD"),L("USB"),L("CD"),L("AUX"),L("Bluetooth")};
 static const int gm_source_map[]={1,3,4,6,7};
-static const W*gm_settings[]={L("Sound / amplifier"),L("Clock / date"),L("Display / dimmer"),L("Voice commands"),L("System information"),L("Wi-Fi"),L("Lyrics")};
-static const W*gm_phone[]={L("Pair / saved phones"),L("Music controls"),L("Saved contacts"),L("Dial / call controls"),L("File transfers"),L("CarPlay"),L("iPhone screen")};
+static const W*gm_settings[]={L("Sound / amplifier"),L("Clock / date"),L("Display / dimmer"),L("Voice commands"),L("System information"),L("Wi-Fi"),L("Lyrics"),L("Files")};
+static const W*gm_phone[]={L("Pair / saved phones"),L("Music controls"),L("Saved contacts"),L("Call controls"),L("File transfers"),L("CarPlay"),L("iPhone screen")};
 /* The bottom bar only changes with the selected page (and during a tap bounce),
  * so it is drawn live once per page and then copied from a cache: drawing its
  * rounded buttons and alpha-blended icons every frame cost ~80 ms in the emulator. */
@@ -50,8 +55,11 @@ static void gm_draw_navigation(H dc){int i,key=gm_page*2+(bt_menu_open?1:0);
 }
 static const W*gm_source_subtitle(int i){GM_RADIO_VIEW v;
  if(gm_page==3&&i==0)return L("Open volume and mute");
- if(gm_page==1&&i<5&&gm_source_map[i]==3)return L("Browse USB / SSD files");
+ if(gm_page==1&&i<5&&gm_source_map[i]==3)return L("Play music from USB");
  if(gm_page==1&&i<5&&gm_source_map[i]<2)return L("Open radio controls");
+ if(gm_page==1&&i<5&&gm_source_map[i]==4)return L("Switch the car to CD");
+ if(gm_page==1&&i<5&&gm_source_map[i]==6)return L("Switch the car to AUX");
+ if(gm_page==1&&i<5&&gm_source_map[i]==7)return L("Bluetooth audio");
  return L("Unavailable");
 }
 static int gm_draw_page(H dc){int i;const W**items=0;int count=0;
@@ -66,6 +74,9 @@ static int gm_draw_page(H dc){int i;const W**items=0;int count=0;
  if(gm_page==21){gm_lyrics_draw(dc);gm_draw_navigation(dc);return 1;}
  if(gm_page==22){gm_iphone_draw(dc);gm_draw_navigation(dc);return 1;}
  if(gm_page==14){gm_files_draw(dc);gm_draw_navigation(dc);return 1;}
+ if(gm_page==23){gm_fx_draw(dc);gm_draw_navigation(dc);return 1;}
+ if(gm_page==24){gm_cs_draw(dc);gm_draw_navigation(dc);return 1;}
+ if(gm_page==25){gm_music_draw(dc);gm_draw_navigation(dc);return 1;}
  if(gm_page==15){gm_wifi_draw(dc);gm_draw_navigation(dc);return 1;}
  if(gm_page==16){gm_wifi_password_draw(dc);gm_draw_navigation(dc);return 1;}
  if(gm_page==2&&bt_menu_open){bluetooth_menu_draw(dc);gm_draw_navigation(dc);return 1;}
@@ -84,7 +95,7 @@ static int gm_draw_page(H dc){int i;const W**items=0;int count=0;
  if(gm_page==11){gm_dimmer_control_draw(dc);gm_draw_navigation(dc);return 1;}
  if(gm_page==12){gm_presets_draw(dc);gm_draw_navigation(dc);return 1;}
  if(gm_page==13){gm_storage_draw(dc);gm_draw_navigation(dc);return 1;}
- if(gm_page==1){items=gm_sources;count=5;}else if(gm_page==2){items=gm_phone;count=7;}else if(gm_page==3){items=gm_settings;count=7;}
+ if(gm_page==1){items=gm_sources;count=5;}else if(gm_page==2){items=gm_phone;count=7;}else if(gm_page==3){items=gm_settings;count=8;}
  if(gm_page==4){gm_vehicle_status_draw(dc);gm_draw_navigation(dc);return 1;}
  for(i=0;i<count;i++){int x=GM_HUB_LEFT+(i%2)*GM_HUB_STEP,y=74+(i/2)*82,icon=-1,symbol=-1;
   if(gm_page==1){if(i<2)icon=GM_AERO_RADIO;else if(i==3)icon=GM_AERO_STORAGE;else if(i==7)icon=GM_AERO_PHONE;}
@@ -96,10 +107,10 @@ static int gm_draw_page(H dc){int i;const W**items=0;int count=0;
     * so no two tiles in a menu look alike. icon>=0: aero artwork; else symbol. */
    static const W*cap[3][8]={{L("FM / HD"),L("USB"),L("CD"),L("AUX"),L("Bluetooth"),0,0,0},
     {L("Pair phone"),L("Music"),L("Contacts"),L("Calls"),L("Files"),L("CarPlay"),L("Mirror"),0},
-    {L("Sound"),L("Clock"),L("Display"),L("Voice"),L("Info"),L("Wi-Fi"),L("Lyrics"),0}};
+    {L("Sound"),L("Clock"),L("Display"),L("Voice"),L("Info"),L("Wi-Fi"),L("Lyrics"),L("Files")}};
    static const int aero[3][8]={{GM_AERO_RADIO,GM_AERO_STORAGE,-1,-1,GM_AERO_PHONE,-1,-1,-1},
     {-1,-1,-1,GM_AERO_PHONE,GM_AERO_STORAGE,GM_AERO_DISPLAY,-1,-1},
-    {GM_AERO_SOUND,GM_AERO_CLOCK,GM_AERO_DISPLAY,GM_AERO_MIC,GM_AERO_INFO,GM_AERO_WIFI,-1,-1}};
+    {GM_AERO_SOUND,GM_AERO_CLOCK,GM_AERO_DISPLAY,GM_AERO_MIC,GM_AERO_INFO,GM_AERO_WIFI,-1,GM_AERO_STORAGE}};
    static const int sym[3][8]={{-1,-1,GM_ICON_DISC,GM_ICON_PLUG,-1,-1,-1,-1},
     {GM_ICON_PLUS,GM_ICON_PLAY,GM_ICON_CONTACTS,-1,-1,-1,GM_ICON_IPHONE,-1},
     {-1,-1,-1,-1,-1,-1,GM_ICON_LIST,-1}};
@@ -124,6 +135,9 @@ static int gm_page_tap(int x,int y){int i;
  if(y>=GM_NAV_TOP)return 1;
  if(!gm_page)return 0;
  if(gm_page==14){gm_files_tap(x,y);return 1;}
+ if(gm_page==23){gm_fx_tap(x,y);return 1;}
+ if(gm_page==24){gm_cs_tap(x,y);return 1;}
+ if(gm_page==25){gm_music_tap(x,y);return 1;}
  if(gm_page==15){gm_wifi_tap(x,y);return 1;}
  if(gm_page==16){gm_wifi_password_tap(x,y);return 1;}
  if(gm_page==2){
@@ -155,8 +169,9 @@ static int gm_page_tap(int x,int y){int i;
  if(gm_page==13){gm_storage_tap(x,y);return 1;}
  if(gm_page==4){gm_vehicle_status_tap(x,y);return 1;}
  if(gm_page==3){
-  for(i=0;i<7;i++){int left=GM_HUB_LEFT+(i%2)*GM_HUB_STEP,top=74+(i/2)*82;
+  for(i=0;i<8;i++){int left=GM_HUB_LEFT+(i%2)*GM_HUB_STEP,top=74+(i/2)*82;
    if(x>=left&&x<left+GM_HUB_WIDTH&&y>=top&&y<top+70){
+    if(i==7){gm_page=23;gm_fx_open();return 1;}
     if(i==0){gm_page=18;gm_sound_page_open();return 1;}
     if(i==1){gm_page=5;gm_clock_open();return 1;}
     if(i==2){gm_page=9;gm_brightness_open(app);return 1;}
@@ -168,9 +183,28 @@ static int gm_page_tap(int x,int y){int i;
   }
  }
  if(gm_page==1){
-  i=gm_source_hit(x,y);if(i>=5)return 1;if(i>=0){i=gm_source_map[i];if(i==7){gm_page=2;bluetooth_menu_open_page(0);}
-   else if(i==3){gm_page=13;gm_storage_open();}
+  i=gm_source_hit(x,y);if(i>=5)return 1;if(i>=0){i=gm_source_map[i];if(i==7){gm_page=24;gm_cs_open(GM_MODE_LOCAL);}
+   else if(i==4){gm_page=24;gm_cs_open(GM_MODE_CD);}
+   else if(i==6){gm_page=24;gm_cs_open(GM_MODE_AUX);}
+   else if(i==3){if(gm_music_active)gm_page=25;else{gm_page=13;gm_storage_open();}}
    else if(i<2){gm_page=17;}
    else gm_ui_command(GM_SOURCE,i+1);return 1;}}
- controller_status=L("This function is awaiting a verified adapter.");return 1;
+ controller_status=L("This function is awaiting a verified adapter.");gm_ui_sound(GM_SFX_ERROR);return 1;
+}
+
+/* Event sounds: page open/back, iPhone / mirror / USB drive connect and
+ * disconnect, iPhone faults, and a start-up jingle. Polled from the UI timer. */
+static int gm_events_depth(int page){return page==0?0:page<=4?1:2;}
+static void gm_events_poll(U32 now){static U32 started,primed,last_page,iphone,stream,usb,fault;U32 v;
+ gm_boot_poll(now);
+ if(!started){started=now|1u;last_page=(U32)gm_page;gm_iphone_presence_wanted=1;return;}
+ if(!primed){if((U32)(now-started)<1500)return;primed=1;
+  iphone=(U32)gm_iphone_present();stream=(U32)gm_iphone_streaming();usb=(U32)gm_usb_present();gm_ui_sound(GM_SFX_BOOT);return;}
+ if((U32)gm_page!=last_page){gm_ui_sound(gm_events_depth(gm_page)<gm_events_depth((int)last_page)?GM_SFX_BACK:GM_SFX_OPEN);last_page=(U32)gm_page;}
+ v=(U32)gm_iphone_present();if(v!=iphone){gm_ui_sound(v?GM_SFX_CONNECT:GM_SFX_DISCONNECT);iphone=v;}
+ v=(U32)gm_iphone_streaming();if(v!=stream){gm_ui_sound(v?GM_SFX_CONNECT:GM_SFX_DISCONNECT);stream=v;}
+ v=(U32)gm_usb_present();if(v!=usb){gm_ui_sound(v?GM_SFX_CONNECT:GM_SFX_DISCONNECT);usb=v;}
+ v=gm_iphone_status_valid&&gm_iphone_status.state==GM_IP_FAULT&&gm_iphone_status.error!=0x212c;
+ if(gm_iphone_mirror_valid&&gm_iphone_mirror.state==GM_IP_FAULT&&gm_iphone_mirror.error!=0x212c)v=1;
+ if(v&&!fault)gm_ui_sound(GM_SFX_ERROR);fault=v;
 }

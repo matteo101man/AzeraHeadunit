@@ -78,7 +78,7 @@ cases = []
 def check(name, fn): fn(); cases.append(name)
 def browse():
     x = Storage([('Music', 16, 0, 0), ('song.mp3', 0, 0, 8192)])
-    x.set('gm_page', 1); x.touch(500, 190)
+    x.set('gm_page', 1); x.touch(585, 108)  # Sources hub: USB tile (right column, first row)
     assert x.word('gm_page') == 13 and not x.calls
     x.finish(); assert x.word('gm_storage_ready') == 1
     text = x.paint(); assert 'Music' in text and 'song.mp3' in text
@@ -89,14 +89,20 @@ def browse():
     x.touch(50, 350); x.finish(); assert x.calls[-2][1] == '\\DiskB\\*'
 check('USB tile starts async read-only browse; folder entry/up cannot escape DiskB', browse)
 def preview():
-    x = Storage([('song.mp3', 0, 0, 8192)])
+    x = Storage([('data.bin', 0, 0, 8192)])
     x.call('gm_storage_open'); x.finish(); x.call('gm_storage_tap', 100, 120)
     assert not any(c[0] == 'read' for c in x.calls)
-    x.finish(); assert ('read', '\\DiskB\\song.mp3') in x.calls
+    x.finish(); assert ('read', '\\DiskB\\data.bin') in x.calls
     x.set('gm_page', 13); text = x.paint()
     assert '00 01 02' in text and '3E 3F' in text
     assert 52 in x.closed
 check('File selection performs bounded 64-byte read on worker and displays exact bytes', preview)
+def audio():
+    # Audio files go to the USB music player (AzeraMusic.exe), not the hex preview.
+    x = Storage([('song.mp3', 0, 0, 8192)])
+    x.call('gm_storage_open'); x.finish(); jobs = len(x.jobs); x.call('gm_storage_tap', 100, 120)
+    assert not any(c[0] == 'read' for c in x.calls) and len(x.jobs) == jobs
+check('Audio file selection hands the song to the music player instead of reading a preview', audio)
 def bounds():
     files = [('.',16,0,0), ('..',16,0,0), ('bad\\name',0,0,0), ('link',0x400,0,0)]
     files += [(f'file{i}',0,1,0) for i in range(100)]

@@ -1,0 +1,26 @@
+/* Stand-in for GMarket.exe / HGaMedia.exe in host tests. Its own directory
+ * holds behavior.txt: healthy | crash | update | healthy-exit. It appends
+ * "<ROLE> <VERSION> <behavior>" to <root>\runs.log (root from FAKE_ROOT). */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <windows.h>
+#ifndef ROLE
+#define ROLE "app"
+#endif
+#ifndef VERSION
+#define VERSION "1"
+#endif
+int main(void){char dir[MAX_PATH],beh[64]="healthy",p[MAX_PATH];const char*root=getenv("FAKE_ROOT");FILE*f;char*s;
+ GetModuleFileNameA(0,dir,MAX_PATH);s=strrchr(dir,'\\');if(s)*s=0;
+ snprintf(p,sizeof p,"%s\\behavior.txt",dir);f=fopen(p,"r");if(f){if(fscanf(f,"%63s",beh)!=1)strcpy(beh,"healthy");fclose(f);}
+ if(!strcmp(ROLE,"factory"))strcpy(beh,"factory");
+ snprintf(p,sizeof p,"%s\\runs.log",root?root:".");f=fopen(p,"a");if(f){fprintf(f,"%s %s %s\n",ROLE,VERSION,beh);fclose(f);}
+ if(!strcmp(ROLE,"app")&&!strstr(GetCommandLineA(),"/ucomh-media"))return 9;   /* the launcher must ask for Media mode */
+ snprintf(p,sizeof p,"%s\\boot.pending",dir);
+ if(!strcmp(beh,"crash"))return 3;
+ if(!strcmp(beh,"factory"))return 0;
+ Sleep(300);DeleteFileA(p);                      /* "UI is up" */
+ Sleep(2600);                                     /* let the launcher notice */
+ if(!strcmp(beh,"update"))return 0x4155;
+ return 0;}

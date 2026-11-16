@@ -60,6 +60,12 @@ class UI:
   if name=='GetTickCount':r=self.clock
   elif name=='SetDIBitsToDevice':self.icons.append((a[1],a[2],a[3],self.words(sp,1)[0]));r=self.words(sp,5)[4]
   elif name=='CreateCompatibleDC':self.gdi_next+=1;r=self.gdi_next
+  elif name=='CreateCompatibleBitmap':self.gdi_next+=1;r=self.gdi_next  # navigation bar cache (pages.c)
+  elif name=='BitBlt':r=1
+  elif name=='GetWindowThreadProcessId':r=0  # window/process query used by later UI pages; not part of these checks
+  elif name in ('CreateFileMappingW','MapViewOfFile','GetModuleFileNameW','CreateProcessW'):r=0  # helper processes (music, video) unavailable in this harness
+  elif name=='FindFirstFileW':r=0xffffffff  # update-inbox check (ui/boot-health.c); no inbox in this harness
+  elif name=='SetViewportOrgEx':r=1  # GDI/window call added by the UI overhaul; no observable state for these checks
   elif name=='CreateDIBSection':
    header=self.words(a[1],10);width,height=header[1:3];assert header[0]==40 and header[3]==0x200001
    self.gdi_next+=1;r=self.gdi_next;self.put(a[3],self.gdi_ptr);self.gdi_bitmaps[r]=(self.gdi_ptr,width,height);self.gdi_ptr+=width*height*4;self.gdi_headers.append(header)
@@ -115,16 +121,18 @@ def routes():
   text=x.paint();assert 'Phone' in text and len(x.icons)>=5
   for _,xx,yy,w,h in x.labels:assert xx>=0 and yy>=0 and xx+w<=800 and yy+h<=480
   x.touch(102,438);assert x.word('gm_page')==0 and not x.word('bt_menu_open')
- x=UI();x.set('gm_page',1);x.touch(585,350);assert x.word('gm_page')==2 and x.word('bt_menu_page')==0
-check('All four Phone hub tiles and Bluetooth Source route actual full menu; footer remains usable and label bounds fit',routes)
+ # Sources > Bluetooth (left column, third row) opens the car-source page for Bluetooth audio (mode 0x20).
+ x=UI();x.set('gm_page',1);x.touch(200,272);assert x.word('gm_page')==24 and x.word('gm_cs_mode')==0x20
+check('All four Phone hub tiles route the full menu, Sources Bluetooth opens Bluetooth audio; footer remains usable and label bounds fit',routes)
 def draft():
+ # Manual dialing removed (2026-11-15): the Calls page has no keypad; numbers come from Contacts.
  x=UI();x.set('gm_page',2);x.touch(585,190);x.finish();assert not x.word('bt_owner_thread')
- for point in [(270,244),(352,244),(434,244)]:x.touch(*point)
- assert x.wide(symbols['bt_dial_display'])=='123' and not x.packets
- x.touch(560,358);assert x.wide(symbols['bt_dial_display'])=='12'
- x.touch(560,244);assert not x.packets and not x.word('bt_owner_thread')
+ for point in [(165,244),(247,244),(329,244),(165,358),(455,358),(595,358)]:x.touch(*point)  # former keypad/Delete/+ spots (centred)
+ assert x.wide(symbols['bt_dial_display'])=='' and not x.packets
+ text=x.paint();assert 'Choose a contact to call' in text and not any(l[0] in ('1','2','3','Delete','+') for l in x.labels)
+ x.touch(324,244);assert not x.packets and not x.word('bt_owner_thread')
  assert 'not initialized' in x.wide(x.word('bt_request_status'))
-check('Absent service allows keypad draft/delete; explicit Call remains blocked without IPC',draft)
+check('Calls page has no manual keypad; explicit Call remains blocked without IPC',draft)
 def mutations():
  for state in (255,4,0,1):
   x=UI(True);x.connected();x.set('bt_call_ready',1);x.set('bt_call_state',state);x.set('bt_call_at',x.clock);x.set('bt_owner_snapshot_ready',1);x.set('bt_owner_snapshot_at',x.clock)
@@ -142,11 +150,12 @@ def touched_controls():
   x=UI(True);x.connected();x.set('gm_page',2);x.set('bt_menu_open',1);x.set('bt_menu_page',2)
   x.set('bt_call_ready',1);x.set('bt_call_state',state);x.set('bt_call_at',x.clock)
   before=len(x.packets)
-  for point in [(560,244),(710,244),(560,282),(560,320),(710,320),(352,244)]:x.touch(*point)
+  # Bluetooth dialog is centred: screen x = layout x - 105 (GM_BT_SHIFT)
+  for point in [(324,244),(474,244),(324,282),(324,320),(474,320),(247,244)]:x.touch(*point)  # call buttons centred after keypad removal
   assert len(x.packets)==before and not x.word('bt_owner_thread')
   x.paint()
   x.set('bt_menu_page',0)
-  for point in [(300,325),(490,325),(690,325),(310,285),(500,285),(710,285)]:x.touch(*point)
+  for point in [(195,325),(385,325),(585,325),(205,285),(395,285),(605,285)]:x.touch(*point)
   assert len(x.packets)==before and not x.word('bt_owner_thread')
 check('Actual call/music touch paths remain mutation-free for unmanaged idle/incoming/active service',touched_controls)
 def readonly_faults():

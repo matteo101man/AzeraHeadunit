@@ -21,6 +21,40 @@ shutil.copyfile(TOOLS / 'carplay-usb/descriptors.h', target / 'descriptors.h')
 # taken unchanged from the radio host so G Market sees real-looking source/station data.
 for name in ('omap3530_uart.cpp', 'azera_micom_preview.h'):
     shutil.copyfile(TOOLS / 'radio-source/cerf/socs/omap3530' / name, target / name)
+# Emulator-only: the CarPlay DMA audio model (44.1k half-buffer timing that matches the
+# original driver, plus CERF_AZERA_AUDIO_CAPTURE recording of driver renders and DMA
+# reads) from integration-lab/STATUS-carplay-audio-dma.md. OPT-IN (--dma-audio): its SDMA
+# model breaks the MUSB bulk DMA the physical iPhone bridge needs (a real phone stalls after
+# one 16-byte read), so the default build restores the CarPlay host's original SDMA/McBSP files.
+DMA_SOURCE = Path('D:/AzeraEmulators/carplay-audio-dma-source/cerf/socs/omap3530')
+DMA_FILES = ('omap3530_audio_player.cpp', 'omap3530_audio_player.h', 'omap3530_mcbsp.cpp', 'omap3530_sdma_base.cpp', 'omap3530_sdma_base.h')
+if '--dma-audio' in sys.argv and DMA_SOURCE.exists():
+    for name in DMA_FILES: shutil.copyfile(DMA_SOURCE / name, target / name)
+    for header in DMA_SOURCE.glob('azera-audio-*.h'): shutil.copyfile(header, target / header.name)
+else:
+    for name in DMA_FILES: shutil.copyfile(TOOLS / 'carplay-source/cerf/socs/omap3530' / name, target / name)
+# Emulator-only: the simulated car also answers the TTS/prompt audio route the
+# way the real car was recorded doing (analysis/tests/v8-earcon-evidence.md):
+# D0 02 FD 02 -> D0 12 (route granted), D0 02 FD 03 -> D0 13 (released).
+micom = (target / 'azera_micom_preview.h').read_text(encoding='utf-8')
+anchor = '        } else if(opcode==0x49 && tx[3]==1 && !sound_silent) {'
+assert micom.count(anchor) == 1
+micom = micom.replace(anchor, '        } else if(opcode==0xFD && tx[3]==2 && (tx[5]==2 || tx[5]==3)) {\n'
+                      '            Reply(0xD0,{static_cast<uint8_t>(tx[5]==2 ? 0x12 : 0x13)});\n' + anchor)
+# Emulator-only: answer the head unit's source requests (recovered from LibRadio,
+# LibCDP, LibAUX, LibUSB, btNeoP) by reporting the new source, as the car's
+# controller does: E0 14 <source>. The real car's timing/conditions are not modelled.
+anchor = '            if(tx[2]==0xD0) SoundRespond();'
+assert micom.count(anchor) == 1
+micom = micom.replace(anchor, anchor + '\n'
+    '            if(powered && tx[3]>=1 && tx[4]==0x01) {\n'
+    '                if(tx[2]==0x8F) Reply(0xE0,{0x14,0x81});\n'
+    '                else if(tx[2]==0xA1) Reply(0xE0,{0x14,0xA1});\n'
+    '                else if(tx[2]==0xC0) Reply(0xE0,{0x14,0xC0});\n'
+    '                else if(tx[2]==0xAD) Reply(0xE0,{0x14,0xAD});\n'
+    '                else if(tx[2]==0xC9) Reply(0xE0,{0x14,0xC9});\n'
+    '            }')
+(target / 'azera_micom_preview.h').write_text(micom, encoding='utf-8')
 # Emulator-only: CERF_AZERA_CLOCK_PERMILLE scales the emulated CPU clock so guest
 # time can keep up with wall time on this PC (the throttle then holds it at
 # real-time speed). Applied to a fresh copy of the shared clock source each build.
