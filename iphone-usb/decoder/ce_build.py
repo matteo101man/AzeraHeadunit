@@ -43,6 +43,10 @@ names = list(dict.fromkeys(names))
 asm = ['.syntax unified', '.arm', '.section .text.api,"ax",%progbits']
 for i, name in enumerate(names):
     asm += [f'.global {name}', f'.type {name},%function', f'{name}:', f'ldr ip, =iat_{i}', 'ldr ip, [ip]', 'bx ip', '.ltorg']
+# Process entry stub: CE starts threads with SP only 4-byte aligned, but ARMv7
+# code compiled here keeps 64/128-bit values on the stack with NEON/VFP stores
+# and CE faults on unaligned access, so realign SP before any C code runs.
+asm += ['.section .text.entry,"ax",%progbits', '.global __ce_entry', '.type __ce_entry,%function', '__ce_entry:', 'bic sp, sp, #15', 'b CollectorEntry']
 asm += ['.section .idata,"aw",%progbits', '.balign 8', 'imports:',
         '.long ilt-0x10000,0,0,dllname-0x10000,iat-0x10000', '.long 0,0,0,0,0', 'ilt:']
 asm += [f'.long hint_{i}-0x10000' for i in range(len(names))] + ['.long 0', 'iat:']
@@ -50,7 +54,7 @@ for i in range(len(names)): asm += [f'iat_{i}:', f'.long hint_{i}-0x10000']
 asm += ['.long 0', 'dllname:', '.asciz "coredll.dll"']
 for i, name in enumerate(names): asm += ['.balign 2', f'hint_{i}:', '.short 0', f'.asciz "{name}"']
 (build / 'imports.s').write_text('\n'.join(asm) + '\n')
-(build / 'layout.ld').write_text('''ENTRY(CollectorEntry)
+(build / 'layout.ld').write_text('''ENTRY(__ce_entry)
 SECTIONS {
  . = 0x11000;
  .text : { *(.text*) *(.rodata*) }
@@ -81,6 +85,9 @@ def compile_one(s):
     if not o.exists() or o.stat().st_mtime < s.stat().st_mtime:
         # zig's linux targets compile as PIC even with -fno-pic, loading extern addresses via GOT_PREL (96); the CE image has no GOT
         static = ['-Xclang', '-mrelocation-model', '-Xclang', 'static'] if s.suffix == '.c' and not free else []
+        # The C library shim must not have its own calls rewritten into other libcalls
+        # (pow(2,x) -> exp2(x), (float)trunc((double)x) -> truncf(x)): inside exp2/truncf that recurses forever.
+        if s.stem.startswith('ce_libc_shim'): static += ['-fno-builtin']
         if s.suffix == '.S':  # zig's cache ignores a .S file's #includes; key it on their contents
             h = hashlib.sha1()
             for inc in re.findall(r'#include\s+"([^"]+)"', s.read_text(errors='replace')):
@@ -91,7 +98,7 @@ def compile_one(s):
     return o.name
 with ThreadPoolExecutor(a.jobs) as pool: objs = list(pool.map(compile_one, srcs))
 run([str(ZIG), 'cc'] + cpu + ['-c', 'imports.s', '-o', 'imports.o'])
-link = [str(ZIG), 'build-exe'] + objs + ['imports.o', '-target', 'arm-freestanding-eabi', f'-mcpu={zcpu}', '-T', 'layout.ld', '--emit-relocs', '-femit-bin=prog.elf', '-fentry=CollectorEntry', '-OReleaseFast']
+link = [str(ZIG), 'build-exe'] + objs + ['imports.o', '-target', 'arm-freestanding-eabi', f'-mcpu={zcpu}', '-T', 'layout.ld', '--emit-relocs', '-femit-bin=prog.elf', '-fentry=__ce_entry', '-OReleaseFast']
 res = run(link, check=not a.list_unresolved)
 if a.list_unresolved:
     und = sorted(set(re.findall(r'undefined symbol: (\S+)', res.stdout + res.stderr)))
@@ -102,7 +109,9 @@ with (build / 'prog.elf').open('rb') as f:
     if unresolved: raise SystemExit('unresolved symbols: ' + ', '.join(unresolved))
     sections = []
     for name, flags in [('.text', 0x60000020), ('.data', 0xc0000040), ('.idata', 0xc0000040)]:
-        sec = elf.get_section_by_name(name); data = sec.data(); vs = sec['sh_size']
+        sec = elf.get_section_by_name(name)
+        if sec is None: raise SystemExit(f'no {name} section: the program needs at least one initialized global variable')
+        data = sec.data(); vs = sec['sh_size']
         if name == '.data':
             bss = elf.get_section_by_name('.bss')
             vs = max(vs, bss['sh_addr'] + bss['sh_size'] - sec['sh_addr']) if bss else vs

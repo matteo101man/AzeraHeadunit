@@ -42,7 +42,6 @@ edit('libavcodec/arm/h264pred_init_arm.c', drop([
     'h->pred8x8[PLANE_PRED8x8] = ff_pred8x8_plane_neon;']))
 
 def movrel(s):
-    if 'Azera CE: explicit inline literal' in s: return s
     bs = chr(92)
     s = s.replace('#elif HAVE_ARMV6T2_EXTERNAL && !defined(__APPLE__)',
                   '#elif 0 /* Azera CE: literal pools only; the PE loader applies HIGHLOW relocs, not MOVW/MOVT */', 1)
@@ -50,8 +49,8 @@ def movrel(s):
     new = (f'#else\n        /* Azera CE: explicit inline literal; LLVM turns ldr= into MOVW/MOVT on ARMv7 */\n'
            f'        ldr             {bs}rd, .Lmovrel{bs}@\n        b               .Lmovrel_end{bs}@\n        .balign 4\n'
            f'.Lmovrel{bs}@:\n        .long           {bs}val\n.Lmovrel_end{bs}@:\n#endif\n.endm')
-    assert s.count(old) == 1, 'movrel macro changed'
-    return s.replace(old, new)
+    assert s.count(old) >= 1 or 'Azera CE: explicit inline literal' in s, 'movrel macro changed'
+    return s.replace(old, new)  # movrel and movrelx; idempotent
 edit('libavutil/arm/asm.S', movrel)
 
 def config(s):

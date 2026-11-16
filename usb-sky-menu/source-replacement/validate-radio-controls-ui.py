@@ -19,16 +19,16 @@ class UI(base.UI):
 cases=[]
 x=UI(False);assert 'Station: --' in x.paint() and x.word('gm_status_present');x.touch(145,178);assert x.pop() is None
 cases.append('Unavailable radio displays no station and cannot enqueue a band request')
-x=UI();text=x.paint();assert 'FM1 91.55 MHz' in text and all(s in text for s in ['AM','FM1','FM2']) and not any(s in text for s in ['Tune down','Tune up','Seek down','Seek up','Presets','Sources'])
+x=UI();text=x.paint();assert 'FM1 91.55 MHz' in text and all(s in text for s in ['FM1','FM2']) and not any(s in text for s in ['Tune down','Tune up','Seek down','Seek up','Presets','Sources'])
 for _,left,top,width,height in x.labels:assert 0<=left and 0<=top and left+width<=800 and top+height<=480
-cases.append('All labels/56-pixel radio targets fit 800x480; three band targets are centered')
-for point,operation,arg in [((145,178),18,0x71),((655,178),18,0x82),((200,250),4,-1),((590,250),4,1),((200,318),3,-1),((590,318),3,1)]:
+cases.append('All labels/56-pixel radio targets fit 800x480; FM1/FM2 band targets (AM source removed)')
+for point,operation,arg in [((595,178),18,0x82),((200,250),4,-1),((590,250),4,1),((200,318),3,-1),((590,318),3,1)]:
  x=UI();x.touch(*point);q=x.pop();assert q and q[5:7]==(operation,arg&0xffffffff),q
  assert x.word('gm_radio_ui_queued')==q[4];assert x.call('gm_runtime_radio_control',3,1)==4
  assert 'FM1 91.55 MHz' in x.paint() and any('waiting for station readback' in d for d in x.status_details())
 cases.append('Band/tune/seek taps enqueue typed requests once, retain observed station and reject overlap')
 x=UI();x.touch(400,178);assert x.pop() is None
-for point in [(270,178),(530,178),(400,250),(200,214),(590,284),(20,178),(780,178)]:x.touch(*point)
+for point in [(205,178),(270,178),(400,250),(200,214),(590,284),(20,178),(780,178)]:x.touch(*point)  # FM1 is the current band
 assert x.pop() is None
 cases.append('Same-band selection and target gaps/edges enqueue no hardware command')
 x=UI();x.clock+=3001;assert 'Station: --' in x.paint() and x.word('gm_status_present');x.touch(145,178);assert x.pop() is None
@@ -37,7 +37,7 @@ x=UI();assert x.call('gm_runtime_radio_control',18,0x72)==3 and x.call('gm_runti
 x.set('gm_preset_request',3);assert x.call('gm_runtime_radio_control',18,0x71)==4
 cases.append('Invalid bands/directions and an already queued preset are rejected')
 x=UI();x.touch(200,385);assert x.word('gm_page')==12;x.set('gm_page',17);x.touch(590,385);assert x.word('gm_page')==1
-x.touch(100,109);assert x.word('gm_page')==17
+x.touch(200,108);assert x.word('gm_page')==17  # Sources hub: FM / HD tile
 x=UI();x.set('gm_page',12);x.set('gm_presets_store',1);x.put(base.symbols['gm_radio']+23*4,0);x.paint();x.touch(205,129)
 assert x.word('gm_preset_request') and not x.word('gm_status_modal')
 cases.append('Presets/Sources navigation and radio source entry route to the actual pages')

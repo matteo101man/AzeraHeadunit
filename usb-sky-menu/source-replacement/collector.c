@@ -35,6 +35,11 @@ static int gm_controller_proc(H h,U32 m,U32 w,U32 l){
   else if(w==12)value=gm_core.life.phase;else if(w==13)value=gm_transport_view_error;
   else if(w==14)value=gm_ui_voice.phase;else if(w==15)value=gm_ui_voice_last;else if(w==16)value=gm_ui_voice_requests;
   else if(w==17)value=gm_page;else if(w==18)value=gm_clock_dirty;else if(w==19)value=gm_clock_result;
+  /* UComH Media endpoint (Media mode only; zero otherwise). Observations. */
+  else if(w==130)value=gm_media_mode?gm_um.phase:0;else if(w==131)value=gm_um.ready_reason;
+  else if(w==132)value=gm_um.acc_on;else if(w==133)value=gm_um.display_acks;
+  else if(w==134)value=gm_um.power_on|gm_um.power_off<<16;else if(w==135)value=(GM_U32)gm_mode.selected;
+  else if(w==136)value=gm_radio.phase;else if(w==137)value=gm_um.received;
   /* Read immutable storage results only after the UI has joined the worker. */
   else if(w==120)value=gm_storage_thread!=0;
   else if(w==121)value=gm_storage_ready;
@@ -206,7 +211,8 @@ void CollectorEntry(void){WC c={0};MSG message={0};
 #ifdef GM_VEHICLE_UI_FIXTURE
  if(!gm_vehicle_fixture_enabled()||!gm_runtime_start_mode(1)){gm_runtime_close();ExitThread(1);return;}
 #else
- if(!gm_runtime_start_mode(gm_transport_emulator_marker())){gm_runtime_close();ExitThread(1);return;}
+ /* PATH_Av seat: GMarketBoot.exe passes /ucomh-media (UCOMH-MEDIA-NOTES.md). */
+ if(!gm_runtime_start_mode(gm_runtime_media_requested()?2:gm_transport_emulator_marker())){gm_runtime_close();ExitThread(1);return;}
 #endif
  gm_clock_format_load();
  instance=GetModuleHandleW(0);c.instance=instance;c.proc=(void*)gm_controller_proc;

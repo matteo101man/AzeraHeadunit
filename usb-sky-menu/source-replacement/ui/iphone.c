@@ -69,23 +69,36 @@ extern int BitBlt(H,int,int,int,int,H,int,int,U32);
 extern int CreateProcessW(const W*,W*,void*,void*,int,U32,void*,const W*,void*,void*);
 static H gm_iphone_frame_map;static GM_IP_FRAME*gm_iphone_frame;
 static U32 gm_iphone_launched_at,gm_iphone_launches,gm_iphone_frame_seq,gm_iphone_frame_dims;
+static U32 gm_iphone_rotate=1; /* view mode: 0 portrait, 1 landscape (default, phone top on the left), 2 portrait stretched to 800x480 */
+#define GM_IPHONE_VIEW_X 596  /* three 60-wide buttons, 4 apart: 596..790 */
+#define GM_IPHONE_VIEW_W 60
+#define GM_IPHONE_VIEW_STEP 64
 static H gm_iphone_dib_dc,gm_iphone_dib,gm_iphone_dib_old;static unsigned short*gm_iphone_dib_pixels;
 static int gm_iphone_map_frame(void){
  if(!gm_iphone_frame_map)gm_iphone_frame_map=CreateFileMappingW((H)0xffffffffu,0,4,0,sizeof(GM_IP_FRAME),GM_IP_FRAME_NAME);
  if(!gm_iphone_frame&&gm_iphone_frame_map)gm_iphone_frame=MapViewOfFile(gm_iphone_frame_map,2,0,0,sizeof(GM_IP_FRAME));
  return gm_iphone_frame!=0;}
 static int gm_iphone_decoder_alive(U32 now){GM_IP_FRAME*f=gm_iphone_frame;
- return f&&f->magic==GM_IP_FRAME_MAGIC&&f->size==sizeof(GM_IP_FRAME)&&f->state!=GM_IP_FRAME_ENDED&&(U32)(now-f->heartbeat)<6000;}
+ return f&&f->magic==GM_IP_FRAME_MAGIC&&f->size==sizeof(GM_IP_FRAME)&&f->state!=GM_IP_FRAME_ENDED&&(int)(now-f->heartbeat)<6000;}
 /* While the full-screen view is open: keep the decoder's viewer lease fresh and
  * (re)start the decoder if it is not running, at most every 4 s. */
 static void gm_iphone_decoder_keep(U32 now){W path[260];U32 pi[4]={0,0,0,0};
- if(!gm_iphone_map_frame())return;gm_iphone_frame->viewer=now|1u;
+ gm_sfx_hold=1; /* keep the car's prompt-audio route for the mirror's sound */
+ if(!gm_iphone_map_frame())return;gm_iphone_frame->viewer=now|1u;gm_iphone_frame->rotate=gm_iphone_rotate;
  if(gm_iphone_decoder_alive(now)||(gm_iphone_launches&&(U32)(now-gm_iphone_launched_at)<4000))return;
  gm_iphone_launched_at=now;gm_iphone_launches++;
  if(!gm_iphone_sibling(path,L("AzeraIPhoneVideo.exe"))||!CreateProcessW(path,0,0,0,0,0,0,0,0,pi))return;
  if(pi[0])CloseHandle((H)pi[0]);if(pi[1])CloseHandle((H)pi[1]);}
+/* Mirror view repaint pacing: only when the decoder published a new picture,
+ * or every 400 ms for the button/status overlay; idle repaints of the full
+ * screen would take CPU from the decoder. Outside the full-screen view: always. */
+static int gm_iphone_fullscreen(void);
+static int gm_iphone_needs_paint(void){static U32 last;U32 now=GetTickCount();
+ if(!gm_iphone_fullscreen())return 1;
+ if(gm_iphone_frame&&gm_iphone_frame->sequence!=gm_iphone_frame_seq)return 1;
+ if((U32)(now-last)>=400){last=now;return 1;}return 0;}
 /* Leaving the view: viewer 0 asks the decoder to exit now. */
-static void gm_iphone_decoder_release(void){if(gm_iphone_frame)gm_iphone_frame->viewer=0;gm_iphone_frame_seq=0;}
+static void gm_iphone_decoder_release(void){if(gm_iphone_frame)gm_iphone_frame->viewer=0;gm_iphone_frame_seq=0;gm_sfx_hold=0;}
 static int gm_iphone_dib_open(H dc){U32 info[13]={40,GM_IP_FRAME_W,0-(U32)GM_IP_FRAME_H,1|(16u<<16),3,GM_IP_FRAME_W*GM_IP_FRAME_H*2,0,0,0,0,0xf800,0x7e0,0x1f};
  if(gm_iphone_dib_dc)return 1;
  gm_iphone_dib_dc=CreateCompatibleDC(dc);if(!gm_iphone_dib_dc)return 0;
@@ -163,8 +176,12 @@ static void gm_iphone_fullscreen_draw(H dc){int ph=468,pw,px,py=6;U32 w=gm_iphon
   shape(dc,1,px,py,pw,ph,28,rgb(12,14,18),rgb(60,66,76),2);
   label(dc,L("iPhone screen connected"),px,py+ph/2-30,pw,26,16,rgb(150,160,175),0);
   label(dc,gm_iphone_sibling(exe,L("AzeraIPhoneVideo.exe"))?L("Starting picture..."):L("Video decoder is not installed"),px,py+ph/2,pw,22,12,rgb(110,118,130),0);}
- /* Small exit button, top-left. */
+ /* Small exit button, top-left; view-mode buttons, top-right: portrait, landscape, stretched. */
  shape(dc,1,10,10,64,44,20,rgb(235,240,245),rgb(72,117,171),2);gm_symbol(dc,GM_ICON_CANCEL,24,14,36,1);
+ {int m;for(m=0;m<3;m++){int bx=GM_IPHONE_VIEW_X+m*GM_IPHONE_VIEW_STEP,gw=m==1?28:m==2?34:16,gh=m==1?16:m==2?22:28;U32 on=gm_iphone_rotate==(U32)m;
+  shape(dc,1,bx,10,GM_IPHONE_VIEW_W,44,16,on?rgb(206,232,255):rgb(235,240,245),rgb(72,117,171),2);
+  shape(dc,1,bx+(GM_IPHONE_VIEW_W-gw)/2,32-gh/2,gw,gh,3,on?rgb(72,117,171):rgb(235,240,245),rgb(29,61,99),2);
+  if(m==2){shape(dc,0,bx+(GM_IPHONE_VIEW_W-6)/2,32-gh/2+3,6,gh-6,0,rgb(235,240,245),rgb(235,240,245),1);}}}
 }
 static void gm_iphone_draw(H dc){const W*note;U32 present;
  present=gm_iphone_status_valid&&gm_iphone_status.state!=GM_IP_OFFLINE;
@@ -182,7 +199,9 @@ static void gm_iphone_draw(H dc){const W*note;U32 present;
 }
 static void gm_iphone_tap(int x,int y){
  if(gm_iphone_fullscreen()){ /* exit: stop mirroring, back to the Phone menu */
-  if(x<84&&y<64){gm_iphone_armed=0;gm_iphone_stop_pending=1;gm_iphone_polled=0;gm_iphone_leave();gm_page=2;}return;}
+  if(x<84&&y<64){gm_iphone_armed=0;gm_iphone_stop_pending=1;gm_iphone_polled=0;gm_iphone_leave();gm_page=2;}
+  else if(y<64&&x>=GM_IPHONE_VIEW_X&&x<GM_IPHONE_VIEW_X+3*GM_IPHONE_VIEW_STEP){U32 m=(U32)(x-GM_IPHONE_VIEW_X)/GM_IPHONE_VIEW_STEP;
+   if(m!=gm_iphone_rotate){gm_iphone_rotate=m;gm_iphone_frame_seq=0;if(gm_iphone_frame)gm_iphone_frame->rotate=m;}gm_ui_sound(GM_SFX_SELECT);}return;}
  if(y<300||y>=364||!gm_iphone_available)return;
  if(x>=234&&x<380&&!gm_iphone_armed){gm_iphone_armed=1;gm_iphone_scheduled=0;gm_iphone_polled=0;}
  else if(x>=420&&x<566&&gm_iphone_armed){gm_iphone_armed=0;gm_iphone_stop_pending=1;gm_iphone_polled=0;}}

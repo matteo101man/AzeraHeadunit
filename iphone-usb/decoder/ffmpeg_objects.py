@@ -3,7 +3,8 @@
 Evaluates libavutil/libavcodec Makefiles (plus their arm/ sub-Makefiles) against
 ffbuild/config.mak: `OBJS-$(CONFIG_X) += a.o`, `NEON-OBJS-$(CONFIG_X) += ...`,
 `OBJS += ...`, arch groups enabled by HAVE_NEON / HAVE_ARMV6 / HAVE_VFP etc.
-  python ffmpeg_objects.py <ffmpeg-src>  -> prints source paths, one per line
+  python ffmpeg_objects.py <ffmpeg-src> [lib ...]  -> prints source paths, one per line
+(libraries default to libavutil libavcodec; add libavformat for demuxers)
 """
 import re, sys
 from pathlib import Path
@@ -31,10 +32,14 @@ def parse(mk, base):
             if f.endswith('.o'): objs.add(base + f)
     return objs
 objs = set()
-for lib in ('libavutil', 'libavcodec'):
+for lib in (sys.argv[2:] or ['libavutil', 'libavcodec']):
     objs |= parse(src / lib / 'Makefile', lib + '/')
     arch = src / lib / 'arm' / 'Makefile'
     if arch.exists(): objs |= parse(arch, lib + '/')
+    # Codec sub-directories with their own Makefile (e.g. libavcodec/aac, vvc); objects are lib-relative.
+    for mk in sorted((src / lib).glob('*/Makefile')):
+        if mk.parent.name not in ('arm', 'aarch64', 'x86', 'ppc', 'mips', 'loongarch', 'riscv', 'tests', 'bsf', 'neon'):
+            objs |= parse(mk, lib + '/')
 out = []
 for o in sorted(objs):
     stem = src / o[:-2]

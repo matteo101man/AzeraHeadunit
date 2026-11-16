@@ -1,7 +1,7 @@
-/* CE-side test of FFmpeg's H.264 decoder on a real iPhone QuickTime capture.
- * Reads \DiskA3\capture.h264 (Annex-B), decodes it twice (deblocking on, then
- * skipped), and writes \DiskA3\decode-test.txt plus \DiskA3\frame0.pgm (luma of
- * the first decoded frame, every 2nd pixel) so the picture can be inspected. */
+/* CE-side benchmark of FFmpeg's H.264 decoder (emulator or the car).
+ * Reads capture.h264 (Annex-B) from the folder the exe runs from, decodes it twice
+ * (deblocking on, then skipped) and writes decode-test.txt plus frame0.pgm (luma of
+ * the first decoded frame, every 2nd pixel) next to the exe. */
 #include "libavcodec/avcodec.h"
 #include "libavutil/imgutils.h"
 #include "libavutil/mem.h"
@@ -15,24 +15,30 @@ extern unsigned GetFileSize(H, unsigned *);
 extern unsigned SetFilePointer(H, int, int *, unsigned);
 extern unsigned GetTickCount(void);
 extern void ExitThread(unsigned);
+extern unsigned GetModuleFileNameW(H, WCH *, unsigned);
 #define WL(s) ((const WCH *)u##s) /* UTF-16 literals for CE (wchar_t is 32-bit under musl) */
+/* Files live next to the exe, so the same build runs from DiskA3 (emulator) or a USB stick (car). */
+static WCH here_path[300];
+static const WCH *here(const char *name) { static unsigned base; unsigned i;
+    if (!base) { base = GetModuleFileNameW(0, here_path, 240); while (base && here_path[base - 1] != 92) base--; }
+    for (i = 0; name[i] && base + i < 298; i++) here_path[base + i] = (WCH)name[i]; here_path[base + i] = 0; return here_path; }
 static void put(const char *fmt, ...) {
     char line[256]; __builtin_va_list ap; unsigned n = 0, len;
-    H f = CreateFileW(WL("\\DiskA3\\decode-test.txt"), 0x40000000u, 0, 0, 4, 0x80, 0);
+    H f = CreateFileW(here("decode-test.txt"), 0x40000000u, 0, 0, 4, 0x80, 0);
     if (f == (H)0xffffffffu) return; SetFilePointer(f, 0, 0, 2);
     __builtin_va_start(ap, fmt); len = (unsigned)vsnprintf(line, sizeof line - 2, fmt, ap); __builtin_va_end(ap);
     if (len > sizeof line - 3) len = sizeof line - 3; line[len++] = '\r'; line[len++] = '\n';
     WriteFile(f, line, len, &n, 0); CloseHandle(f);
 }
 static unsigned char *load(unsigned *size) {
-    H f = CreateFileW(WL("\\DiskA3\\capture.h264"), 0x80000000u, 1, 0, 3, 0x80, 0); unsigned n = 0; unsigned char *b;
+    H f = CreateFileW(here("capture.h264"), 0x80000000u, 1, 0, 3, 0x80, 0); unsigned n = 0; unsigned char *b;
     if (f == (H)0xffffffffu) return 0; *size = GetFileSize(f, 0); b = av_malloc(*size + AV_INPUT_BUFFER_PADDING_SIZE);
     if (b && !ReadFile(f, b, *size, &n, 0)) n = 0; CloseHandle(f); if (!b || n != *size) { av_free(b); return 0; }
     memset(b + *size, 0, AV_INPUT_BUFFER_PADDING_SIZE); return b;
 }
 static void save_pgm(const AVFrame *fr) {
     char hdr[48]; unsigned n = 0, w = fr->width / 2, h = fr->height / 2, y, x, len; unsigned char *row = av_malloc(w);
-    H f = CreateFileW(WL("\\DiskA3\\frame0.pgm"), 0x40000000u, 0, 0, 2, 0x80, 0);
+    H f = CreateFileW(here("frame0.pgm"), 0x40000000u, 0, 0, 2, 0x80, 0);
     if (f == (H)0xffffffffu || !row) { av_free(row); return; }
     len = (unsigned)snprintf(hdr, sizeof hdr, "P5\n%u %u\n255\n", w, h); WriteFile(f, hdr, len, &n, 0);
     for (y = 0; y < h; y++) { const unsigned char *src = fr->data[0] + (2 * y) * fr->linesize[0]; for (x = 0; x < w; x++) row[x] = src[2 * x]; WriteFile(f, row, w, &n, 0); }
@@ -70,7 +76,7 @@ static int run(const unsigned char *buf, unsigned size, int skip_loop_filter, in
 void CollectorEntry(void) {
     unsigned size = 0; unsigned char *buf;
     put("decode-test v1: %s", av_version_info());
-    buf = load(&size); if (!buf) { put("could not read \\DiskA3\\capture.h264"); ExitThread(1); }
+    buf = load(&size); if (!buf) { put("could not read capture.h264 next to the exe"); ExitThread(1); }
     put("input %u bytes", size);
     run(buf, size, 0, 1);
     run(buf, size, 1, 0);

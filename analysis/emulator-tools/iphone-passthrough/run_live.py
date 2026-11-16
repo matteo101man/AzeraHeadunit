@@ -50,6 +50,10 @@ if opt.gmarket:
     shutil.copyfile(dist / 'AzeraIPhone.dll', gm / 'AzeraIPhone.dll')
     video_exe = ROOT / 'iphone-usb/decoder/build/AzeraIPhoneVideo.exe'  # live picture decoder (FFmpeg H.264)
     if video_exe.exists(): shutil.copyfile(video_exe, gm / 'AzeraIPhoneVideo.exe')
+    # Emulator-only: CERF's wave device 0 model overflows the host stack; the player uses device 1 here.
+    (gm / 'AzeraMusic.device1').write_text('Emulator only. The car uses wave device 0 (factory music output).'+chr(10))
+    for helper in ('AzeraMusic.exe',):  # USB music player (FFmpeg audio)
+        if (ROOT / 'iphone-usb/decoder/build' / helper).exists(): shutil.copyfile(ROOT / 'iphone-usb/decoder/build' / helper, gm / helper)
     # Emulator-only: let G Market start its hardware transport against the simulated car.
     (gm / 'GM-TRANSPORT-EMULATOR-ONLY.marker').write_text('Emulator preview only. Never copy to the car.\n')
 

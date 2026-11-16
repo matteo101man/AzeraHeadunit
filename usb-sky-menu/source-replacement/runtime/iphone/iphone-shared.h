@@ -48,7 +48,8 @@ typedef struct {
     volatile U32 viewer,sequence,front;
     U32 dims[2];
     U32 src_width,src_height,decoded,shown,resyncs,decode_ms,errors,session;
-    U32 reserved[8];
+    U32 rotate;          /* view mode: 0 portrait, 1 landscape, 2 portrait stretched to 800x480 */
+    U32 reserved[7];
     unsigned short pixels[2][GM_IP_FRAME_W*GM_IP_FRAME_H];
 } GM_IP_FRAME;
 #endif
