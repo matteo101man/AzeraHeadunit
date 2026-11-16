@@ -146,7 +146,7 @@ static int gm_storage_tap(int x,int y){U32 i;W path[260];
   i=gm_storage_page*4+(U32)(y-104)/56;if(i>=gm_storage_job.count)return 1;
   if(gm_storage_join(path,gm_storage_path,gm_storage_job.entries[i].name)){
    if(gm_storage_job.entries[i].attr&16){controller_copy(gm_storage_path,path);gm_storage_open();}
-   else gm_storage_start(1,path);
+   else if(!gm_lyrics_select(path))gm_storage_start(1,path);
   }
  }
  return 1;

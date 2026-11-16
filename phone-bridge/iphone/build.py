@@ -5,6 +5,7 @@ HERE=Path(__file__).resolve().parent
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 names=['Package.swift','Info.plist','xtool.yml','project.yml','AzeraBridgeLab.swift','AzeraBridgeWire.swift','AzeraFileSender.swift','AzeraMicrophoneWire.swift','AzeraMicrophoneCapture.swift']
 names.append('AzeraMirrorCapture.swift')
+names.append('AzeraMusicTranscription.swift')
 pins={name:sha(HERE/name) for name in names}
 # Build outside the enormous source checkout: SwiftPM otherwise asks WSL git
 # to scan the entire firmware/emulator workspace before compiling this app.

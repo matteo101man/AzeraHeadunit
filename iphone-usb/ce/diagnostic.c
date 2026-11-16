@@ -27,8 +27,13 @@ static void run_name(WCHAR *name,DWORD run,LPCWSTR suffix){unsigned i,n=0;LPCWST
 static void read_mode(void){WCHAR path[260];HANDLE f;DWORD n=0;char b[2];if(!sibling(path,W("AzeraIPhone.mode")))return;
  f=CreateFileW(path,0x80000000u,1,0,3,0,0);if(f==(HANDLE)0xffffffffu)return;
  if(ReadFile(f,b,2,&n,0)&&n==1&&b[0]>='1'&&b[0]<='4')test_command=b[0]-'0';CloseHandle(f);
- /* Mode 4 keeps mux configuration 3 so lockdown/TLS can run before SET_MODE.
-  * Capture configuration 5 is selected later via the 0x2120 retarget. */
+ /* Mode 4 registers capture configuration 5 up front. A phone in normal mode
+  * does not offer 5, so CE uses its default configuration and the driver sends
+  * the enable from there (measured on iPhone 13/iOS 18.7.8: the plain enable
+  * works with no lockdown session). When the phone reconnects in capture mode,
+  * CE selects 5 directly: no 0x2120 retarget and no manual reconnect. The
+  * retarget below still covers phones that expose capture as 6-8. */
+ if(test_command==4)setup_value=5;
 }
 static void decode_text(void){unsigned at=0,out=0,c,extra,i;while(at<snapshot.text_bytes&&out<IP_TEXT_MAX){c=snapshot.text[at++];extra=0;
  if(c>=0xf0){c&=7;extra=3;}else if(c>=0xe0){c&=15;extra=2;}else if(c>=0xc0){c&=31;extra=1;}

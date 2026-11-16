@@ -1,10 +1,20 @@
 Building for production...
-[1 / 3] AzeraBridgeLab
-[2 / 4] AzeraBridgeLab
-[8 / 11] AzeraBridgeLab-App-product
-[10 / 11] AzeraBridgeLab-App-product
-[11 / 11] AzeraBridgeLab-App-product
-Build complete! (8.07 secs)
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 67]
+[Planning deferred tasks]
+[Starting]
+[3 / 7] AzeraBridgeLab
+[4 / 7] AzeraBridgeLab
+[5 / 9]
+[6 / 9] AzeraBridgeLab
+[8 / 8] AzeraBridgeLab
+[11 / 14] AzeraBridgeLab-App-product
+[12 / 15] AzeraBridgeLab-App-product
+[13 / 15] AzeraBridgeLab-App-product
+[14 / 15] AzeraBridgeLab-App-product
+[15 / 15] AzeraBridgeLab-App-product
+Build complete! (70.05 secs)
 Planning...
 
 Packaging...
@@ -95,5 +105,22 @@ warning: 'azera-companion-source': Invalid Exclude '/opt/vphone/azera-companion-
     [0;36m|[0;0m                                                                                `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
 [0;36m111 |[0;0m                                 guard let self,self.active,self.generation==started,self.encodedFrames+self.rawFrames==0 else { return }
 [0;36m112 |[0;0m                                 let message=self.capturedFrames==0 ? "Capture started but iOS supplied no video frames." : "iOS supplied video, but its encoder produced no frames."
+
+/opt/vphone/azera-companion-source/AzeraMusicTranscription.swift:55:72: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+ [0;36m41 |[0;0m     func cancel() { queue.async { self.stopInternal();self.show("Music transcription stopped.") } }
+ [0;36m42 |[0;0m     func begin(epoch:UInt32,positionMS:UInt32) {
+ [0;36m43 |[0;0m         queue.async {
+    [0;36m|[0;0m                     |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+ [0;36m44 |[0;0m             self.stopInternal()
+ [0;36m45 |[0;0m             guard epoch != 0,positionMS<=86400000,SFSpeechRecognizer.authorizationStatus() == .authorized,
+    [0;36m:[0;0m
+ [0;36m53 |[0;0m             request.requiresOnDeviceRecognition=true;request.shouldReportPartialResults=true;request.taskHint = .dictation
+ [0;36m54 |[0;0m             self.request=request;let token=self.generation
+ [0;36m55 |[0;0m             self.task=recognizer.recognitionTask(with:request) { [weak self] result,error in
+    [0;36m|[0;0m                                                                        |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                                        `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+ [0;36m56 |[0;0m                 guard let self else { return }
+ [0;36m57 |[0;0m                 self.queue.async {
 
 [#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>

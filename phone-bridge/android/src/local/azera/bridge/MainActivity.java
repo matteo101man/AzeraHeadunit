@@ -20,6 +20,7 @@ public final class MainActivity extends Activity {
     private LinearLayout column;
     private final MicrophoneCapture microphone=new MicrophoneCapture();private TextView micStatus;private ProgressBar micLevel;
     private Button micStart,micStop;
+    private MusicServer musicServer;private TextView musicStatus,musicText;private Button musicStart,musicStop;
     private int dp(int n){return (int)(n*getResources().getDisplayMetrics().density+.5f);}
     private TextView label(String value,int size){TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(Color.rgb(29,61,99));t.setPadding(dp(12),dp(12),dp(12),dp(12));column.addView(t);return t;}
     private Button button(String text,View.OnClickListener action){Button b=new Button(this);b.setText(text);b.setTextSize(18);b.setMinHeight(dp(56));b.setOnClickListener(action);column.addView(b,new LinearLayout.LayoutParams(-1,-2));return b;}
@@ -46,6 +47,14 @@ public final class MainActivity extends Activity {
         choose=button("Choose file",v->{Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);intent.addCategory(Intent.CATEGORY_OPENABLE);intent.setType("*/*");try{startActivityForResult(intent,71);}catch(ActivityNotFoundException e){transfer.setText("A document picker is not installed on this device.");}});
         retry=button("Retry file message",v->files.retry());cancel=button("Cancel transfer",v->files.cancel(true));
         label("Keep this app in the foreground during transfer. Up to 64 MiB per file. This companion uses the Azera ESP32 bridge.",16);buttons();
+        label("Live lyrics from music",24);musicStatus=label("Stored lyrics take priority. Enable sharing to transcribe digital music from your headunit offline.",18);musicText=label("No music audio received.",20);
+        musicServer=new MusicServer(this,new MusicServer.Listener(){
+            public void state(String text,boolean busy){runOnUiThread(()->{musicStatus.setText(text);if(musicStart!=null)musicStart.setEnabled(!busy);if(musicStop!=null)musicStop.setEnabled(busy);});}
+            public void text(String text){runOnUiThread(()->musicText.setText(text));}
+        });
+        musicStart=button("Enable lyrics sharing",v->{if(!musicServer.start())musicStatus.setText("The previous music source is still stopping. Try again shortly.");});
+        musicStop=button("Stop lyrics sharing",v->musicServer.stop());musicStop.setEnabled(false);
+        button("Copy lyrics pairing key",v->{try{byte[] key=MusicServer.pairingKey(this);StringBuilder text=new StringBuilder();for(byte b:key)text.append(String.format("%02x",b&255));android.content.ClipboardManager clipboard=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);clipboard.setPrimaryClip(ClipData.newPlainText("Azera lyrics pairing",text));java.util.Arrays.fill(key,(byte)0);musicStatus.setText("Pairing key copied. Keep this app open while sharing lyrics.");}catch(IOException error){musicStatus.setText("Cannot prepare lyrics pairing. Reopen the app and try again.");}});
         label("Microphone",24);micStatus=label("Local input preview. Live headunit audio transport is still being implemented.",18);
         micLevel=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);micLevel.setMax(32768);column.addView(micLevel,new LinearLayout.LayoutParams(-1,dp(28)));
         micStart=button("Start microphone preview",v->startMic());micStop=button("Stop microphone",v->microphone.stop());micStop.setEnabled(false);
@@ -73,8 +82,8 @@ public final class MainActivity extends Activity {
         }catch(Exception e){transfer.setText("Cannot read the selected file name.");return;}
         files.start(()->{java.io.InputStream stream=getContentResolver().openInputStream(uri);if(stream==null)throw new IOException("File could not be opened");return stream;},name);
     }
-    protected void onPause(){microphone.stop();super.onPause();}
-    protected void onDestroy(){microphone.stop();if(link!=null)link.close();if(files!=null)files.close();super.onDestroy();}
+    protected void onPause(){microphone.stop();if(musicServer!=null)musicServer.stop();super.onPause();}
+    protected void onDestroy(){microphone.stop();if(musicServer!=null)musicServer.stop();if(link!=null)link.close();if(files!=null)files.close();super.onDestroy();}
     // Package-private hooks for the separately authorized lab instrumentation.
     // No exported intent accepts paths or starts a file transfer.
     boolean labReady(){return ready;}

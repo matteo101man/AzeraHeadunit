@@ -1,5 +1,9 @@
 # Project pause — November 15, 2026
 
+**Superseded for current work:** see
+[the newer lyrics/mirroring/audio handoff](HANDOFF-2026-11-15-LYRICS-MIRROR-AUDIO.md).
+The inventory below describes an earlier stopping point and older commits.
+
 Feature work is stopped at the user's request. The last feature commit is
 `b76f8a533744b00c07d0dd59979fd76a18bfb4fc`. This handoff adds documentation only.
 The user cleared the active goal; the goal tool confirms no active goal remains.

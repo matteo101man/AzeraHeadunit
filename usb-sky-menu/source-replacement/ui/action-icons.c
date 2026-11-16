@@ -46,10 +46,10 @@ static void gm_action_icon(H dc,int kind,int x,int y,int w,int h,int enabled){in
  int size=h>=64?64:h>=52?48:40;if(size>h-6)size=h-6;if(size>w-6)size=w-6;if(size<12)return;
  gm_symbol(dc,kind,x+(w-size)/2,y+(h-3-size)/2+(enabled?gm_aero_bounce(x,y,w,h):0),size,enabled);}
 static int gm_action_caption(H dc,const W*name,int x,int y,int w,int h,int enabled){int id=-1;
- if(same(name,L("Phones"))||same(name,L("Calls"))||same(name,L("Call"))||same(name,L("Answer"))||same(name,L("Dialer"))||same(name,L("Mobile"))||same(name,L("Add phone"))){gm_aero_icon(dc,GM_AERO_PHONE,x+(w-32)/2,y+(h-32)/2,32);if(same(name,L("Add phone")))gm_symbol(dc,GM_ICON_PLUS,x+w/2+16,y+(h-24)/2,24,enabled);return 1;}
+ if(same(name,L("Phones"))||same(name,L("Calls"))||same(name,L("Call"))||same(name,L("Dialer"))||same(name,L("Mobile"))||same(name,L("Add phone"))){gm_aero_icon(dc,GM_AERO_PHONE,x+(w-32)/2,y+(h-32)/2,32);if(same(name,L("Add phone")))gm_symbol(dc,GM_ICON_PLUS,x+w/2+16,y+(h-24)/2,24,enabled);return 1;}
  if(same(name,L("-"))||same(name,L("- 16"))||same(name,L("- 1"))||same(name,L("Lower"))||same(name,L("Minimum")))id=GM_ICON_MINUS;
  else if(same(name,L("+"))||same(name,L("+ 16"))||same(name,L("+ 1"))||same(name,L("Higher"))||same(name,L("Maximum")))id=GM_ICON_PLUS;
- else if(same(name,L("Apply"))||same(name,L("Apply volume"))||same(name,L("Apply / enable")))id=GM_ICON_ACCEPT;
+ else if(same(name,L("Apply"))||same(name,L("Apply volume"))||same(name,L("Apply / enable"))||same(name,L("Answer")))id=GM_ICON_ACCEPT; /* Answer: distinct from Call */
  else if(same(name,L("Cancel / reload"))||same(name,L("Cancel"))||same(name,L("Cancel edits"))||same(name,L("Clear")))id=GM_ICON_CANCEL;
  else if(same(name,L("Previous")))id=GM_ICON_PREVIOUS;else if(same(name,L("Next")))id=GM_ICON_NEXT;
  else if(same(name,L("Up / list"))||same(name,L("Back to settings")))id=GM_ICON_UP;

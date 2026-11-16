@@ -112,7 +112,12 @@ done:
  if(mutex&&!CloseHandle(mutex))gm_files_store.cleanup=gm_files_error();
  gm_files_publish(0);return 0;
 }
-static void gm_files_poll(void){
+#define GM_FILES_MAX 48
+typedef struct {W path[260];GM_STORAGE_ENTRY e[GM_FILES_MAX];U32 count,error;volatile U32 cancel;} GM_FILES_LIST;
+static GM_FILES_LIST gm_files_list_job,gm_files_list;static H gm_files_list_thread;
+static U32 gm_files_list_at,gm_files_list_page,gm_files_list_valid,gm_files_list_state=0xffffffffu;static const W*gm_files_list_root;
+static void gm_files_list_poll(void);
+static void gm_files_poll(void){gm_files_list_poll();
  if(gm_files_guard&&WaitForSingleObject(gm_files_guard,0)==0){gm_files_view=gm_files_published;ReleaseMutex(gm_files_guard);}
  if(!gm_files_thread||WaitForSingleObject(gm_files_thread,0)!=0)return;
  if(!CloseHandle(gm_files_thread))return;gm_files_thread=0;
@@ -131,33 +136,58 @@ static void gm_files_start(void){
  }
 }
 static void gm_files_stop_receiving(void){if(gm_files_stop)gm_event_set(gm_files_stop);}
-static void gm_files_close(void){gm_files_closing=1;gm_files_stop_receiving();}
-static int gm_files_drained(void){return !gm_files_thread;}
-static void gm_files_draw(H dc){W text[180],*out;U32 i;
- label(dc,L("Phone files"),30,70,730,36,24,rgb(29,61,99),0);
- out=controller_copy(text,L("Save to: "));controller_copy(out,gm_files_root);
- label(dc,text,30,110,730,32,20,rgb(29,61,99),0);
- gm_status_label(dc,gm_files_view.cleanup?L("Storage cleanup failed. Restart before receiving."):
-  gm_files_view.error?L("Transfer stopped: storage or connection error."):
-  gm_files_view.state==AF_COMPLETE?L("File verified and saved."):
-  gm_files_view.state==AF_RECEIVING?L("Receiving file..."):
-  gm_files_view.state==AF_FAILED?L("Transfer cancelled or rejected."):
-  gm_files_view.link?L("Phone connected. Ready to receive a file."):
-  gm_files_thread?L("Waiting for a secure phone bridge connection."):L("Receiving is off."),30,154,730,48,20,rgb(29,61,99),0);
- out=text;for(i=0;i<64&&gm_files_view.name[i];i++)*out++=(W)(unsigned char)gm_files_view.name[i];*out=0;
- label(dc,text,30,206,730,32,20,rgb(29,61,99),0);
- out=gm_system_info_unsigned(text,gm_files_view.offset);out=controller_copy(out,L(" / "));out=gm_system_info_unsigned(out,gm_files_view.size);controller_copy(out,L(" bytes"));
- label(dc,text,30,244,730,32,20,rgb(29,61,99),0);
- gm_puffy_button(dc,30,286,350,48,1,0);gm_action_icon(dc,GM_ICON_SAVE,30,286,350,48,1);
- gm_puffy_button(dc,410,286,350,48,1,0);gm_aero_icon(dc,GM_AERO_STORAGE,569,294,32);
- gm_puffy_button(dc,30,346,350,48,1,0);gm_action_icon(dc,GM_ICON_PLAY,30,346,350,48,1);
- gm_puffy_button(dc,410,346,350,48,1,0);gm_action_icon(dc,GM_ICON_STOP,410,346,350,48,1);
- label(dc,L("Up to 64 MiB per file. Existing files are kept."),30,398,730,24,16,rgb(29,61,99),0);
-}
-static void gm_files_tap(int x,int y){
- if(y>=286&&y<334&&!gm_files_thread&&!gm_files_stop&&!gm_files_guard&&!gm_files_cleanup_failed&&!gm_files_closing){
-  if(x>=30&&x<380)gm_files_root=L("\\DiskA3\\GMarketInbox");
-  else if(x>=410&&x<760)gm_files_root=L("\\DiskB\\GMarketInbox");return;
+static void gm_files_close(void){gm_files_closing=1;gm_files_list_job.cancel=1;gm_files_stop_receiving();}
+static int gm_files_drained(void){gm_files_list_poll();return !gm_files_thread&&!gm_files_list_thread;}
+/* ---- Collage-style browser of received files (listing on its own worker) ---- */
+static U32 gm_files_list_run(void*arg){GM_FILES_LIST*j=arg;GM_STORAGE_FIND f;H h;j->count=j->error=0;
+ h=FindFirstFileW(j->path,&f);if(h==(H)0xffffffffu){j->error=GetLastError();return 0;}
+ do{if(j->cancel)break;if(!(f.attr&0x10)&&gm_storage_name(f.name)&&j->count<GM_FILES_MAX){U32 k;GM_STORAGE_ENTRY*e=&j->e[j->count++];
+   for(k=0;k<259&&f.name[k];k++)e->name[k]=f.name[k];e->name[k]=0;e->attr=f.attr;e->high=f.high;e->low=f.low;}}while(FindNextFileW(h,&f));
+ FindClose(h);return 0;}
+static void gm_files_list_poll(void){U32 now=GetTickCount();
+ if(gm_files_list_thread){if(WaitForSingleObject(gm_files_list_thread,0)!=0)return;if(!CloseHandle(gm_files_list_thread))return;gm_files_list_thread=0;
+  if(!gm_files_list_job.cancel){gm_files_list=gm_files_list_job;gm_files_list_valid=1;if(gm_files_list_page*8>=gm_files_list.count)gm_files_list_page=0;}}
+ if(gm_page!=14||gm_files_closing)return;
+ /* Refresh on open, on a new save location, after a transfer finishes, and every 5 s. */
+ if(gm_files_list_valid&&gm_files_list_root==gm_files_root&&gm_files_list_state==gm_files_view.state&&(U32)(now-gm_files_list_at)<5000)return;
+ {U32 k=0;const W*r=gm_files_root;while(r[k]&&k<250){gm_files_list_job.path[k]=r[k];k++;}gm_files_list_job.path[k++]='\\';gm_files_list_job.path[k++]='*';gm_files_list_job.path[k]=0;}
+ gm_files_list_job.cancel=0;gm_files_list_root=gm_files_root;gm_files_list_state=gm_files_view.state;gm_files_list_at=now;
+ gm_files_list_thread=CreateThread(0,0,gm_files_list_run,&gm_files_list_job,0,0);}
+static int gm_files_ext(const W*name,const W*list){U32 n=0,dot=0,i;while(name[n]&&n<260){if(name[n]=='.')dot=n;n++;}if(!dot)return 0;
+ for(;;){for(i=0;list[i]&&list[i]!=',';i++){W c=name[dot+1+i];if(c>='A'&&c<='Z')c+=32;if(c!=list[i])break;}
+  if((!list[i]||list[i]==',')&&!name[dot+1+i])return 1;while(*list&&*list!=',')list++;if(!*list)return 0;list++;}}
+static void gm_files_draw(H dc){W text[180],*out;U32 i,first,pages,receiving=gm_files_thread!=0;const W*status;
+ /* Top row: one clear switch for receiving, the save location, and paging. */
+ gm_puffy_button(dc,24,62,280,40,1,receiving);label(dc,receiving?L("Receive from phone: On"):L("Receive from phone: Off"),24,62,280,40,17,rgb(29,61,99),1);
+ gm_puffy_button(dc,316,62,280,40,!receiving,0);label(dc,gm_files_root[1]=='D'&&gm_files_root[5]=='B'?L("Saving to: USB drive"):L("Saving to: Head unit"),316,62,280,40,17,receiving?rgb(130,145,155):rgb(29,61,99),0);
+ pages=gm_files_list.count?(gm_files_list.count+7)/8:1;
+ if(pages>1){gm_symbol(dc,GM_ICON_PREVIOUS,612,64,36,gm_files_list_page>0);gm_symbol(dc,GM_ICON_NEXT,740,64,36,gm_files_list_page+1<pages);
+  out=controller_number(text,(int)gm_files_list_page+1);out=controller_copy(out,L(" / "));controller_number(out,(int)pages);label(dc,text,650,62,88,40,16,rgb(29,61,99),0);}
+ status=gm_files_view.cleanup?L("Storage cleanup failed. Restart before receiving."):gm_files_view.error?L("Transfer stopped: storage or connection error."):
+  gm_files_view.state==AF_RECEIVING?L("Receiving a file..."):gm_files_view.state==AF_COMPLETE?L("File saved."):gm_files_view.state==AF_FAILED?L("Transfer cancelled."):
+  receiving?(gm_files_view.link?L("Phone connected. Send a file from the phone app."):L("Waiting for the phone app...")):0;
+ if(status)label(dc,status,24,106,752,22,15,rgb(72,117,171),0);
+ if(!gm_files_list.count){label(dc,gm_files_list_valid?L("No files yet"):L("Loading files..."),60,200,680,40,24,rgb(29,61,99),1);
+  if(gm_files_list_valid)label(dc,L("Turn on Receive from phone, then send from the phone app."),60,244,680,30,16,rgb(72,117,171),0);return;}
+ first=gm_files_list_page*8;
+ for(i=0;i<8&&first+i<gm_files_list.count;i++){GM_STORAGE_ENTRY*e=&gm_files_list.e[first+i];int x=24+(int)(i%4)*188,y=134+(int)(i/4)*138;U32 fill,ink;const W*kind;
+  if(gm_files_ext(e->name,L("jpg,jpeg,png,bmp,gif,heic"))){kind=L("PHOTO");fill=rgb(255,231,214);ink=rgb(196,104,52);}
+  else if(gm_files_ext(e->name,L("mp3,m4a,aac,wav,wma,flac,lrc"))){kind=L("MUSIC");fill=rgb(226,236,255);ink=rgb(70,100,190);}
+  else if(gm_files_ext(e->name,L("mp4,mov,avi,wmv,m4v,mkv"))){kind=L("VIDEO");fill=rgb(240,226,255);ink=rgb(128,82,190);}
+  else if(gm_files_ext(e->name,L("pdf,txt,doc,docx,xls,xlsx,ppt"))){kind=L("DOC");fill=rgb(222,246,232);ink=rgb(52,140,92);}
+  else{kind=L("FILE");fill=rgb(236,240,244);ink=rgb(100,118,136);}
+  shape(dc,1,x+3,y+4,176,126,20,rgb(190,210,225),rgb(190,210,225),1);shape(dc,1,x,y,176,126,20,fill,ink,2);
+  label(dc,kind,x,y+14,176,44,28,ink,1);
+  label(dc,e->name,x+8,y+64,160,26,14,rgb(29,61,99),0);
+  out=gm_system_info_unsigned(text,e->low>>10?e->low>>10:1);controller_copy(out,L(" KB"));label(dc,text,x+8,y+92,160,22,13,rgb(100,118,136),0);
  }
- if(y<346||y>=394)return;if(x>=30&&x<380)gm_files_start();else if(x>=410&&x<760)gm_files_stop_receiving();
+}
+static void gm_files_tap(int x,int y){U32 pages=gm_files_list.count?(gm_files_list.count+7)/8:1;
+ if(y>=62&&y<102){
+  if(x>=24&&x<304){if(gm_files_thread)gm_files_stop_receiving();else gm_files_start();return;}
+  if(x>=316&&x<596&&!gm_files_thread&&!gm_files_stop&&!gm_files_guard&&!gm_files_cleanup_failed&&!gm_files_closing){
+   gm_files_root=gm_files_root[1]=='D'&&gm_files_root[5]=='B'?L("\\DiskA3\\GMarketInbox"):L("\\DiskB\\GMarketInbox");gm_files_list_valid=0;gm_files_list.count=0;gm_files_list_page=0;return;}
+  if(x>=612&&x<648&&gm_files_list_page>0){gm_files_list_page--;return;}
+  if(x>=740&&x<776&&gm_files_list_page+1<pages){gm_files_list_page++;return;}
+ }
 }

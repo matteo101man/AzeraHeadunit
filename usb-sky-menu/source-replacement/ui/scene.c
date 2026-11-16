@@ -83,6 +83,7 @@ extern int InvalidateRect(H,const void*,int);
 extern int ShowWindow(H,int);
 typedef struct{int height,width,escapement,orientation,weight;unsigned char italic,underline,strikeout,charset,outprecision,clipprecision,quality,pitch;W face[32];} FONT;
 typedef struct{int x,y;} POINT;
+extern int SetViewportOrgEx(H,int,int,POINT*);
 extern U32 GetTickCount(void);
 extern int PlaySoundW(const W*,H,U32);
 /* Verified exported C wrappers in the recovered OEM DLLs. Use existing
@@ -851,7 +852,9 @@ static U32 notice_until,control_lit_until[4],status_polled;
 static void light_control(int i){if(i>=0&&i<4)control_lit_until[i]=GetTickCount()+400;}
 static int gaze_x,gaze_y,gaze_target_x,gaze_target_y;static U32 gaze_started,gaze_clock,tap_started;static int tap_x,tap_y,tap_active;
 static int bounded(int v,int limit){return v < -limit ? -limit : v>limit?limit:v;}
-static void look_at(int x,int y){gaze_target_x=bounded((x-512)/3,142);gaze_target_y=bounded((y-276)/3,100);gaze_started=GetTickCount();gaze_clock=gaze_started;}
+#define GM_KK_POSES 48 /* cached head-nod poses per 1.8 s cycle (~37 ms apart) */
+#define GM_KK_X 280 /* K.K. viewport left edge; his center is GM_KK_X+120 (screen center) */
+static void look_at(int x,int y){gaze_target_x=bounded((x-(GM_KK_X+120))/3,142);gaze_target_y=bounded((y-276)/3,100);gaze_started=GetTickCount();gaze_clock=gaze_started;}
 static void gaze_update(void){U32 now=GetTickCount(),dt=now-gaze_clock;int x,y;gaze_clock=now;if(dt>80)dt=80;
  x=(now-gaze_started<1600)?gaze_target_x:0;y=(now-gaze_started<1600)?gaze_target_y:0;
  gaze_x+=(x-gaze_x)*(int)dt/(130+(int)dt);gaze_y+=(y-gaze_y)*(int)dt/(130+(int)dt);
@@ -862,6 +865,10 @@ static void tap_feedback(int x,int y){tap_x=x;tap_y=y;tap_started=GetTickCount()
 static H surface,bitmap,oldbitmap;static U32 timer;
 static const int wave[32]={0,6,12,18,23,27,30,31,32,31,30,27,23,18,12,6,0,-6,-12,-18,-23,-27,-30,-31,-32,-31,-30,-27,-23,-18,-12,-6};
 static int wobble(U32 phase,int amplitude){return wave[phase&31]*amplitude/32;}
+/* Time-based wave with linear interpolation between table entries, so motion
+ * stays smooth at any paint rate (no 40 ms or 320 ms steps). */
+static int wobble_ms(U32 ms,U32 period,int amplitude){U32 pos=(ms%period)*8192u/period,i=pos>>8,f=pos&255;
+ int v=wave[i&31]*(int)(256-f)+wave[(i+1)&31]*(int)f;return v*amplitude/8192;}
 static U32 rgb(int r,int g,int b){return (U32)(r|(g<<8)|(b<<16));}
 static void shape(H dc,int kind,int x,int y,int w,int h,int radius,U32 color,U32 outline,int width){
  if(kind==0){RECT r={x,y,x+w,y+h};H b=CreateSolidBrush(color);if(b){FillRect(dc,&r,b);DeleteObject(b);}return;}
@@ -888,14 +895,15 @@ static void sparkle(H dc,int x,int y,int radius,U32 color){POINT p[8]={{x,y-radi
 typedef struct{int x,y,z;} V3;
 typedef struct{POINT p[3];int depth,color;} TRI;
 typedef struct{H dc,bm,old;} CACHE;
-static CACHE backdrop,glyph[32],pose[16],cloudstrip;
+static CACHE backdrop,glyph[32],pose[GM_KK_POSES],cloudstrip;
 static H meshbrush[16],meshpen[16];static TRI triangles[512];static int nt;
-static int cached_selection=-2,head_part,head_sway,beat_bob,head_nod;static U32 rendered_poses;static CACHE gaze_pose;
+static int cached_selection=-2,head_part,head_sway,beat_bob,head_nod;static unsigned long long rendered_poses;static CACHE gaze_pose;
 static U32 reply_started;static int reply_active;
 static int reply_listening;static U32 reply_variant;static const W*reply_text=L("Yes?");
 static const W*replies[5]={L("Yes?"),L("How can I help you?"),L("My name's not Jarvis, but.. okay.."),L("You rang?"),L("I'm listening.")};
-static void kk_wake_reply(int listening){reply_started=GetTickCount();reply_active=1;reply_listening=listening;reply_text=replies[reply_variant++%5];gaze_target_x=gaze_target_y=0;gaze_started=reply_started;}
-static void kk_command_reply(void){reply_started=GetTickCount();reply_active=1;reply_listening=0;reply_text=L("Okay. Request sent!");}
+/* The home bubble now shows song lyrics only; voice replies no longer open it. */
+static void kk_wake_reply(int listening){(void)listening;reply_variant++;gaze_target_x=gaze_target_y=0;gaze_started=GetTickCount();}
+static void kk_command_reply(void){}
 static int reply_accepts_tap(void){U32 age=GetTickCount()-reply_started;return reply_active&&reply_listening&&age>=180&&age<10000;}
 
 static const unsigned char colors[16][3]={{251,247,229},{226,223,210},{195,197,186},{161,166,157},{41,36,34},{21,21,23},{241,190,94},{203,135,52},{143,82,35},{94,50,27},{254,224,151},{177,204,207},{248,241,224},{119,86,58},{230,226,210},{210,226,226}};
@@ -989,7 +997,7 @@ static void scenery(H dc){
  for(y=0;y<480;y+=8){sky=y<240?rgb(160,212,234):rgb(160+(y-240)*62/240,212+(y-240)*19/240,234+(y-240)*4/240);shape(dc,0,0,y,800,8,0,sky,sky,1);}
  sparkle(dc,291,98,7+wobble(frame/2,2),rgb(235,253,255));sparkle(dc,698,320,6+wobble(frame/2+8,2),rgb(255,255,250));
  for(i=0;i<4;i++){
-  int x=36,yy=40+(i==3?2:i)*82,active=(selected==i),lift=0;if(i==2)continue;
+  int x=36,yy=40+(i==3?1:0)*82,active=(selected==i),lift=0;if(i==2||i==0)continue; /* AM removed: FM top, Bluetooth below */
   yy+=lift;
   if(active){shape(dc,1,x-9,yy-8,180,80,76,rgb(179,251,250),rgb(179,251,250),1);shape(dc,1,x-4,yy-4,170,72,68,rgb(227,255,251),rgb(227,255,251),1);}
   shape(dc,1,x+1,yy+6,160,64,64,rgb(110,160,197),rgb(110,160,197),1);
@@ -997,10 +1005,8 @@ static void scenery(H dc){
   shape(dc,1,x+5,yy+5,150,28,30,active?rgb(219,255,253):rgb(216,236,250),active?rgb(219,255,253):rgb(216,236,250),1);
   label(dc,names[i],x,yy-1,160,64,i<3?30:22,rgb(29,61,99),0);
  }
- shape(dc,1,610,18,180,28,20,rgb(216,243,249),rgb(72,117,171),1);
-#ifdef AZERA_STANDALONE
- label(dc,L("Close"),610,18,180,28,18,rgb(29,61,99),0);
-#else
+ /* Home top bar (phone shortcut + Close) removed 2026-11-15. */
+#ifndef AZERA_STANDALONE
  label(dc,L("Return to Hyundai"),610,418,180,34,18,rgb(29,61,99),0);
 #endif
 }
@@ -1489,16 +1495,12 @@ static void bluetooth_contact_choose(int row,int kind){int i,n=0;const W*number;
  bt_dial_number[n]=0;for(i=n+1;i<40;i++)bt_dial_number[i]=0;for(i=0;i<40;i++)bt_dial_display[i]=bt_dial_number[i];
  bt_dial_contact_identity=bt_contacts_identity;bt_menu_page=2;bt_call_ready=0;bt_call_at=0;bt_request_status=L("Contact selected. Review number, then tap Call.");
 }
-static void bluetooth_menu_draw(H dc){W text[180],*out;int idle;
+static void bluetooth_menu_draw_inner(H dc){W text[180],*out;int idle;
  if(!bt_menu_open)return;idle=bluetooth_route_idle();
  shape(dc,1,214,82,582,331,30,rgb(110,160,197),rgb(110,160,197),1);
  shape(dc,1,218,78,574,331,30,rgb(255,253,230),rgb(72,117,171),3);
  label(dc,L("Bluetooth"),232,83,425,29,24,rgb(29,61,99),0);
- bluetooth_menu_button(dc,L("Back"),696,84,84,1);
- bluetooth_menu_button(dc,L("Music"),232,124,130,bt_menu_page!=0);
- bluetooth_menu_button(dc,L("Phones"),370,124,130,bt_menu_page!=1);
- bluetooth_menu_button(dc,L("Calls"),508,124,130,bt_menu_page!=2);
- bluetooth_menu_button(dc,L("Details"),646,124,134,bt_menu_page!=4);
+ bluetooth_menu_button(dc,L("Close"),696,84,84,1); /* tabs removed: each page opens from its own tile */
  if(bt_menu_page==0){
   gm_status_label(dc,bluetooth_connection_text(),231,170,548,28,20,rgb(29,61,99),0);
   label(dc,bluetooth_source_active()?L("Audio source: Bluetooth"):bt_route_pending?L("Audio source: waiting for Hyundai"):L("Audio source: Bluetooth not active"),231,201,548,24,17,rgb(72,117,171),0);
@@ -1571,11 +1573,11 @@ static void bluetooth_menu_draw(H dc){W text[180],*out;int idle;
   label(dc,L("Car audio confirmation is still required."),231,355,548,30,17,rgb(72,117,171),0);
  }
 }
-static int bluetooth_menu_tap(int x,int y){
+static int bluetooth_menu_tap_inner(int x,int y){
  if(!bt_menu_open)return 0;
  if(x<218||x>=792||y<78||y>=409)return 1;
  if(x>=696&&y>=84&&y<122){bt_menu_open=0;logline(L("Bluetooth menu Back; audio routing preserved."));return 1;}
- if(y>=124&&y<162){if(x>=232&&x<362)bt_menu_page=0;else if(x>=370&&x<500){bt_menu_page=1;if(bt_owner_available)bluetooth_owner_phones_refresh();else bluetooth_saved_refresh();}else if(x>=508&&x<638){bt_menu_page=2;bt_call_at=0;}else if(x>=646&&x<780)bt_menu_page=4;return 1;}
+ /* tab row removed */
  if(bt_menu_page==2){
   if(x>=232&&x<478&&y>=225&&y<377){static const unsigned char keys[12]="123456789*0#";int row=(y-225)/38,col=(x-232)/82;if(col<3)bluetooth_dial_key(keys[row*3+col]);return 1;}
   if(y>=225&&y<263){if(x>=493&&x<629)bluetooth_owner_call(AB_DIAL,0);else if(x>=642&&x<780)bluetooth_owner_call(AB_ANSWER,0);return 1;}
@@ -1615,47 +1617,120 @@ static int bluetooth_menu_tap(int x,int y){
  return 1;
 }
 
+
+static void bluetooth_menu_draw(H dc);static int bluetooth_menu_tap(int x,int y);
 #include "pages.c"
-static void scene(H dc){gm_status_present=0;if(gm_page){gm_draw_page(dc);return;}int i,phase=(frame/3)&15;if(bt_menu_open){bluetooth_menu_background(dc);bluetooth_menu_draw(dc);ripple(dc);gm_status_modal_draw(dc);return;}
- {U32 loop=(frame*1024/45)&1023;head_nod=(loop<512?music_sin[loop]:-music_sin[loop-512])*28/32768;}
+/* ---- Bluetooth devices (iPhone-style), centered. Opened from Phone > Pair phone. ---- */
+#define GM_BT_SHIFT 105 /* legacy panel 214..796 drawn centered on the 800 px screen */
+enum{GM_BT_L=100,GM_BT_W=600,GM_BT_ROW0=104,GM_BT_ROWH=46};
+static void bluetooth_devices_draw(H dc){int i,n,y,idle=bluetooth_route_idle(),ready=bt_owner_available&&bt_owner_snapshot_ready;W text[60],*out;
+ shape(dc,1,GM_BT_L-4,24,GM_BT_W+8,392,30,rgb(110,160,197),rgb(110,160,197),1);
+ shape(dc,1,GM_BT_L,20,GM_BT_W,392,30,rgb(255,253,230),rgb(72,117,171),3);
+ label(dc,L("Bluetooth"),GM_BT_L,26,GM_BT_W,36,26,rgb(29,61,99),1);
+ gm_symbol(dc,GM_ICON_REFRESH,GM_BT_L+16,28,32,!bt_owner_thread);   /* refresh, top-left */
+ gm_symbol(dc,GM_ICON_CANCEL,GM_BT_L+GM_BT_W-48,28,32,1);           /* close, top-right */
+ label(dc,L("MY DEVICES"),GM_BT_L+24,74,300,24,14,rgb(100,134,155),1);
+ n=bt_owner_available?(bt_owner_snapshot_ready?bt_owner_count:0):bt_saved_count;
+ for(i=0;i<n&&i<5;i++){int connected=bt_owner_available&&bt_owner_connection==1&&bt_owner_selected==i;y=GM_BT_ROW0+i*GM_BT_ROWH;
+  shape(dc,1,GM_BT_L+16,y,GM_BT_W-32,GM_BT_ROWH-6,14,rgb(241,251,255),rgb(72,117,171),1);
+  gm_aero_icon(dc,GM_AERO_PHONE,GM_BT_L+24,y+4,32);
+  label(dc,bt_owner_available?bt_owner_names[i]:bt_saved_names[i],GM_BT_L+66,y,330,GM_BT_ROWH-6,18,rgb(29,61,99),0);
+  label(dc,connected?L("Connected"):L("Not connected"),GM_BT_L+GM_BT_W-190,y,160,GM_BT_ROWH-6,15,connected?rgb(40,150,90):rgb(120,135,150),connected);
+ }
+ y=GM_BT_ROW0+(n<5?n:5)*GM_BT_ROWH;
+ if(bt_owner_available&&ready&&bt_owner_pairing){
+  shape(dc,1,GM_BT_L+16,y,GM_BT_W-32,GM_BT_ROWH-6,14,rgb(227,255,251),rgb(72,117,171),2);
+  out=controller_copy(text,L("Pairing: choose AZERA on your phone"));
+  if(bt_owner_has_pin){U32 pin=bt_owner_pin;out=controller_copy(out,L("  PIN "));out[0]=(W)('0'+pin/1000);out[1]=(W)('0'+pin/100%10);out[2]=(W)('0'+pin/10%10);out[3]=(W)('0'+pin%10);out[4]=0;}
+  label(dc,text,GM_BT_L+30,y,GM_BT_W-170,GM_BT_ROWH-6,15,rgb(29,61,99),0);
+  label(dc,L("Cancel"),GM_BT_L+GM_BT_W-130,y,100,GM_BT_ROWH-6,16,rgb(72,117,171),1);
+ }else if(n<5){int can=bt_owner_available&&ready&&!bt_owner_thread&&idle&&bt_owner_connection!=1;
+  shape(dc,1,GM_BT_L+16,y,GM_BT_W-32,GM_BT_ROWH-6,14,can?rgb(241,251,255):rgb(232,236,238),rgb(72,117,171),1);
+  gm_symbol(dc,GM_ICON_PLUS,GM_BT_L+26,y+4,30,can);
+  label(dc,L("Add new device"),GM_BT_L+66,y,330,GM_BT_ROWH-6,18,can?rgb(29,61,99):rgb(130,145,155),0);
+ }
+ label(dc,!bt_owner_available?L("Bluetooth service unavailable; showing saved phones only."):bt_owner_thread?L("Updating..."):!ready?L("Tap refresh to load your devices."):
+  bt_owner_connection==1?L("To disconnect, turn off Bluetooth on the phone."):L("Tap a device to connect."),GM_BT_L+24,370,GM_BT_W-48,28,15,rgb(72,117,171),0);
+}
+static int bluetooth_devices_tap(int x,int y){int i,n,ready=bt_owner_available&&bt_owner_snapshot_ready;
+ if(x<GM_BT_L||x>=GM_BT_L+GM_BT_W||y<20||y>=412)return 1;
+ if(y<64&&x>=GM_BT_L+GM_BT_W-60){bt_menu_open=0;return 1;}
+ if(y<64&&x<GM_BT_L+60){if(bt_owner_available)bluetooth_owner_phones_refresh();else bluetooth_saved_refresh();return 1;}
+ n=bt_owner_available?(ready?bt_owner_count:0):bt_saved_count;if(n>5)n=5;
+ if(y>=GM_BT_ROW0&&y<GM_BT_ROW0+n*GM_BT_ROWH){i=(y-GM_BT_ROW0)/GM_BT_ROWH;
+  if(ready&&!bt_owner_thread&&!(bt_owner_connection==1&&bt_owner_selected==i))bluetooth_owner_manage(AB_CONNECT_SAVED,(bt_owner_id[i]<<3)|(U32)i);return 1;}
+ if(y>=GM_BT_ROW0+n*GM_BT_ROWH&&y<GM_BT_ROW0+(n+1)*GM_BT_ROWH&&ready&&!bt_owner_thread){
+  if(bt_owner_pairing){if(x>=GM_BT_L+GM_BT_W-140)bluetooth_owner_manage(AB_CANCEL_DISCOVERABLE,0);}
+  else if(n<5&&bluetooth_route_idle()&&bt_owner_connection!=1)bluetooth_owner_manage(AB_DISCOVERABLE,0);
+  return 1;}
+ return 1;
+}
+static void bluetooth_menu_draw(H dc){POINT old;if(!bt_menu_open)return;
+ if(bt_menu_page==1){bluetooth_devices_draw(dc);return;}
+ SetViewportOrgEx(dc,-GM_BT_SHIFT,0,&old);bluetooth_menu_draw_inner(dc);SetViewportOrgEx(dc,old.x,old.y,0);}
+static int bluetooth_menu_tap(int x,int y){if(!bt_menu_open)return 0;
+ if(bt_menu_page==1)return bluetooth_devices_tap(x,y);
+ return bluetooth_menu_tap_inner(x+GM_BT_SHIFT,y);}
+/* Home speech bubble: the current synchronized lyric line (and the next one)
+ * while a song with a matching .lrc is playing; hidden otherwise. */
+static void lyrics_bubble(H dc){const W*line;U32 units,next;int y=83;POINT tail[3];
+ if(!gm_lyrics_clock.valid||gm_lyrics_clock.paused||!gm_lyrics_ready||gm_lyrics_cue==0xffffffffu)return;
+ shape(dc,1,222,y+5,574,120,30,rgb(110,160,197),rgb(110,160,197),1);
+ tail[0]=(POINT){GM_KK_X+106,y+116};tail[1]=(POINT){GM_KK_X+138,y+116};tail[2]=(POINT){GM_KK_X+124,y+144};icon_poly(dc,tail,3,rgb(72,117,171));
+ shape(dc,1,218,y,574,120,30,rgb(255,253,230),rgb(72,117,171),3);
+ tail[0]=(POINT){GM_KK_X+112,y+116};tail[1]=(POINT){GM_KK_X+132,y+116};tail[2]=(POINT){GM_KK_X+124,y+136};icon_poly(dc,tail,3,rgb(255,253,230));
+ line=gm_lrc_text(&gm_lyrics_job.cues,gm_lyrics_cue,&units);label(dc,line,233,y+10,544,60,24,rgb(29,61,99),1);
+ next=gm_lyrics_cue+1;if(next<gm_lyrics_job.cues.count){line=gm_lrc_text(&gm_lyrics_job.cues,next,&units);label(dc,line,233,y+70,544,40,17,rgb(100,134,155),0);}
+}
+/* ---- Home layers (shared by the full redraw and the partial update) ---- */
+static void home_clouds(H dc){if(cloudstrip.dc){U32 now=GetTickCount()-started;
+ /* clipped at the nav bar (y 424) so nothing animated sits behind its cache */
+ BitBlt(dc,640+wobble_ms(now,10240,4),338,160,86,cloudstrip.dc,0,0,0x00cc0020);BitBlt(dc,198+wobble_ms(now,10240,8),338,200,86,cloudstrip.dc,0,0,0x00cc0020);}}
+static void home_title(H dc){int i;glyph_init(dc);if(!reply_active){const W*title=controller_source_text();
+  if(gm_status_contains(title,L("unavailable"))||gm_status_contains(title,L("disconnect")))gm_status_badge(dc,GM_ICON_UNAVAILABLE,title,GM_KK_X+120-40,112,80);
+  else for(i=0;i<glyph_count;i++){int total=glyph_count*glyph_width,left=GM_KK_X+120-total/2,x,y=91+wobble_ms(GetTickCount()-started+(U32)i*120u,1280,5);CACHE*c=&glyph[i];if(left+total>796)left=796-total;if(left<205)left=205;x=left+i*glyph_width;if(c->dc)BitBlt(dc,x,y,glyph_width,128,c->dc,0,0,0x00cc0020);}
+ }
+}
+static void home_kk(H dc,int phase,int height){
+ /* Cache only the 240x220 character viewport, restoring its original sky.
+  * Warm each of GM_KK_POSES nod poses once; steady state does no Polygon or DrawText. */
+ if(!(rendered_poses&(1ull<<phase))&&meshbrush[0]&&cache_create(&pose[phase],dc,240,220)){
+  BitBlt(pose[phase].dc,0,0,240,220,backdrop.dc,GM_KK_X,218,0x00cc0020);
+  {int gx=gaze_x,gy=gaze_y,bb=beat_bob,ma=music_available,hn=head_nod;U32 nl=(U32)phase*1024u/GM_KK_POSES;gaze_x=gaze_y=beat_bob=0;music_available=0;
+   /* Bake this phase's head nod into the cache, so idle animation is a BitBlt. */
+   head_nod=(nl<512?music_sin[nl]:-music_sin[nl-512])*28/32768;
+  shape(pose[phase].dc,2,72,184,105,13,0,rgb(159,191,193),rgb(159,191,193),1);kk_mesh(pose[phase].dc,phase);rendered_poses|=1ull<<phase;gaze_x=gx;gaze_y=gy;beat_bob=bb;music_available=ma;head_nod=hn;}
+ }
+ if(gaze_x||gaze_y||beat_bob||music_available){
+  if((gaze_pose.dc||cache_create(&gaze_pose,dc,240,220))&&backdrop.dc){
+   BitBlt(gaze_pose.dc,0,0,240,220,backdrop.dc,GM_KK_X,218,0x00cc0020);
+   shape(gaze_pose.dc,2,72,184,105,13,0,rgb(159,191,193),rgb(159,191,193),1);kk_mesh(gaze_pose.dc,phase);
+   BitBlt(dc,GM_KK_X,218,240,height,gaze_pose.dc,0,0,0x00cc0020);
+  }else if(pose[phase].dc)BitBlt(dc,GM_KK_X,218,240,height,pose[phase].dc,0,0,0x00cc0020);
+ }else if(pose[phase].dc)BitBlt(dc,GM_KK_X,218,240,height,pose[phase].dc,0,0,0x00cc0020);
+}
+static void home_bars(H dc){
+ shape(dc,1,218,18,578,28,20,rgb(227,255,251),rgb(72,117,171),1);gm_status_label(dc,(notice_until&&(int)(notice_until-GetTickCount())>0)?controller_status:controller_source_text(),225,18,564,28,18,rgb(29,61,99),0);
+ gm_status_label(dc,controller_volume_text(),30,376,166,28,14,rgb(29,61,99),0);
+}
+static void scene(H dc){gm_status_present=0;if(gm_page){gm_draw_page(dc);return;}int i,phase=(int)(((GetTickCount()-started)%1800u)*GM_KK_POSES/1800u);if(bt_menu_open){bluetooth_menu_background(dc);bluetooth_menu_draw(dc);ripple(dc);gm_status_modal_draw(dc);return;}
+ {U32 loop=((GetTickCount()-started)%1800u)*1024u/1800u;head_nod=(loop<512?music_sin[loop]:-music_sin[loop-512])*28/32768;}
  if(reply_active&&(U32)(GetTickCount()-reply_started)>=(reply_listening?10000u:3800u))reply_active=reply_listening=0;
  if(!backdrop.dc&&cache_create(&backdrop,dc,800,480)){glyph_init(dc);for(i=0;i<16;i++){meshbrush[i]=CreateSolidBrush(rgb(colors[i][0],colors[i][1],colors[i][2]));meshpen[i]=CreatePen(0,1,rgb(colors[i][0],colors[i][1],colors[i][2]));}}
  if(backdrop.dc){if(cached_selection!=selected){scenery(backdrop.dc);cached_selection=selected;}BitBlt(dc,0,0,800,480,backdrop.dc,0,0,0x00cc0020);}else scenery(dc);
+
  if(!cloudstrip.dc&&backdrop.dc&&cache_create(&cloudstrip,dc,240,100)){BitBlt(cloudstrip.dc,0,0,240,100,backdrop.dc,300,338,0x00cc0020);cloud(cloudstrip.dc,5,15,46,rgb(239,248,246));}
- if(cloudstrip.dc){BitBlt(dc,640+wobble(frame/8,4),338,240,100,cloudstrip.dc,0,0,0x00cc0020);BitBlt(dc,198+wobble(frame/8,8),338,200,100,cloudstrip.dc,0,0,0x00cc0020);}
- glyph_init(dc);if(!reply_active){const W*title=controller_source_text();
-  if(gm_status_contains(title,L("unavailable"))||gm_status_contains(title,L("disconnect")))gm_status_badge(dc,GM_ICON_UNAVAILABLE,title,467,112,80);
-  else for(i=0;i<glyph_count;i++){int x=218+(578-glyph_count*glyph_width)/2+i*glyph_width,y=91+wobble(frame+i*3,5);CACHE*c=&glyph[i];if(c->dc)BitBlt(dc,x,y,glyph_width,128,c->dc,0,0,0x00cc0020);}
- }
- /* Cache only the 240x220 character viewport, restoring its original sky.
-  * Warm each of 16 poses once; steady state does no Polygon or DrawText. */
- if(!(rendered_poses&(1u<<phase))&&meshbrush[0]&&cache_create(&pose[phase],dc,240,220)){
-  BitBlt(pose[phase].dc,0,0,240,220,backdrop.dc,392,218,0x00cc0020);
-  {int gx=gaze_x,gy=gaze_y,bb=beat_bob,ma=music_available,hn=head_nod;gaze_x=gaze_y=beat_bob=head_nod=0;music_available=0;
-  shape(pose[phase].dc,2,72,184,105,13,0,rgb(159,191,193),rgb(159,191,193),1);kk_mesh(pose[phase].dc,phase);rendered_poses|=1u<<phase;gaze_x=gx;gaze_y=gy;beat_bob=bb;music_available=ma;head_nod=hn;}
- }
- if(gaze_x||gaze_y||beat_bob||music_available||head_nod){
-  if((gaze_pose.dc||cache_create(&gaze_pose,dc,240,220))&&backdrop.dc){
-   BitBlt(gaze_pose.dc,0,0,240,220,backdrop.dc,392,218,0x00cc0020);
-   shape(gaze_pose.dc,2,72,184,105,13,0,rgb(159,191,193),rgb(159,191,193),1);kk_mesh(gaze_pose.dc,phase);
-   BitBlt(dc,392,218,240,220,gaze_pose.dc,0,0,0x00cc0020);
-  }else if(pose[phase].dc)BitBlt(dc,392,218,240,220,pose[phase].dc,0,0,0x00cc0020);
- }else if(pose[phase].dc)BitBlt(dc,392,218,240,220,pose[phase].dc,0,0,0x00cc0020);
- shape(dc,1,218,18,380,28,20,rgb(227,255,251),rgb(72,117,171),1);gm_aero_icon(dc,GM_AERO_PHONE,392,16,32);
- shape(dc,1,218,50,578,28,20,rgb(227,255,251),rgb(72,117,171),1);gm_status_label(dc,(notice_until&&(int)(notice_until-GetTickCount())>0)?controller_status:controller_source_text(),225,50,564,28,18,rgb(29,61,99),0);
- /* Station frequency is now the animated title above KK. */
- control_icon(dc,218,286,0,bluetooth_source_active());control_icon(dc,632,286,1,bluetooth_source_active());
- control_icon(dc,218,372,2,0);control_icon(dc,632,372,3,0);
- gm_status_label(dc,controller_volume_text(),30,376,166,28,14,rgb(29,61,99),0);
- shape(dc,1,610,18,180,28,20,rgb(216,243,249),rgb(72,117,171),1);
-#ifdef AZERA_STANDALONE
- gm_action_icon(dc,GM_ICON_CANCEL,610,18,180,28,1);
-#else
+ home_clouds(dc);
+home_title(dc);
+
+ home_kk(dc,phase,220);
+home_bars(dc);
+#ifndef AZERA_STANDALONE
  label(dc,L("Return to Hyundai"),610,418,180,34,18,rgb(29,61,99),0);
 #endif
- reply_bubble(dc);ripple(dc);gm_draw_navigation(dc);
+lyrics_bubble(dc);ripple(dc);gm_draw_navigation(dc);
 }
-static void release_cache(void){int i;gm_aero_release();cache_free(&bt_modal_sky);PlaySoundW(0,0,0);cache_free(&gaze_pose);cache_free(&cloudstrip);cache_free(&backdrop);for(i=0;i<32;i++)cache_free(&glyph[i]);glyph_title[0]=0;glyph_count=0;for(i=0;i<16;i++){cache_free(&pose[i]);if(meshbrush[i])DeleteObject(meshbrush[i]);if(meshpen[i])DeleteObject(meshpen[i]);meshbrush[i]=meshpen[i]=0;}rendered_poses=0;cached_selection=-2;}
+static void release_cache(void){int i;gm_aero_release();cache_free(&gm_nav_cache);gm_nav_key=-1;cache_free(&bt_modal_sky);PlaySoundW(0,0,0);cache_free(&gaze_pose);cache_free(&cloudstrip);cache_free(&backdrop);for(i=0;i<32;i++)cache_free(&glyph[i]);glyph_title[0]=0;glyph_count=0;for(i=0;i<GM_KK_POSES;i++)cache_free(&pose[i]);for(i=0;i<16;i++){if(meshbrush[i])DeleteObject(meshbrush[i]);if(meshpen[i])DeleteObject(meshpen[i]);meshbrush[i]=meshpen[i]=0;}rendered_poses=0;cached_selection=-2;}
 static void release_surface(void){release_cache();if(surface){SelectObject(surface,oldbitmap);if(bitmap)DeleteObject(bitmap);DeleteDC(surface);}surface=0;bitmap=0;oldbitmap=0;}
 /* Standalone owns the whole 800x480 panel: origin 0, topmost over the CE taskbar.
  * The legacy HGAMedia popup keeps its original -16 offset. */
@@ -1677,14 +1752,51 @@ static void gm_pen_drop(H h){gm_pen_cancel(&gm_pen);if(GetCapture()==h)ReleaseCa
 static int gm_pen_ready(H h){return IsWindowVisible(h)&&GetForegroundWindow()==h&&GetCapture()==h;}
 static GM_REDRAW_POLICY gm_redraw;
 static int gm_redraw_mode(void){return gm_page*2+(bt_menu_open?1:0);}
+/* ---- Home partial update: only the regions that animate ----
+ * The last full frame stays in `surface`. On an animation tick with nothing else
+ * changed, restore just the moving regions from the cached backdrop, redraw those
+ * layers, and copy only those rectangles to the screen (instead of two full
+ * 800x480 copies per frame). Taps, page changes and forced redraws stay full. */
+extern H GetDC(H);extern int ReleaseDC(H,H);
+static int gm_home_full_valid;static U32 gm_home_pulse=0xffffffffu;
+static int gm_home_partial_ok(void){
+ return !gm_page&&!bt_menu_open&&!gm_status_modal&&!reply_active&&!gm_key_focus.visible&&surface&&backdrop.dc&&gm_home_full_valid&&
+  !(tap_active&&(U32)(GetTickCount()-tap_started)<600);}
+static U32 gm_home_kk_key=0xffffffffu,gm_home_cloud_key=0xffffffffu,gm_home_title_key=0xffffffffu;
+/* Work only when something visibly changed: in the emulator each GDI call costs
+ * ~5-10 ms regardless of size, so fewer calls matter more than fewer pixels. */
+static void gm_home_partial(H h){U32 now=GetTickCount()-started,key;RECT d[6];int n=0,i,saved=gm_status_present,phase=(int)((now%1800u)*GM_KK_POSES/1800u),kk_dirty=0;
+ const W*title=controller_source_text();H wdc;int badge=gm_status_contains(title,L("unavailable"))||gm_status_contains(title,L("disconnect"));
+ int lyrics=gm_lyrics_clock.valid&&!gm_lyrics_clock.paused&&gm_lyrics_ready&&gm_lyrics_cue!=0xffffffffu;
+ {U32 loop=(now%1800u)*1024u/1800u;head_nod=(loop<512?music_sin[loop]:-music_sin[loop-512])*28/32768;}
+ /* Clouds: they drift ~1 px every few hundred ms. One band restore + both clouds. */
+ key=(U32)(wobble_ms(now,10240,4)+16)|((U32)(wobble_ms(now,10240,8)+16)<<8);
+ if(key!=gm_home_cloud_key){gm_home_cloud_key=key;BitBlt(surface,190,338,610,86,backdrop.dc,190,338,0x00cc0020);home_clouds(surface);d[n++]=(RECT){190,338,800,424};kk_dirty=1;}
+ /* Title: glyph wobble step, or the status badge pulse (every 160 ms). */
+ key=badge?(GetTickCount()/160):lyrics?0:(now/40);
+ if(!lyrics&&key!=gm_home_title_key){gm_home_title_key=key;
+  if(badge){BitBlt(surface,GM_KK_X+78,104,86,92,backdrop.dc,GM_KK_X+78,104,0x00cc0020);d[n++]=(RECT){GM_KK_X+78,104,GM_KK_X+164,196};}
+  else{int total=glyph_count*glyph_width,left=GM_KK_X+120-total/2;if(left+total>796)left=796-total;if(left<205)left=205;BitBlt(surface,left,84,total,134,backdrop.dc,left,84,0x00cc0020);d[n++]=(RECT){left,84,left+total,218};}
+  home_title(surface);}
+ /* K.K.: new nod pose every ~56 ms; always while following a tap or the beat. */
+ key=(gaze_x||gaze_y||beat_bob||music_available)?0xfffffffeu:(U32)phase;
+ if(key!=gm_home_kk_key||key==0xfffffffeu||kk_dirty){gm_home_kk_key=key;home_kk(surface,phase,206);d[n++]=(RECT){GM_KK_X,218,GM_KK_X+240,424};}
+ /* Status bar and volume icons pulse every 160 ms. */
+ if(GetTickCount()/160!=gm_home_pulse){gm_home_pulse=GetTickCount()/160;
+  BitBlt(surface,30,376,166,28,backdrop.dc,30,376,0x00cc0020);home_bars(surface);d[n++]=(RECT){218,18,796,46};d[n++]=(RECT){30,376,196,404};}
+ gm_status_present=saved; /* keep the tap targets registered by the last full frame */
+ if(!n)return;
+ wdc=GetDC(h);if(wdc){for(i=0;i<n;i++)BitBlt(wdc,d[i].left,d[i].top,d[i].right-d[i].left,d[i].bottom-d[i].top,surface,d[i].left,d[i].top,0x00cc0020);ReleaseDC(h,wdc);}
+
+}
 static void gm_redraw_request(H h,int force){
  int visible=IsWindowVisible(h)&&GetForegroundWindow()==h;
- int animated=(tap_active&&(U32)(GetTickCount()-tap_started)<480)||(!gm_page&&!bt_menu_open)||(gm_page==19&&gm_microphone_thread&&!gm_microphone_closing)||(gm_page==20&&gm_carplay_video_thread);
- if(gm_redraw_due(&gm_redraw,GetTickCount(),gm_redraw_mode(),visible,animated,force))InvalidateRect(h,0,0);
+ int animated=(tap_active&&(U32)(GetTickCount()-tap_started)<480)||(!gm_page&&!bt_menu_open)||(gm_page==21&&gm_lyrics_thread)||(gm_page==19&&gm_microphone_thread&&!gm_microphone_closing)||(gm_page==22&&gm_iphone_armed)||(gm_page==20&&gm_carplay_video_thread);
+ if(gm_redraw_due(&gm_redraw,GetTickCount(),gm_redraw_mode(),visible,animated,force)){if(!force&&animated&&gm_home_partial_ok())gm_home_partial(h);else InvalidateRect(h,0,0);}
 }
 #ifdef AZERA_STANDALONE
 static U32 voice_close_pending;
-static void gm_app_request_close(H h){GM_U32 e=gm_ui_voice_shutdown();gm_dimmer_control_disable();gm_brightness_close();gm_storage_close();gm_files_close();gm_wifi_close();gm_carplay_close();gm_microphone_shutdown();bluetooth_workers_shutdown();voice_close_pending=1;if(e==GM_OK&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_microphone_drained()&&bluetooth_workers_drained())DestroyWindow(h);}
+static void gm_app_request_close(H h){GM_U32 e=gm_ui_voice_shutdown();gm_dimmer_control_disable();gm_brightness_close();gm_storage_close();gm_lyrics_close();gm_files_close();gm_wifi_close();gm_carplay_close();gm_iphone_close();gm_microphone_shutdown();bluetooth_workers_shutdown();voice_close_pending=1;if(e==GM_OK&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_lyrics_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_iphone_drained()&&gm_microphone_drained()&&bluetooth_workers_drained())DestroyWindow(h);}
 #else
 static void gm_app_request_close(H h){DestroyWindow(h);}
 #endif
@@ -1706,10 +1818,10 @@ static int appproc(H h,U32 m,U32 w,U32 l){
  if(m==0x8053){status_update();gm_redraw_request(h,1);return 0;}
  if(m==0x113&&w==7){if(gm_pen.active&&(!gm_pen_ready(h)||!gm_pen_current(&gm_pen,GetTickCount(),gm_pen_mode())))gm_pen_drop(h);earcon_update(GetTickCount());beat_update(GetTickCount());voice_poll(GetTickCount(),beat_available());
 #ifdef AZERA_STANDALONE
- gm_brightness_poll();gm_storage_poll();gm_files_poll();gm_wifi_poll();gm_carplay_poll();gm_microphone_poll();
- gm_runtime_snapshot();gm_dimmer_control_poll();
+ gm_brightness_poll();gm_storage_poll();gm_files_poll();gm_wifi_poll();gm_carplay_poll();gm_iphone_poll();gm_microphone_poll();
+ gm_runtime_snapshot();gm_dimmer_control_poll();if(!gm_lyrics_started)gm_lyrics_open();if(gm_lyrics_poll())gm_redraw_request(h,1);
  bluetooth_menu_poll();
- if(voice_close_pending&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_microphone_drained()&&bluetooth_workers_drained()){DestroyWindow(h);return 0;}
+ if(voice_close_pending&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_lyrics_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_iphone_drained()&&gm_microphone_drained()&&bluetooth_workers_drained()){DestroyWindow(h);return 0;}
 #endif
  /* Polling stays on every tick; only painting is paced on static pages. */homebrew_foreground_sync();if(GetTickCount()-status_polled>=120)status_update();beat_bob=0;gaze_update();frame=(GetTickCount()-started)/40;gm_redraw_request(h,0);return 0;}
  if(m==0x202){int x=gm_pen.x,y=gm_pen.y,i,accept=gm_pen_ready(h)&&gm_pen_end(&gm_pen,(short)(l&65535),(short)(l>>16),GetTickCount(),gm_pen_mode());W trace[100],*out;
@@ -1717,7 +1829,6 @@ static int appproc(H h,U32 m,U32 w,U32 l){
  out=controller_copy(trace,L("BTDIAG tap x="));out=controller_number(out,x);out=controller_copy(out,L(" y="));out=controller_number(out,y);out=controller_copy(out,L(" menu="));out=controller_signed_number(out,bt_menu_open?bt_menu_page:-1);controller_copy(out,L(" (screen tap only)"));logline(trace);tap_feedback(x,y);if(gm_page_tap(x,y)){InvalidateRect(h,0,0);return 0;}if(bt_menu_open){bluetooth_menu_tap(x,y);InvalidateRect(h,0,0);return 0;}
  if(reply_accepts_tap()&&x>=230&&x<776&&y>=167&&y<226){int col=(x-230)/185,row=(y-167)/31;if(col<3&&row<2&&(x-230)%185<176&&(y-167)%31<28){voice_execute_command((U32)(row*3+col+1));InvalidateRect(h,0,0);return 0;}}
  if(!reply_active&&bluetooth_menu_tap(x,y)){look_at(x,y);selection_sound(bt_menu_page);InvalidateRect(h,0,0);return 0;}
- if(x>=218&&x<598&&y>=18&&y<46){gm_page=2;bluetooth_menu_open_page(0);InvalidateRect(h,0,0);return 0;}
  if(x>=435&&x<588&&y>=228&&y<370){
 #ifdef AZERA_STANDALONE
  GM_U32 e=gm_ui_voice_start();controller_status=e==GM_UNAVAILABLE?L("Voice unavailable: initialization pending."):(e==GM_ACCEPTED?L("Voice request accepted."):L("Voice request could not start."));notice_until=GetTickCount()+3000;logline(controller_status);
@@ -1725,24 +1836,20 @@ static int appproc(H h,U32 m,U32 w,U32 l){
  logline(L("KK reply: manual preview; not a recognized wake event."));kk_wake_reply(0);
 #endif
 InvalidateRect(h,0,0);return 0;}
- if(x>=610&&x<790&&y>=18&&y<46){logline(L("Homebrew close: Return tapped."));gm_app_request_close(h);return 0;}
- if((x>=218&&x<382)||(x>=632&&x<796)){
-  if(y>=286&&y<350){light_control(x>=632?1:0);notice_until=GetTickCount()+1800;look_at(x,y);selection_sound(x>=632?3:2);bluetooth_poll();if(bluetooth_source_active()){if(x>=632)bluetooth_next();else bluetooth_previous();controller_status=bluetooth_request_text();}else controller_action(x>=632?3:2);InvalidateRect(h,0,0);return 0;}
-  if(y>=372&&y<414){light_control(x>=632?3:2);notice_until=GetTickCount()+1800;look_at(x,y);selection_sound(x>=632?1:0);controller_action(x>=632?7:6);InvalidateRect(h,0,0);return 0;}
- }
- if(x>=36&&x<196){for(i=0;i<4;i++)if(i!=2&&y>=40+(i==3?2:i)*82&&y<104+(i==3?2:i)*82){
+ if(x>=36&&x<196){for(i=1;i<4;i++)if(i!=2&&y>=40+(i==3?1:0)*82&&y<104+(i==3?1:0)*82){
 #ifdef AZERA_STANDALONE
  selected=i;
 #endif
  notice_until=GetTickCount()+1800;look_at(x,y);selection_sound(i);if(i==3){gm_page=2;bluetooth_menu_open_page(0);}else{bt_menu_open=0;controller_source(i);}break;}}
  InvalidateRect(h,0,0);return 0;}
- if(m==0x100){if(bt_menu_open){if(w==27){bt_menu_open=0;InvalidateRect(h,0,0);}return 0;}notice_until=GetTickCount()+1800;if(w==38||w==40){selected=(selected+(w==38?3:1)+4)%4;if(selected==2)selected=w==38?1:3;look_at(116,72+(selected==3?2:selected)*82);selection_sound(selected);}
- else if(w==13||w==32){if(selected>=0){look_at(116,72+(selected==3?2:selected)*82);selection_sound(selected);if(selected==3){gm_page=2;bluetooth_menu_open_page(0);}else{bt_menu_open=0;controller_source(selected);}}}
+ if(m==0x100){if(bt_menu_open){if(w==27){bt_menu_open=0;InvalidateRect(h,0,0);}return 0;}notice_until=GetTickCount()+1800;if(w==38||w==40){selected=selected==1?3:1;look_at(116,72+(selected==3?1:0)*82);selection_sound(selected);}
+ else if(w==13||w==32){if(selected>=0){look_at(116,72+(selected==3?1:0)*82);selection_sound(selected);if(selected==3){gm_page=2;bluetooth_menu_open_page(0);}else{bt_menu_open=0;controller_source(selected);}}}
  else if(w==37||w==39){light_control(w==37?0:1);look_at(w==37?300:714,318);selection_sound(w==37?2:3);bluetooth_poll();if(bluetooth_source_active()){if(w==37)bluetooth_previous();else bluetooth_next();controller_status=bluetooth_request_text();}else controller_action(w==37?2:3);}
  else if(w==27){if(bt_menu_open){bt_menu_open=0;InvalidateRect(h,0,0);return 0;}logline(L("Homebrew close: Escape pressed."));gm_app_request_close(h);return 0;}InvalidateRect(h,0,0);return 0;}
  if(m==0xf){unsigned char ps[64] __attribute__((aligned(8)))={0};H dc=BeginPaint(h,ps);if(dc){if(!surface){surface=CreateCompatibleDC(dc);if(surface){bitmap=CreateCompatibleBitmap(dc,800,480);if(bitmap)oldbitmap=SelectObject(surface,bitmap);else release_surface();}}
   gm_key_begin(gm_pen_mode());scene(surface?surface:dc);gm_key_end();
   if(gm_key_focus.visible){GM_KEY_RECT r=gm_key_focus.chosen;H target=surface?surface:dc;U32 color=rgb(72,117,171);gm_icon_line(target,r.x+8,r.y+5,r.w-16,0,1,color);gm_icon_line(target,r.x+8,r.y+r.h-7,r.w-16,0,1,color);}
+  gm_home_full_valid=surface&&!gm_page&&!bt_menu_open;gm_home_pulse=gm_home_kk_key=gm_home_cloud_key=gm_home_title_key=0xffffffffu;
   if(surface)BitBlt(dc,0,0,800,480,surface,0,0,0x00cc0020);EndPaint(h,ps);gm_redraw_mark(&gm_redraw,GetTickCount(),gm_redraw_mode());if(frame<3)logline(L("Azera native sky paint complete."));}return 0;}
  if(m==0x10){logline(L("Homebrew close: WM_CLOSE from window system."));gm_app_request_close(h);return 0;}
  if(m==6){logline(w?L("Homebrew window activated."):L("Homebrew window deactivated; OEM foreground changed."));}
@@ -1785,7 +1892,7 @@ static void openapp(void){H owner=parent;if(app&&IsWindow(app)){SetWindowPos(app
 #ifndef AZERA_STANDALONE
  beat_init();voice_open();
 #endif
- timer=SetTimer(app,7,40,0);logline(L("Homebrew radio v10 opened. OEM requests report submission, not playback."));if(!timer)logline(L("ERROR creating animation timer; static UI remains."));InvalidateRect(app,0,0);
+ timer=SetTimer(app,7,20,0);logline(L("Homebrew radio v10 opened. OEM requests report submission, not playback."));if(!timer)logline(L("ERROR creating animation timer; static UI remains."));InvalidateRect(app,0,0);
 }
 
 /* Optional separately installed CE desktop launcher. OEM MatMessage has one

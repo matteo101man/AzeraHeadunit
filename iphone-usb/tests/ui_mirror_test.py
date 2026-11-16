@@ -29,7 +29,7 @@ class MirrorUI(UI):
 results=[]
 def passed(name):results.append({'case':name,'passed':True})
 binding='Drivers\\USB\\LoadClients\\1452_4776\\Default\\Default\\AzeraIPhoneLab.v1';policy=binding.rsplit('\\',1)[0]
-u=MirrorUI();assert u.registry[policy]['bConfigurationValue']==struct.pack('<I',3) and u.mirror_maps==1 and u.mirror_size<=0x400000
+u=MirrorUI();assert u.registry[policy]['bConfigurationValue']==struct.pack('<I',5) and u.mirror_maps==1 and u.mirror_size<=0x400000
 passed('mode 4 writes lab-owned mux configuration policy 3 and maps capture results')
 u.stage(2,ep=False);u.refresh();assert u.get(u.mail+24)==4;passed('capture test scheduled without mux endpoints in default configuration')
 u.stage(10);u.driver(1,10,enable_count=1);u.refresh();u.event(15)
@@ -48,10 +48,10 @@ u.usb=True;u.tick+=3000;u.refresh();assert '\\DiskB\\IPhoneLab\\AzeraIPhone-mirr
 passed('capture exported to flash drive')
 u=MirrorUI();u.stage(7,3);u.put(u.mail+16,0x2120);u.driver(3,7,0x2120,qt_config=6);u.refresh()
 assert u.registry[policy]['bConfigurationValue']==struct.pack('<I',6);u.event(15);assert any('reconnect' in s for s,r in u.labels);passed('capture config other than 5 retargets lab policy once')
-u=MirrorUI();u.stage(7,3);u.put(u.mail+16,0x2120);u.driver(3,7,0x2120,qt_config=4);u.refresh();assert u.registry[policy]['bConfigurationValue']==struct.pack('<I',3);passed('never retargets to the network configuration value')
+u=MirrorUI();u.stage(7,3);u.put(u.mail+16,0x2120);u.driver(3,7,0x2120,qt_config=4);u.refresh();assert u.registry[policy]['bConfigurationValue']==struct.pack('<I',5);passed('never retargets to the network configuration value')
 u=MirrorUI();u.tap(2);u.tap(2);assert 'bConfigurationValue' not in u.registry[policy];passed('removal deletes lab-owned mux policy')
 u=MirrorUI(registry={policy:{'bConfigurationValue':struct.pack('<I',4)}});u.stage(2,ep=False);u.refresh();assert u.get(u.mail+24)==0 and u.registry[policy]['bConfigurationValue']==struct.pack('<I',4);passed('foreign policy blocks capture mode unchanged')
-u=MirrorUI(registry={policy:{'bConfigurationValue':struct.pack('<I',3)}});u.stage(2,ep=False);u.refresh();assert u.get(u.mail+24)==4;passed('preexisting mux policy 3 is reused for borrowed-trust mode')
+u=MirrorUI(registry={policy:{'bConfigurationValue':struct.pack('<I',3)}});u.stage(2,ep=False);u.refresh();assert u.get(u.mail+24)==0 and u.registry[policy]['bConfigurationValue']==struct.pack('<I',3);passed('preexisting unowned policy 3 is left untouched; capture mode not armed')
 u=scope['UI']();assert u.registry[policy]['bConfigurationValue']==struct.pack('<I',3);u.stage(2,ep=False);u.refresh();assert u.get(u.mail+24)==0;passed('mode 2 unchanged: config 3 and endpoints still required')
 u=MirrorUI();u.registry[policy]['MuxConfigOwned.v1']=struct.pack('<I',1)
 v=MirrorUI(registry=u.registry,mode=None);assert v.registry[policy]['bConfigurationValue']==struct.pack('<I',3);passed('lab-owned capture policy returns to config 3 when mode file removed')

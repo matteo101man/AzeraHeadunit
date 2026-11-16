@@ -12,8 +12,8 @@ static int setup_same(LPCWSTR a,LPCWSTR b){while(*a&&*a==*b){a++;b++;}return *a=
  * LoadClients tuple BEFORE HCD configures it. Value is bConfigurationValue,
  * not descriptor index: measured mux config 3 is at index 2. A value the
  * phone does not offer selects the default configuration (selector case 5).
- * Mode 4 starts with mux configuration 3 so lockdown/TLS can run; the UI
- * retargets to 5-8 once the capture configuration appears. */
+ * Mode 4 registers capture configuration 5 from the start (see read_mode);
+ * the UI still retargets to 6-8 if the capture configuration appears there. */
 static DWORD setup_value=3;
 static int setup_config(LPCWSTR parent,LPCWSTR identity,int remove){
     HANDLE hklm=(HANDLE)0x80000002u,key=0,id=0;DWORD value=0,owned=0,type=0,bytes=4,disposition;int e,missing,foreign;

@@ -185,7 +185,7 @@ class VM:
                     if not self.readbuf and self.mux_rx:self.readbuf=self.mux_rx.pop(0)
                 elif not self.readbuf and self.phone.queue:self.readbuf=self.phone.queue.pop(0)
                 if self.case=='syn_exact' and self.phase==4 and self.readbuf and self.readbuf[0:4]==struct.pack('>I',6) and self.readbuf[29]==18:assert v[4]==36,('oversized SYN read',v[4])
-                if self.readbuf and self.case=='exact_reply_frames':assert v[4]==len(self.readbuf),(v[4],len(self.readbuf))
+                if self.readbuf and self.case=='exact_reply_frames' and not self.query_sent:assert v[4]==len(self.readbuf),(v[4],len(self.readbuf))
                 if self.readbuf:
                     if self.query_sent and self.case=='detach_at_reply':self.put(self.stopaddr,1)
                     n=min(v[4],len(self.readbuf));
@@ -194,7 +194,7 @@ class VM:
                     u.mem_write(v[5],self.readbuf[:n]);self.readbuf=self.readbuf[n:];self.transferred=n;self.pending=None
                 else:self.transferred=0;self.pending='idle'
             ret=20
-        elif name=='complete':ret=0 if self.last=='bulk' and self.pending=='idle' and (not self.aborted or (self.case in ('syn_stuck','reply_stuck','partial_reply_stuck') and not self.late_complete) or (self.case=='late_reply_reap' and self.tick<self.reply_tick+6000)) else 1
+        elif name=='complete':ret=0 if self.last=='bulk' and self.pending=='idle' and (not self.aborted or (self.case in ('syn_stuck','reply_stuck','partial_reply_stuck') and not self.late_complete) or (self.case=='late_reply_reap' and self.tick<self.reply_tick+1300)) else 1
         elif name=='abort':self.aborted=True
         elif name=='status':
             if self.case=='partial_reply_stuck' and self.query_sent and self.pending=='idle':u.mem_write(self.pending_buffer,struct.pack('>I',297));self.transferred=4
@@ -308,7 +308,7 @@ v=VM(4,'mode_refused');assert v.attach()==1;v.run_worker();log=decode_mirror(byt
 check('phone refusal byte is logged',log[3]['event']=='set_mode_valeria' and log[3]['reply']==1,log)
 # Exact SYN response isolates the car's oversized-read stall.
 v=VM(4,'syn_exact');assert v.attach()==1;v.run_worker()
-check('SYN response uses exact 36-byte read before connected traffic',v.read_requests[:2]==[20,36] and v.read_requests[2]==40 and 512 not in v.read_requests[2:],v.read_requests)
+check('SYN response uses exact 36-byte read; connected traffic uses drain reads',v.read_requests[:2]==[20,36] and all(n==16384 for n in v.read_requests[2:]),v.read_requests)
 # Replay no SYN response and cancellation that remains pending after deadline.
 v=VM(4,'syn_stuck');assert v.attach()==1;v.run_worker()
 log=decode_mirror(bytes(v.u.mem_read(v.mirror,960)))['attempt_log']
@@ -378,8 +378,8 @@ decoded=decode_mirror(t.files['AzeraIPhone-run-00000001-mirror.bin'])
 assert any(any(bytes.fromhex(f.get('payload_hex','')).endswith(QUERY_XML) for f in r['complete_mux_frames']) for r in decoded['mux_reads'])
 check('complete QueryType response bytes retained for offline analysis',True,len(decoded['mux_reads']))
 t=VM(4,'exact_reply_frames');assert t.attach()==1;t.run_worker()
-assert t.read_requests==[20,36,40,333],t.read_requests
-check('lockdown reads measured 40-byte length frame then 333-byte body frame',True,t.read_requests)
+assert t.read_requests[:2]==[20,36] and all(n==16384 for n in t.read_requests[2:]),t.read_requests
+check('lockdown reply read with one drain read (phone sends header+body in one packet)',True,t.read_requests)
 for case,cause in [('reply_timeout','timeout'),('reply_stuck','timeout')]:
  t=VM(4,case);assert t.attach()==1;t.run_worker();d=decode_mirror(t.files['AzeraIPhone-run-00000001-mirror.bin'])
  assert d['summary']['receive_exit_cause']==cause,d['summary']
@@ -418,9 +418,8 @@ for case,stage in [('tls_split_alert','server alert'),('tls_coalesced_alert','se
  d=decode_mirror(t.files['AzeraIPhone-run-00000001-mirror.bin']);diag=d['summary']['tls_handshake']
  assert diag and diag['stage']==stage and diag['failed'],(case,diag,d['attempt_log'])
  assert 512 not in t.read_requests,t.read_requests
- assert any(r['phase']==22 and r['event']=='bulk_submit_before' and r['result']==36 for r in d['usb_investigation']),d['usb_investigation'][-5:]
- if case=='tls_split_alert':assert 5 in t.read_requests and 2 in t.read_requests,t.read_requests
- if case=='tls_coalesced_alert':assert 36 in t.read_requests and 7 in t.read_requests,t.read_requests
+ assert any(r['phase']==22 and r['event']=='bulk_submit_before' and r['result']==16384 for r in d['usb_investigation']),d['usb_investigation'][-5:]
+ assert all(n==16384 for n in t.read_requests[2:]),t.read_requests
  if case=='tls_bad_key_exchange':assert diag['cipher']=='0xc02f',diag
  if case=='tls_unsupported_cipher':assert diag['cipher']=='0x35',diag
  if case=='tls_alert':assert any(r['event']=='tls_record' and r['alert_level']==2 and r['alert_description']==40 for r in d['usb_investigation'])

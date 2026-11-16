@@ -1,3 +1,5 @@
+/* iPhone USB presence comes from the iPhone driver status (ui/iphone.c). */
+static int gm_iphone_present(void);static U32 gm_iphone_presence_wanted;
 /* Explicit foreground mic test. UI never opens/drains the wave driver. */
 #include "../runtime/pcm-in-ce.c"
 #include "../runtime/microphone.c"
@@ -90,10 +92,10 @@ static void gm_microphone_poll(void){U32 wait;
  else if(wait!=258)gm_microphone_ui_error=gm_microphone_error();
  if(gm_microphone_view.meter.valid&&(GetTickCount()-gm_microphone_view.meter.sampled_at>GM_MIC_FRESH_MS||gm_microphone_view.gain!=gm_microphone_gain))gm_microphone_clear_meter(&gm_microphone_view);
 }
-static void gm_microphone_close(void){if(gm_microphone_thread){gm_microphone_closing=1;gm_microphone_clear_meter(&gm_microphone_view);if(!EventModify(gm_microphone_stop,3))gm_microphone_ui_error=gm_microphone_error();}}
+static void gm_microphone_close(void){gm_iphone_presence_wanted=0;if(gm_microphone_thread){gm_microphone_closing=1;gm_microphone_clear_meter(&gm_microphone_view);if(!EventModify(gm_microphone_stop,3))gm_microphone_ui_error=gm_microphone_error();}}
 static void gm_microphone_shutdown(void){gm_microphone_shutdown_requested=1;gm_microphone_close();gm_microphone_poll();}
 static int gm_microphone_drained(void){return !gm_microphone_thread&&(!gm_microphone_shutdown_requested||(!gm_microphone_stop&&!gm_microphone_guard));}
-static void gm_microphone_open(void){gm_microphone_ui_error=0;gm_microphone_poll();}
+static void gm_microphone_open(void){gm_iphone_presence_wanted=1;gm_microphone_ui_error=0;gm_microphone_poll();}
 static void gm_microphone_start(void){U32 i;
  if(gm_microphone_thread||gm_microphone_closing||gm_microphone_shutdown_requested)return;
  if(gm_microphone_source!=GM_MIC_CAR){gm_microphone_view.phase=GM_MIC_UNAVAILABLE;gm_microphone_ui_error=120;return;}
@@ -111,12 +113,17 @@ static void gm_microphone_change(int delta){int next=(int)gm_microphone_gain+del
  if(gm_microphone_guard){if(WaitForSingleObject(gm_microphone_guard,0)!=0)return;gm_microphone_requested_gain=(U32)next;ReleaseMutex(gm_microphone_guard);}
  gm_microphone_gain=(U32)next;gm_microphone_clear_meter(&gm_microphone_view);
 }
+static int gm_microphone_source_available(U32 source){return source==GM_MIC_CAR||(source==GM_MIC_IPHONE&&gm_iphone_present());}
 static void gm_microphone_button(H dc,int id,int x,int y,int w,int h,int enabled,int selected){gm_puffy_button(dc,x,y,w,h,enabled,selected);gm_action_icon(dc,id,x,y,w,h,enabled);}
-static void gm_microphone_draw(H dc){W text[100],*p;GM_MIC_VIEW*v=&gm_microphone_view;int valid=v->meter.valid&&!gm_microphone_closing&&GetTickCount()-v->meter.sampled_at<=GM_MIC_FRESH_MS&&v->gain==gm_microphone_gain;
+static void gm_microphone_draw_body(H dc);
+static void gm_microphone_draw(H dc){if(!gm_microphone_source_available(gm_microphone_source)&&!gm_microphone_thread)gm_microphone_source=GM_MIC_CAR;gm_microphone_draw_body(dc);}
+static void gm_microphone_draw_body(H dc){W text[100],*p;GM_MIC_VIEW*v=&gm_microphone_view;int valid=v->meter.valid&&!gm_microphone_closing&&GetTickCount()-v->meter.sampled_at<=GM_MIC_FRESH_MS&&v->gain==gm_microphone_gain;
  int x,level=valid?(int)(v->meter.peak*580u/32768u):0;U32 color=valid&&v->meter.clipped?rgb(230,151,92):rgb(91,186,169);
- for(x=0;x<3;x++){int left=125+x*190;gm_puffy_button(dc,left,70,170,64,1,gm_microphone_source==(U32)x+1);
+ /* Sources are grayed out until detected: car always; iPhone only while one is
+  * connected over USB; Android has no detection path yet, so it stays gray. */
+ for(x=0;x<3;x++){int left=125+x*190,on=gm_microphone_source_available((U32)x+1);gm_puffy_button(dc,left,70,170,64,on,on&&gm_microphone_source==(U32)x+1);
   if(!x)gm_aero_icon(dc,GM_AERO_CAR,left+65,82+gm_aero_bounce(left,70,170,64),40);
-  else gm_action_icon(dc,x==1?GM_ICON_ANDROID:GM_ICON_IPHONE,left,70,170,64,1);}
+  else gm_action_icon(dc,x==1?GM_ICON_ANDROID:GM_ICON_IPHONE,left,70,170,64,on);}
  p=controller_copy(text,L("Selected: "));controller_copy(p,gm_microphone_source==GM_MIC_CAR?L("Car microphone"):gm_microphone_source==GM_MIC_ANDROID?L("Android microphone"):L("iPhone microphone"));label(dc,text,80,141,640,30,22,rgb(29,61,99),0);
  label(dc,v->source==GM_MIC_CAR&&gm_microphone_thread&&!gm_microphone_closing?L("Active: Car microphone"):L("Active: --"),80,174,640,28,20,rgb(29,61,99),0);
  shape(dc,1,100,214,580,34,16,rgb(219,235,239),rgb(72,117,171),2);if(level>4)shape(dc,1,102,216,level-4,30,14,color,color,1);
@@ -135,7 +142,7 @@ static void gm_microphone_draw(H dc){W text[100],*p;GM_MIC_VIEW*v=&gm_microphone
  gm_microphone_button(dc,GM_ICON_PREVIOUS,235,374,330,44,1,0);
 }
 static void gm_microphone_tap(int x,int y){int source;
- if(y>=70&&y<134&&x>=125&&x<675){source=(x-125)/190;if((x-125)%190<170&&source<3){gm_microphone_close();gm_microphone_source=(U32)source+1;gm_microphone_ui_error=0;if(!gm_microphone_thread)gm_microphone_view.phase=GM_MIC_IDLE;}return;}
+ if(y>=70&&y<134&&x>=125&&x<675){source=(x-125)/190;if((x-125)%190<170&&source<3&&gm_microphone_source_available((U32)source+1)){gm_microphone_close();gm_microphone_source=(U32)source+1;gm_microphone_ui_error=0;if(!gm_microphone_thread)gm_microphone_view.phase=GM_MIC_IDLE;}return;}
  if(y>=308&&y<366){if(x>=120&&x<280)gm_microphone_change(-64);else if(x>=520&&x<680)gm_microphone_change(64);else if(x>=320&&x<480){if(gm_microphone_thread)gm_microphone_close();else gm_microphone_start();}return;}
  if(x>=235&&x<565&&y>=374&&y<418){gm_microphone_close();gm_page=3;}
 }

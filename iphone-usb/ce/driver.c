@@ -16,7 +16,7 @@ static uint8_t tcp_buf[18432],pair_raw[IP_PAIR_MAX];static unsigned tcp_have,hav
 static char host_id[40],system_buid[40];static IPPair pair;static IPTls tls_state;static unsigned trust_code,tls_cipher;
 static uint8_t in_desc[7],out_desc[7];static USBRequest request;
 static HANDLE pending_wait;
-static unsigned investigate_phase,plist_read,read_hint,tls_active,tls_framed;static DWORD visit_tick,visit_device;
+static unsigned investigate_phase,plist_read,read_hint,tls_active,tls_framed,drain_read;static DWORD visit_tick,visit_device;
 static int mirror_lock(void);
 static void investigation(unsigned,HANDLE,unsigned,DWORD);
 static void mirror_record(unsigned,const uint8_t*,unsigned);
@@ -27,6 +27,11 @@ static IPMux mux;
 #define QT_BUF (1u<<20)
 static uint8_t qt_in[7],qt_out[7],qbuf[QT_BUF],qout[1024];static unsigned qt_value,qt_active,qt_number,qused,qlens[QT_OUT_MAX];
 static unsigned enable_count,qt_sessions,mux_values;static QTSession qs;
+/* G Market continuous capture (command 7): stream until command 8 or detach.
+ * qt_enabled_by_us persists across re-enumeration (the DLL stays loaded): a
+ * capture configuration this driver did not just enable is a stale session
+ * that stays silent, so it is disabled first and re-enabled on the next attach. */
+static unsigned qt_continuous,qt_enabled_by_us;
 static HANDLE mirror_mutex,mirror_mapping;static IPMirror *mirror;
 static HANDLE transfer_mutex,transfer_mapping;static IPTransferTrace *transfers;
 static IPTransferTrace archived_trace;
@@ -166,9 +171,18 @@ static int read_packet(unsigned *n){
          * 512-byte socket read. Read the base SYN reply (v2:36/v1:28)
          * before using endpoint-sized reads for connected traffic. */
         request_bytes=mux.version?((mux.connected&&read_hint)?(packet_used>=8?ip_be32(packet+4)-packet_used:packet_used?8-packet_used:read_hint):!mux.connected?(packet_used>=8?ip_be32(packet+4):((mux.version==2?16u:8u)+20u))-packet_used:ip_le16(in_desc+4)):profile==0?(packet_used<20?20-packet_used:20):profile==1?512:sizeof(rx);timeout=mux.version?5000:8000;
+        /* Connected lockdown/TLS reads: the phone sends header and body in one
+         * short packet (e.g. 337 bytes), so an exact header-sized read cannot
+         * complete, and the original HCD never completes a short packet into a
+         * larger buffer. Use a large buffer with a short wait, then keep the
+         * bytes already received after a clean cancellation. */
+        drain_read=mux.connected&&read_hint;if(drain_read){request_bytes=sizeof(rx);timeout=250;}
         if(request_bytes>sizeof(rx))request_bytes=sizeof(rx);
         trace_kind=4;trace_flags=CE_USB_NO_WAIT|CE_USB_IN|CE_USB_SHORT_OK;trace_requested=request_bytes;trace_buffer=rx;ip_zero(rx,sizeof(rx));
         success=finish(issue_bulk(in_pipe,trace_flags,request_bytes,rx),timeout,request_bytes,&got);
+        if(drain_read){drain_read=0;
+            if(!success&&usb_error==0x2002&&!abandoned&&!stopped()){if(!got)continue;if(got>request_bytes)return 0;success=1;usb_error=0;}
+        }
         if(!success){
             /* A completed clean cancellation with zero bytes can be followed
              * by a different read size, without resending or resetting mux.
@@ -432,7 +446,7 @@ static void mirror_enable(void){
         mirror_event(QE_ENABLE_BLOCKED,trust_code,usb_error);
         mirror_state(IP_FAULT,0x212b);return;
     }
-    start=GetTickCount();ok=control_in(0x52,0,2,1,&got);
+    start=GetTickCount();ok=control_in(0x52,0,2,1,&got);if(ok)qt_enabled_by_us=1;
     mirror_event(QE_SET_MODE,ok|(got?control[0]:0xffu)<<8|got<<16,(usb_error&0xffff)|(GetTickCount()-start)<<16);
     if(!ok&&abandoned){mirror_state(IP_FAULT,0x2123);return;}
     start=GetTickCount();while(!stopped()&&(DWORD)(GetTickCount()-start)<10000)Sleep(50);
@@ -444,6 +458,7 @@ static int qt_send(const uint8_t *p,unsigned n){
     mirror_record(1,p,n);if(mirror&&mirror_lock()){mirror->tx_frames++;ReleaseMutex(mirror_mutex);}return 1;
 }
 static int qt_send_all(int k){unsigned i,at;for(i=0,at=0;i<(unsigned)k;at+=qlens[i++])if(!qt_send(qout+at,qlens[i]))return 0;return 1;}
+static int stop_requested(void){unsigned c=0;if(lock()){if(status->command==8){c=1;status->command=0;}ReleaseMutex(mutex);}return c;}
 static void mirror_session(void){
     const uint8_t *info,*cached,*native;DWORD start,first=0,closing=0,now;unsigned got,len,i;int k,ok;
     info=(const uint8_t*)USB_FN(&api,13,USBInfo)(device);
@@ -460,22 +475,26 @@ static void mirror_session(void){
     if(!in_pipe||!out_pipe){mirror_state(IP_FAULT,0x2125);return;}
     qt_sessions++;ip_zero(&qs,sizeof(qs));qused=0;
     /* Alternate the requested display size per session: reference size, then panel size. */
-    qs.display_w=qt_sessions&1?1920:800;qs.display_h=qt_sessions&1?1200:480;
+    qs.display_w=qt_continuous?800:qt_sessions&1?1920:800;qs.display_h=qt_continuous?480:qt_sessions&1?1200:480;qt_enabled_by_us=0;
     if(mirror_lock()){mirror->session=qt_sessions;mirror->display_w=qs.display_w;mirror->display_h=qs.display_h;ReleaseMutex(mirror_mutex);}
     mirror_event(QE_SESSION,qt_value,qs.display_w<<16|qs.display_h);mirror_state(IP_QT_STREAM,0);start=GetTickCount();
     while(!stopped()&&!abandoned){
         now=GetTickCount();
         /* Stream 12 s after the first frame (or give up after 20 s), then
          * stop audio and video and wait briefly for the phone's releases. */
-        if(!closing&&((first&&(DWORD)(now-first)>=12000)||(!first&&(DWORD)(now-start)>=20000))){
+        if(!closing&&(qt_continuous?stop_requested():((first&&(DWORD)(now-first)>=12000)||(!first&&(DWORD)(now-start)>=20000)))){
             closing=now;if(!qt_send_all((int)qt_close(&qs,qout,qlens))){mirror_state(IP_FAULT,0x2128);return;}
         }
         if(closing&&((DWORD)(now-closing)>=3000||qs.rels>=2))break;
         if(qused>=QT_BUF){mirror_state(IP_FAULT,0x2127);return;}
         got=0;len=QT_BUF-qused<sizeof(rx)?QT_BUF-qused:sizeof(rx);
         trace_kind=4;trace_flags=CE_USB_NO_WAIT|CE_USB_IN|CE_USB_SHORT_OK;trace_requested=len;trace_buffer=qbuf+qused;
-        ok=finish(USB_FN(&api,29,USBBulk)(in_pipe,0,0,trace_flags,len,qbuf+qused,0),1000,len,&got);
-        if(!ok){if(usb_error==0x2002&&!got&&!abandoned&&!stopped()){usb_error=0;continue;}mirror_state(IP_FAULT,0x2126);return;}
+        /* The original HCD never completes a short packet into a larger buffer
+         * (e.g. the phone's 16-byte PING), so wait briefly, cancel, and keep the
+         * bytes already received after a clean cancellation. */
+        ok=finish(USB_FN(&api,29,USBBulk)(in_pipe,0,0,trace_flags,len,qbuf+qused,0),250,len,&got);
+        if(!ok&&usb_error==0x2002&&!abandoned&&!stopped()){usb_error=0;if(!got)continue;if(got>len){mirror_state(IP_FAULT,0x2127);return;}ok=1;}
+        if(!ok){mirror_state(IP_FAULT,0x2126);return;}
         if(!got)continue;
         qused+=got;if(mirror_lock()){mirror->rx_bytes+=got;ReleaseMutex(mirror_mutex);}
         while(qused>=4){
@@ -495,7 +514,12 @@ static void mirror_session(void){
 static void mirror_run(void){
     if(!mirror_open()){state(IP_FAULT,0x2129);return;}
     mirror_get_mode();
-    if(qt_active)mirror_session();
+    if(qt_active&&qt_continuous&&!qt_enabled_by_us){
+        /* Stale capture session: switch the phone back to normal mode. */
+        unsigned got=0;control_in(0x52,0,0,1,&got);mirror_state(IP_FAULT,0x212c);return;}
+    if(qt_active){mirror_session();
+        /* Continuous mode ends on request: return the phone to normal mode. */
+        if(qt_continuous&&!stopped()&&!abandoned){unsigned got=0;control_in(0x52,0,0,1,&got);}}
     else if(qt_value)mirror_state(IP_FAULT,0x2120); /* Present, but HCD selected another configuration. */
     else mirror_enable();
 }
@@ -548,13 +572,14 @@ static int reap_transfer(void){
         if(closed){abandoned=0;abandoned_transfer=0;close_pipes();}}
     return !abandoned;
 }
+#include "app-worker.h"
 static DWORD worker(void *unused){
     unsigned command,attempted=0;(void)unused;state(IP_COLLECTING,0);
     if(!collect())state(IP_FAULT,0x2004);else state(IP_DESCRIPTORS,0);
     while(!stopped()&&!abandoned){
         command=0;if(lock()){status->heartbeat=GetTickCount();command=status->command;status->command=0;ReleaseMutex(mutex);}
-        if(command>=1&&command<=4&&!attempted){unsigned ready=0;if(lock()){ready=status->state==IP_DESCRIPTORS;ReleaseMutex(mutex);}
-            if(ready){attempted=1;if(command==4)mirror_run();else exchange(command);
+        if(((command>=1&&command<=5)||command==7)&&!attempted){unsigned ready=0;if(lock()){ready=status->state==IP_DESCRIPTORS;ReleaseMutex(mutex);}
+            if(ready){attempted=1;qt_continuous=command==7;if(command==5)app_run();else if(command==4||command==7)mirror_run();else exchange(command);
                 /* RST terminates the one logical connection after the proof. */
                 if(mux.connected&&!abandoned&&!stopped())write_packet(ip_tcp(&mux,tx,4,0,0));
                 close_pipes();archive_attempt();}

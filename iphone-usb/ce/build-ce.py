@@ -54,6 +54,7 @@ for source,output,entry,exports in [
     if not exports:
         code=code.replace('0x2102','0x102')
         code=code.replace("struct.pack_into('<II',header,o+96,export_rva,40)","struct.pack_into('<II',header,o+96,0,0)")
+    if source=='driver.c':code=code.replace("'collector.o','imports.o','-target'","'collector.o','imports.o',"+repr(str(ROOT/'carplay-ce/build/crypto/libazera-crypto.a'))+",'-target'")
     # Original template has a one-export assertion for its own plugin.
     code=re.sub(r'^assert .*DIRECTORY_ENTRY_EXPORT.*$', '', code,flags=re.M)
     exec(compile(code,str(build/'packer.py'),'exec'),{'__file__':str(HERE/'build-ce.py')})

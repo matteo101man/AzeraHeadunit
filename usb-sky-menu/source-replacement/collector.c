@@ -196,11 +196,17 @@ static int gm_vehicle_fixture_enabled(void){
  for(i=0;i<n;i++)if(data[i]!=expected[i])return 0;return 1;
 }
 #endif
+/* EMULATOR-ONLY: hardware transport stays off in the shipped build (activation
+ * gates incomplete). A GM-TRANSPORT-EMULATOR-ONLY.marker file beside GMarket.exe,
+ * staged only by the emulator launcher, starts it so the simulated car's
+ * source/radio/volume can be previewed. Never copy this file to the car. */
+static int gm_transport_emulator_marker(void){W path[260];U32 n=GetModuleFileNameW(0,path,260),i;const W*name=L("GM-TRANSPORT-EMULATOR-ONLY.marker");
+ if(!n||n>=200)return 0;while(n&&path[n-1]!='\\'&&path[n-1]!='/')n--;if(!n)return 0;for(i=0;name[i];i++)path[n+i]=name[i];path[n+i]=0;return GetFileAttributesW(path)!=0xffffffffu;}
 void CollectorEntry(void){WC c={0};MSG message={0};
 #ifdef GM_VEHICLE_UI_FIXTURE
  if(!gm_vehicle_fixture_enabled()||!gm_runtime_start_mode(1)){gm_runtime_close();ExitThread(1);return;}
 #else
- if(!gm_runtime_start()){gm_runtime_close();ExitThread(1);return;}
+ if(!gm_runtime_start_mode(gm_transport_emulator_marker())){gm_runtime_close();ExitThread(1);return;}
 #endif
  gm_clock_format_load();
  instance=GetModuleHandleW(0);c.instance=instance;c.proc=(void*)gm_controller_proc;

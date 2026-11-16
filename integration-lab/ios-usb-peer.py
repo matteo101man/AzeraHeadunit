@@ -24,15 +24,15 @@ async def main():
                 # the other guest's clock during that host-only execution time.
                 clock_command('cont')
                 request=json.loads(line);count+=1;assert count<=1024
-                op=request['op']
+                op=request['op'];stage=op
                 if op=='prepare':
-                    await usb.reset(timeout=15)
+                    stage='reset';await usb.reset(timeout=15)
                     async def control(t,r,v,n):return await usb.control(struct.pack('<BBHHH',t,r,v,0,n))
-                    device=await control(0x80,6,0x100,18)
+                    stage='device-descriptor';device=await control(0x80,6,0x100,18)
                     assert len(device)==18 and device[8:12]==bytes.fromhex('ac05a812') and device[17]==1
-                    head=await control(0x80,6,0x200,9);size=int.from_bytes(head[2:4],'little');assert 9<=size<=4096
-                    config=await control(0x80,6,0x200,size);assert len(config)==size and config[9:18][2:8]==bytes.fromhex('000002fffe02')
-                    await control(0,5,1,0);await control(0,9,config[5],0)
+                    stage='configuration-header';head=await control(0x80,6,0x200,9);size=int.from_bytes(head[2:4],'little');assert 9<=size<=4096
+                    stage='configuration-descriptor';config=await control(0x80,6,0x200,size);assert len(config)==size and config[9:18][2:8]==bytes.fromhex('000002fffe02')
+                    stage='set-address';await control(0,5,1,0);stage='set-configuration';await control(0,9,config[5],0)
                     current=await control(0x80,8,0,1);assert current==config[5:6]
                     response={'device':device.hex(),'config':config.hex(),'active':current[0]}
                 elif op=='control':
@@ -49,7 +49,7 @@ async def main():
                 print(json.dumps(response),flush=True)
             except Exception as error:
                 clock_command('cont')
-                print(json.dumps({'error':type(error).__name__+': '+str(error)}),flush=True);break
+                print(json.dumps({'error':type(error).__name__+': '+str(error),'stage':stage}),flush=True);break
     finally:
         clock_command('cont')
         if clock:clock.f.close();clock.s.close()
