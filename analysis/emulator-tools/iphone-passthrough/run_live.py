@@ -13,7 +13,7 @@ HOST = TOOLS / 'phys-host'; DEVICE = HOST / 'devices/azera-test'
 USBIPD = r'C:\Program Files\usbipd-win\usbipd.exe'
 ap = argparse.ArgumentParser(); ap.add_argument('--mode', default='4', choices=list('1234'))
 ap.add_argument('--minutes', type=int, default=30); ap.add_argument('--no-attach', action='store_true'); ap.add_argument('--verbose', action='store_true'); ap.add_argument('--short-fix', action='store_true', help='emulator-only HCD receive-fix ROM')
-ap.add_argument('--gmarket', action='store_true', help='run G Market (with the iPhone screen page) instead of the lab test app'); ap.add_argument('--native', metavar='LIBUSB0_DLL', help='Windows-native bridge via libusb0 (no usbipd/WSL)'); ap.add_argument('--bridge-python', default=sys.executable, help='python with pyusb for --native'); ap.add_argument('--rom', help='alternate emulator-only ROM image'); ap.add_argument('--replay-capture', help='capture-mode descriptor JSON for the replay phone model'); ap.add_argument('--replay', help='descriptor JSON for replay_peer.py instead of the real phone (implies --no-attach)')
+ap.add_argument('--stage', action='append', default=[], help='extra file copied to the \DiskA3 root'); ap.add_argument('--autorun', help='CE executable to copy to \DiskA3 and start at boot (instead of the app)'); ap.add_argument('--gmarket', action='store_true', help='run G Market (with the iPhone screen page) instead of the lab test app'); ap.add_argument('--native', metavar='LIBUSB0_DLL', help='Windows-native bridge via libusb0 (no usbipd/WSL)'); ap.add_argument('--bridge-python', default=sys.executable, help='python with pyusb for --native'); ap.add_argument('--rom', help='alternate emulator-only ROM image'); ap.add_argument('--replay-capture', help='capture-mode descriptor JSON for the replay phone model'); ap.add_argument('--replay', help='descriptor JSON for replay_peer.py instead of the real phone (implies --no-attach)')
 opt = ap.parse_args()
 if opt.replay or opt.native: opt.no_attach = True
 
@@ -42,10 +42,14 @@ dist = ROOT / 'iphone-usb/dist'
 for name in ('AzeraIPhone.dll', 'AzeraIPhoneTest.exe', 'AzeraIPhoneRegister.exe', 'AzeraIPhone.pid', 'AzeraIPhone.pair', 'AzeraIPhone.host'):
     shutil.copyfile(dist / name, lab / name)
 (lab / 'AzeraIPhone.mode').write_bytes(opt.mode.encode())
+if opt.autorun: shutil.copyfile(opt.autorun, run / 'share' / Path(opt.autorun).name)
+for extra in opt.stage: shutil.copyfile(extra, run / 'share' / Path(extra).name)  # e.g. capture.h264 for the decoder test
 if opt.gmarket:
     gm = run / 'share' / 'GMarket'; gm.mkdir()
     shutil.copyfile(ROOT / 'usb-sky-menu/GMarket-replacement-v1-candidate/GMarket.exe', gm / 'GMarket.exe')
     shutil.copyfile(dist / 'AzeraIPhone.dll', gm / 'AzeraIPhone.dll')
+    video_exe = ROOT / 'iphone-usb/decoder/build/AzeraIPhoneVideo.exe'  # live picture decoder (FFmpeg H.264)
+    if video_exe.exists(): shutil.copyfile(video_exe, gm / 'AzeraIPhoneVideo.exe')
     # Emulator-only: let G Market start its hardware transport against the simulated car.
     (gm / 'GM-TRANSPORT-EMULATOR-ONLY.marker').write_text('Emulator preview only. Never copy to the car.\n')
 
@@ -67,7 +71,7 @@ for arch in ('arm', 'arm_thumb'):
     t = HOST / 'ce_apps' / arch; t.mkdir(parents=True, exist_ok=True)
     for name in ('cerf_guest.dll', 'cerf_guest_stub.dll'): shutil.copyfile(TOOLS / 'cerf-6.7/ce_apps' / arch / name, t / name)
 additions = {'enabled': True, 'share_folder': str(run / 'share'), 'shared_folder_mount_point': 'DiskA3',
-             'autorun': [r'\DiskA3\GMarket\GMarket.exe' if opt.gmarket else r'\DiskA3\IPhoneLab\AzeraIPhoneTest.exe']}
+             'autorun': [('\\DiskA3\\' + Path(opt.autorun).name) if opt.autorun else r'\DiskA3\GMarket\GMarket.exe' if opt.gmarket else r'\DiskA3\IPhoneLab\AzeraIPhoneTest.exe']}
 (DEVICE / 'cerf-user.json').write_text(json.dumps({'board': {'id': 'omap_3530_evm', 'configurable_screen_width': 800, 'configurable_screen_height': 480},
     'rom': {'primary': 'original-os.nb0'}, 'network': {'enabled': False}, 'guest_additions': additions}, indent=2))
 (HOST / 'cerf.json').write_text(json.dumps({'device': 'azera-test', 'bundle_repositories': [], 'video_driver_names_for_guest_additions': ['ddi.dll', 'ddi_tievm3530.dll']}, indent=2))

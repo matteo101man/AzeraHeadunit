@@ -2,8 +2,9 @@
  * The UI only touches the registry (driver binding) and the driver's public
  * shared-memory status; no USB work happens on the UI thread. Every mutex wait
  * here has a zero timeout, so a busy driver never blocks painting.
- * Video display needs the head unit's DSP decoder (VID1:), which is not
- * implemented yet: this page shows connection, capture and stream status. */
+ * The picture comes from AzeraIPhoneVideo.exe (FFmpeg H.264 on the CPU), started
+ * next to GMarket.exe while the full-screen view is open; this page only copies
+ * its finished RGB565 frames (AzeraIPhone.Frame.v1) into a DIB and blits them. */
 #include "../runtime/iphone/iphone-shared.h"
 /* Header fields only: the configs/capture arrays stay in the shared view. */
 typedef struct {U32 magic,size,generation,state,error,heartbeat,command,vid,pid,release,config_count,active_config;} GM_IP_STATUS_HEAD;
@@ -24,7 +25,7 @@ static const W*gm_iphone_identity=L("Drivers\\USB\\ClientDrivers\\GMarketIPhone.
 /* All modern iPhones enumerate as 05AC:12A8 (1452_4776); iPads as 12AB. */
 static const W*gm_iphone_parents[]={L("Drivers\\USB\\LoadClients\\1452_4776\\Default\\Default"),L("Drivers\\USB\\LoadClients\\1452_4779\\Default\\Default")};
 static int gm_iphone_same(const W*a,const W*b){while(*a&&*a==*b){a++;b++;}return *a==*b;}
-static int gm_iphone_dll_path(W*path){U32 n=GetModuleFileNameW(0,path,260),i;const W*name=L("AzeraIPhone.dll");
+static int gm_iphone_sibling(W*path,const W*name){U32 n=GetModuleFileNameW(0,path,260),i;
  if(!n||n>=230)return 0;while(n&&path[n-1]!='\\'&&path[n-1]!='/')n--;if(!n)return 0;for(i=0;name[i];i++)path[n+i]=name[i];path[n+i]=0;
  return GetFileAttributesW(path)!=0xffffffffu;}
 /* Bind the driver for one product ID. Ownership rules match the iPhone lab:
@@ -44,6 +45,7 @@ static int gm_iphone_bind(const W*parent,const W*dll){W binding[200],*p;H key=0;
   value=5;e=RegSetValueExW(key,L("bConfigurationValue"),0,GM_IP_DWORD,(const unsigned char*)&value,4);RegCloseKey(key);if(e){gm_iphone_reg_error=e;return 0;}return 1;}
  RegCloseKey(key);gm_iphone_reg_stage=4;gm_iphone_reg_error=e?e:183;return 0; /* foreign or unreadable value: leave it */
 }
+static int gm_iphone_dll_path(W*path){return gm_iphone_sibling(path,L("AzeraIPhone.dll"));}
 static void gm_iphone_register(void){W dll[260];H id=0;U32 disposition;unsigned i;int ok=1;
  gm_iphone_registered=1;gm_iphone_reg_error=0;gm_iphone_reg_stage=1;
  if(!gm_iphone_dll_path(dll)){gm_iphone_available=0;return;}gm_iphone_available=1;
@@ -61,7 +63,54 @@ static int gm_iphone_map_mirror(void){
  if(!gm_iphone_mirror_map)gm_iphone_mirror_map=CreateFileMappingW((H)0xffffffffu,0,4,0,sizeof(GM_IP_MIRROR),GM_IP_MIRROR_NAME);
  if(!gm_iphone_mirror_view&&gm_iphone_mirror_map)gm_iphone_mirror_view=MapViewOfFile(gm_iphone_mirror_map,2,0,0,sizeof(GM_IP_MIRROR_HEAD));
  return gm_iphone_mirror_lock&&gm_iphone_mirror_view;}
-static void gm_iphone_unmap(void){
+/* ---- Decoded picture (AzeraIPhoneVideo.exe) ---- */
+extern H CreateDIBSection(H,const void*,U32,void**,H,U32);
+extern int BitBlt(H,int,int,int,int,H,int,int,U32);
+extern int CreateProcessW(const W*,W*,void*,void*,int,U32,void*,const W*,void*,void*);
+static H gm_iphone_frame_map;static GM_IP_FRAME*gm_iphone_frame;
+static U32 gm_iphone_launched_at,gm_iphone_launches,gm_iphone_frame_seq,gm_iphone_frame_dims;
+static H gm_iphone_dib_dc,gm_iphone_dib,gm_iphone_dib_old;static unsigned short*gm_iphone_dib_pixels;
+static int gm_iphone_map_frame(void){
+ if(!gm_iphone_frame_map)gm_iphone_frame_map=CreateFileMappingW((H)0xffffffffu,0,4,0,sizeof(GM_IP_FRAME),GM_IP_FRAME_NAME);
+ if(!gm_iphone_frame&&gm_iphone_frame_map)gm_iphone_frame=MapViewOfFile(gm_iphone_frame_map,2,0,0,sizeof(GM_IP_FRAME));
+ return gm_iphone_frame!=0;}
+static int gm_iphone_decoder_alive(U32 now){GM_IP_FRAME*f=gm_iphone_frame;
+ return f&&f->magic==GM_IP_FRAME_MAGIC&&f->size==sizeof(GM_IP_FRAME)&&f->state!=GM_IP_FRAME_ENDED&&(U32)(now-f->heartbeat)<6000;}
+/* While the full-screen view is open: keep the decoder's viewer lease fresh and
+ * (re)start the decoder if it is not running, at most every 4 s. */
+static void gm_iphone_decoder_keep(U32 now){W path[260];U32 pi[4]={0,0,0,0};
+ if(!gm_iphone_map_frame())return;gm_iphone_frame->viewer=now|1u;
+ if(gm_iphone_decoder_alive(now)||(gm_iphone_launches&&(U32)(now-gm_iphone_launched_at)<4000))return;
+ gm_iphone_launched_at=now;gm_iphone_launches++;
+ if(!gm_iphone_sibling(path,L("AzeraIPhoneVideo.exe"))||!CreateProcessW(path,0,0,0,0,0,0,0,0,pi))return;
+ if(pi[0])CloseHandle((H)pi[0]);if(pi[1])CloseHandle((H)pi[1]);}
+/* Leaving the view: viewer 0 asks the decoder to exit now. */
+static void gm_iphone_decoder_release(void){if(gm_iphone_frame)gm_iphone_frame->viewer=0;gm_iphone_frame_seq=0;}
+static int gm_iphone_dib_open(H dc){U32 info[13]={40,GM_IP_FRAME_W,0-(U32)GM_IP_FRAME_H,1|(16u<<16),3,GM_IP_FRAME_W*GM_IP_FRAME_H*2,0,0,0,0,0xf800,0x7e0,0x1f};
+ if(gm_iphone_dib_dc)return 1;
+ gm_iphone_dib_dc=CreateCompatibleDC(dc);if(!gm_iphone_dib_dc)return 0;
+ gm_iphone_dib=CreateDIBSection(dc,info,0,(void**)&gm_iphone_dib_pixels,0,0);
+ if(!gm_iphone_dib||!gm_iphone_dib_pixels){if(gm_iphone_dib)DeleteObject(gm_iphone_dib);DeleteDC(gm_iphone_dib_dc);gm_iphone_dib=gm_iphone_dib_dc=0;gm_iphone_dib_pixels=0;return 0;}
+ gm_iphone_dib_old=SelectObject(gm_iphone_dib_dc,gm_iphone_dib);return 1;}
+static void gm_iphone_dib_close(void){
+ if(gm_iphone_dib_dc&&gm_iphone_dib_old)SelectObject(gm_iphone_dib_dc,gm_iphone_dib_old);gm_iphone_dib_old=0;
+ if(gm_iphone_dib){DeleteObject(gm_iphone_dib);gm_iphone_dib=0;}gm_iphone_dib_pixels=0;
+ if(gm_iphone_dib_dc){DeleteDC(gm_iphone_dib_dc);gm_iphone_dib_dc=0;}gm_iphone_frame_seq=gm_iphone_frame_dims=0;}
+/* Copy the newest picture (if new) and blit it centred; 0 when there is none. */
+static int gm_iphone_picture(H dc){GM_IP_FRAME*f=gm_iphone_frame;U32 now=GetTickCount(),seq,d,w,h,y,x;const U32*src;U32*dst;
+ /* Keep showing the last picture while the decoder works on the next one. */
+ if(!f||!gm_iphone_dib_open(dc))return 0;
+ seq=f->sequence;
+ if(gm_iphone_decoder_alive(now)&&seq&&seq!=gm_iphone_frame_seq){unsigned b=f->front&1u;d=f->dims[b];w=d&0xffffu;h=d>>16;
+  if(w>=2&&h>=2&&w<=GM_IP_FRAME_W&&h<=GM_IP_FRAME_H&&!(w&1)){
+   for(y=0;y<h;y++){src=(const U32*)(f->pixels[b]+y*w);dst=(U32*)(gm_iphone_dib_pixels+y*GM_IP_FRAME_W);for(x=0;x<w/2;x++)dst[x]=src[x];}
+   /* A newer frame landed mid-copy: show this one, copy again next tick. */
+   gm_iphone_frame_seq=f->sequence==seq?seq:0;gm_iphone_frame_dims=d;}}
+ d=gm_iphone_frame_dims;w=d&0xffffu;h=d>>16;if(!d)return 0;
+ BitBlt(dc,(int)(GM_IP_FRAME_W-w)/2,(int)(GM_IP_FRAME_H-h)/2,(int)w,(int)h,gm_iphone_dib_dc,0,0,0x00cc0020);return 1;}
+static void gm_iphone_unmap(void){gm_iphone_decoder_release();gm_iphone_dib_close();
+ while(gm_iphone_frame){if(UnmapViewOfFile(gm_iphone_frame))gm_iphone_frame=0;else Sleep(20);}
+ while(gm_iphone_frame_map){if(CloseHandle(gm_iphone_frame_map))gm_iphone_frame_map=0;else Sleep(20);}
  while(gm_iphone_mirror_view){if(UnmapViewOfFile(gm_iphone_mirror_view))gm_iphone_mirror_view=0;else Sleep(20);}
  while(gm_iphone_mirror_map){if(CloseHandle(gm_iphone_mirror_map))gm_iphone_mirror_map=0;else Sleep(20);}
  while(gm_iphone_mirror_lock){if(CloseHandle(gm_iphone_mirror_lock))gm_iphone_mirror_lock=0;else Sleep(20);}
@@ -92,9 +141,9 @@ static void gm_iphone_poll(void){U32 r,now=GetTickCount();
   ReleaseMutex(gm_iphone_mirror_lock);}}
 }
 static void gm_iphone_open(void){gm_iphone_visible=1;gm_iphone_polled=0;}
-static void gm_iphone_leave(void){gm_iphone_visible=0;}
+static void gm_iphone_leave(void){gm_iphone_visible=0;gm_iphone_decoder_release();gm_iphone_dib_close();}
 static void gm_iphone_close(void){if(gm_iphone_armed){gm_iphone_armed=0;gm_iphone_command(GM_IP_CMD_STOP);}gm_iphone_visible=0;gm_iphone_unmap();}
-static int gm_iphone_drained(void){return !gm_iphone_status_view&&!gm_iphone_mirror_view;}
+static int gm_iphone_drained(void){return !gm_iphone_status_view&&!gm_iphone_mirror_view&&!gm_iphone_frame&&!gm_iphone_dib_dc;}
 static int gm_iphone_streaming(void){return gm_iphone_mirror_valid&&gm_iphone_mirror.state==GM_IP_QT_STREAM&&gm_iphone_mirror.generation==gm_iphone_status.generation;}
 static const W*gm_iphone_fault(U32 e){switch(e){
  case 0x2120:return L("Capture mode is present but not selected. Unplug and reconnect the iPhone.");
@@ -103,16 +152,17 @@ static const W*gm_iphone_fault(U32 e){switch(e){
  case 0x2126:return L("Screen capture stopped: USB receive error.");case 0x2127:return L("Screen capture stopped: unexpected data from the iPhone.");
  case 0x212a:return L("Capture opened but no video arrived.");case 0x212c:return L("Resetting a stale capture session...");
  default:return L("iPhone screen capture stopped.");}}
-/* Full-screen mirror view: shown while the phone streams. The picture itself
- * needs the head unit's hardware H.264 decoder (DSP, VID1:), which is not
- * implemented yet; until then the frame area shows the phone's outline. */
+/* Full-screen mirror view: shown while the phone streams. Shows the decoder's
+ * newest picture centred on black; the phone outline until the first picture. */
 static int gm_iphone_fullscreen(void){return gm_iphone_streaming();}
-static void gm_iphone_fullscreen_draw(H dc){int ph=468,pw,px,py=6;U32 w=gm_iphone_mirror.width,h=gm_iphone_mirror.height;
+static void gm_iphone_fullscreen_draw(H dc){int ph=468,pw,px,py=6;U32 w=gm_iphone_mirror.width,h=gm_iphone_mirror.height;W exe[260];
+ gm_iphone_decoder_keep(GetTickCount());
  shape(dc,0,0,0,800,480,0,rgb(0,0,0),rgb(0,0,0),1);
- pw=(w&&h)?(int)(w*(U32)ph/h):216;if(pw>780)pw=780;px=(800-pw)/2;
- shape(dc,1,px,py,pw,ph,28,rgb(12,14,18),rgb(60,66,76),2);
- label(dc,L("iPhone screen connected"),px,py+ph/2-30,pw,26,16,rgb(150,160,175),0);
- label(dc,L("Picture needs the video decoder (coming soon)"),px,py+ph/2,pw,22,12,rgb(110,118,130),0);
+ if(!gm_iphone_picture(dc)){
+  pw=(w&&h)?(int)(w*(U32)ph/h):216;if(pw>780)pw=780;px=(800-pw)/2;
+  shape(dc,1,px,py,pw,ph,28,rgb(12,14,18),rgb(60,66,76),2);
+  label(dc,L("iPhone screen connected"),px,py+ph/2-30,pw,26,16,rgb(150,160,175),0);
+  label(dc,gm_iphone_sibling(exe,L("AzeraIPhoneVideo.exe"))?L("Starting picture..."):L("Video decoder is not installed"),px,py+ph/2,pw,22,12,rgb(110,118,130),0);}
  /* Small exit button, top-left. */
  shape(dc,1,10,10,64,44,20,rgb(235,240,245),rgb(72,117,171),2);gm_symbol(dc,GM_ICON_CANCEL,24,14,36,1);
 }

@@ -37,4 +37,18 @@ typedef struct {
     U32 log_count,log[GM_IP_MIRROR_LOG][4];
     unsigned char capture[GM_IP_MIRROR_CAPTURE];
 } GM_IP_MIRROR;
+/* Decoded screen pictures from AzeraIPhoneVideo.exe (iphone-usb/ce/frame.h). */
+#define GM_IP_FRAME_NAME L("AzeraIPhone.Frame.v1")
+#define GM_IP_FRAME_MAGIC 0x31464941u
+#define GM_IP_FRAME_W 800
+#define GM_IP_FRAME_H 480
+enum {GM_IP_FRAME_STARTING=1,GM_IP_FRAME_RUNNING=2,GM_IP_FRAME_ENDED=3};
+typedef struct {
+    U32 magic,size,state,error,heartbeat;
+    volatile U32 viewer,sequence,front;
+    U32 dims[2];
+    U32 src_width,src_height,decoded,shown,resyncs,decode_ms,errors,session;
+    U32 reserved[8];
+    unsigned short pixels[2][GM_IP_FRAME_W*GM_IP_FRAME_H];
+} GM_IP_FRAME;
 #endif

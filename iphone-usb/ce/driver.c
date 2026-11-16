@@ -8,6 +8,7 @@
 #include "../core/tls.h"
 #include "../core/qt.h"
 #include "mirror.h"
+#include "video.h"
 static HANDLE module,pin,mutex,mapping,device,in_pipe,out_pipe,abandoned;
 static IPStatus *status;static CEUSB api;static unsigned abandoned_transfer;
 static volatile int32_t running,stopping;static unsigned generation;
@@ -459,6 +460,69 @@ static int qt_send(const uint8_t *p,unsigned n){
 }
 static int qt_send_all(int k){unsigned i,at;for(i=0,at=0;i<(unsigned)k;at+=qlens[i++])if(!qt_send(qout+at,qlens[i]))return 0;return 1;}
 static int stop_requested(void){unsigned c=0;if(lock()){if(status->command==8){c=1;status->command=0;}ReleaseMutex(mutex);}return c;}
+/* ---- Live video for G Market (continuous capture only) ----
+ * Each phone FEED carries one access unit as AVCC (length-prefixed NALs) in its
+ * 'sdat' atom and, when the format changes, an avcC record (SPS/PPS) in 'fdsc'.
+ * Records go to the shared ring as Annex-B; SPS/PPS precede every keyframe so
+ * the decoder can join or resync at any keyframe. */
+static HANDLE video_mapping;static IPVideo *video;
+static uint8_t video_params[512];static unsigned video_params_len,video_nal_len=4;
+static void video_put(uint32_t at,const uint8_t *p,unsigned n){
+    uint32_t pos=at%IP_VIDEO_RING,first=IP_VIDEO_RING-pos;if(first>n)first=n;
+    ip_copy(video->ring+pos,p,first);if(n>first)ip_copy(video->ring,p+first,n-first);
+}
+static void video_open(void){
+    if(!video_mapping)video_mapping=CreateFileMappingW((HANDLE)0xffffffffu,0,4,0,sizeof(IPVideo),IP_VIDEO_NAME);
+    if(!video&&video_mapping)video=(IPVideo*)MapViewOfFile(video_mapping,2,0,0,sizeof(IPVideo));
+    if(!video)return;
+    video->state=0;video->magic=IP_VIDEO_MAGIC;video->size=sizeof(IPVideo);video->session++;
+    video->records=video->keys=video->dropped=video->width=video->height=0;video->heartbeat=GetTickCount();
+    video->last_key=video->write;video_params_len=0;video_nal_len=4;video->state=1;
+}
+static void video_close(void){if(video){video->state=0;video->heartbeat=GetTickCount();}}
+/* avcC: version 1, profile, compat, level, 0xFC|nal_len-1, 0xE0|nsps, {be16 len, sps}..., npps, {be16 len, pps}... */
+static void video_avcc(const uint8_t *p,unsigned n){
+    unsigned q=6,i,k,len,out=0,count;if(n<7||p[0]!=1)return;
+    for(k=0;k<2;k++){
+        if(q>=n)return;count=k?p[q++]:p[5]&31u;
+        for(i=0;i<count;i++){
+            if(q+2>n)return;len=(unsigned)p[q]<<8|p[q+1];q+=2;
+            if(!len||q+len>n||out+4+len>sizeof(video_params))return;
+            video_params[out]=video_params[out+1]=video_params[out+2]=0;video_params[out+3]=1;ip_copy(video_params+out+4,p+q,len);out+=4+len;q+=len;
+        }
+    }
+    video_params_len=out;video_nal_len=(p[4]&3u)+1u;
+}
+static void video_feed(const uint8_t *m,unsigned n){
+    unsigned at=28,size,q,len,payload,key=0,i;const uint8_t *sdat=0;unsigned sdat_len=0;uint32_t w,start;uint8_t head[12];
+    if(video&&n>=20&&ip_le32(m+4)==QT_SYNC&&ip_le32(m+16)==QT_CVRP){ /* the format also arrives with CVRP */
+        for(i=20;i+9<=n;i++)if(m[i]=='v'&&m[i+1]=='t'&&m[i+2]=='a'&&m[i+3]=='d'&&m[i+4]==1){video_avcc(m+i+4,n-i-4);break;}return;}
+    if(!video||n<28||ip_le32(m+4)!=QT_ASYN||ip_le32(m+16)!=QT_FEED)return;
+    while(at+8<=n){size=ip_le32(m+at);if(size<8||at+size>n)break;
+        if(m[at+4]=='c'&&m[at+5]=='s'&&m[at+6]=='d'&&m[at+7]=='f'){ /* 'fdsc': find the avcC value ('datv') */
+            for(i=at+8;i+9<=at+size;i++)if(m[i]=='v'&&m[i+1]=='t'&&m[i+2]=='a'&&m[i+3]=='d'&&m[i+4]==1){video_avcc(m+i+4,at+size-i-4);break;}}
+        else if(m[at+4]=='t'&&m[at+5]=='a'&&m[at+6]=='d'&&m[at+7]=='s'){sdat=m+at+8;sdat_len=size-8;}
+        at+=size;}
+    if(!sdat||!video_params_len||video_nal_len<1||video_nal_len>4){if(sdat)video->dropped++;return;}
+    /* Size the Annex-B payload and look for an IDR slice (NAL type 5). */
+    for(q=0,payload=0;q+video_nal_len<=sdat_len;){
+        for(len=0,i=0;i<video_nal_len;i++)len=len<<8|sdat[q+i];q+=video_nal_len;
+        if(!len||q+len>sdat_len)break;if((sdat[q]&31u)==5)key=1;payload+=4+len;q+=len;}
+    if(!payload)return;if(key)payload+=video_params_len;
+    if(12+payload+3>IP_VIDEO_RING/2){video->dropped++;return;}
+    w=start=video->write;
+    head[0]=(uint8_t)payload;head[1]=(uint8_t)(payload>>8);head[2]=(uint8_t)(payload>>16);head[3]=(uint8_t)(payload>>24);
+    head[4]=(uint8_t)key;head[5]=head[6]=head[7]=0;head[8]=(uint8_t)video->records;head[9]=(uint8_t)(video->records>>8);head[10]=(uint8_t)(video->records>>16);head[11]=(uint8_t)(video->records>>24);video_put(w,head,12);w+=12;
+    if(key){video_put(w,video_params,video_params_len);w+=video_params_len;}
+    for(q=0;q+video_nal_len<=sdat_len;){
+        static const uint8_t code[4]={0,0,0,1};
+        for(len=0,i=0;i<video_nal_len;i++)len=len<<8|sdat[q+i];q+=video_nal_len;
+        if(!len||q+len>sdat_len)break;video_put(w,code,4);w+=4;video_put(w,sdat+q,len);w+=len;q+=len;}
+    while(w&3u){static const uint8_t zero=0;video_put(w,&zero,1);w++;}
+    if(key)video->last_key=start;
+    video->width=qs.width;video->height=qs.height;video->records++;if(key)video->keys++;video->heartbeat=GetTickCount();
+    video->write=w;   /* publish last: the record is complete */
+}
 static void mirror_session(void){
     const uint8_t *info,*cached,*native;DWORD start,first=0,closing=0,now;unsigned got,len,i;int k,ok;
     info=(const uint8_t*)USB_FN(&api,13,USBInfo)(device);
@@ -477,7 +541,7 @@ static void mirror_session(void){
     /* Alternate the requested display size per session: reference size, then panel size. */
     qs.display_w=qt_continuous?800:qt_sessions&1?1920:800;qs.display_h=qt_continuous?480:qt_sessions&1?1200:480;qt_enabled_by_us=0;
     if(mirror_lock()){mirror->session=qt_sessions;mirror->display_w=qs.display_w;mirror->display_h=qs.display_h;ReleaseMutex(mirror_mutex);}
-    mirror_event(QE_SESSION,qt_value,qs.display_w<<16|qs.display_h);mirror_state(IP_QT_STREAM,0);start=GetTickCount();
+    if(qt_continuous)video_open();mirror_event(QE_SESSION,qt_value,qs.display_w<<16|qs.display_h);mirror_state(IP_QT_STREAM,0);start=GetTickCount();
     while(!stopped()&&!abandoned){
         now=GetTickCount();
         /* Stream 12 s after the first frame (or give up after 20 s), then
@@ -499,7 +563,7 @@ static void mirror_session(void){
         qused+=got;if(mirror_lock()){mirror->rx_bytes+=got;ReleaseMutex(mirror_mutex);}
         while(qused>=4){
             len=ip_le32(qbuf);if(len<8||len>QT_BUF){mirror_state(IP_FAULT,0x2127);return;}if(qused<len)break;
-            mirror_record(0,qbuf,len);k=qt_handle(&qs,qbuf,len,GetTickCount(),qout,qlens);
+            mirror_record(0,qbuf,len);k=qt_handle(&qs,qbuf,len,GetTickCount(),qout,qlens);if(qt_continuous&&k>=0)video_feed(qbuf,len);
             if(k<0){mirror_state(IP_FAULT,0x2127);return;}
             if(qs.feeds&&mirror_lock()){if(!first){first=GetTickCount();mirror->first_feed_tick=first;}mirror->last_feed_tick=GetTickCount();ReleaseMutex(mirror_mutex);}
             if(!qt_send_all(k)){mirror_state(IP_FAULT,0x2128);return;}
@@ -507,6 +571,7 @@ static void mirror_session(void){
         }
         mirror_sync(IP_QT_STREAM,0);
     }
+    video_close();
     if(stopped()||abandoned)mirror_sync(IP_FAULT,0x2126);
     else mirror_state(qs.feeds?IP_QT_DONE:IP_FAULT,qs.feeds?0:0x212a);
     mirror_event(QE_END,qs.feeds,qs.steps);
