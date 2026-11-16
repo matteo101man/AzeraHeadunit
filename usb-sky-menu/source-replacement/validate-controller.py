@@ -170,7 +170,7 @@ check('core contention faults connection',scenario('contention',1024)==0 and cal
 for name,flags in (('failed close',256),('reader join timeout',512),('disconnect failed close',128|256)):
  check(name+' retains context and unknown result',scenario(name,flags)==3 and call('Transport')==4 and call('Retained')>0 and value('closes')==1)
  if flags==512:check('join timeout reason retained',call('Error')==1460)
-call('Entry');check('invalid start mode refused',call('Start',2)==0 and value('opens')==0)
+call('Entry');check('invalid start mode refused',call('Start',3)==0 and value('opens')==0) # mode 2 is Media mode (validate-ucomh-media.py)
 call('Entry');call('Start',0);check('VUI cannot request before live handoff',call('Request')==2)
 for name,extra,expected_result,expected_writes in (('active grant shutdown release',0,0,3),('info pending shutdown',131072,0,1),('acquisition pending shutdown release',262144,0,3),('missing release on shutdown',524288,3,5),('short acquisition on shutdown',1048576,3,2)):
  call('Entry');setvalue('flags',65536|extra);check(name+' starts',call('Start',1)==1)

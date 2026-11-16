@@ -19,7 +19,8 @@ static void gm_cs_draw(H dc){U32 source=0,authority=0,written=0,now=GetTickCount
  else if(gm_cs_mode==GM_MODE_AUX)gm_symbol(dc,GM_ICON_PLUG,360,86,80,1);
  else gm_aero_icon(dc,GM_AERO_PHONE,368,86,64);
  label(dc,gm_cs_name(gm_cs_mode),80,172,640,34,24,rgb(29,61,99),1);
- if(gm_cs_result==GM_UNAVAILABLE){line1=L("The car's audio link isn't connected.");line2=L("G Market opens it only when it owns the head unit (factory media apps closed).");}
+ if(gm_cs_result==GM_UNAVAILABLE&&gm_runtime_media_phase()){line1=L("Waiting for the car's controller.");line2=L("G Market is registering with the factory controller (UComH). Try again shortly.");}
+ else if(gm_cs_result==GM_UNAVAILABLE){line1=L("The car's audio link isn't connected.");line2=L("G Market opens it only when it owns the head unit (factory media apps closed).");}
  else if(gm_cs_result!=GM_ACCEPTED){line1=L("The request couldn't be sent. Try again.");}
  else if(ok){line1=gm_cs_mode==GM_MODE_CD?L("The car switched to CD."):gm_cs_mode==GM_MODE_AUX?L("Now playing the AUX input through the car speakers."):L("Bluetooth audio selected. Play music on your phone.");
   line2=gm_cs_mode==GM_MODE_CD?L("Disc controls (track, pause) aren't wired up yet."):gm_cs_mode==GM_MODE_LOCAL?L("The phone must already be paired and connected to the car."):L("Adjust volume in Settings > Sound.");}
