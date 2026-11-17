@@ -28,6 +28,8 @@ extern IA_API H OpenProcess(U32,int,U32);
 extern IA_API int TerminateProcess(H,U32);
 extern IA_API H LoadLibraryW(const W*);
 extern IA_API int FreeLibrary(H);
+extern IA_API H CreateFileMappingW(H,void*,U32,U32,U32,const W*);
+extern IA_API void*MapViewOfFile(H,U32,U32,U32,U32);
 #ifndef IA_HOST_TEST
 extern void*GetProcAddressW(H,const W*);
 #endif
@@ -168,6 +170,32 @@ static void boot_auto_logs(const char*reason){W usb[300];char why[300];
  if(boot_logs_done>=BOOT_LOGS_MAX||(boot_logs_done&&GetTickCount()-boot_logs_at<BOOT_LOGS_GAP_MS)){blog("logs not copied (limit)",reason);return;}
  boot_logs_done++;boot_logs_at=GetTickCount();why[0]=0;
  blog(op_collect_logs("GMarketBoot",reason,why)?"logs copied to USB":"log copy failed",reason);}
+/* Freeze watchdog: G Market bumps a shared-memory counter on every UI tick
+ * (ui/boot-health.c gm_heartbeat_poll). Stopped for BOOT_FREEZE_LOG_MS: copy
+ * logs; for BOOT_FREEZE_KILL_MS: end G Market so the loop starts it again
+ * (a frozen screen in the car is worse than a restart). */
+#ifdef IA_HOST_TEST
+#define BOOT_FREEZE_LOG_MS  1500u
+#define BOOT_FREEZE_KILL_MS 3000u
+#else
+#define BOOT_FREEZE_LOG_MS  8000u
+#define BOOT_FREEZE_KILL_MS 20000u
+#endif
+#define BOOT_FREEZE_EXIT 0x46525a45u     /* exit code given to a frozen G Market ("FRZE") */
+typedef struct{U32 magic,beat,page,tick,step;} BOOT_HEARTBEAT;
+static BOOT_HEARTBEAT*boot_hb;static U32 boot_hb_beat,boot_hb_at,boot_hb_logged,boot_hb_seen;
+static void boot_heartbeat_open(void){H m;if(boot_hb)return;m=CreateFileMappingW(BAD,0,4,0,sizeof(BOOT_HEARTBEAT),L"AzeraGMarket.Heartbeat.v1");
+ if(m)boot_hb=(BOOT_HEARTBEAT*)MapViewOfFile(m,2,0,0,sizeof(BOOT_HEARTBEAT));}
+static void boot_heartbeat_reset(void){boot_heartbeat_open();boot_hb_at=GetTickCount();boot_hb_logged=0;if(boot_hb){boot_hb->magic=0;boot_hb_beat=boot_hb->beat;}}   /* wait for the new UI's first beat */
+/* 1 = G Market was ended because it stayed frozen. */
+static int boot_watch_heartbeat(H child){U32 now=GetTickCount(),stale;char r[120],*q;
+ boot_heartbeat_open();if(!boot_hb||boot_hb->magic!=0x47484231u){boot_hb_at=now;return 0;}   /* UI not up yet */
+ if(boot_hb->beat!=boot_hb_beat){if(!boot_hb_seen){boot_hb_seen=1;blog("G Market UI heartbeat","running (freeze watchdog armed)");}boot_hb_beat=boot_hb->beat;boot_hb_at=now;boot_hb_logged=0;return 0;}
+ stale=now-boot_hb_at;
+ if(stale>=BOOT_FREEZE_LOG_MS&&!boot_hb_logged){boot_hb_logged=1;q=ia_scat(r,"G Market not responding (screen frozen) on page ");q=ia_utoa(q,boot_hb->page);q=ia_scat(q,", step ");q=ia_utoa(q,boot_hb->step);
+  blog("freeze",r);boot_auto_logs(r);}
+ if(stale>=BOOT_FREEZE_KILL_MS){blog("freeze","ending the frozen G Market so it starts again");TerminateProcess(child,BOOT_FREEZE_EXIT);WaitForSingleObject(child,5000);return 1;}
+ return 0;}
 /* G Market's request file: one line, the reason. Read, removed, acted on. */
 static void boot_take_log_request(void){W p[300];static char t[260];int n=ia_read_small(ia_path(p,IA_DIR,L"collect-logs.txt"),t,sizeof t);
  if(n<0)return;ia_delete(p);if(n==0)ia_scat(t,"requested by G Market");boot_auto_logs(t);}
@@ -219,9 +247,10 @@ int boot_main(void){W usb[300],app[300],*cmd;U32 quick_exits=0,quick_start=0,rou
   boot_pending_set(fails+1);ia_path(app,IA_DIR,L"GMarket.exe");
   child=boot_spawn(app,boot_gm_args);
   if(!child){blog("GMarket.exe start failed",0);continue;}
-  started=GetTickCount();blog("GMarket.exe started",0);
+  started=GetTickCount();blog("GMarket.exe started",0);boot_heartbeat_reset();
   for(;;){U32 r=WaitForSingleObject(child,2000);
    boot_guard_factory();boot_take_log_request();
+   if(r!=0&&boot_watch_heartbeat(child))r=0;            /* frozen: ended, handled like an exit */
    if(!healthy&&!boot_pending_present()){healthy=1;boot_commit_trial();blog("G Market healthy",0);}
    if(r==0)break;}
   GetExitCodeProcess(child,&code);CloseHandle(child);

@@ -22,6 +22,8 @@ int main(void){char dir[MAX_PATH],beh[64]="healthy",p[MAX_PATH];const char*root=
  snprintf(p,sizeof p,"%s\\boot.pending",dir);
  if(!strcmp(beh,"crash"))return 3;
  if(!strcmp(beh,"factory"))return 0;
+ if(!strcmp(beh,"freeze")){HANDLE m=CreateFileMappingA(INVALID_HANDLE_VALUE,0,PAGE_READWRITE,0,20,"AzeraGMarket.Heartbeat.v1");unsigned*hb=m?MapViewOfFile(m,FILE_MAP_WRITE,0,0,20):0;
+  DeleteFileA(p);if(hb){hb[0]=0x47484231u;hb[1]++;hb[2]=24;}Sleep(15000);return 0;}   /* UI up once, then frozen (no more beats) */
  if(!strcmp(beh,"requestlogs")){char q[MAX_PATH];snprintf(q,sizeof q,"%s\\collect-logs.txt",dir);f=fopen(q,"w");if(f){fputs("car link not ready (test)",f);fclose(f);}}
  Sleep(300);DeleteFileA(p);                      /* "UI is up" */
  Sleep(2600);                                     /* let the launcher notice */

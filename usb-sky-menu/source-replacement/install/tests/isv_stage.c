@@ -36,13 +36,14 @@ static void procs(void){H lib=LoadLibraryW(L"toolhelp.dll"),s;PE p;int next;char
 static void result(const char*s){W p[300],w[128];U32 i=1;w[0]=0xfeff;while(*s&&i<127)w[i++]=(W)(U8)*s++;wfile(ia_path(p,SRC,L"isv-result.txt"),w,i*2);}
 static char blog_text[65536];
 static void stage_main(void) __attribute__((used,noreturn));
-static void stage_main(void){W p[300];U32 t,healthy_at=0;U32 pi[4]={0,0,0,0};
+static void stage_main(void){W p[300];U32 t,healthy_at=0,hold;U32 pi[4]={0,0,0,0};
  stage_build_tag++;
  if(!ia_exists(ia_path(p,SRC,L"emulator-only.txt"))){OutputDebugStringW(L"ISV stage refused: emulator marker absent\r\n");ExitThread(1);}
  if(ia_exists(L"\\DiskA3\\Isv")){slog("refused: \\DiskA3\\Isv already exists");ExitThread(1);}
  if(!ia_mkdir(L"\\DiskA3")||!ia_mkdir(L"\\DiskA3\\Isv")){slog("could not create RAM \\DiskA3");result("DONE private isv: no DiskA3");ExitThread(1);}
  /* only the launcher goes into RAM; the install itself lives in SRC\root\DiskA3 (boot_emulator.c) */
  if(!cp(L"GMarketBoot.exe",L"\\DiskA3\\Isv\\MatWindowsCE_ha.exe")){slog("copy failed");result("DONE private isv: copy failed");ExitThread(1);}
+ hold=ia_exists(ia_path(p,SRC,L"taps.marker"));   /* runner --taps: keep running while the scripted taps happen */
  slog("staged; starting the original UComH_New.exe");
  if(!CreateProcessW(L"\\DiskA\\application\\UComH_New.exe",0,0,0,0,0,0,0,0,pi)){slog("UComH start failed");result("DONE private isv: UComH did not start");ExitThread(1);}
  CloseHandle((H)pi[0]);CloseHandle((H)pi[1]);
@@ -50,7 +51,9 @@ static void stage_main(void){W p[300];U32 t,healthy_at=0;U32 pi[4]={0,0,0,0};
   if(t%3==2){int n;procs();
    n=ia_read_small(L"\\DiskA\\__gmarket_isv\\root\\DiskA3\\GMarketRecovery\\boot.log",blog_text,sizeof blog_text);
    if(!healthy_at&&n>0){char*s=blog_text;for(;*s;s++)if(!ia_mcmp(s,"G Market healthy",16)){healthy_at=t;slog("launcher reports G Market healthy");break;}}}
-  if(healthy_at&&t>=healthy_at+30)break;}
+  if(healthy_at&&t==healthy_at+20){static const char req[]="emulator test request";   /* the launcher's log-request path, on ARM */
+   wfile(L"\\DiskA\\__gmarket_isv\\root\\DiskA3\\GMarket\\collect-logs.txt",req,sizeof req-1);slog("dropped a log request");}
+  if(healthy_at&&t>=healthy_at+(hold?150u:30u))break;}
  procs();
  result(healthy_at?"DONE private isv: healthy":"DONE private isv: not healthy in 200 s");
  ExitThread(0);}

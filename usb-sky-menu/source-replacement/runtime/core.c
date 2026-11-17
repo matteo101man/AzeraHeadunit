@@ -77,6 +77,7 @@ void gm_tick(GM_CORE*c,GM_U32 now){GM_U32 i;
    r->result=GM_UNKNOWN;if(c->state.last.sequence==r->sequence)c->state.last=*r;
   }
  }
+ if(c->keep_state)return;   /* values stay until a newer report or a disconnect */
  if((GM_U32)(now-c->state.radio_at)>3000)c->state.valid&=~GM_VALID_RADIO;
  if((GM_U32)(now-c->state.volume_at)>3000)c->state.valid&=~GM_VALID_VOLUME;
  if((GM_U32)(now-c->state.mute_at)>3000)c->state.valid&=~GM_VALID_MUTE;

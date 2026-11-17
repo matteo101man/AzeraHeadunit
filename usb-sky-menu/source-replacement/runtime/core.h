@@ -12,6 +12,8 @@ typedef struct {
  GM_BOOT boot;
  GM_STREAM stream;
  GM_LIFECYCLE life;
+ /* Media mode: keep the last reported car values (UComH forwards changes only). */
+ GM_U32 keep_state;
 } GM_CORE;
 void gm_reset(GM_CORE*,GM_U32);
 GM_U32 gm_enqueue(GM_CORE*,const void*,GM_U32);

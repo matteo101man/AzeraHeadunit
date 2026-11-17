@@ -101,7 +101,7 @@ static int gm_port_start(void*unused,GM_U32 mode,int argument){(void)unused;
  if(mode!=GM_MODE_RADIO||argument<0)return 0;
  if(gm_radio_begin(&gm_radio,&gm_core.boot,&gm_status_init,gm_transport_epoch,1,(GM_U32)argument,gm_mode_now)!=GM_ACCEPTED)return 0;
  gm_mode.authority=GM_MODE_RADIO;
- if(gm_sound_owner_ok())gm_sound_begin(&gm_sound,&gm_core.boot,&gm_status_init,gm_transport_epoch,1,gm_mode_now);
+ if(gm_sound_owner_ok()){gm_sound_begin(&gm_sound,&gm_core.boot,&gm_status_init,gm_transport_epoch,1,gm_mode_now);gm_sound.hold_values=gm_media_mode;}
  return GM_MODE_RADIO;
 }
 static void gm_port_end(void*unused,GM_U32 mode,GM_U32 handoff){(void)unused;
@@ -228,7 +228,7 @@ static GM_U32 gm_worker(void*unused){GM_COMMAND command;GM_U8 packet[GM_MAX_PACK
   if(gm_sound.exclusive&&!gm_sound_owner_ok())gm_sound_stop(1167);
   if(gm_sound_refresh_request){gm_sound_refresh_request=0;
    if(gm_sound_owner_ok()&&!gm_sound.pending&&!gm_sound.inflight&&!gm_sound_out_n){
-    if(!gm_sound.exclusive)gm_sound_begin(&gm_sound,&gm_core.boot,&gm_status_init,gm_transport_epoch,1,now);
+    if(!gm_sound.exclusive){gm_sound_begin(&gm_sound,&gm_core.boot,&gm_status_init,gm_transport_epoch,1,now);gm_sound.hold_values=gm_media_mode;}
     else gm_sound.query_valid=0;
    }
   }
@@ -350,7 +350,7 @@ static int gm_runtime_start_mode(int transport_requested){GM_U32 session;
  gm_init_reset(&gm_status_init);
  gm_vui_route_reset(&gm_vui_route);
  gm_radio_reset(&gm_radio);gm_sound_reset(&gm_sound);gm_sound_out_n=gm_sound_ui_queued=gm_sound_refresh_request=0;gm_mode_reset(&gm_mode);gm_radio_publish(GetTickCount());gm_sound_publish(GetTickCount());
- gm_media_mode=transport_requested==2;gm_um_reset(&gm_um);gm_media_view_phase=0;gm_link_error=0;
+ gm_media_mode=transport_requested==2;gm_core.keep_state=gm_media_mode;gm_um_reset(&gm_um);gm_media_view_phase=0;gm_link_error=0;
  gm_transport_requested=transport_requested!=0;gm_transport=gm_transport_requested?GM_TRANSPORT_STARTING:GM_TRANSPORT_DISABLED;gm_transport_error=0;
  gm_transport_view=gm_transport;gm_transport_view_error=0;
  gm_thread=CreateThread(0,0,gm_worker,0,0,0);return gm_thread!=0;

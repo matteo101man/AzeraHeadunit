@@ -108,6 +108,12 @@ r = layout('logrequest', 'requestlogs'); runs, log = run(r)
 hist = (r / 'DiskB/GMarketLogs/history.txt').read_text(errors='replace') if (r / 'DiskB/GMarketLogs/history.txt').exists() else ''
 check('G Market log request (collect-logs.txt) is copied once and removed', 'car link not ready (test)' in hist and not (r / 'DiskA3/GMarket/collect-logs.txt').exists(), (hist, log[-300:]))
 
+import time
+r = layout('freeze', 'freeze'); t0 = time.time(); runs, log = run(r); took = time.time() - t0
+hist = (r / 'DiskB/GMarketLogs/history.txt').read_text(errors='replace') if (r / 'DiskB/GMarketLogs/history.txt').exists() else ''
+check('frozen G Market: logs copied with the frozen page', 'not responding (screen frozen) on page 24' in hist, (hist, log[-500:]))
+check('frozen G Market is ended and started again (not left frozen)', runs[:2] == ['app 1 freeze', 'app 1 freeze'] and 'ending the frozen G Market' in log and took < 60, (runs, took))
+
 r = layout('nousb', 'crash'); shutil.rmtree(r / 'DiskB'); runs, log = run(r)
 check('no USB stick: nothing copied, no error', 'logs copied' not in log and 'log copy failed' not in log, log[-300:])
 

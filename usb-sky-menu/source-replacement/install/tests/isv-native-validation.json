@@ -10,7 +10,9 @@
     "UComH still running": true,
     "UComH: exactly one Media registration, in StandBy (G Market, not HGaMedia)": true,
     "UComH ran initOfAvApp for G Market": true,
-    "G Market sent its own traffic through UComH after the switch": true
+    "G Market sent its own traffic through UComH after the switch": true,
+    "automatic logs: launcher copied state.txt + history for a log request (ARM)": true,
+    "G Market UI heartbeat seen by the launcher, no freeze reported": true
   },
   "outcome": "DONE private isv: healthy",
   "bootLog": [
@@ -18,7 +20,9 @@
     "t=10485 factory media app: seen after ms 41, closed after ms 399",
     "t=10789 factory media app closed",
     "t=10895 GMarket.exe started",
-    "t=23599 G Market healthy"
+    "t=12968 G Market UI heartbeat: running (freeze watchdog armed)",
+    "t=23622 G Market healthy",
+    "t=48898 logs copied to USB: emulator test request"
   ],
   "processes": [
     "nk.exe",
@@ -43,18 +47,18 @@
     "[SysMag-0:0:0:320]: CUComHandler:: HandleRPwr_On --- setting AV setup mode -- 0x1 , system mode 0x60",
     "[SysMag-0:0:0:320]:  Require AV, Navi, BT, Voice to change into AV mode",
     "[SysMag-0:0:0:320]: Cant' send msg to process ID( 0x70 )",
-    "[SysMag-0:0:1:15]: Complete register process -- PATH_Av in CStateStandBy",
-    "[SysMag-0:0:1:15]: CIsWin32App::initOfAvApp --- STANDBY",
+    "[SysMag-0:0:1:16]: Complete register process -- PATH_Av in CStateStandBy",
+    "[SysMag-0:0:1:16]: CIsWin32App::initOfAvApp --- STANDBY",
     "[SysMag-0:0:1:99]: CStateStandBy:: From App -- DeviceID: 0xe0, FunID: 0x2, [0]: 0x70",
-    "[SysMag-0:0:1:180]: !!!! Change current APP  0x71",
-    "[SysMag-0:0:1:180]: CStateSystemWinOn::onEntry---Current System Mode 0x0, Power is ON, AV OnOff is OFF , system Consent Window is OFF",
-    "[SysMag-0:0:3:174]: !!!! Error Don't set current system mode from AV --- 0x0"
+    "[SysMag-0:0:1:181]: !!!! Change current APP  0x71",
+    "[SysMag-0:0:1:181]: CStateSystemWinOn::onEntry---Current System Mode 0x0, Power is ON, AV OnOff is OFF , system Consent Window is OFF",
+    "[SysMag-0:0:3:175]: !!!! Error Don't set current system mode from AV --- 0x0"
   ],
   "originalsUnchanged": true,
   "scope": "original CE ROM + ORIGINAL UComH/HGaMedia, factory systemCfg (debug=true only), simulated radio Micom peer, RAM DiskA3 staged by an emulator-only stager",
   "physicalCarTested": false,
-  "launcherSHA256": "c2cedd2521e97c966c8fe21009fcb9c1702dce4253509889dc0f44f078bf3bd5",
-  "appSHA256": "0d1277b48df642bc605b6cdfbe2a2d6affbb3478cb8b4442aaf143fb3be058a2",
+  "launcherSHA256": "9d015aadfa1a0c424e6a71ac4a7add647c03798b9e341d0ce1207163d632e076",
+  "appSHA256": "dbcb6e6634d617d9f3a4cf8235d44450bdb1fa6a3464519e5edc1cb067fdec1c",
   "boot": {
     "host": "C:\\Users\\Matteo\\Desktop\\AzeraHeadunit\\analysis\\emulator-tools\\radio-host\\cerf.exe",
     "exitCode": 1,

@@ -29,11 +29,20 @@ static int gm_cam_load(void){static const W*deps[]={L("\\DiskA\\Application\\AV\
  if(!gm_cam_init||!gm_cam_set_status||!gm_cam_show){gm_cam_error=2;return 0;}
  gm_cam_init((int)app);gm_cam_loads++;logline(L("Camera: factory LibVideo.dll loaded and initialised."));return 1;}
 
+/* The load runs on its own thread: LibComm/LibVideo DllMain and lVideoInit have
+ * not run on the car outside HGaMedia yet, and if one of them blocks there the
+ * UI must keep going (the camera just stays unavailable). 0 idle, 1 loading,
+ * 2 loaded, 3 failed. */
+static volatile U32 gm_cam_async;
+static U32 gm_cam_load_run(void*unused){(void)unused;gm_heartbeat_step_set(0);gm_cam_async=gm_cam_load()?2u:3u;return 0;}
 static void gm_cam_poll(U32 now){int act;
+ if(gm_cam_async==1)return;                                   /* still loading: the policy waits */
+ if(gm_cam_async==3){gm_cam_async=0;gm_cam_failed(&gm_cam,now);logline(L("Camera: LibVideo.dll unavailable; retrying in 30 s."));return;}   /* never show without the DLL */
  act=gm_cam_step(&gm_cam,gm_media_mode&&gm_um_ready(&gm_um),gm_um.reverse_valid,gm_um.reverse,now);
- if((act&GM_CAM_DO_LOAD)&&!gm_cam_load()){gm_cam_failed(&gm_cam,now);logline(L("Camera: LibVideo.dll unavailable; retrying in 30 s."));return;}   /* never show without the DLL */
- if(act&GM_CAM_DO_SHOW){gm_cam_set_status(2);gm_cam_show(1);gm_cam_shows++;logline(L("Camera: reverse - rear view shown."));if(app)InvalidateRect(app,0,0);}
- if(act&GM_CAM_DO_HIDE){gm_cam_show(0);gm_cam_hides++;logline(L("Camera: out of reverse - rear view hidden."));if(app)InvalidateRect(app,0,0);}}
+ if((act&GM_CAM_DO_LOAD)&&gm_cam_async!=2){H t;gm_cam_async=1;t=CreateThread(0,0,gm_cam_load_run,0,0,0);
+  if(t)CloseHandle(t);else gm_cam_async=3;logline(L("Camera: loading factory LibVideo.dll in the background."));return;}
+ if(act&GM_CAM_DO_SHOW){gm_heartbeat_step_set(1);gm_cam_set_status(2);gm_cam_show(1);gm_heartbeat_step_set(0);gm_cam_shows++;logline(L("Camera: reverse - rear view shown."));if(app)InvalidateRect(app,0,0);}
+ if(act&GM_CAM_DO_HIDE){gm_heartbeat_step_set(2);gm_cam_show(0);gm_heartbeat_step_set(0);gm_cam_hides++;logline(L("Camera: out of reverse - rear view hidden."));if(app)InvalidateRect(app,0,0);}}
 
 /* Called first in the app window procedure: while the camera is up, paint
  * black under the overlay and swallow touches/keys. */

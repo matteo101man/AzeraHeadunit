@@ -25,12 +25,26 @@ static void gm_boot_read_version(void){W path[280];H f;char t[128];U32 n=0,i,k=0
  * (install/boot.c boot_auto_logs: USB present, at most 3 per boot, 2 min apart). */
 extern int WriteFile(H,const void*,U32,U32*,void*);
 static U32 gm_autolog_last,gm_autolog_link_reported;
+static void gm_autolog_state(const char*reason);static U32 gm_music_failed_view(void);
 static void gm_autolog_request(const char*reason){W path[280];H f;U32 n=0,len=0,now=GetTickCount();
  if(gm_autolog_last&&(U32)(now-gm_autolog_last)<120000u)return;
  if(!gm_boot_sibling(path,L("collect-logs.txt"))||GetFileAttributesW(path)!=0xffffffffu)return;   /* one already waiting */
+ gm_autolog_state(reason);
  f=CreateFileW(path,0x40000000u,0,0,2,0x80,0);if(f==(H)0xffffffffu)return;
  while(reason[len]&&len<240)len++;WriteFile(f,reason,len,&n,0);CloseHandle(f);gm_autolog_last=now|1u;
  logline(L("Diagnostics: asked GMarketBoot to copy logs to the USB stick."));}
+/* UI heartbeat for GMarketBoot's freeze watchdog: shared memory
+ * "AzeraGMarket.Heartbeat.v1" = {magic, beat, page, tick}, bumped on every UI
+ * timer tick. The launcher copies logs when it stops for 8 s and restarts
+ * G Market after 20 s (install/boot.c boot_watch_heartbeat). */
+typedef struct{U32 magic,beat,page,tick,step;} GM_HEARTBEAT;   /* step: what the UI thread is doing (gm_heartbeat_step_set) */
+static GM_HEARTBEAT*gm_heartbeat;static H gm_heartbeat_map;
+/* 0 idle; 1 camera show, 2 camera hide; 100+page while a tap is handled (scene.c). */
+static void gm_heartbeat_step_set(U32 step){if(gm_heartbeat)gm_heartbeat->step=step;}
+static void gm_heartbeat_poll(U32 now){
+ if(!gm_heartbeat){if(!gm_heartbeat_map)gm_heartbeat_map=CreateFileMappingW((H)0xffffffffu,0,4,0,sizeof(GM_HEARTBEAT),L("AzeraGMarket.Heartbeat.v1"));
+  if(gm_heartbeat_map)gm_heartbeat=MapViewOfFile(gm_heartbeat_map,2,0,0,sizeof(GM_HEARTBEAT));if(!gm_heartbeat)return;}
+ gm_heartbeat->magic=0x47484231u;gm_heartbeat->page=(U32)gm_page;gm_heartbeat->tick=now;gm_heartbeat->beat++;}
 static char*gm_autolog_num(char*o,U32 v){char t[12];int k=0;do t[k++]=(char)('0'+v%10);while(v/=10);while(k)*o++=t[--k];*o=0;return o;}
 static char*gm_autolog_cat(char*o,const char*s){while(*s)*o++=*s++;*o=0;return o;}
 /* 45 s after start in Media mode the car link must be READY; otherwise every
@@ -44,9 +58,37 @@ static void gm_autolog_link_check(U32 now){char r[160],*o;GM_U32 phase;
  gm_autolog_link_reported=1;o=gm_autolog_cat(r,phase==GM_UM_READY?"car link READY but no car traffic 45 s after start (HGaMedia registered first?): media phase ":"car link not ready 45 s after start: media phase ");o=gm_autolog_num(o,phase);
  o=gm_autolog_cat(o," transport ");o=gm_autolog_num(o,gm_transport);o=gm_autolog_cat(o," error ");gm_autolog_num(o,gm_transport_error);
  gm_autolog_request(r);}
+/* gmarket-state.txt next to GMarket.exe, written just before a log request so
+ * the copied logs show G Market's own view of the car link and its features. */
+static void gm_autolog_state(const char*reason){W path[280];H f;char t[1400],*o=t;U32 n=0,now=GetTickCount();const GM_SNAPSHOT*s=&gm_ui_snapshot;
+ if(!gm_boot_sibling(path,L("gmarket-state.txt")))return;
+ o=gm_autolog_cat(o,"reason: ");o=gm_autolog_cat(o,reason);o=gm_autolog_cat(o,"\r\nuptime ms: ");o=gm_autolog_num(o,now-gm_boot_started);
+ o=gm_autolog_cat(o,"\r\npage: ");o=gm_autolog_num(o,(U32)gm_page);
+ o=gm_autolog_cat(o,"\r\nmedia mode: ");o=gm_autolog_num(o,gm_media_mode);o=gm_autolog_cat(o,"  phase: ");o=gm_autolog_num(o,gm_runtime_media_phase());
+ o=gm_autolog_cat(o,"  ready reason: ");o=gm_autolog_num(o,gm_um.ready_reason);o=gm_autolog_cat(o,"  received: ");o=gm_autolog_num(o,gm_um.received);
+ o=gm_autolog_cat(o,"  ignored: ");o=gm_autolog_num(o,gm_um.ignored);o=gm_autolog_cat(o,"  acc_on: ");o=gm_autolog_num(o,gm_um.acc_on);
+ o=gm_autolog_cat(o,"  power_on: ");o=gm_autolog_num(o,gm_um.power_on);o=gm_autolog_cat(o,"  dropped: ");o=gm_autolog_num(o,gm_um.dropped);
+ o=gm_autolog_cat(o,"\r\ntransport: ");o=gm_autolog_num(o,gm_transport);o=gm_autolog_cat(o,"  error: ");o=gm_autolog_num(o,gm_transport_error);
+ o=gm_autolog_cat(o,"\r\nboot phase: ");o=gm_autolog_num(o,gm_core.boot.phase);o=gm_autolog_cat(o,"  init phase: ");o=gm_autolog_num(o,gm_status_init.phase);
+ o=gm_autolog_cat(o,"\r\nsnapshot valid: 0x");{U32 v=s->valid,k;for(k=0;k<8;k++){*o++="0123456789abcdef"[(v>>(28-4*k))&15];}*o=0;}
+ o=gm_autolog_cat(o,"  volume: ");o=gm_autolog_num(o,(U32)s->volume);o=gm_autolog_cat(o,"  source: ");o=gm_autolog_num(o,(U32)s->source);
+ o=gm_autolog_cat(o,"  freq: ");o=gm_autolog_num(o,(U32)s->frequency);
+ o=gm_autolog_cat(o,"\r\nsound phase: ");o=gm_autolog_num(o,gm_sound.phase);o=gm_autolog_cat(o,"  exclusive: ");o=gm_autolog_num(o,gm_sound.exclusive);
+ o=gm_autolog_cat(o,"  volume valid: ");o=gm_autolog_num(o,gm_sound.volume_valid);o=gm_autolog_cat(o,"  error: ");o=gm_autolog_num(o,gm_sound.error);
+ o=gm_autolog_cat(o,"\r\nradio phase: ");o=gm_autolog_num(o,gm_radio.phase);
+ o=gm_autolog_cat(o,"\r\nclimate seen: ");o=gm_autolog_num(o,gm_um.datc_valid);o=gm_autolog_cat(o,"  updates: ");o=gm_autolog_num(o,gm_um.datc_seq);
+ o=gm_autolog_cat(o,"\r\nmusic: failed ");o=gm_autolog_num(o,gm_music_failed_view());o=gm_autolog_cat(o,"\r\n");
+ f=CreateFileW(path,0x40000000u,0,0,2,0x80,0);if(f==(H)0xffffffffu)return;WriteFile(f,t,(U32)(o-t),&n,0);CloseHandle(f);}
+/* 60 s after start: if car features are still not usable, copy logs once. */
+static U32 gm_autolog_status_reported;
+static void gm_autolog_status_check(U32 now){
+ if(gm_autolog_status_reported||!gm_media_mode||(U32)(now-gm_boot_started)<60000u)return;gm_autolog_status_reported=1;
+ if(gm_runtime_media_phase()==GM_UM_READY&&gm_um.received&&gm_sound.exclusive&&gm_sound.volume_valid&&(gm_ui_snapshot.valid&GM_VALID_SOURCE))return;
+ gm_autolog_request("car features still not usable 60 s after start (see gmarket-state.txt)");}
 static void gm_boot_poll(U32 now){W path[280];
+ gm_heartbeat_poll(now);
  if(!gm_boot_started){gm_boot_started=now|1u;gm_boot_read_version();return;}
- gm_autolog_link_check(now);
+ gm_autolog_link_check(now);gm_autolog_status_check(now);
  if(!gm_boot_marked&&(U32)(now-gm_boot_started)>=10000u){gm_boot_marked=1;
   if(gm_boot_sibling(path,L("boot.pending"))&&GetFileAttributesW(path)!=0xffffffffu){DeleteFileW(path);logline(L("Boot: start marked healthy for GMarketBoot."));}}
  if((U32)(now-gm_boot_checked)>=5000u){U32 fd[150];void*h;gm_boot_checked=now;

@@ -55,11 +55,22 @@ if stage.exists(): shutil.rmtree(stage)
 stage.mkdir(); (stage / 'emulator-only.txt').write_text('Azera emulator RAM staging fixture\n')
 shutil.copyfile(stager, stage / 'GMarketIsvStage.exe'); shutil.copyfile(emuboot, stage / 'GMarketBoot.exe')
 gm = stage / 'root/DiskA3/GMarket'; gm.mkdir(parents=True); shutil.copyfile(app, gm / 'GMarket.exe')   # the install, under the emulator root
+(stage / 'root/DiskB').mkdir()   # the emulator launcher's \DiskB (USB stick) for automatic log copies
 (gm / 'manifest.txt').write_bytes(make_update.manifest_text('isv-test', [('GMarket.exe', app.read_bytes())]))
 result_file = stage / 'isv-result.txt'
+TAPS = '--taps' in sys.argv   # scripted touches after G Market is up: Sources, then FM, CD, AUX, Karaoke (frames captured)
+schedule = None
+if TAPS:
+    (stage / 'taps.marker').write_text('x')
+    nav = (248, 448); tiles = {'FM': (205, 109), 'CD': (205, 191), 'AUX': (585, 191), 'Karaoke': (585, 273)}
+    rows, at = [], 75
+    for name in ('FM', 'CD', 'AUX', 'Karaoke'):
+        for (x, y) in (nav, tiles[name]):
+            rows += [{'at': at, 'action': 'PENDOWN', 'x': x, 'y': y}, {'at': at + 0.3, 'action': 'PENUP', 'x': x, 'y': y}]; at += 8
+    schedule = build / 'isv-taps.json'; schedule.write_text(json.dumps(rows))
 try:
     cfg.write_bytes(patched)
-    res = boot.run(tag='gmarket-isv', guest_additions=True, application=True, startup='isv-stage', micom_preview=True, seconds=260,
+    res = boot.run(tag='gmarket-isv', guest_additions=True, application=True, startup='isv-stage', micom_preview=True, seconds=320 if TAPS else 260, capture_frames=TAPS, input_script=str(schedule) if schedule else None,
                    private_completion_marker=(result_file, 'DONE private isv'))
 finally:
     cfg.write_bytes(before)
@@ -80,6 +91,8 @@ checks = {
     'UComH: exactly one Media registration, in StandBy (G Market, not HGaMedia)': sum(1 for l in sysmag if re.search(r'Complete [Rr]egister process -- PATH_Av', l)) == 1 and seen(r'Complete [Rr]egister process -- PATH_Av in CStateStandBy'),
     'UComH ran initOfAvApp for G Market': seen(r'initOfAvApp'),
     'G Market sent its own traffic through UComH after the switch': any(re.search(r'From App -- DeviceID', l) for l in sysmag),
+    'automatic logs: launcher copied state.txt + history for a log request (ARM)': (stage / 'root/DiskB/GMarketLogs/state.txt').exists() and 'emulator test request' in ((stage / 'root/DiskB/GMarketLogs/history.txt').read_text(errors='replace') if (stage / 'root/DiskB/GMarketLogs/history.txt').exists() else ''),
+    'G Market UI heartbeat seen by the launcher, no freeze reported': 'G Market UI heartbeat: running' in bootlog and 'freeze:' not in bootlog,
 }
 unchanged = all(digest(original_dir / n) == v for n, v in originals.items()) and cfg.read_bytes() == factory_cfg
 report = {'passed': all(checks.values()) and unchanged, 'checks': checks, 'outcome': outcome, 'bootLog': bootlog.splitlines(), 'processes': procs,

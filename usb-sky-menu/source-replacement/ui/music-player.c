@@ -17,6 +17,7 @@ static void gm_music_launch(U32 now){W path[260];U32 pi[4]={0,0,0,0};
  gm_music_launched_at=now;gm_music_launches++;
  if(gm_iphone_sibling(path,L("AzeraMusic.exe"))&&CreateProcessW(path,0,0,0,0,0,0,0,0,pi)){if(pi[0])CloseHandle((H)pi[0]);if(pi[1])CloseHandle((H)pi[1]);}}
 static U32 gm_music_seen_alive,gm_music_deaths,gm_music_launch_mark,gm_music_failed;
+static U32 gm_music_failed_view(void){return gm_music_failed;}
 static void gm_music_retry_allowed(void){gm_music_deaths=0;gm_music_failed=0;gm_music_launch_mark=gm_music_launches;}
 static void gm_music_command(U32 command){if(!gm_music_map_open())return;gm_music->command=command;gm_music->command_seq++;}
 static void gm_music_play(const W*path){U32 i,now=GetTickCount();
