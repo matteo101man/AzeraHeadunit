@@ -33,6 +33,80 @@ if '--dma-audio' in sys.argv and DMA_SOURCE.exists():
     for header in DMA_SOURCE.glob('azera-audio-*.h'): shutil.copyfile(header, target / header.name)
 else:
     for name in DMA_FILES: shutil.copyfile(TOOLS / 'carplay-source/cerf/socs/omap3530' / name, target / name)
+    # Emulator-only: the stock player takes its output rate from the TWL4030
+    # CODEC_MODE register, but this head unit's audio goes McBSP -> SAF7730 and the
+    # factory driver never programs that codec: the field stays 0 = "8000 Hz", so
+    # 44.1 kHz audio played ~5x slow and pitched down. The McBSP setup the driver
+    # does program is 44.1 kHz stereo (azera-audio-clock.h in the DMA model).
+    player = (target / 'omap3530_audio_player.cpp').read_text(encoding='utf-8')
+    needle = '    case 0x0: return 8000;'
+    assert player.count(needle) == 1, 'omap3530_audio_player.cpp changed upstream; re-check the rate patch'
+    player = player.replace(needle, '    case 0x0: return 44100;   /* AZERA: codec never programmed on this unit; McBSP runs 44.1 kHz */')
+    start = '    sink_.EnsureFormat(SampleRateHz(), 2, 16, /*allow_resampler=*/true, /*busy=*/false);\n'
+    assert player.count(start) == 1
+    player = player.replace(start, start + '    { auto* azc = emu_.TryGet<Twl4030>(); LOG(Caution, "AZERA-AUDIO start rate=%u codec_mode=0x%02X page=%u pages=%u\\n", SampleRateHz(),\n'
+        '      azc ? azc->AudioReg(kCodecModeSub) : 0xffu, page_bytes_, page_count_); }   /* emulator-only diagnostic */\n')
+    # Emulator-only: the factory saf7730 driver runs one 4160-frame (16640-byte)
+    # buffer and refills each half on its own interrupt. The stock player played
+    # the whole buffer and signalled once, so the driver produced audio at about
+    # half speed (Karaoke/music ran ~40% of real time). Play it as two halves and
+    # raise the half / frame interrupts the driver waits for (same rule as the
+    # DMA model's SignalAzeraAudioHalf, which only accepts that exact channel).
+    old_q = (
+        '    const uint32_t phys_page = seq % pc;\n'
+        '    const uint32_t page_pa   = src + phys_page * pb;\n'
+        '    const bool     block     = (phys_page == pc - 1u);\n'
+        '    const uint32_t csac      = src + ((phys_page + 1u) % pc) * pb;\n'
+        '    slot->bytes.resize(pb);\n')
+    new_q = (
+        '    const bool     halves    = (pc == 1u && pb == 16640u);   /* AZERA: factory driver refills per half */\n'
+        '    const uint32_t part      = halves ? (seq & 1u) : 0u;\n'
+        '    const uint32_t phys_page = halves ? 0u : seq % pc;\n'
+        '    const uint32_t bytes     = halves ? 8320u : pb;\n'
+        '    const uint32_t page_pa   = src + phys_page * pb + part * 8320u;\n'
+        '    const bool     block     = halves ? (part == 1u) : (phys_page == pc - 1u);\n'
+        '    const uint32_t csac      = halves ? (part ? src : src + 8320u) : src + ((phys_page + 1u) % pc) * pb;\n'
+        '    slot->bytes.resize(bytes);\n')
+    assert player.count(old_q) == 1, 'QueuePage changed upstream'
+    player = player.replace(old_q, new_q)
+    for a, b in (('std::memcpy(slot->bytes.data(), host, pb);', 'std::memcpy(slot->bytes.data(), host, bytes);'),
+                 ('for (uint32_t i = 0; i < pb; ++i) slot->bytes[i] = mem.ReadByte(page_pa + i);', 'for (uint32_t i = 0; i < bytes; ++i) slot->bytes[i] = mem.ReadByte(page_pa + i);'),
+                 ('        emu_.Get<Omap3530Sdma>().SignalChannelFrame(ch, block, csac);\n',
+                  '        if (!halves || !emu_.Get<Omap3530Sdma>().SignalAzeraAudioHalf(ch, part == 1u, csac))\n            emu_.Get<Omap3530Sdma>().SignalChannelFrame(ch, block, csac);\n'),
+                 ('    slot->hdr.dwBufferLength = pb;', '    slot->hdr.dwBufferLength = bytes;')):
+        assert player.count(a) == 1, a
+        player = player.replace(a, b)
+    # Emulator-only: CERF_AZERA_PLAYED_PCM=<file> appends every buffer sent to the PC's
+    # speakers (44.1 kHz stereo S16) so pitch/speed can be checked offline.
+    dump_at = '    slot->seq = seq;\n'
+    assert player.count(dump_at) == 1
+    player = player.replace(dump_at, '    { static FILE* azd = [] { char* v = nullptr; size_t n = 0; FILE* f = nullptr; if (!_dupenv_s(&v, &n, "CERF_AZERA_PLAYED_PCM") && v) fopen_s(&f, v, "wb"); free(v); return f; }();\n'
+        '      if (azd) { fwrite(slot->bytes.data(), 1, slot->bytes.size(), azd); fflush(azd); } }   /* emulator-only */\n' + dump_at)
+    if '#include <cstdio>' not in player: player = player.replace('#include', '#include <cstdio>\n#include <cstdlib>\n#include', 1)
+    # Keep both halves in flight: with one buffer queued, the host device idled
+    # between halves (playback ran ~75% of real time).
+    prime = '    const uint32_t prime = pages < static_cast<uint32_t>(kSlots)\n'
+    assert player.count(prime) == 1, 'StartStream prime changed upstream'
+    player = player.replace(prime, '    const uint32_t prime = (pages == 1u && page_bytes_ == 16640u) ? 2u : pages < static_cast<uint32_t>(kSlots)\n')
+    (target / 'omap3530_audio_player.cpp').write_text(player, encoding='utf-8')
+    sh =(target / 'omap3530_sdma_base.h').read_text(encoding='utf-8')
+    if 'SignalAzeraAudioHalf' not in sh:
+        sig = 'void SignalChannelFrame(int channel'
+        assert sh.count(sig) == 1, 'sdma header changed upstream'
+        i = sh.index(sig); line_start = sh.rfind('\n', 0, i) + 1
+        sh = sh[:line_start] + '    bool SignalAzeraAudioHalf(int channel,bool second,uint32_t source);\n' + sh[line_start:]
+        (target / 'omap3530_sdma_base.h').write_text(sh, encoding='utf-8')
+    sc = (target / 'omap3530_sdma_base.cpp').read_text(encoding='utf-8')
+    if 'SignalAzeraAudioHalf' not in sc:
+        sc += ('\nbool Omap3530SdmaBase::SignalAzeraAudioHalf(int channel,bool second,uint32_t source) {\n'
+               '    std::lock_guard<std::recursive_mutex> lk(state_mu_);\n'
+               '    if(channel<0 || channel>=static_cast<int>(channels_.size()) || !claimed_[channel]) return false;\n'
+               '    Channel& c=channels_[channel];\n'
+               '    if(!(c.ccr&kCcrEnable) || ExtractSyncSource(c.ccr)!=33u || c.cdsa!=0x49022008u || c.cen!=4160u || c.cfn!=1u || ElementSize(c.csdp)!=4u || c.cssa>0xffffffffu-16640u || source!=(second?c.cssa:c.cssa+8320u)) return false;\n'
+               '    c.csac=source;c.ccen=second?0u:2080u;c.ccfn=0;\n'
+               '    c.csr|=second?(kCsrFrame|kCsrBlock|kCsrLast):4u;\n'
+               '    UpdateIrqLines();return true;\n}\n')
+        (target / 'omap3530_sdma_base.cpp').write_text(sc, encoding='utf-8')
 # Emulator-only: the simulated car also answers the TTS/prompt audio route the
 # way the real car was recorded doing (analysis/tests/v8-earcon-evidence.md):
 # D0 02 FD 02 -> D0 12 (route granted), D0 02 FD 03 -> D0 13 (released).

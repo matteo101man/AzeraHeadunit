@@ -64,10 +64,20 @@ UPDATES OVER WI-FI
 LOGS
  \\DiskA3\\GMarketRecovery\\setup.log and boot.log; a copy of Setup's log is
  written to GMarketSetup-report.txt on the stick.
+
+KARAOKE
+ Copy the Karaoke folder (next to this GMarketSetup folder) to the root of the
+ stick too. G Market > Sources > Karaoke lists every song it finds in
+ \\DiskB\\Karaoke (USB stick) and \\DiskA3\\Karaoke (the head unit's own drive -
+ copy songs there to keep them without the stick; space permitting).
+ A song is either a folder holding an UltraStar song.txt plus the audio its
+ #MP3/#AUDIO line names, or a pair "Artist - Title.lrc" + "Artist - Title.mp3"
+ (plain or enhanced LRC). Audio: mp3, m4a/aac, flac, wav. A public-domain demo
+ song (Twinkle Twinkle Little Star) is included.
 """
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--version', required=True); ap.add_argument('--out', default=str(HERE / 'build/usb')); ap.add_argument('--bundle', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('--version', required=True); ap.add_argument('--out', default=str(HERE / 'build/usb')); ap.add_argument('--bundle', action='store_true'); ap.add_argument('--karaoke-library', help='folder made by karaoke_library.py; copied into Karaoke/')
     a = ap.parse_args()
     if not re.fullmatch(r'[0-9A-Za-z._-]{1,31}', a.version): sys.exit('bad version')
     for name, path in FILES.items():
@@ -86,6 +96,18 @@ def main():
     (out / 'README.txt').write_text(README.replace('\n', '\r\n'), newline='')
     for f in out.rglob('*'):
         assert not REFUSED.search(f.name), f
+    import make_demo_karaoke                                       # Karaoke folder for the stick root, with the demo song
+    karaoke = Path(a.out) / 'Karaoke'
+    if karaoke.exists(): shutil.rmtree(karaoke)
+    make_demo_karaoke.build(karaoke)
+    if a.karaoke_library:
+        lib = Path(a.karaoke_library); n = 0
+        for song in sorted(p for p in lib.iterdir() if p.is_dir()):
+            shutil.copytree(song, karaoke / song.name, dirs_exist_ok=True); n += 1
+        if (lib / 'CREDITS.txt').exists(): shutil.copyfile(lib / 'CREDITS.txt', karaoke / 'CREDITS.txt')
+        for f in karaoke.rglob('*'):
+            assert not REFUSED.search(f.name) or f.suffix.lower() == '.mp3', f   # mp3 is music; images/wav stay off the stick
+        print(f'karaoke library: {n} songs')
     print(f'{out}  (version {a.version})')
     for name, data in entries: print(f'  {name:22} {len(data):>9}  {hashlib.sha256(data).hexdigest()[:16]}')
     if a.bundle:

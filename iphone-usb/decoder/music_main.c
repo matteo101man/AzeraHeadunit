@@ -128,10 +128,16 @@ static int wave_open(unsigned rate) { unsigned b;
     for (b = 0; b < NBUF; b++) { hdr[b].data = pcm[b]; hdr[b].flags = 1; } fill_buf = 0; fill_frames = 0; ctl->device = wave_device;
     mlog("wave device %u: %u Hz, %u ch", wave_device, out_rate, out_ch); return 1; }
 static unsigned queued(void) { unsigned b, q = 0; for (b = 0; b < NBUF; b++) if (!(hdr[b].flags & 1)) q++; return q; }
+/* AzeraAudio.Tap.v1: what is being played, for G Market's K.K. visualizer. */
+#include "../../usb-sky-menu/source-replacement/runtime/audio-tap.h"
+static AZERA_TAP *tap_view(void) { static AZERA_TAP *t; static HANDLE m;
+    if (!t) { if (!m) m = CreateFileMappingW((HANDLE)0xffffffffu, 0, 4, 0, sizeof(AZERA_TAP), W("AzeraAudio.Tap.v1")); if (m) t = (AZERA_TAP *)MapViewOfFile(m, 2, 0, 0, sizeof(AZERA_TAP)); }
+    return t; }
 static int submit(void) { HDR *h = &hdr[fill_buf];
     if (h->flags & 2) waveOutUnprepareHeader(wave, h, sizeof *h);
     h->length = fill_frames * out_ch * 2; h->flags = 0; h->recorded = h->user = h->loops = 0;
     if (waveOutPrepareHeader(wave, h, sizeof *h) || waveOutWrite(wave, h, sizeof *h)) { h->flags = 1; return 0; }
+    azera_tap_write(tap_view(), pcm[fill_buf], fill_frames, out_ch, out_rate, queued() * BFRAMES, GetTickCount());
     frames_written += fill_frames; fill_frames = 0; fill_buf = (fill_buf + 1) % NBUF; return 1; }
 
 static void copy_text(unsigned short *dst, const char *src) { unsigned i = 0, o = 0; /* UTF-8 -> UTF-16 (BMP) */
@@ -164,7 +170,11 @@ static int play_track(void) {
     mlog("format %s streams %u", fc->iformat ? fc->iformat->name : "?", fc->nb_streams);
     stream = av_find_best_stream(fc, AVMEDIA_TYPE_AUDIO, -1, -1, 0, 0);
     if (stream < 0) { ctl->state = GM_MUSIC_ERROR; ctl->error = 50; goto out; }
-    {   const AVCodec *codec = avcodec_find_decoder(fc->streams[stream]->codecpar->codec_id);
+    {   const AVCodec *codec = 0;
+        /* MP3: prefer FFmpeg's fixed-point decoder; "mp3float" (listed first) is
+         * float/NEON-heavy, which costs far more CPU on the head unit. */
+        if (fc->streams[stream]->codecpar->codec_id == AV_CODEC_ID_MP3) codec = avcodec_find_decoder_by_name("mp3");
+        if (!codec) codec = avcodec_find_decoder(fc->streams[stream]->codecpar->codec_id);
         cc = codec ? avcodec_alloc_context3(codec) : 0;
         if (!cc || avcodec_parameters_to_context(cc, fc->streams[stream]->codecpar) < 0 || avcodec_open2(cc, codec, 0) < 0) { ctl->state = GM_MUSIC_ERROR; ctl->error = 50; goto out; } }
     if ((t = av_dict_get(fc->metadata, "title", 0, 0))) copy_text(ctl->title, t->value);
@@ -180,6 +190,13 @@ static int play_track(void) {
         else if (c && c != GM_MUSIC_CMD_PAUSE && c != GM_MUSIC_CMD_RESUME) { result = c; break; }
         if (viewer_gone()) { result = GM_MUSIC_CMD_QUIT; break; }
         ctl->heartbeat = GetTickCount();
+        {   /* every 5 s: how fast playback really advances (100 = real time) */
+            static DWORD rate_at; static unsigned rate_pos;
+            if (!rate_at || ctl->position_ms < rate_pos) { rate_at = ctl->heartbeat; rate_pos = ctl->position_ms; }
+            else if (ctl->heartbeat - rate_at >= 5000) {
+                mlog("speed %u%% (played %u ms in %u ms), queued %u of %u", (ctl->position_ms - rate_pos) * 100u / (ctl->heartbeat - rate_at),
+                     ctl->position_ms - rate_pos, (unsigned)(ctl->heartbeat - rate_at), queued(), NBUF);
+                rate_at = ctl->heartbeat; rate_pos = ctl->position_ms; } }
         { uint64_t played = frames_written > (uint64_t)queued() * BFRAMES ? frames_written - (uint64_t)queued() * BFRAMES : 0;
           ctl->position_ms = out_rate ? (unsigned)(played * 1000 / out_rate) : 0; }
         if (paused || queued() >= NBUF - 1) { Sleep(20); continue; }

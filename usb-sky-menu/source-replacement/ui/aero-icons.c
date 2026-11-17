@@ -4,7 +4,7 @@ extern H CreateDIBSection(H,const void*,U32,void**,H,U32);
 extern int AlphaBlend(H,int,int,int,int,H,int,int,int,int,U32);
 typedef struct{U32 size;int width,height;W planes,bits;U32 compression,bytes;int xppm,yppm;U32 used,important;} GM_AERO_DIB;
 _Static_assert(sizeof(GM_AERO_DIB)==40,"DIB header ABI");
-enum{GM_AERO_HOME,GM_AERO_RADIO,GM_AERO_PHONE,GM_AERO_SETTINGS,GM_AERO_CAR,GM_AERO_MIC,GM_AERO_STORAGE,GM_AERO_SOUND,GM_AERO_CLOCK,GM_AERO_DISPLAY,GM_AERO_INFO,GM_AERO_WIFI,GM_AERO_COUNT};
+enum{GM_AERO_HOME,GM_AERO_RADIO,GM_AERO_PHONE,GM_AERO_SETTINGS,GM_AERO_CAR,GM_AERO_MIC,GM_AERO_STORAGE,GM_AERO_SOUND,GM_AERO_CLOCK,GM_AERO_DISPLAY,GM_AERO_INFO,GM_AERO_WIFI,GM_AERO_KARAOKE,GM_AERO_COUNT};
 static CACHE gm_aero_cache[2][GM_AERO_COUNT];
 static void gm_aero_icon(H dc,int id,int x,int y,int size){int index=size>=56,source_size=index?64:40;CACHE*c;void*bits=0;U32 n;
  if(id<0||id>=GM_AERO_COUNT||(size!=32&&size!=40&&size!=56&&size!=64)||x<0||y<0||x+size>800||y+size>480)return;c=&gm_aero_cache[index][id];

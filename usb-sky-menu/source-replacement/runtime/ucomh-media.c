@@ -69,7 +69,8 @@ GM_U32 gm_um_receive(GM_UCOMH_MEDIA*m,const GM_U8*p,GM_U32 n,GM_U32 now){GM_U32 
    if(gm_um_reply(m,0x0b,ack,5)!=GM_OK)return GM_BUSY;m->display_acks++;return GM_OK;
   }
   if(fun==0x31&&n>=4){m->window_flag=p[3];m->window_valid=1;return GM_OK;}
-  if(fun==0x95&&n>=5){m->car_info_valid=1;return GM_OK;}
+  if(fun==0x95&&n>=5){GM_U32 r=(p[3]>>2)&1u;m->car_info_valid=1;   /* bit 2: reverse (LibSystem 0x101c9c -> LibVideo rear view) */
+   if(!m->reverse_valid||r!=m->reverse)m->reverse_changes++;m->reverse=r;m->reverse_valid=1;return GM_OK;}
   if(fun==0x04&&n>=4&&p[3]==0x50){m->bt_pending++;return GM_OK;} /* UComH 0x1DBD4 */
  }else if(dev==0xd0&&fun==0xba&&n>=4){m->sound_enabled=p[3]!=0;m->sound_valid=1;return GM_OK;}
  else if(dev==0xd4&&fun==0x64){m->navigation_ready=1;return GM_OK;}

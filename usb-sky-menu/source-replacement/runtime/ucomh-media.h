@@ -39,6 +39,8 @@ typedef struct {
  GM_U32 sound_enabled,sound_valid,car_info_valid,navigation_ready,navigation_window,bt_pending;
  GM_U32 head,count,dropped;
  GM_U8 out[GM_UM_QUEUE][8];GM_U32 out_n[GM_UM_QUEUE];
+ /* E0/95 car info, first payload byte bit 2 = reverse gear (LibSystem 0x101c9c). */
+ GM_U32 reverse,reverse_valid,reverse_changes;
 } GM_UCOMH_MEDIA;
 void gm_um_reset(GM_UCOMH_MEDIA*);
 /* LibComm 0x101008: packet = device, payload+1, function, payload. */

@@ -35,6 +35,11 @@ static HDR hdr[BUFFERS]; static short pcm[BUFFERS][BLOCK];
 static IPAudio *ring; static HANDLE wave; static volatile int quit; static HANDLE thread;
 volatile unsigned audio_played_blocks, audio_resyncs, audio_state, audio_underruns;
 
+/* AzeraAudio.Tap.v1: what is being played, for G Market's K.K. visualizer. */
+#include "../../usb-sky-menu/source-replacement/runtime/audio-tap.h"
+static AZERA_TAP *tap_view(void) { static AZERA_TAP *t; static HANDLE tm;
+    if (!t) { if (!tm) tm = CreateFileMappingW((HANDLE)0xffffffffu, 0, 4, 0, sizeof(AZERA_TAP), W("AzeraAudio.Tap.v1")); if (tm) t = (AZERA_TAP *)MapViewOfFile(tm, 2, 0, 0, sizeof(AZERA_TAP)); }
+    return t; }
 static int16_t sample(uint32_t at, unsigned channels) {           /* mono sample of the frame at byte offset `at` */
     const uint8_t *p = ring->ring + at % IP_AUDIO_RING; int l = (int16_t)(p[0] | p[1] << 8);
     if (channels == 2) { const uint8_t *q = ring->ring + (at + 2) % IP_AUDIO_RING; l = (l + (int16_t)(q[0] | q[1] << 8)) / 2; }
@@ -73,6 +78,7 @@ static void audio_run(void *unused) {
             hdr[b].flags = 0; hdr[b].recorded = hdr[b].user = hdr[b].loops = 0;
             if (waveOutPrepareHeader(wave, &hdr[b], sizeof hdr[b]) || waveOutWrite(wave, &hdr[b], sizeof hdr[b])) { hdr[b].flags = 1; audio_state = 7; break; }
             queued++; audio_played_blocks++;
+            azera_tap_write(tap_view(), pcm[b], BLOCK, 1, OUT_RATE, queued * BLOCK, GetTickCount());   /* K.K. visualizer */
         }
         Sleep(15);
     }

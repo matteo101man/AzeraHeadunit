@@ -871,16 +871,31 @@ static int wobble(U32 phase,int amplitude){return wave[phase&31]*amplitude/32;}
 static int wobble_ms(U32 ms,U32 period,int amplitude){U32 pos=(ms%period)*8192u/period,i=pos>>8,f=pos&255;
  int v=wave[i&31]*(int)(256-f)+wave[(i+1)&31]*(int)f;return v*amplitude/8192;}
 static U32 rgb(int r,int g,int b){return (U32)(r|(g<<8)|(b<<16));}
+/* Brushes and pens are created once per colour (and pen width) and reused: on CE every
+ * Create/DeleteObject pair is a GWES round trip, and shape() runs hundreds of times a frame. */
+#define GM_GDI_CACHE 96
+static H gm_cached_gdi(int pen,U32 color,int width){static H obj[2][GM_GDI_CACHE];static U32 key[2][GM_GDI_CACHE];static int used[2];U32 k=(color&0xffffffu)|((U32)(width&0x7f)<<24)|1u<<31;int i;
+ for(i=0;i<used[pen];i++)if(key[pen][i]==k)return obj[pen][i];
+ if(used[pen]<GM_GDI_CACHE){H o=pen?CreatePen(0,width,color):CreateSolidBrush(color);if(o){obj[pen][used[pen]]=o;key[pen][used[pen]]=k;used[pen]++;}return o;}
+ return 0;}
 static void shape(H dc,int kind,int x,int y,int w,int h,int radius,U32 color,U32 outline,int width){
- if(kind==0){RECT r={x,y,x+w,y+h};H b=CreateSolidBrush(color);if(b){FillRect(dc,&r,b);DeleteObject(b);}return;}
- H brush=CreateSolidBrush(color),pen=CreatePen(0,width,outline),ob,op;
- if(!brush||!pen){if(brush)DeleteObject(brush);if(pen)DeleteObject(pen);return;}
- ob=SelectObject(dc,brush);op=SelectObject(dc,pen);
- if(kind==0)Rectangle(dc,x,y,x+w,y+h);else if(kind==1)RoundRect(dc,x,y,x+w,y+h,radius,radius);else Ellipse(dc,x,y,x+w,y+h);
- SelectObject(dc,op);SelectObject(dc,ob);DeleteObject(pen);DeleteObject(brush);
+ if(kind==0){RECT r={x,y,x+w,y+h};H b=gm_cached_gdi(0,color,0),t=0;if(!b)b=t=CreateSolidBrush(color);if(b){FillRect(dc,&r,b);if(t)DeleteObject(t);}return;}
+ {H brush=gm_cached_gdi(0,color,0),pen=gm_cached_gdi(1,outline,width),tb=0,tp=0,ob,op;
+  if(!brush)brush=tb=CreateSolidBrush(color);if(!pen)pen=tp=CreatePen(0,width,outline);   /* cache full: temporary objects */
+  if(!brush||!pen){if(tb)DeleteObject(tb);if(tp)DeleteObject(tp);return;}
+  ob=SelectObject(dc,brush);op=SelectObject(dc,pen);
+  if(kind==1)RoundRect(dc,x,y,x+w,y+h,radius,radius);else Ellipse(dc,x,y,x+w,y+h);
+  SelectObject(dc,op);SelectObject(dc,ob);if(tp)DeleteObject(tp);if(tb)DeleteObject(tb);}
 }
 static H font(int height,int weight){FONT f={0};U32 i;const W *name=L("Comic Sans MS");f.height=-height;f.weight=weight;f.quality=4;for(i=0;name[i]&&i<31;i++)f.face[i]=name[i];return CreateFontIndirectW(&f);}
-static void label(H dc,const W *text,int x,int y,int w,int h,int size,U32 color,int bold){H f=font(size,bold?700:400),old;RECT r={x,y,x+w,y+h};if(!f)return;old=SelectObject(dc,f);SetBkMode(dc,1);SetTextColor(dc,color);DrawTextW(dc,text,-1,&r,0x25);SelectObject(dc,old);DeleteObject(f);}
+/* Fonts are created once per (size, weight) and kept: CreateFontIndirect + TrueType
+ * setup on every label was the most expensive GDI pattern in the UI. */
+static H font_cached(int height,int weight){static H cache[24];static int key[24];static int used;int k=height|(weight<<8),i;
+ for(i=0;i<used;i++)if(key[i]==k)return cache[i];
+ if(used<24){H f=font(height,weight);if(f){cache[used]=f;key[used]=k;used++;}return f;}
+ return 0;}
+static void label(H dc,const W *text,int x,int y,int w,int h,int size,U32 color,int bold){H f=font_cached(size,bold?700:400),old;RECT r={x,y,x+w,y+h};int temp=0;
+ if(!f){f=font(size,bold?700:400);temp=1;}if(!f)return;old=SelectObject(dc,f);SetBkMode(dc,1);SetTextColor(dc,color);DrawTextW(dc,text,-1,&r,0x25);SelectObject(dc,old);if(temp)DeleteObject(f);}
 static int gm_action_caption(H,const W*,int,int,int,int,int);
 static void gm_status_label(H,const W*,int,int,int,int,int,U32,int);
 static void cloud(H dc,int x,int y,int size,U32 color){
@@ -888,6 +903,9 @@ static void cloud(H dc,int x,int y,int size,U32 color){
  shape(dc,2,x+size/3,y,size*3/2,size*3/2,0,color,color,1);
  shape(dc,2,x+size*4/3,y+size/5,size*3/2,size*4/3,0,color,color,1);
 }
+static void sparkle(H dc,int x,int y,int radius,U32 color);
+#include "kk-listen.c"
+#include "kk-fx.c"
 static void sparkle(H dc,int x,int y,int radius,U32 color){POINT p[8]={{x,y-radius},{x+2,y-2},{x+radius,y},{x+2,y+2},{x,y+radius},{x-2,y+2},{x-radius,y},{x-2,y-2}};H b=CreateSolidBrush(color),pen=CreatePen(0,1,color),ob,op;if(!b||!pen){if(b)DeleteObject(b);if(pen)DeleteObject(pen);return;}ob=SelectObject(dc,b);op=SelectObject(dc,pen);Polygon(dc,p,8);SelectObject(dc,op);SelectObject(dc,ob);DeleteObject(b);DeleteObject(pen);}
 
 /* Integer-only native 3-D renderer. 16 pre-rendered 240x220 poses cost
@@ -910,6 +928,16 @@ static int reply_accepts_tap(void){U32 age=GetTickCount()-reply_started;return r
 static const unsigned char colors[16][3]={{251,247,229},{226,223,210},{195,197,186},{161,166,157},{41,36,34},{21,21,23},{241,190,94},{203,135,52},{143,82,35},{94,50,27},{254,224,151},{177,204,207},{248,241,224},{119,86,58},{230,226,210},{210,226,226}};
 static int cache_create(CACHE*c,H dc,int w,int h){c->dc=CreateCompatibleDC(dc);if(!c->dc)return 0;c->bm=CreateCompatibleBitmap(dc,w,h);if(!c->bm){DeleteDC(c->dc);c->dc=0;return 0;}c->old=SelectObject(c->dc,c->bm);return 1;}
 static void cache_free(CACHE*c){if(c->dc){SelectObject(c->dc,c->old);DeleteObject(c->bm);DeleteDC(c->dc);}c->dc=c->bm=c->old=0;}
+extern int TransparentImage(H,int,int,int,int,H,int,int,int,int,U32);
+/* Note sprites for kk-fx.c: kind (2) x colour (5) x size (3), drawn once on a magenta
+ * key and then stamped with one TransparentImage per note. */
+#define KK_SPRITE 48
+static int kk_note_blit(H dc,int x,int y,int kind,U32 color,int scale){static CACHE spr[2][5][3];static unsigned char ready[2][5][3];int c,s;
+ for(c=0;c<5;c++)if(kk_note_colors[c]==color)break;if(c==5||kind<0||kind>1)return 0;
+ s=scale<=4?0:scale<=6?1:2;
+ if(!ready[kind][c][s]){CACHE*k=&spr[kind][c][s];if(!cache_create(k,dc,KK_SPRITE,KK_SPRITE))return 0;
+  shape(k->dc,0,0,0,KK_SPRITE,KK_SPRITE,0,rgb(255,0,255),0,0);kk_fx_note(k->dc,2,36,kind,color,s==0?4:s==1?6:8);ready[kind][c][s]=1;}
+ return TransparentImage(dc,x-2,y-36,KK_SPRITE,KK_SPRITE,spr[kind][c][s].dc,0,0,KK_SPRITE,KK_SPRITE,rgb(255,0,255));}
 static V3 vert(int x,int y,int z){V3 v={x,y,z};return v;}
 static void triangle(V3 a,V3 b,V3 c,int color,int turn){
  TRI*t;V3 v[3];int i,co=256,si=turn;if(nt>=512)return;t=&triangles[nt++];v[0]=a;v[1]=b;v[2]=c;t->depth=0;t->color=color;
@@ -943,8 +971,30 @@ __attribute__((used,noinline)) static void kk_forearm(V3 a,V3 b,int radius,int t
  triangle(p[0],p[2],p[1],0,turn);triangle(p[0],p[3],p[2],1,turn);
  triangle(q[0],q[1],q[2],0,turn);triangle(q[0],q[2],q[3],1,turn);
 }
+/* kk_layer: 0 = everything; 1 = body only (no forearm, picking hand or mouth: cached
+ * once per head-nod pose while the music plays); 2 = only those moving parts, drawn
+ * live over the cached body (~30 triangles instead of ~200 per frame). */
+static int kk_layer;
+/* Software triangles for the live layer: when kk_soft_px is set, kk_mesh() fills its
+ * triangles straight into this 240x220 RGB565 DIB instead of calling GDI Polygon
+ * (one GDI call each, the main per-frame cost). Fixed-point scanline fill, clipped. */
+static unsigned short*kk_soft_px;static unsigned short kk_soft_565[16];
+static U32*kk_soft_px32;static U32 kk_soft_888[16];   /* same, for a 32-bit display */
+extern int GetDeviceCaps(H,int);
+static void kk_soft_tri(const POINT*p,int color){int i,y,y0,y1;POINT a=p[0],b=p[1],d=p[2],t;unsigned short c=kk_soft_565[color];U32 c32=kk_soft_888[color];
+ if(a.y>b.y){t=a;a=b;b=t;}if(b.y>d.y){t=b;b=d;d=t;}if(a.y>b.y){t=a;a=b;b=t;}
+ if(d.y==a.y)return;y0=a.y<0?0:a.y;y1=d.y>219?219:d.y;
+ for(y=y0;y<=y1;y++){int xl,xr,x;
+  xl=a.x+(int)((long long)(d.x-a.x)*(y-a.y)/(d.y-a.y));               /* long edge a->d */
+  if(y<b.y)xr=b.y==a.y?b.x:a.x+(int)((long long)(b.x-a.x)*(y-a.y)/(b.y-a.y));
+  else xr=d.y==b.y?b.x:b.x+(int)((long long)(d.x-b.x)*(y-b.y)/(d.y-b.y));
+  if(xl>xr){x=xl;xl=xr;xr=x;}if(xl<0)xl=0;if(xr>239)xr=239;
+  if(kk_soft_px32){U32*row=kk_soft_px32+y*240;for(x=xl;x<=xr;x++)row[x]=c32;}
+  else{unsigned short*row=kk_soft_px+y*240;for(x=xl;x<=xr;x++)row[x]=c;}}
+ (void)i;}
 static void kk_mesh(H dc,int phase){
- int i,j,sway=0,strum=music_available?music_strum:0,turn=34;H op,ob;nt=0;
+ int i,j,sway=0,strum=music_available?music_strum:0,turn=34,last=-1;H op,ob;nt=0;
+ if(kk_layer==2){head_part=1;head_sway=sway;goto moving;}
  /* Stool, legs, torso, broad head and drooping ears. */
  solid(0,27,-10,20,4,15,13,turn);solid(-14,35,-8,3,11,3,9,turn);solid(14,35,-8,3,11,3,9,turn);
  solid(-9,28,5,6,17,7,0,turn);solid(9,28,5,6,17,7,0,turn);solid(-9,43,13,12,6,15,0,turn);solid(9,43,13,12,6,15,0,turn);
@@ -956,7 +1006,14 @@ static void kk_mesh(H dc,int phase){
  quad(vert(18+sway,-44,24),vert(6+sway,-40,26),vert(4+sway,-36,26),vert(18+sway,-38,24),4,turn);
  solid(sway,-23,26,13,8,6,0,turn);solid(sway,-25,32,5,4,3,5,turn);
  quad(vert(sway,-22,33),vert(1+sway,-22,33),vert(1+sway,-16,31),vert(sway,-16,31),4,turn);
+ moving:
+ /* Singing mouth under the muzzle (kk-fx.c viseme): wide E, round O/U, open A. */
+ if(kk_layer!=1&&music_available&&kk_mouth_open>0){int o=kk_mouth_open,rx=kk_viseme==KK_V_E?10:kk_viseme==KK_V_O?6:kk_viseme==KK_V_U?4:8,ry=2+o*7/256;
+  if(kk_viseme==KK_V_O||kk_viseme==KK_V_U)ry+=2;
+  /* In front of the muzzle's lower edge (muzzle front is z=32) so the painter sort keeps it visible. */
+  solid(sway,-14+ry/2,34,rx,ry,2,5,turn);if(ry>4)solid(sway,-13+ry,35,rx*2/3,ry/3+1,1,8,turn);}
  head_part=0;
+ if(kk_layer==2)goto arm;
  /* Guitar lower/upper bouts, sound hole, angled neck, frets and pegs. */
  solid(-4,13,24,24,16,5,7,turn);solid(8,6,25,16,12,5,6,turn);
  solid(-4,11,30,21,14,1,6,turn);solid(-1,9,32,5,5,1,9,turn);
@@ -966,16 +1023,18 @@ static void kk_mesh(H dc,int phase){
  for(i=0;i<3;i++)quad(vert(-12,13-i,33),vert(43,-8-i,33),vert(43,-7-i,33),vert(-12,14-i,33),10,turn);
  /* Strumming arm and picking hand animate; left hand rocks on the neck. */
  solid(-20,0,21,6,12,6,0,turn);
- {int angle=strum-128,theta=angle<0?-angle:angle;
+ solid(22,-2,24,6,12,6,0,turn);solid(28,-4+sway,33,6,5,4,0,turn);
+ arm:
+ if(kk_layer!=1){int angle=strum-128,theta=angle<0?-angle:angle;
   int wx=-20+16*music_cos[theta]/32768,wy=7+(angle<0?-1:1)*16*music_sin[theta]/32768;
   kk_forearm(vert(-20,7,27),vert(wx,wy,35),4,turn);
   solid(wx+4,wy+2+2*strum/256,37,5,4,3,0,turn);}
-
- solid(22,-2,24,6,12,6,0,turn);solid(28,-4+sway,33,6,5,4,0,turn);
  /* Painter sort only at pose-generation time. No depth buffer allocation. */
  for(i=1;i<nt;i++){TRI t=triangles[i];j=i;while(j>0&&triangles[j-1].depth>t.depth){triangles[j]=triangles[j-1];j--;}triangles[j]=t;}
+ if(kk_soft_px||kk_soft_px32){for(i=0;i<nt;i++)kk_soft_tri(triangles[i].p,triangles[i].color);return;}
  ob=SelectObject(dc,meshbrush[0]);op=SelectObject(dc,meshpen[0]);
- for(i=0;i<nt;i++){SelectObject(dc,meshbrush[triangles[i].color]);SelectObject(dc,meshpen[triangles[i].color]);Polygon(dc,triangles[i].p,3);}
+ for(i=0;i<nt;i++){if(triangles[i].color!=last){last=triangles[i].color;SelectObject(dc,meshbrush[last]);SelectObject(dc,meshpen[last]);}   /* skip redundant selects */
+  Polygon(dc,triangles[i].p,3);}
  SelectObject(dc,op);SelectObject(dc,ob);
 }
 static W glyph_title[64];static int glyph_count,glyph_width;
@@ -1697,6 +1756,31 @@ static void home_kk(H dc,int phase,int height){
    head_nod=(nl<512?music_sin[nl]:-music_sin[nl-512])*28/32768;
   shape(pose[phase].dc,2,72,184,105,13,0,rgb(159,191,193),rgb(159,191,193),1);kk_mesh(pose[phase].dc,phase);rendered_poses|=1ull<<phase;gaze_x=gx;gaze_y=gy;beat_bob=bb;music_available=ma;head_nod=hn;}
  }
+ if(music_available&&!gaze_x&&!gaze_y&&!beat_bob&&backdrop.dc&&meshbrush[0]){
+  /* Music: cached body for this nod pose (every other of the 48), then only the
+   * strumming forearm, picking hand and mouth drawn live on top. */
+  static CACHE body[GM_KK_POSES/2];static U32 body_ready;int b=phase/2,hn=head_nod;POINT old;
+  {U32 nl=(U32)(b*2)*1024u/GM_KK_POSES;head_nod=(nl<512?music_sin[nl]:-music_sin[nl-512])*28/32768;}
+  if(!(body_ready&(1u<<b))&&cache_create(&body[b],dc,240,220)){
+   BitBlt(body[b].dc,0,0,240,220,backdrop.dc,GM_KK_X,218,0x00cc0020);
+   shape(body[b].dc,2,72,184,105,13,0,rgb(159,191,193),rgb(159,191,193),1);
+   kk_layer=1;kk_mesh(body[b].dc,b*2);kk_layer=0;body_ready|=1u<<b;}
+  if(body_ready&(1u<<b)){static H dib_dc,dib;static void*px;static int dib_failed,deep;
+   if(!dib_dc&&!dib_failed){   /* DIB in the display's own depth: 565 on the car's panel, 32-bit elsewhere (no colour shift) */
+    struct{U32 size;int w,h;unsigned short planes,bits;U32 comp,image,xppm,yppm,used,important,mask[3];} bi={40,240,-220,1,16,3,0,0,0,0,0,{0xf800,0x07e0,0x001f}};int k;
+    deep=GetDeviceCaps(dc,12)>16;if(deep){bi.bits=32;bi.comp=0;}
+    dib=CreateDIBSection(dc,&bi,0,&px,0,0);dib_dc=dib?CreateCompatibleDC(dc):0;
+    if(!dib||!dib_dc||!px){if(dib)DeleteObject(dib);if(dib_dc)DeleteDC(dib_dc);dib=dib_dc=0;dib_failed=1;}
+    else{SelectObject(dib_dc,dib);for(k=0;k<16;k++){kk_soft_565[k]=(unsigned short)(((colors[k][0]>>3)<<11)|((colors[k][1]>>2)<<5)|(colors[k][2]>>3));
+      kk_soft_888[k]=(U32)colors[k][2]|((U32)colors[k][1]<<8)|((U32)colors[k][0]<<16);}}}
+   if(dib_dc){   /* body -> DIB, moving parts filled in software, one blit to the frame */
+    BitBlt(dib_dc,0,0,240,220,body[b].dc,0,0,0x00cc0020);
+    if(deep)kk_soft_px32=(U32*)px;else kk_soft_px=(unsigned short*)px;kk_layer=2;kk_mesh(0,b*2);kk_layer=0;kk_soft_px=0;kk_soft_px32=0;
+    BitBlt(dc,GM_KK_X,218,240,height,dib_dc,0,0,0x00cc0020);}
+   else{BitBlt(dc,GM_KK_X,218,240,height,body[b].dc,0,0,0x00cc0020);
+    SetViewportOrgEx(dc,GM_KK_X,218,&old);kk_layer=2;kk_mesh(dc,b*2);kk_layer=0;SetViewportOrgEx(dc,old.x,old.y,0);}
+   head_nod=hn;return;}
+  head_nod=hn;}
  if(gaze_x||gaze_y||beat_bob||music_available){
   if((gaze_pose.dc||cache_create(&gaze_pose,dc,240,220))&&backdrop.dc){
    BitBlt(gaze_pose.dc,0,0,240,220,backdrop.dc,GM_KK_X,218,0x00cc0020);
@@ -1719,7 +1803,7 @@ static void scene(H dc){gm_status_present=0;if(gm_page){gm_draw_page(dc);return;
  home_clouds(dc);
 home_title(dc);
 
- home_kk(dc,phase,220);
+ home_kk(dc,phase,220);kk_fx_draw(dc,GetTickCount());
 home_bars(dc);
 #ifndef AZERA_STANDALONE
  label(dc,L("Return to Hyundai"),610,418,180,34,18,rgb(29,61,99),0);
@@ -1776,7 +1860,11 @@ static void gm_home_partial(H h){U32 now=GetTickCount()-started,key;RECT d[6];in
   home_title(surface);}
  /* K.K.: new nod pose every ~56 ms; always while following a tap or the beat. */
  key=(gaze_x||gaze_y||beat_bob||music_available)?0xfffffffeu:(U32)phase;
- if(key!=gm_home_kk_key||key==0xfffffffeu||kk_dirty){gm_home_kk_key=key;home_kk(surface,phase,206);d[n++]=(RECT){GM_KK_X,218,GM_KK_X+240,424};}
+ if(kk_fx_active()||kk_fx_was_active){   /* notes fly outside K.K.'s box: restore the whole stage */
+  kk_fx_was_active=kk_fx_active();BitBlt(surface,KK_FX_L,KK_FX_T,KK_FX_R-KK_FX_L,338-KK_FX_T,backdrop.dc,KK_FX_L,KK_FX_T,0x00cc0020);
+  if(!kk_dirty){BitBlt(surface,190,338,610,86,backdrop.dc,190,338,0x00cc0020);home_clouds(surface);d[n++]=(RECT){190,338,800,424};}
+  gm_home_kk_key=key;home_kk(surface,phase,206);kk_fx_draw(surface,GetTickCount());d[n++]=(RECT){KK_FX_L,KK_FX_T,KK_FX_R,338};}
+ else if(key!=gm_home_kk_key||key==0xfffffffeu||kk_dirty){gm_home_kk_key=key;home_kk(surface,phase,206);d[n++]=(RECT){GM_KK_X,218,GM_KK_X+240,424};}
  /* Status bar and volume icons pulse every 160 ms. */
  if(GetTickCount()/160!=gm_home_pulse){gm_home_pulse=GetTickCount()/160;
   BitBlt(surface,30,376,166,28,backdrop.dc,30,376,0x00cc0020);home_bars(surface);d[n++]=(RECT){218,18,796,46};d[n++]=(RECT){30,376,196,404};}
@@ -1785,10 +1873,24 @@ static void gm_home_partial(H h){U32 now=GetTickCount()-started,key;RECT d[6];in
  wdc=GetDC(h);if(wdc){for(i=0;i<n;i++)BitBlt(wdc,d[i].left,d[i].top,d[i].right-d[i].left,d[i].bottom-d[i].top,surface,d[i].left,d[i].top,0x00cc0020);ReleaseDC(h,wdc);}
 
 }
+extern U32 SetFilePointer(H,int,int*,U32);
+/* Frame timing: full paints (0) and home partial updates (1); logged every 10 s. */
+static U32 gm_perf_n[2],gm_perf_sum[2],gm_perf_max[2],gm_perf_since;
+static void gm_perf_add(int kind,U32 ms){U32 now=GetTickCount();gm_perf_n[kind]++;gm_perf_sum[kind]+=ms;if(ms>gm_perf_max[kind])gm_perf_max[kind]=ms;
+ if(!gm_perf_since)gm_perf_since=now;
+ if((U32)(now-gm_perf_since)>=10000u){W t[160],*o=controller_copy(t,L("Perf: full "));int k;
+  for(k=0;k<2;k++){if(k)o=controller_copy(o,L(" | home partial "));o=controller_number(o,(int)gm_perf_n[k]);o=controller_copy(o,L(" frames avg "));
+   o=controller_number(o,gm_perf_n[k]?(int)(gm_perf_sum[k]/gm_perf_n[k]):0);o=controller_copy(o,L(" ms max "));o=controller_number(o,(int)gm_perf_max[k]);o=controller_copy(o,L(" ms"));
+   gm_perf_n[k]=gm_perf_sum[k]=gm_perf_max[k]=0;}
+  o=controller_copy(o,L(" page "));controller_number(o,gm_page);logline(t);gm_perf_since=now;
+  { /* GM-PERF.marker next to GMarket.exe: also append to GMarketPerf.log (works without a USB stick) */
+   static int on=-1;W p[280];if(on<0)on=gm_boot_sibling(p,L("GM-PERF.marker"))&&GetFileAttributesW(p)!=0xffffffffu;
+   if(on&&gm_boot_sibling(p,L("GMarketPerf.log"))){H f=CreateFileW(p,0x40000000u,1,0,4,0x80,0);if(f!=(H)0xffffffffu){char a[170];U32 i,w=0;
+    for(i=0;t[i]&&i<160;i++)a[i]=(char)t[i];a[i++]='\r';a[i++]='\n';SetFilePointer(f,0,0,2);WriteFile(f,a,i,&w,0);CloseHandle(f);}}}}}
 static void gm_redraw_request(H h,int force){
  int visible=IsWindowVisible(h)&&GetForegroundWindow()==h;
  int animated=(tap_active&&(U32)(GetTickCount()-tap_started)<480)||(!gm_page&&!bt_menu_open)||(gm_page==21&&gm_lyrics_thread)||(gm_page==19&&gm_microphone_thread&&!gm_microphone_closing)||(gm_page==22&&gm_iphone_armed&&gm_iphone_needs_paint())||(gm_page==20&&gm_carplay_video_thread);
- if(gm_redraw_due(&gm_redraw,GetTickCount(),gm_redraw_mode(),visible,animated,force)){if(!force&&animated&&gm_home_partial_ok())gm_home_partial(h);else InvalidateRect(h,0,0);}
+ if(gm_redraw_due(&gm_redraw,GetTickCount(),gm_redraw_mode(),visible,animated,force)){if(!force&&animated&&gm_home_partial_ok()){U32 t0=GetTickCount();gm_home_partial(h);gm_perf_add(1,GetTickCount()-t0);}else InvalidateRect(h,0,0);}
 }
 #ifdef AZERA_STANDALONE
 static U32 voice_close_pending;
@@ -1799,6 +1901,7 @@ static void gm_app_request_close(H h){DestroyWindow(h);}
 static int appproc(H h,U32 m,U32 w,U32 l){
  if(gm_carplay_touch_event(h,m,w,l))return 0;
  if(m==0x14)return 1;
+ if(gm_cam_intercept(h,m))return 0;   /* reverse camera up: black under the overlay, no touches */
  if(m==0x101&&w==16){gm_key_focus.shift=0;return 0;}
  if(m==0x100){int x=0,y=0,action;gm_pen_drop(h);if(!IsWindowVisible(h)||GetForegroundWindow()!=h){gm_key_cancel();return 0;}action=gm_key_press((int)w,gm_pen_mode(),(l>>30)&1,&x,&y);
   if(action==2){U32 point=(U32)x|((U32)y<<16);appproc(h,0x201,1,point);appproc(h,0x202,0,point);gm_key_focus.visible=0;}
@@ -1843,10 +1946,10 @@ InvalidateRect(h,0,0);return 0;}
  else if(w==37||w==39){light_control(w==37?0:1);look_at(w==37?300:714,318);selection_sound(w==37?2:3);bluetooth_poll();if(bluetooth_source_active()){if(w==37)bluetooth_previous();else bluetooth_next();controller_status=bluetooth_request_text();}else controller_action(w==37?2:3);}
  else if(w==27){if(bt_menu_open){bt_menu_open=0;InvalidateRect(h,0,0);return 0;}logline(L("Homebrew close: Escape pressed."));gm_app_request_close(h);return 0;}InvalidateRect(h,0,0);return 0;}
  if(m==0xf){unsigned char ps[64] __attribute__((aligned(8)))={0};H dc=BeginPaint(h,ps);if(dc){if(!surface){surface=CreateCompatibleDC(dc);if(surface){bitmap=CreateCompatibleBitmap(dc,800,480);if(bitmap)oldbitmap=SelectObject(surface,bitmap);else release_surface();}}
-  gm_key_begin(gm_pen_mode());scene(surface?surface:dc);gm_key_end();
+  U32 perf_t0=GetTickCount();gm_key_begin(gm_pen_mode());scene(surface?surface:dc);gm_key_end();
   if(gm_key_focus.visible){GM_KEY_RECT r=gm_key_focus.chosen;H target=surface?surface:dc;U32 color=rgb(72,117,171);gm_icon_line(target,r.x+8,r.y+5,r.w-16,0,1,color);gm_icon_line(target,r.x+8,r.y+r.h-7,r.w-16,0,1,color);}
   gm_home_full_valid=surface&&!gm_page&&!bt_menu_open;gm_home_pulse=gm_home_kk_key=gm_home_cloud_key=gm_home_title_key=0xffffffffu;
-  if(surface)BitBlt(dc,0,0,800,480,surface,0,0,0x00cc0020);EndPaint(h,ps);gm_redraw_mark(&gm_redraw,GetTickCount(),gm_redraw_mode());if(frame<3)logline(L("Azera native sky paint complete."));}return 0;}
+  if(surface)BitBlt(dc,0,0,800,480,surface,0,0,0x00cc0020);gm_perf_add(0,GetTickCount()-perf_t0);EndPaint(h,ps);gm_redraw_mark(&gm_redraw,GetTickCount(),gm_redraw_mode());if(frame<3)logline(L("Azera native sky paint complete."));}return 0;}
  if(m==0x10){logline(L("Homebrew close: WM_CLOSE from window system."));gm_app_request_close(h);return 0;}
  if(m==6){logline(w?L("Homebrew window activated."):L("Homebrew window deactivated; OEM foreground changed."));}
  if(m==2){bt_diag_enabled=0;if(bt_diag_window)KillTimer(bt_diag_window,91);logline(L("Homebrew window destroyed; private voice/mic closing."));if(timer)KillTimer(h,timer);timer=0;bluetooth_route_close();music_close();voice_close();earcon_close();beat_close();release_surface();app=0;PostQuitMessage(0);
