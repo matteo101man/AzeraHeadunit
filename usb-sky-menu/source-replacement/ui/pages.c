@@ -21,6 +21,7 @@ static int gm_music_is_audio(const W*);static void gm_music_play(const W*);
 #include "carplay.c"
 #include "iphone.c"
 #include "car-source.c"
+#include "toast.c"
 #include "music-player.c"
 #include "karaoke.c"
 #include "lyrics.c"

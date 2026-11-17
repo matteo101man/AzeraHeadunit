@@ -1918,7 +1918,7 @@ static int appproc(H h,U32 m,U32 w,U32 l){
  if(m==0x113&&w==7){if(gm_pen.active&&(!gm_pen_ready(h)||!gm_pen_current(&gm_pen,GetTickCount(),gm_pen_mode())))gm_pen_drop(h);earcon_update(GetTickCount());beat_update(GetTickCount());voice_poll(GetTickCount(),beat_available());
 #ifdef AZERA_STANDALONE
  gm_brightness_poll();gm_storage_poll();gm_files_poll();gm_wifi_poll();gm_carplay_poll();gm_iphone_poll();gm_microphone_poll();gm_fx_poll();gm_music_poll(GetTickCount());gm_events_poll(GetTickCount());gm_sfx_poll(GetTickCount());
- gm_runtime_snapshot();gm_dimmer_control_poll();if(!gm_lyrics_started)gm_lyrics_open();if(gm_lyrics_poll())gm_redraw_request(h,1);
+ gm_runtime_snapshot();gm_toast_poll(h,GetTickCount());gm_dimmer_control_poll();if(!gm_lyrics_started)gm_lyrics_open();if(gm_lyrics_poll())gm_redraw_request(h,1);
  bluetooth_menu_poll();
  if(voice_close_pending&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_lyrics_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_iphone_drained()&&gm_fx_drained()&&gm_microphone_drained()&&bluetooth_workers_drained()){DestroyWindow(h);return 0;}
 #endif
@@ -1946,9 +1946,9 @@ InvalidateRect(h,0,0);return 0;}
  else if(w==37||w==39){light_control(w==37?0:1);look_at(w==37?300:714,318);selection_sound(w==37?2:3);bluetooth_poll();if(bluetooth_source_active()){if(w==37)bluetooth_previous();else bluetooth_next();controller_status=bluetooth_request_text();}else controller_action(w==37?2:3);}
  else if(w==27){if(bt_menu_open){bt_menu_open=0;InvalidateRect(h,0,0);return 0;}logline(L("Homebrew close: Escape pressed."));gm_app_request_close(h);return 0;}InvalidateRect(h,0,0);return 0;}
  if(m==0xf){unsigned char ps[64] __attribute__((aligned(8)))={0};H dc=BeginPaint(h,ps);if(dc){if(!surface){surface=CreateCompatibleDC(dc);if(surface){bitmap=CreateCompatibleBitmap(dc,800,480);if(bitmap)oldbitmap=SelectObject(surface,bitmap);else release_surface();}}
-  U32 perf_t0=GetTickCount();gm_key_begin(gm_pen_mode());scene(surface?surface:dc);gm_key_end();
+  U32 perf_t0=GetTickCount();gm_key_begin(gm_pen_mode());scene(surface?surface:dc);gm_key_end();{int toast_drawn=gm_toast_draw(surface?surface:dc);
   if(gm_key_focus.visible){GM_KEY_RECT r=gm_key_focus.chosen;H target=surface?surface:dc;U32 color=rgb(72,117,171);gm_icon_line(target,r.x+8,r.y+5,r.w-16,0,1,color);gm_icon_line(target,r.x+8,r.y+r.h-7,r.w-16,0,1,color);}
-  gm_home_full_valid=surface&&!gm_page&&!bt_menu_open;gm_home_pulse=gm_home_kk_key=gm_home_cloud_key=gm_home_title_key=0xffffffffu;
+  gm_home_full_valid=surface&&!gm_page&&!bt_menu_open&&!toast_drawn;}gm_home_pulse=gm_home_kk_key=gm_home_cloud_key=gm_home_title_key=0xffffffffu;
   if(surface)BitBlt(dc,0,0,800,480,surface,0,0,0x00cc0020);gm_perf_add(0,GetTickCount()-perf_t0);EndPaint(h,ps);gm_redraw_mark(&gm_redraw,GetTickCount(),gm_redraw_mode());if(frame<3)logline(L("Azera native sky paint complete."));}return 0;}
  if(m==0x10){logline(L("Homebrew close: WM_CLOSE from window system."));gm_app_request_close(h);return 0;}
  if(m==6){logline(w?L("Homebrew window activated."):L("Homebrew window deactivated; OEM foreground changed."));}

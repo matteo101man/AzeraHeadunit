@@ -135,6 +135,12 @@ def run(tag='ported', guest_additions=False, application=False, seconds=40, star
             shutil.copyfile(TOOLS/'menu-preview/native/AzeraMenuPreviewStage.exe',target/'AzeraMenuPreviewStage.exe')
             additions['autorun']=[r'\DiskA\__homebrew_test\AzeraMenuPreviewStage.exe',
                                   r'\DiskA\application\UComH_New.exe']
+        if startup=='isv-stage':
+            # Emulator only: a stager copies a G Market install into a new RAM
+            # \DiskA3 (only \DiskA is mounted) and then starts the ORIGINAL
+            # UComH_New.exe, which launches the factory PATH_Isv slot itself.
+            assert (share/'__gmarket_isv'/'emulator-only.txt').is_file()
+            additions['autorun']=[r'\DiskA\__gmarket_isv\GMarketIsvStage.exe']
         if startup in ('bluetooth-bridge','bluetooth-owner-startup'):
             # Explicit isolated derived owner. No OEM startup controller or
             # factory Bluetooth process is launched in parallel by this fixture.

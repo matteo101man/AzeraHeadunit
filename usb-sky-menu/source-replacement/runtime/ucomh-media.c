@@ -41,6 +41,26 @@ static GM_U32 gm_um_queue(GM_UCOMH_MEDIA*m,const GM_U8*p,GM_U32 n){GM_U32 i,slot
 static GM_U32 gm_um_reply(GM_UCOMH_MEDIA*m,GM_U32 function,const GM_U8*payload,GM_U32 count){GM_U8 p[8];GM_U32 n;
  if(gm_um_frame(p,sizeof p,0xe0,function,payload,count,&n)!=GM_OK)return GM_INVALID;return gm_um_queue(m,p,n);
 }
+/* LibDATC 0x1018a0..: set temperature C raw 2..0x20 -> (raw+32)*5, 0x3F = no change;
+ * F raw 2..0x1E -> (raw+60)*10, >= 0x21 = no change; outside C 2..0xCA -> (raw-82)*5,
+ * F 2..0xB6 -> (raw-42)*10, 0xFF = no change; anything else "--" (0xFFFF). */
+static void gm_um_temp(GM_U32*t,GM_U32 raw,int kind){GM_U32 v;
+ if(kind==0){if(raw==0x3f)return;v=raw>=2&&raw<=0x20?(raw+32)*5:0xffffu;}
+ else if(kind==1){if(raw>=0x21)return;v=raw>=2&&raw<=0x1e?(raw+60)*10:0xffffu;}
+ else if(kind==2){if(raw==0xff)return;v=raw>=2&&raw<=0xca?(GM_U32)(((int)raw-82)*5)&0xffffu:0xffffu;}
+ else{if(raw==0xff)return;v=raw>=2&&raw<=0xb6?(GM_U32)(((int)raw-42)*10)&0xffffu:0xffffu;}
+ *t=v;}
+static void gm_um_temps(GM_UCOMH_MEDIA*m,const GM_U8*q){
+ gm_um_temp(&m->datc_dr_c,q[0],0);gm_um_temp(&m->datc_dr_f,q[1],1);gm_um_temp(&m->datc_ps_c,q[2],0);gm_um_temp(&m->datc_ps_f,q[3],1);
+ gm_um_temp(&m->datc_out_c,q[4],2);gm_um_temp(&m->datc_out_f,q[5],3);}
+static void gm_um_datc(GM_UCOMH_MEDIA*m,const GM_U8*p,GM_U32 n){GM_U32 fun=p[2];
+ if((fun==0x92&&p[1]>=0x0b&&n>=13)||(fun==0x9a&&p[1]>=0x12&&n>=14)){GM_U32 b=p[5]&15,off=p[6]&7,mode=p[3]&15;   /* LibDATC 0x101e58.. */
+  if(!m->datc_valid){m->datc_dr_c=m->datc_dr_f=m->datc_ps_c=m->datc_ps_f=m->datc_out_c=m->datc_out_f=0xffffu;}
+  m->datc_fahrenheit=p[3]>>7&1;m->datc_ac=p[3]>>6&1;m->datc_auto=p[3]>>4&1;if(mode<7)m->datc_mode=mode;
+  if(b>=1&&b<=9)m->datc_blower=b;if(off<3)m->datc_off=off;
+  gm_um_temps(m,p+7);m->datc_valid=1;m->datc_seq++;
+  if(fun==0x92&&(p[6]>>3&1))m->datc_osd++;             /* ChangeReqDisp: the car asks for the popup; 0x9A is a silent sync */
+ }else if(fun==0x93&&p[1]>=8&&n>=9){if(!m->datc_valid)return;gm_um_temps(m,p+3);m->datc_seq++;}}
 GM_U32 gm_um_receive(GM_UCOMH_MEDIA*m,const GM_U8*p,GM_U32 n,GM_U32 now){GM_U32 dev,fun,i;GM_U8 media=GM_UM_MEDIA_ID;(void)now;
  if(!p||n<3||n>GM_MAX_PACKET||!p[1]||n!=(GM_U32)p[1]+2)return GM_INVALID;
  if(m->phase==GM_UM_DETACHED||m->phase==GM_UM_FAILED)return GM_UNAVAILABLE;
@@ -72,7 +92,8 @@ GM_U32 gm_um_receive(GM_UCOMH_MEDIA*m,const GM_U8*p,GM_U32 n,GM_U32 now){GM_U32 
   if(fun==0x95&&n>=5){GM_U32 r=(p[3]>>2)&1u;m->car_info_valid=1;   /* bit 2: reverse (LibSystem 0x101c9c -> LibVideo rear view) */
    if(!m->reverse_valid||r!=m->reverse)m->reverse_changes++;m->reverse=r;m->reverse_valid=1;return GM_OK;}
   if(fun==0x04&&n>=4&&p[3]==0x50){m->bt_pending++;return GM_OK;} /* UComH 0x1DBD4 */
- }else if(dev==0xd0&&fun==0xba&&n>=4){m->sound_enabled=p[3]!=0;m->sound_valid=1;return GM_OK;}
+ }else if(dev==GM_UM_DATC){gm_um_datc(m,p,n);return GM_OK;}
+ else if(dev==0xd0&&fun==0xba&&n>=4){m->sound_enabled=p[3]!=0;m->sound_valid=1;return GM_OK;}
  else if(dev==0xd4&&fun==0x64){m->navigation_ready=1;return GM_OK;}
  m->ignored++;return GM_OK;
 }
@@ -82,6 +103,17 @@ int gm_um_next(GM_UCOMH_MEDIA*m,GM_U8*p,GM_U32*n){GM_U32 i;
  m->head=(m->head+1)%GM_UM_QUEUE;m->count--;return 1;
 }
 int gm_um_ready(const GM_UCOMH_MEDIA*m){return m->phase==GM_UM_READY;}
+/* Late (Run-state) registration, as when G Market starts from the ISV slot
+ * after HGaMedia: UComH 0x18EBC only maps the media devices to the new window
+ * (0x17D70) and replays no init, so neither E0 12 (ACC on) nor E0 14/15 ever
+ * arrives. Emulator (original ROM): "Complete Register process -- PATH_Av in
+ * CStateRun" and then silence. The car is already on, so after a short grace
+ * the endpoint is READY by itself and asks for the status that UComH's
+ * initOfAvApp would have requested (same three queries, sent as Media). */
+void gm_um_tick(GM_UCOMH_MEDIA*m,GM_U32 now){static const GM_U8 q[3][3]={{0xe0,1,0x85},{0xd0,1,0x49},{0xe0,1,0x0a}};GM_U32 i;
+ if(m->phase!=GM_UM_REGISTERED||m->acc_on||m->power_on||m->power_off||(GM_U32)(now-m->registered_at)<GM_UM_RUN_GRACE_MS)return;
+ m->phase=GM_UM_READY;m->ready_reason=GM_UM_READY_RUN;
+ for(i=0;i<3;i++)gm_um_queue(m,q[i],3);}
 void gm_um_gates(const GM_UCOMH_MEDIA*m,GM_BOOT*b,GM_STATUS_INIT*s){
  if(m->phase==GM_UM_READY){
   b->phase=GM_BOOT_HANDOFF;b->epoch=m->epoch;b->seen_ready=b->seen_acc=1;b->raw_acc=0xffffffffu;

@@ -73,7 +73,7 @@ static void ks_play(U32 index){const KS_ENTRY*e=&ks_songs[index];int n;U32 i,now
  for(i=0;i<63&&e->title[i];i++)ks_song.title[i]=e->title[i];ks_song.title[i]=0;for(i=0;i<47&&e->artist[i];i++)ks_song.artist[i]=e->artist[i];ks_song.artist[i]=0;
  if(!gm_music_map_open()){ks_note=L("Music player unavailable.");gm_ui_sound(GM_SFX_ERROR);return;}
  for(i=0;i<259&&e->audio[i];i++)gm_music->path[i]=e->audio[i];gm_music->path[i]=0;
- gm_music->viewer=now|1u;gm_music_active=1;gm_music_launch(now);gm_music_command(GM_MUSIC_CMD_PLAY);
+ gm_music_retry_allowed();gm_music->viewer=now|1u;gm_music_active=1;gm_music_launch(now);gm_music_command(GM_MUSIC_CMD_PLAY);
  gm_runtime_source_request(GM_MODE_USB);ks_ready=1;ks_pos_seen=0xffffffffu;gm_page=27;gm_ui_sound(GM_SFX_OPEN);}
 /* Song time now: the player's position, advanced by the local clock between its updates. */
 static U32 ks_time(U32 now){U32 pos;if(!gm_music||!gm_music_alive(now))return 0;pos=gm_music->position_ms;
@@ -109,7 +109,8 @@ static void gm_karaoke_sing_draw(H dc){U32 now=GetTickCount(),t=ks_time(now),dur
  else{cur=kl_line_at(&ks_song,t);
   if(cur<0)label(dc,L("Get ready..."),40,170,720,50,26,rgb(255,255,255),1);
   else{ks_draw_line(dc,cur,t,150,38,1);ks_draw_line(dc,cur+1,t,236,24,0);}
-  if(gm_music&&gm_music->state==GM_MUSIC_ERROR)label(dc,L("The song's audio file could not be played."),40,300,720,30,16,rgb(255,214,92),0);}
+  if(gm_music_failed)label(dc,L("The music player closed unexpectedly. Logs were copied to the USB stick."),40,300,720,30,16,rgb(255,214,92),0);
+  else if(gm_music&&gm_music->state==GM_MUSIC_ERROR)label(dc,L("The song's audio file could not be played."),40,300,720,30,16,rgb(255,214,92),0);}
  dur=gm_music&&gm_music->duration_ms?gm_music->duration_ms:ks_song.duration_ms;
  shape(dc,1,60,328,680,12,6,rgb(29,61,99),rgb(29,61,99),1);bar=dur?(int)((unsigned long long)(t>dur?dur:t)*676/dur):0;
  if(bar>4)shape(dc,1,62,330,bar,8,4,rgb(255,214,92),rgb(255,214,92),1);

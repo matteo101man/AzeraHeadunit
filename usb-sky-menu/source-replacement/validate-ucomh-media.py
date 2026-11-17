@@ -71,6 +71,7 @@ GM_U32 Intro(void){return gm_um_introduction(&m,&in);}
 GM_U32 Receive(GM_U32 n,GM_U32 now){return gm_um_receive(&m,payload,n,now);}
 GM_U32 Next(void){out_n=0;return gm_um_next(&m,out,&out_n);}
 GM_U32 Ready(void){return gm_um_ready(&m);}
+void Tick(GM_U32 now){gm_um_tick(&m,now);}
 void Gates(void){gm_um_gates(&m,&boot,&init);}
 void Detach(void){gm_um_detach(&m);}
 GM_U32 Phase(void){return m.phase;}GM_U32 Epoch(void){return m.epoch;}GM_U32 Reason(void){return m.ready_reason;}
@@ -78,7 +79,8 @@ GM_U32 Field(GM_U32 i){return ((GM_U32*)&m)[i];}
 GM_U32 BootPhase(void){return boot.phase;}GM_U32 BootEpoch(void){return boot.epoch;}GM_U32 BootSeen(void){return boot.seen_ready&&boot.seen_acc&&!boot.pending&&!boot.inflight;}
 GM_U32 InitPhase(void){return init.phase;}GM_U32 InitEpoch(void){return init.epoch;}GM_U32 InitSubmitted(void){return init.submitted;}
 GM_U32 Dropped(void){return m.dropped;}GM_U32 Display(void){return m.display_valid?m.display_mode:0xffffffff;}GM_U32 Nav(void){return m.navigation_window;}
-GM_U32 PowerOn(GM_U32 i){return m.power_on_bytes[i];}GM_U32 InKind(void){return in.kind;}GM_U32 InBytes(void){return in.bytes;}
+GM_U32 PowerOn(GM_U32 i){return m.power_on_bytes[i];}
+GM_U32 Datc(GM_U32 i){GM_U32 v[15]={m.datc_valid,m.datc_fahrenheit,m.datc_ac,m.datc_auto,m.datc_mode,m.datc_blower,m.datc_off,m.datc_dr_c,m.datc_dr_f,m.datc_ps_c,m.datc_ps_f,m.datc_out_c,m.datc_out_f,m.datc_osd,m.datc_seq};return v[i];}GM_U32 InKind(void){return in.kind;}GM_U32 InBytes(void){return in.bytes;}
 ''')
 OK,ACCEPTED,UNAVAILABLE,INVALID,BUSY,SUBMITTED,CONFIRMED,UNKNOWN,REJECTED=range(9)
 DETACHED,REGISTERING,REGISTERED,READY,FAILED,UNKNOWN_PHASE=range(6)
@@ -146,6 +148,27 @@ M.call('Entry');M.call('Attach',1,2,0);M.call('Registered',1,1,0,0)
 check('Run-state re-registration: power event readies',receive(bytes.fromhex('e0051481000000'))==OK and M.call('Phase')==READY and M.call('Reason')==2)
 M.call('Entry');M.call('Attach',1,2,0)
 check('nested init before send returns',receive(bytes.fromhex('e00112'))==OK and M.call('Phase')==READY and M.call('Registered',1,1,0,7)==OK and M.call('Phase')==READY)
+# Late registration (ISV start: HGaMedia ran first, UComH is in CStateRun and replays no init).
+M.call('Entry');M.call('Attach',1,2,0);M.call('Registered',1,1,0,1000)
+M.call('Tick',2400);check('late registration: not ready during the grace period',M.call('Phase')==REGISTERED and drain()==[])
+M.call('Tick',2500);check('late registration: ready by itself after 1.5 s (reason RUN)',M.call('Phase')==READY and M.call('Reason')==3)
+check('late registration: Media sends the three status queries itself',drain()==['e00185','d00149','e0010a'])
+M.call('Gates');check('late registration: gates open',M.call('BootPhase')==4 and M.call('InitPhase')==2)
+M.call('Tick',9000);check('late registration: no second promotion',drain()==[])
+M.call('Entry');M.call('Attach',1,2,0);M.call('Registered',1,1,0,1000);receive(bytes.fromhex('e00112'),1200);drain();M.call('Tick',5000)
+check('normal start: ACC-on reason kept, no extra queries',M.call('Reason')==1 and drain()==[])
+# Climate (DATC 0x31), layout from LibDATC.dll (analysis/datc-api-notes.md).
+M.call('Entry');M.call('Attach',1,2,0);M.call('Registered',1,1,0,0);receive(bytes.fromhex('e00112'));drain()
+D=lambda i:M.call('Datc',i)
+check('DATC 0x93 before any 0x92 is ignored',receive(bytes.fromhex('3108930a0b0c0d604000'))==OK and D(0)==0)
+# p3: F(80)|AC(40)|AUTO(10)|mode 3; p4 0; p5 blower 4; p6 ChangeReqDisp(08)|off 1; temps drC 0x08(20.0) drF 0x0c(72) psC 0x3f(no change) psF 0x21(no change) out 0x6e(14.0C) 0x56(44F)
+check('DATC 0x92 decodes unit, A/C, AUTO, vents, fan, popup request',receive(bytes.fromhex('310b92d300040908'+'0c3f216e56'))==OK and
+ [D(i) for i in range(7)]==[1,1,1,1,3,4,1] and D(13)==1 and drain()==[])
+check('DATC 0x92 temperatures: C (raw+32)*5, F (raw+60)*10, outside (raw-82)*5 / (raw-42)*10',[D(i) for i in (7,8,9,10,11,12)]==[200,720,0xffff,0xffff,140,440])
+check('DATC 0x93 updates temperatures, no popup',receive(bytes.fromhex('3108930a1e020bff0d00'))==OK and [D(i) for i in (7,8,9,10)]==[210,900,170,710] and D(11)==140 and D(13)==1)
+check('DATC blower 0 / vents 7 / off 3 keep the old values',receive(bytes.fromhex('310b9257000003'+'3f213f21ffff'))==OK and D(5)==4 and D(4)==3 and D(6)==1 and D(1)==0 and D(3)==1 and D(13)==1)
+check('DATC 0x9A full status is a silent sync',receive(bytes.fromhex('31129a0300020908'+'0c3f216e56'+'00000000000000'))==OK and D(1)==0 and D(5)==2 and D(6)==1 and D(13)==1)
+check('DATC short 0x92 ignored',receive(bytes.fromhex('310592d3000400'))==OK and D(5)==2)
 module_cases=len(cases)
 
 # ---------------------------------------------------------------- Part 2
@@ -298,6 +321,11 @@ to_mcu,_=dispatch(bytes.fromhex('e0020270'));check('E0 02 02 70 is consumed by U
 to_mcu,_=dispatch(bytes.fromhex('e0020170'),((0x508,3),));check('E0 02 01 70 clears Media ACC-off ACK bit (0x1C0A8), no MICOM write',to_mcu==[] and UC.u.mem_read(HCTX+0x508,1)[0]==2)
 to_mcu,_=dispatch(bytes.fromhex('e0020370'),((0x50a,1),));check('E0 02 03 70 completes readiness: UComH writes E0 01 03 (0x1C110)',to_mcu==['e00103'] and UC.u.mem_read(HCTX+0x50a,1)[0]==0)
 to_mcu,_=dispatch(bytes.fromhex('e0020370'),((0x50a,3),));check('readiness waits for navigation too',to_mcu==[] and UC.u.mem_read(HCTX+0x50a,1)[0]==2)
+late_routes={}
+for p in ('e00185','d00149','e0010a'):
+ UC.u.mem_write(HCTX,bytes(0x1000));late_routes[p]=dispatch(bytes.fromhex(p))
+print('late-registration status queries through original UComH 0x21C0C:',late_routes)
+check('late-registration status queries reach MICOM through the original UComH',all(v[0]==[k] for k,v in late_routes.items()))
 UC.u.mem_write(HCTX,bytes(0x1000));dispatch(bytes.fromhex('e0020481'))
 check('E0 04 records the current source in UComH (+0x13C)',True)
 oem_cases=len(cases)-module_cases

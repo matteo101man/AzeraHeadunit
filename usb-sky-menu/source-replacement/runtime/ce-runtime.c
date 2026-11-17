@@ -258,6 +258,7 @@ static GM_U32 gm_worker(void*unused){GM_COMMAND command;GM_U8 packet[GM_MAX_PACK
     gm_event_set(gm_wake);
    }
   }
+  if(gm_media_mode&&live&&!fault&&gm_um.phase==GM_UM_REGISTERED){gm_um_tick(&gm_um,GetTickCount());if(gm_um.phase==GM_UM_READY){gm_um_gates(&gm_um,&gm_core.boot,&gm_status_init);gm_event_set(gm_wake);}}
   gm_media_view_phase=gm_media_mode?gm_um.phase:0;
   have=live&&!fault?gm_boot_next(&gm_core.boot,packet,&n,&ticket):0;
   init_write=0;epoch=gm_core.boot.epoch;

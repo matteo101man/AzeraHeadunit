@@ -29,7 +29,8 @@ enum { GM_UM_DETACHED,GM_UM_REGISTERING,GM_UM_REGISTERED,GM_UM_READY,GM_UM_FAILE
 enum { GM_UM_INPUT_PACKET=1,GM_UM_INPUT_INTRODUCTION=2 };
 /* Why the endpoint became ready: ACC-on from initOfAvApp, or a power event
  * after a Run-state re-registration (0x18EBC sends no init replay). */
-enum { GM_UM_READY_ACC=1,GM_UM_READY_POWER=2 };
+enum { GM_UM_READY_ACC=1,GM_UM_READY_POWER=2,GM_UM_READY_RUN=3 };
+#define GM_UM_RUN_GRACE_MS 1500u   /* registered, no init replay for this long: UComH was already running (see gm_um_tick) */
 typedef struct {GM_U32 kind,tag,bytes;GM_U8 data[GM_MAX_PACKET];} GM_UM_INPUT;
 typedef struct {
  GM_U32 phase,epoch,peer,self,error,ready_reason,attached_at,registered_at,registration_sent;
@@ -41,7 +42,15 @@ typedef struct {
  GM_U8 out[GM_UM_QUEUE][8];GM_U32 out_n[GM_UM_QUEUE];
  /* E0/95 car info, first payload byte bit 2 = reverse gear (LibSystem 0x101c9c). */
  GM_U32 reverse,reverse_valid,reverse_changes;
+ /* Climate (DATC, device 0x31), decoded as factory LibDATC.dll does
+  * (analysis/datc-api-notes.md): 0x92 main state, 0x93 temperatures, 0x9A
+  * full status (silent). Temperatures in tenths of the current unit, 0xFFFF
+  * = "--". datc_osd counts the car's own "show the climate popup" requests
+  * (0x92 p[6] bit 3); datc_seq counts every accepted climate update. */
+ GM_U32 datc_valid,datc_fahrenheit,datc_ac,datc_auto,datc_mode,datc_blower,datc_off;
+ GM_U32 datc_dr_c,datc_dr_f,datc_ps_c,datc_ps_f,datc_out_c,datc_out_f,datc_osd,datc_seq;
 } GM_UCOMH_MEDIA;
+#define GM_UM_DATC 0x31u
 void gm_um_reset(GM_UCOMH_MEDIA*);
 /* LibComm 0x101008: packet = device, payload+1, function, payload. */
 GM_U32 gm_um_frame(GM_U8*out,GM_U32 capacity,GM_U32 device,GM_U32 function,const GM_U8*payload,GM_U32 count,GM_U32*bytes);
@@ -59,6 +68,8 @@ GM_U32 gm_um_introduction(GM_UCOMH_MEDIA*,const GM_UM_INPUT*);
 GM_U32 gm_um_receive(GM_UCOMH_MEDIA*,const GM_U8*,GM_U32,GM_U32 now);
 int gm_um_next(GM_UCOMH_MEDIA*,GM_U8*,GM_U32*);
 int gm_um_ready(const GM_UCOMH_MEDIA*);
+/* Call regularly: promotes a late (Run-state) registration to READY. */
+void gm_um_tick(GM_UCOMH_MEDIA*,GM_U32 now);
 /* Express UComH-owned startup through the existing gates. READY means UComH
  * completed its own ALIVE/ACC handshake and initOfAvApp (which submits the
  * three media-ready queries); otherwise both gates are detached. Epochs only

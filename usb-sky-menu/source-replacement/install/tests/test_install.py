@@ -85,7 +85,7 @@ def run(r, timeout=90):
 # The launcher is built with the repo's real public key; rebuild a test variant with the test key.
 test_inc = OUT / 'inc'; test_inc.mkdir()
 (test_inc / 'update-key.h').write_text(make_update.public_header(PUB))
-shutil.copy(INSTALL / 'common.h', test_inc); shutil.copy(INSTALL / 'update.h', test_inc); shutil.copy(INSTALL / 'boot.c', test_inc)
+for h in ('common.h', 'update.h', 'isv.h', 'ops-logs.h', 'ops-startup.h', 'syscfg.h', 'boot.c'): shutil.copy(INSTALL / h, test_inc)
 (test_inc / 'boot_host.c').write_text((HERE / 'boot_host.c').read_text().replace('../boot.c', 'boot.c'))
 boot = cc([test_inc / 'boot_host.c'], BIN / 'boot_test_key.exe')
 
@@ -100,6 +100,16 @@ r = layout('crash', 'crash'); runs, log = run(r)
 check('two crashed starts fall back to factory', runs == ['app 1 crash', 'app 1 crash', 'factory f factory'], runs)
 runs2, _ = run(r)
 check('next boot after two failures goes straight to factory', runs2[len(runs):] == ['factory f factory'], runs2)
+hist = (r / 'DiskB/GMarketLogs/history.txt').read_text(errors='replace') if (r / 'DiskB/GMarketLogs/history.txt').exists() else ''
+check('crashed starts copy logs to the USB stick automatically', (r / 'DiskB/GMarketLogs/state.txt').exists() and 'stopped before it was up, exit code 0x00000003' in hist, hist)
+check('automatic copies are rate-limited (2nd crash within the gap is skipped)', hist.count('GMarketBoot:') == 1 and 'logs not copied (limit)' in log, (hist, log[-400:]))
+
+r = layout('logrequest', 'requestlogs'); runs, log = run(r)
+hist = (r / 'DiskB/GMarketLogs/history.txt').read_text(errors='replace') if (r / 'DiskB/GMarketLogs/history.txt').exists() else ''
+check('G Market log request (collect-logs.txt) is copied once and removed', 'car link not ready (test)' in hist and not (r / 'DiskA3/GMarket/collect-logs.txt').exists(), (hist, log[-300:]))
+
+r = layout('nousb', 'crash'); shutil.rmtree(r / 'DiskB'); runs, log = run(r)
+check('no USB stick: nothing copied, no error', 'logs copied' not in log and 'log copy failed' not in log, log[-300:])
 
 r = layout('corrupt'); (r / 'DiskA3/GMarket/GMarket.exe').write_bytes(app1.read_bytes() + b'x'); runs, log = run(r)
 check('corrupted GMarket.exe is never run (factory instead)', runs == ['factory f factory'], runs)
@@ -138,9 +148,60 @@ shutil.move(gm / 'GMarket.exe', gm / 'prev/GMarket.exe'); (gm / 'GMarket.exe').w
 runs, log = run(r)
 check('update interrupted by a power cut is undone at next boot', runs[:1] == ['app 1 healthy'] and 'interrupted' in log, runs)
 
+# ---------- ISV seat: UComH started HGaMedia, then \DiskA3\Isv\MatWindowsCE_ha.exe ----------
+running = cc([HERE / 'fake_app.c'], BIN / 'running.exe', ['ROLE="hga"', 'VERSION="r"'])
+import time
+def hga(r):
+    """A 'HGaMedia.exe' that UComH already started and that stays until closed."""
+    d = r / 'live'; d.mkdir(exist_ok=True); exe = d / 'HGaMedia.exe'
+    if not exe.exists(): shutil.copy(running, exe); (d / 'behavior.txt').write_text('running')
+    return subprocess.Popen([str(exe)], env=dict(os.environ, FAKE_ROOT=str(r)))
+def run_isv(r, timeout=90):
+    isv = r / 'DiskA3/Isv'; isv.mkdir(parents=True, exist_ok=True); shutil.copy(boot, isv / 'MatWindowsCE_ha.exe')
+    p = subprocess.run([str(isv / 'MatWindowsCE_ha.exe'), str(r)], env=dict(os.environ, FAKE_ROOT=str(r)), capture_output=True, text=True, timeout=timeout)
+    runs = [x for x in (r / 'runs.log').read_text().split('\n') if x and not x.startswith('hga ')] if (r / 'runs.log').exists() else []
+    return runs, (r / 'DiskA3/GMarketRecovery/boot.log').read_text(errors='replace') if (r / 'DiskA3/GMarketRecovery/boot.log').exists() else ''
+def gone(p, wait=3.0):
+    t = time.time()
+    while p.poll() is None and time.time() - t < wait: time.sleep(0.1)
+    alive = p.poll() is None
+    if alive: p.kill()
+    return not alive
+
+r = layout('isv'); h = hga(r); runs, log = run_isv(r)
+check('ISV seat: running HGaMedia is closed, then G Market runs in Media mode', gone(h) and runs[:1] == ['app 1 healthy'] and 'factory media app closed' in log, (runs, log[-500:]))
+check('ISV seat: fallback after closing HGaMedia starts it again', runs == ['app 1 healthy'] * 3 + ['factory f factory'], runs)
+check('ISV seat: log names the seat', 'ISV slot' in log)
+
+r = layout('isv-usb'); (r / 'DiskB/AZERA-RESTORE-FACTORY.txt').write_text('x'); h = hga(r); runs, log = run_isv(r)
+check('ISV seat: USB restore flag leaves HGaMedia running and starts nothing', not gone(h, 1.0) and runs == [], (runs, log[-300:]))
+
+r = layout('isv-factorymode'); (r / 'DiskA3/GMarket/factory-mode.txt').write_text('factory'); h = hga(r); runs, log = run_isv(r)
+check('ISV seat: factory-mode.txt (Restore factory) leaves HGaMedia alone', not gone(h, 1.0) and runs == [] and 'factory-mode' in log, (runs, log[-300:]))
+
+r = layout('avseat-factorymode'); (r / 'DiskA3/GMarket/factory-mode.txt').write_text('factory'); runs, _ = run(r)
+check('AV seat: factory-mode.txt starts the factory HGaMedia', runs == ['factory f factory'], runs)
+
+r = layout('isv-crash', 'crash'); h = hga(r); runs, log = run_isv(r)
+check('ISV seat: two crashes start HGaMedia again', gone(h) and runs == ['app 1 crash', 'app 1 crash', 'factory f factory'], runs)
+runs2, log2 = run_isv(r); h = None
+check('ISV seat: next boot after two failures leaves HGaMedia alone', runs2[len(runs):] == [] and 'leaving the factory HGaMedia running' in log2, (runs2, log2[-300:]))
+
+r = layout('isv-corrupt'); (r / 'DiskA3/GMarket/GMarket.exe').write_bytes(app1.read_bytes() + b'x'); h = hga(r); runs, log = run_isv(r)
+check('ISV seat: damaged G Market never runs; the closed HGaMedia is started again', gone(h) and runs == ['factory f factory'] and 'failed verification' in log, runs)
+
+r = layout('isv-none'); runs, log = run_isv(r)
+check('ISV seat: no HGaMedia at all -> G Market starts after the wait', runs[:1] == ['app 1 healthy'] and 'never started' in log, log[-300:])
+
+r = layout('isv-comeback'); h = hga(r)
+def restart_hga():
+    time.sleep(3.5); global h2; h2 = hga(r)
+h2 = None; t = threading.Thread(target=restart_hga); t.start(); runs, log = run_isv(r); t.join()
+check('ISV seat: HGaMedia restarted while G Market runs is closed again', h2 is not None and gone(h2) and 'came back' in log, log[-500:])
+
 # ---------- installer modules (systemCfg switch, startup restart flow, file operations) ----------
 FACTORY_CFG = ROOT / 'My Device/DiskA/application/systemCfg.xml'
-for src, args in (('syscfg_host.c', [str(FACTORY_CFG)]), ('startup_host.c', None), ('files_host.c', None)):
+for src, args in (('syscfg_host.c', [str(FACTORY_CFG)]), ('startup_host.c', None), ('files_host.c', None), ('isv_host.c', None)):
     exe = cc([HERE / src], BIN / src.replace('.c', '.exe'), extra=['-luser32'])
     root = OUT / ('root-' + src[:-2]); root.mkdir()
     argv = [str(exe)] + (args if args else [str(root)] + ([str(FACTORY_CFG)] if src == 'startup_host.c' else []))

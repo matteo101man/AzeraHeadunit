@@ -15,11 +15,14 @@ int main(void){char dir[MAX_PATH],beh[64]="healthy",p[MAX_PATH];const char*root=
  GetModuleFileNameA(0,dir,MAX_PATH);s=strrchr(dir,'\\');if(s)*s=0;
  snprintf(p,sizeof p,"%s\\behavior.txt",dir);f=fopen(p,"r");if(f){if(fscanf(f,"%63s",beh)!=1)strcpy(beh,"healthy");fclose(f);}
  if(!strcmp(ROLE,"factory"))strcpy(beh,"factory");
+ if(!strcmp(ROLE,"running"))strcpy(beh,"running");   /* HGaMedia already started by UComH: stays until closed */
  snprintf(p,sizeof p,"%s\\runs.log",root?root:".");f=fopen(p,"a");if(f){fprintf(f,"%s %s %s\n",ROLE,VERSION,beh);fclose(f);}
+ if(!strcmp(beh,"running")){Sleep(30000);return 0;}
  if(!strcmp(ROLE,"app")&&!strstr(GetCommandLineA(),"/ucomh-media"))return 9;   /* the launcher must ask for Media mode */
  snprintf(p,sizeof p,"%s\\boot.pending",dir);
  if(!strcmp(beh,"crash"))return 3;
  if(!strcmp(beh,"factory"))return 0;
+ if(!strcmp(beh,"requestlogs")){char q[MAX_PATH];snprintf(q,sizeof q,"%s\\collect-logs.txt",dir);f=fopen(q,"w");if(f){fputs("car link not ready (test)",f);fclose(f);}}
  Sleep(300);DeleteFileA(p);                      /* "UI is up" */
  Sleep(2600);                                     /* let the launcher notice */
  if(!strcmp(beh,"update"))return 0x4155;

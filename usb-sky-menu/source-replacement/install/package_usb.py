@@ -32,12 +32,27 @@ INSTALL
  1. Copy this GMarketSetup folder to the root of a USB stick.
  2. In the car, open the CE desktop (G Market Info > Open CE desktop, or the
     factory MAP/ROUTE/DEST sequence) and run \\DiskB\\GMarketSetup\\GMarketSetup.exe.
- 3. Tap "Install G Market", then Yes.
- 4. If it says "Restart the head unit, then open Setup again": turn the car
-    off, wait a minute, start it, run GMarketSetup.exe again and tap
-    "Finish after restart". (The factory software locks its drive at boot;
-    Setup unlocks it for exactly one restart.)
- 5. Restart once more. G Market now starts instead of the factory media screen.
+ 3. Tap "Install G Market" (or "Repair G Market"), then Yes.
+ 4. Restart the head unit (car off, wait a minute, car on). The factory media
+    screen appears for a few seconds, then G Market takes over.
+
+HOW IT STARTS
+ The factory start list (\\DiskA\\Application\\systemCfg.xml) already names an
+ extra program, \\DiskA3\\Isv\\MatWindowsCE_ha.exe, that the factory software
+ starts at every boot right after the media screen; a factory unit does not
+ have that file. Setup puts the G Market launcher there. The launcher lets the
+ factory media screen finish starting, closes it, starts G Market in its
+ place, and closes it again if anything restarts it. Nothing on \\DiskA is
+ changed (\\DiskA goes back to its old contents at every restart).
+
+IF SOMETHING IS WRONG
+ Logs are copied to \\DiskB\\GMarketLogs automatically when G Market crashes,
+ when the car link is not ready 45 s after start, or when the music player
+ stops unexpectedly (only with a USB stick in, at most 3 times per start).
+ Setup > "Copy logs to USB" does the same by hand; the first time it also runs
+ neon_probe.exe (checks that this head unit runs the music/mirror decoder's
+ CPU instructions; if CE shows an error box for it, that is the answer).
+ Bring the GMarketLogs folder back to the PC.
 
 GET THE FACTORY SCREEN BACK
  - Quick, no Setup needed: put an empty file named AZERA-RESTORE-FACTORY.txt
@@ -46,9 +61,9 @@ GET THE FACTORY SCREEN BACK
  - Automatic: if G Market fails to start twice in a row, the factory screen
    starts by itself until you run Repair.
  - Permanent: Setup > "Restore factory HGaMedia" (keeps G Market installed)
-   or "Uninstall G Market".
- The factory HGaMedia.exe is never changed or deleted. The original
- systemCfg.xml is kept in \\DiskA3\\GMarketRecovery\\systemCfg.original.xml.
+   or "Uninstall G Market", then restart.
+ - By hand: delete \\DiskA3\\Isv\\MatWindowsCE_ha.exe and restart.
+ The factory HGaMedia.exe and systemCfg.xml are never changed or deleted.
 
 IPHONE USB DRIVER
  Install also saves the working driver in \\DiskA3\\GMarketRecovery\\AzeraIPhone-backup.
@@ -94,6 +109,8 @@ def main():
     (out / 'AzeraIPhone-backup/AzeraIPhone.dll').write_bytes(drv)
     (out / 'AzeraIPhone-backup/manifest.txt').write_bytes(make_update.manifest_text('driver', [('AzeraIPhone.dll', drv)]))
     (out / 'README.txt').write_text(README.replace('\n', '\r\n'), newline='')
+    probe = ROOT / 'iphone-usb/decoder/build/neon_probe.exe'      # run once by Setup > Copy logs (VFP/NEON check); not installed
+    if probe.is_file(): shutil.copyfile(probe, out / 'neon_probe.exe')
     for f in out.rglob('*'):
         assert not REFUSED.search(f.name), f
     import make_demo_karaoke                                       # Karaoke folder for the stick root, with the demo song

@@ -16,15 +16,29 @@ static void gm_music_launch(U32 now){W path[260];U32 pi[4]={0,0,0,0};
  if(gm_music_alive(now)||(gm_music_launches&&(U32)(now-gm_music_launched_at)<4000))return;
  gm_music_launched_at=now;gm_music_launches++;
  if(gm_iphone_sibling(path,L("AzeraMusic.exe"))&&CreateProcessW(path,0,0,0,0,0,0,0,0,pi)){if(pi[0])CloseHandle((H)pi[0]);if(pi[1])CloseHandle((H)pi[1]);}}
+static U32 gm_music_seen_alive,gm_music_deaths,gm_music_launch_mark,gm_music_failed;
+static void gm_music_retry_allowed(void){gm_music_deaths=0;gm_music_failed=0;gm_music_launch_mark=gm_music_launches;}
 static void gm_music_command(U32 command){if(!gm_music_map_open())return;gm_music->command=command;gm_music->command_seq++;}
 static void gm_music_play(const W*path){U32 i,now=GetTickCount();
  if(!gm_music_map_open()){controller_status=L("Music player unavailable.");gm_ui_sound(GM_SFX_ERROR);return;}
  for(i=0;i<259&&path[i];i++)gm_music->path[i]=path[i];gm_music->path[i]=0;
- gm_music->viewer=now|1u;gm_music_active=1;gm_music_launch(now);gm_music_command(GM_MUSIC_CMD_PLAY);
+ gm_music_retry_allowed();gm_music->viewer=now|1u;gm_music_active=1;gm_music_launch(now);gm_music_command(GM_MUSIC_CMD_PLAY);
  gm_runtime_source_request(GM_MODE_USB);gm_page=25;gm_ui_sound(GM_SFX_OPEN);}
+/* Crash guard: a player that dies (or never comes up) is restarted at most a
+ * couple of times; after that G Market stops relaunching it, so CE's "unexpected
+ * error" box cannot repeat every few seconds, says so on screen and asks the
+ * launcher to copy the logs to the USB stick. A new Play tap allows a retry. */
 static void gm_music_poll(U32 now){if(!gm_music_active||!gm_music)return;gm_music->viewer=now|1u;
+ if(gm_music_alive(now)){gm_music_seen_alive=1;gm_music_launch_mark=gm_music_launches;return;}
+ if(gm_music_failed)return;
+ if(gm_music_seen_alive){char r[120],*o;gm_music_seen_alive=0;gm_music_deaths++;
+  o=gm_autolog_cat(r,"music player AzeraMusic.exe stopped unexpectedly (state ");o=gm_autolog_num(o,gm_music->state);o=gm_autolog_cat(o,", deaths ");gm_autolog_num(o,gm_music_deaths);
+  logline(L("Music: AzeraMusic.exe stopped unexpectedly."));gm_autolog_request(r);}
+ if(gm_music_deaths>=2||gm_music_launches-gm_music_launch_mark>=3){gm_music_failed=1;
+  if(!gm_music_deaths)gm_autolog_request("music player AzeraMusic.exe never came up (3 launches)");
+  controller_status=L("The music player closed unexpectedly. Logs were copied to the USB stick.");gm_ui_sound(GM_SFX_ERROR);return;}
  /* Restart the player if it stopped while music was wanted (it re-reads the pending command). */
- if(!gm_music_alive(now))gm_music_launch(now);}
+ gm_music_launch(now);}
 static void gm_music_close(void){if(gm_music){gm_music->viewer=0;gm_music_command(GM_MUSIC_CMD_QUIT);}gm_music_active=0;}
 static W*gm_music_time(W*o,U32 ms){U32 s=ms/1000;o=controller_number(o,(int)(s/60));*o++=':';*o++=(W)('0'+(s%60)/10);*o++=(W)('0'+s%10);*o=0;return o;}
 static void gm_music_draw(H dc){W line[200],*o;U32 now=GetTickCount(),state=gm_music&&gm_music_alive(now)?gm_music->state:GM_MUSIC_LOADING,pos=0,dur=0;int bar;
