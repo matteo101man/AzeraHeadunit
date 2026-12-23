@@ -17,6 +17,9 @@ static int label(H h,const W*s,int a,int b,int c,int d,int e,int f,int g){return
 static int rgb(int a,int b,int c){return 0;}
 static W*controller_copy(W*p,const W*s){while((*p++=*s++)){}return p-1;}
 static U32 GetLastError(void){return 5;}
+#define gm_status_label label   /* scene.c helper; these harnesses compile the page alone */
+static int gm_puffy_button(){return 0;}   /* drawing helper stand-in (pixels are not checked here) */
+static int gm_action_caption(H dc,const W*t,int x,int y,int w,int h,int e){(void)dc;(void)t;(void)x;(void)y;(void)w;(void)h;(void)e;return 0;}   /* action-icons.c helper */
 #include "../../ui/time-zone.c"
 GM_ZONE_INFO backend,requested;
 U32 writes,reads,fail_set,fail_get,mismatch,status;

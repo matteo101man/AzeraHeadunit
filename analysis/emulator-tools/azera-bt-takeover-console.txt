@@ -1,0 +1,1401 @@
+[t+0.000000s][T24384] [CERF] run timeout set: 170 s
+[t+0.000212s][T24384] [CERF] == CE Runtime Foundation 7.0 ==
+[t+0.000238s][T24384] [CERF] main.cpp compiled at: Oct  9 2026 17:07:33
+[t+0.000401s][T24384] [CERF] Host OS: Windows NT 10.0.19045; registry: Windows 10 Pro, Professional, 22H2, build 19045.6466
+[t+0.000452s][T24384] [CERF] Host CPU: Intel(R) Core(TM) i9-10900KF CPU @ 3.70GHz; 20 logical processors; native x64; cerf.exe runs under WOW64
+[t+0.000470s][T24384] [CERF] Host memory: 32670 MB physical, 15836 MB available; cerf.exe address space 2047 MB
+[t+0.000560s][T24384] [CERF] Host locale: en-US; ANSI code page 932; OEM code page 932
+[t+0.000628s][T24384] [CERF] Process: elevated no; compatibility layers (none)
+[t+0.000643s][T24384] [CERF] Process executable: D:\AzeraHeadunit\analysis\emulator-tools\parrot-host\cerf.exe
+[t+0.000665s][T24384] [CERF] Process working directory: D:\AzeraHeadunit\analysis\emulator-tools\parrot-host
+[t+0.000688s][T24384] [CERF] Process command line: D:\AzeraHeadunit\analysis\emulator-tools\parrot-host\cerf.exe --device=azera-test --board-id=omap_3530_evm --rom-primary=original-os.nb0 --disable-network --boot=cold --no-focus --timeout=170 --log=BOOT,BOARD,NKDBG,CAUTION,GUEST_HOST,GUEST --flush-outputs --log-file=azera-boot.log
+[t+0.022523s][T24384] [BOARD] board: OMAP 3530 EVM (SoC TI OMAP 3530)
+[t+0.023968s][T24384] [BOARD] OmapEvm3530BspArgs: BSP_ARGS at PA 0x80000000 signature=0x53475241 coldBoot=1
+[t+0.049448s][T24384] [BOOT] RomParser: D:\AzeraHeadunit\analysis\emulator-tools\parrot-host\devices\azera-test\original-os.nb0 - 21977108 bytes (21.0 MB)
+[t+0.049501s][T24384] [BOOT] RomParser original-os.nb0: NB0 flat 21462 KB
+[t+0.064176s][T24384] [BOOT] RomParser original-os.nb0: 1 ECEC marker(s) in flat
+[t+0.064257s][T24384] [BOOT] RomParser original-os.nb0: XIP[0] ECEC @ 0x40  load_offset=0x84001000  romhdr_va=0x854F47EC  physfirst=0x84001000..physlast=0x854F6814  nummods=189  numfiles=75
+[t+0.064346s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[0] nk.exe                           loadVA=0x84001000 size=121856 e32=0x84307F88 o32=0x84A68F6C attrs=0x7
+[t+0.064365s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[1] kernel.dll                       loadVA=0x84032000 size=246784 e32=0x84D46F78 o32=0x845A5FB0 attrs=0x7
+[t+0.064428s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[2] osaxst0.dll                      loadVA=0x84075000 size=40960 e32=0x84391F84 o32=0x8401AFB8 attrs=0x7
+[t+0.064451s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[3] hd.dll                           loadVA=0x84085000 size=5120 e32=0x84597F70 o32=0x845C3FB4 attrs=0x7
+[t+0.064467s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[4] coredll.dll                      loadVA=0x8408B000 size=587776 e32=0x84479F84 o32=0x842FFF9C attrs=0x1007
+[t+0.064482s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[5] oalioctl.dll                     loadVA=0x8411F000 size=4096 e32=0x8447BF6C o32=0x8429EFB8 attrs=0x7
+[t+0.064496s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[6] k.coredll.dll                    loadVA=0x84125000 size=584704 e32=0x84CB9F64 o32=0x8474AF94 attrs=0x7
+[t+0.064512s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[7] filesys.dll                      loadVA=0x841B8000 size=262144 e32=0x84CACF80 o32=0x84255F70 attrs=0x7
+[t+0.064525s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[8] romfsd.dll                       loadVA=0x84205000 size=10240 e32=0x842B6F74 o32=0x84794FA8 attrs=0x7
+[t+0.064539s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[9] gwes.dll                         loadVA=0x8420C000 size=740352 e32=0x84A8BF88 o32=0x846FBF80 attrs=0x1007
+[t+0.064558s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[10] mgtt_o.dll                       loadVA=0x842CA000 size=209920 e32=0x84748F8C o32=0x845F0FB4 attrs=0x7
+[t+0.064573s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[11] device.dll                       loadVA=0x84302000 size=4096 e32=0x8446C6AC o32=0x843EFFB4 attrs=0x7
+[t+0.064586s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[12] udevice.exe                      loadVA=0x84308000 size=14336 e32=0x8446C71C o32=0x84A47FB0 attrs=0x7
+[t+0.064650s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[13] devmgr.dll                       loadVA=0x8430F000 size=63488 e32=0x8446C78C o32=0x845C8FB0 attrs=0x1007
+[t+0.064672s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[14] regenum.dll                      loadVA=0x84322000 size=7168 e32=0x8446C7FC o32=0x84C9FFB0 attrs=0x7
+[t+0.064687s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[15] busenum.dll                      loadVA=0x84329000 size=14336 e32=0x8446C86C o32=0x8458EFAC attrs=0x7
+[t+0.064706s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[16] pm.dll                           loadVA=0x84331000 size=48128 e32=0x8446C8DC o32=0x84A70F98 attrs=0x1007
+[t+0.064721s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[17] servicesEnum.dll                 loadVA=0x84340000 size=14848 e32=0x8446C94C o32=0x84601FA4 attrs=0x7
+[t+0.064735s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[18] servicesd.exe                    loadVA=0x84348000 size=28160 e32=0x8446C9BC o32=0x84A74FB0 attrs=0x7
+[t+0.064748s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[19] services.exe                     loadVA=0x84353000 size=11264 e32=0x8446CA2C o32=0x8446CA9C attrs=0x5
+[t+0.064762s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[20] servicesStart.exe                loadVA=0x8435A000 size=4096 e32=0x8446CAFC o32=0x8446CB6C attrs=0x7
+[t+0.064776s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[21] notify.dll                       loadVA=0x8435F000 size=37888 e32=0x8446CBB4 o32=0x8446CC24 attrs=0x807
+[t+0.064789s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[22] exfat.dll                        loadVA=0x8436D000 size=90112 e32=0x8446CC84 o32=0x8446CCF4 attrs=0x7
+[t+0.064803s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[23] diskcache.dll                    loadVA=0x84386000 size=11776 e32=0x8446CD3C o32=0x8446CDAC attrs=0x7
+[t+0.064817s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[24] fatutil.dll                      loadVA=0x8438E000 size=34816 e32=0x8446CDF4 o32=0x8446CE64 attrs=0x7
+[t+0.064830s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[25] k.fatutil.dll                    loadVA=0x8439C000 size=34816 e32=0x8446CEDC o32=0x8446CF4C attrs=0x7
+[t+0.064844s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[26] shell.exe                        loadVA=0x843AA000 size=55808 e32=0x844756AC o32=0x8446CFAC attrs=0x1
+[t+0.064857s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[27] shellcelog.dll                   loadVA=0x843BC000 size=10752 e32=0x8447571C o32=0x8447578C attrs=0x7
+[t+0.064872s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[28] toolhelp.dll                     loadVA=0x843C3000 size=7168 e32=0x844757D4 o32=0x84475844 attrs=0x1007
+[t+0.064894s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[29] k.toolhelp.dll                   loadVA=0x843CA000 size=7168 e32=0x844758A4 o32=0x84475914 attrs=0x7
+[t+0.064908s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[30] zlib.dll                         loadVA=0x843D1000 size=38912 e32=0x8447595C o32=0x844759CC attrs=0x1007
+[t+0.064922s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[31] console.dll                      loadVA=0x843DF000 size=38912 e32=0x84475A14 o32=0x84475A84 attrs=0x7
+[t+0.064935s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[32] cmd.exe                          loadVA=0x843ED000 size=70144 e32=0x84475AE4 o32=0x84475B54 attrs=0x1
+[t+0.064946s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[33] commctrl.dll                     loadVA=0x84402000 size=388096 e32=0x84475BB4 o32=0x84475C24 attrs=0x1007
+[t+0.064955s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[34] commdlg.dll                      loadVA=0x84465000 size=88576 e32=0x84475C84 o32=0x84475CF4 attrs=0x1007
+[t+0.064968s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[35] softkb.dll                       loadVA=0x84480000 size=19968 e32=0x84475D54 o32=0x84475DC4 attrs=0x7
+[t+0.064984s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[36] largekb.dll                      loadVA=0x8448A000 size=103424 e32=0x84475E24 o32=0x84475E94 attrs=0x7
+[t+0.064998s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[37] connmc.exe                       loadVA=0x844A8000 size=130560 e32=0x84475EF4 o32=0x84475F64 attrs=0x1
+[t+0.065009s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[38] rnaapp.exe                       loadVA=0x844CC000 size=36352 e32=0x849E76A0 o32=0x849E7710 attrs=0x3
+[t+0.065018s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[39] fsdmgr.dll                       loadVA=0x844DA000 size=131584 e32=0x849E7770 o32=0x849E77E0 attrs=0x1007
+[t+0.065027s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[40] mspart.dll                       loadVA=0x844FE000 size=21504 e32=0x849E7828 o32=0x849E7898 attrs=0x7
+[t+0.065036s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[41] waveapi.dll                      loadVA=0x84508000 size=119296 e32=0x849E78E0 o32=0x849E7950 attrs=0x7
+[t+0.065045s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[42] audevman.dll                     loadVA=0x8452A000 size=29184 e32=0x849E79C8 o32=0x849E7A38 attrs=0x1007
+[t+0.065055s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[43] ceddk.dll                        loadVA=0x84535000 size=31232 e32=0x849E7A80 o32=0x849E7AF0 attrs=0x1007
+[t+0.065063s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[44] k.ceddk.dll                      loadVA=0x84541000 size=31232 e32=0x849E7B50 o32=0x849E7BC0 attrs=0x7
+[t+0.065073s][T24384] [BOOT] RomParser original-os.nb0:   xip[0] mod[45] netmui.dll                       loadVA=0x8454D000 size=4608 e32=0x849E7C08 o32=0x849E7C78 attrs=0x7
+[LOG] Category BOOT suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+0.071694s][T24384] [GUEST_HOST] CE version=6.0; e32_rom layout=CE5+
+[t+0.072829s][T24384] [GUEST_HOST] orig ddi.dll e32 @KVA 0x845D2AC8 imageflags=0x2122 objcnt=3 subsysver=6.00 o32 @KVA 0x845D2B38
+[t+0.072844s][T24384] [GUEST_HOST]   ORIG o32[0] vsize=0x2FD32 rva=0x01000 psize=0x2FE00 dataptr=0x84CF1000 realaddr=0xC08E1000 flags=0x60000020
+[t+0.072906s][T24384] [GUEST_HOST]   ORIG o32[1] vsize=0x11D4C rva=0x31000 psize=0x0360D dataptr=0x84E2EC48 realaddr=0xC0911000 flags=0xC0002040
+[t+0.072928s][T24384] [GUEST_HOST]   ORIG o32[2] vsize=0x01358 rva=0x43000 psize=0x00A2B dataptr=0x84D235CC realaddr=0xC0923000 flags=0x40002040
+[t+0.072956s][T24384] [GUEST_HOST] ddi.dll host = SQUAT: victim section VA 0x84CF1000 PA 0x80CF1000 size 0x2FE00 holds footprint 0x60D0
+[t+0.072981s][T24384] [GUEST_HOST] ddi.dll reloc code_delta=0x74CF1000 patched=72 unhandled=0
+[t+0.072997s][T24384] [GUEST_HOST] base sentinel stamped -> 0xF0000000 at image offset 0x1B54
+[t+0.073016s][T24384] [GUEST_HOST]   o32[0] vsize=0x012D9 rva=0x01000 psize=0x01400 dataptr=0x84CF2000 realaddr=0x84CF2000 flags=0x60000020
+[t+0.073025s][T24384] [GUEST_HOST]   o32[1] vsize=0x00524 rva=0x03000 psize=0x00400 dataptr=0x84CF4000 realaddr=0x84CF4000 flags=0xD0000040
+[t+0.073033s][T24384] [GUEST_HOST]   o32[2] vsize=0x000A8 rva=0x04000 psize=0x00200 dataptr=0x84CF5000 realaddr=0x84CF5000 flags=0x40000040
+[t+0.073040s][T24384] [GUEST_HOST]   o32[3] vsize=0x000BA rva=0x05000 psize=0x00200 dataptr=0x84CF6000 realaddr=0x84CF6000 flags=0x42000040
+[t+0.073050s][T24384] [GUEST_HOST] ddi.dll stub injected (squat, in-place): idx=176 entry_kva=0x854F5E40 host VA=0x84CF1000 PA=0x80CF1000 used=0x60D0 avail=0x2FE00 e32=0x84CF7000 o32=0x84CF7070 sections=4 vbase=0x84CF1000 run_base=0x84CF1000
+[t+0.073159s][T24384] [GUEST_HOST] 'ddi_tievm3530.dll' not present in TOC - skip
+[t+0.073173s][T24384] [GUEST_HOST] 1 victim(s) replaced
+[t+0.073253s][T24384] [GUEST_HOST] [FolderShare] host root 'D:\AzeraHeadunit\analysis\emulator-tools\virtual-DiskA' attrs=0x10 gle=0 mount 'DiskA'
+[t+0.141752s][T24384] [GUEST_HOST] autorun[0] = '\DiskA\__bttake\BtTakeTest.exe'[t+0.152928s][T24384] [GUEST_HOST] base sentinel stamped -> 0xF0000000 at image offset 0x11284
+[t+0.152956s][T24384] [GUEST_HOST] guest body: serving D:\AzeraHeadunit\analysis\emulator-tools\parrot-host\ce_apps\arm_thumb\cerf_guest.dll (82432 bytes) at PA 0xF0010000
+[t+0.153024s][T24384] [BOARD] Private brightness peer enabled initial=128 suppress_reply=0
+[t+0.413291s][T24384] [BOARD] Azera Parrot COM4 peer rules=137 bannerDelayMs=300
+[t+0.415401s][T42456] [NKDBG] UART3: Windows CE Kernel for ARM (Thumb Enabled) Built on Jul 16 2008 at 12:33:56
+[t+0.415566s][T42456] [NKDBG] UART3: Hyundai Autonet Windows CE Kernel for EVM 3530,Built Nov 17 2011 at 16:07:19
+[t+0.416665s][T42456] [BOARD] Azera timer IRQ37 write off=24 value=00000000 pc=8400C92C
+[t+0.416686s][T42456] [BOARD] Azera timer IRQ37 write off=10 value=00000002 pc=8400C92C
+[t+0.416713s][T42456] [BOARD] Azera timer IRQ37 write off=10 value=00000015 pc=8400C950
+[t+0.416727s][T42456] [BOARD] Azera timer IRQ37 write off=40 value=00000004 pc=8400C950
+[t+0.416740s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=FFFFFFFF pc=8400C950
+[t+0.416750s][T42456] [BOARD] Azera timer IRQ37 write off=1C value=00000001 pc=8400C950
+[t+0.416759s][T42456] [BOARD] Azera timer IRQ37 write off=20 value=00000001 pc=8400C950
+[t+0.416767s][T42456] [BOARD] Azera timer IRQ37 write off=24 value=00000043 pc=8400C950
+[t+0.416849s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=00008012 pc=8400C30C
+[t+0.417247s][T42456] [NKDBG] UART3: --- High Performance Frequecy is 32768 khz---
+[t+0.417583s][T42456] [NKDBG] UART3: OEMGetExtensionDRAM: returning 0x0b400000 bytes of ram at 0x88800000
+[t+0.457532s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=000005D3 pc=8400C30C
+[t+0.467809s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.467955s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=000005D4 pc=8400C30C
+[t+0.468107s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=00000636 pc=8400C30C
+[t+0.472334s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=00000677 pc=8400C30C
+[t+0.491134s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=0000071B pc=8400C30C
+[t+0.491198s][T42456] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.491208s][T42456] [BOARD] Azera USB trace opcode=E52DE004 r1=00000000 r2=00000000 r3=00000100 r4=00000000
+[t+0.491259s][T42456] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.520226s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0000071B
+[t+0.520255s][T42456] [BOARD] Azera timer event nowNs=56060796 pc=C03955AC cpsr=6000001F
+[t+0.520311s][T42456] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.520338s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=0000871C pc=8400C30C
+[t+0.520583s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=00000C3A pc=8400C30C
+[t+0.547038s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00000C3A
+[t+0.547067s][T42456] [BOARD] Azera timer event nowNs=96069336 pc=C03955AC cpsr=6000001F
+[t+0.547084s][T42456] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.547096s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=00008C3A pc=8400C30C
+[t+0.547121s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=00001158 pc=8400C30C
+[t+0.573442s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001158
+[t+0.573471s][T42456] [BOARD] Azera timer event nowNs=136047365 pc=C039559C cpsr=2000001F
+[t+0.573485s][T42456] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.573498s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=00009159 pc=8400C30C
+[t+0.573525s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=00001677 pc=8400C30C
+[t+0.599925s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001677
+[t+0.599957s][T42456] [BOARD] Azera timer event nowNs=176055910 pc=C039559C cpsr=6000001F
+[t+0.599973s][T42456] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.599989s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=00009678 pc=8400C30C
+[t+0.600021s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=00001B96 pc=8400C30C
+[t+0.634237s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00001B96
+[t+0.634283s][T42456] [BOARD] Azera timer event nowNs=216064456 pc=C03955AC cpsr=6000001F
+[t+0.634321s][T42456] [BOARD] Azera timer IRQ37 write off=18 value=00000001 pc=8400C7A4
+[t+0.634352s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=00009B97 pc=8400C30C
+[t+0.634392s][T42456] [BOARD] Azera timer IRQ37 write off=38 value=000020B5 pc=8400C30C
+[t+0.710771s][T42456] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.710825s][T42456] [BOARD] Azera USB delay trace pc=C00667C8 r0=00000000 lr=C011B780 target=00000000
+[t+0.734325s][T42456] [NKDBG] UART3: CDP Micom manager(frame num). 2010.01.20
+[t+0.734767s][T42456] [BOARD] Azera OEM init pc=C0937A10 r0=D04A4384 r1=00000000 r2=00000004 r3=00000000 r4=D04A42E0 r5=00000014 lr=C0935DE0 target=00000000
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+0.749479s][T42456] [NKDBG] UART3: START MIM_RcvThread
+[t+0.749560s][T42456] [NKDBG] UART3: START MIM_TransThread
+[t+0.808124s][T42456] [NKDBG] UART3: [DSK_Init] +++
+[t+0.808191s][T42456] [NKDBG] UART3: [CreateDiskObject] +++
+[t+0.808248s][T42456] [NKDBG] UART3: [CreateDiskObject] ---
+[t+0.909812s][T42456] [NKDBG] UART3: [mLD_WaitForCmdEnd] End Cmd failed! nStat = 0x18000
+[t+0.909878s][T42456] [NKDBG] UART3: [SendCmdInternal] Wait for sending command end failed! return = 0x800003ec
+[t+0.909924s][T42456] [NKDBG] UART3: [mCmd_SendOpCond] SendCmdInternal failed return = 0x800003ec
+[t+0.909963s][T42456] [NKDBG] UART3: [mCtrl_ResetCard] CMD1 failed!! nRet = 0x800003ec
+[t+0.909999s][T42456] [NKDBG] UART3: [InitDisk] Card reset failed! nRet = 0x800003ec
+[t+0.910026s][T42456] [NKDBG] UART3: [DSK_Init] InitDisk failed!
+[t+0.910308s][T42456] [NKDBG] UART3: Exception 'Data Abort' (4): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+0.910384s][T42456] [NKDBG] UART3: PC=d15458e0(movidisk.dll+0x000158e0) RA=d15458dc(movidisk.dll+0x000158dc) SP=d02eebcc, BVA=00000000
+[t+0.910968s][T42456] [NKDBG] UART3: Exception 'Raised Exception' (-1): Thread-Id=00a20002(pth=93b8130c), Proc-Id=00400002(pprc=85515308) 'NK.EXE', VM-active=01770002(pprc=93b0915c) 'udevice.exe'
+[t+0.911031s][T42456] [NKDBG] UART3: PC=c006b578(k.coredll.dll+0x0001b578) RA=840224b4(kernel.dll+0x000064b4) SP=d02ee468, BVA=ffffffff
+[t+1.179207s][T42456] [NKDBG] UART3: Duart_LCR[0]
+[t+1.179312s][T42456] [NKDBG] UART3: Duart Mode_2
+[t+1.207834s][T42456] [NKDBG] UART3: Set to DLL[0xd1800000]--> 120 / Read 120
+[t+1.207881s][T42456] [NKDBG] UART3: Set to DLH[0xd1800002]--> 0 / Read 0
+[t+1.234512s][T42456] [NKDBG] UART3: Set to DLL[0xd1830000]--> 120 / Read 120
+[t+1.234570s][T42456] [NKDBG] UART3: Set to DLH[0xd1830002]--> 0 / Read 0
+[t+1.532845s][T42456] [NKDBG] UART3: GPS_DLL_PROCESS_ATTACH
+[t+1.533240s][T42456] [NKDBG] UART3: GPS_Init(Drivers\Active\28, 0x00000000)
+[t+1.533883s][T42456] [NKDBG] UART3: GPS I2COpen OK!! (OMAP_DEVICE_I2C3) '24b0003'
+[t+1.535321s][T42456] [NKDBG] UART3: Timer_Init() : .....................................................
+[t+1.535404s][T42456] [NKDBG] UART3: ##InitGPSTimer() : .......................................................
+[t+1.535565s][T42456] [NKDBG] UART3: Timer_Init finish.
+[t+1.535596s][T42456] [NKDBG] UART3: StartTimerInterruptHandler start. 
+[t+1.535752s][T42456] [NKDBG] UART3: TimerInterruptHandler Ready
+[t+1.535866s][T42456] [NKDBG] UART3: StartGPS200m_Thread start.
+[t+1.535962s][T42456] [NKDBG] UART3: GPS_200msec Ready
+[t+1.536271s][T42456] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 2
+[t+1.536356s][T42456] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 3
+[t+1.536434s][T42456] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 4
+[t+1.536509s][T42456] [NKDBG] UART3: DrvI2C - Write: 1.Attempts = 5
+[t+1.536595s][T42456] [NKDBG] UART3: WARN: I2C: Write failed (SA=0x48, register=0x00000000)
+[t+1.536655s][T42456] [NKDBG] UART3: Gyro: i2c Write error ret=(0)
+[t+1.536716s][T42456] [NKDBG] UART3: StartGPSSpeedPulse_Thread start.
+[t+1.536815s][T42456] [NKDBG] UART3: GPSSpeedPulse_Thread Ready
+[t+1.538797s][T42456] [NKDBG] UART3: [HACO_DBG] EPSON_RTC_Init
+[t+1.589852s][T42456] [NKDBG] UART3: DBG_LOG_Init(Drivers\Active\33, 0x00000000)
+[t+2.931372s][T42456] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+4.053577s][T42456] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+5.175432s][T42456] [NKDBG] UART3:  RDRV_DSP_StartProgram:: DSP timeout trying again. 0
+[t+5.175491s][T42456] [NKDBG] UART3:  RDRV_DSP_InitShuttle:: ARM11 timed out waiting for DSP alive
+[t+5.217726s][T42456] [NKDBG] UART3: CHW::Initialize Scratch Read OK ##### 
+[t+5.242357s][T42456] [NKDBG] UART3: Camera::DllEntry: DLL_PROCESS_ATTACH
+[t+5.242574s][T42456] [NKDBG] UART3: +Camera::Init: context is 'Drivers\Active\48'
+[t+5.243205s][T42456] [NKDBG] UART3: +I2COpen(OMAP_DEVICE_I2C2) '3340007'
+[t+5.243377s][T42456] [NKDBG] UART3: Camera::Init: IST priority is 64
+[t+5.243645s][T42456] [NKDBG] UART3: Camera::WaitForGWES: waiting for GWES
+[t+5.243723s][T42456] [NKDBG] UART3: -Camera::Init: status is 0
+[t+5.280514s][T42456] [CAUTION] Private brightness transfer requires 32 bits, got 16
+[t+5.280565s][T42456] [CAUTION] Private brightness transfer requires 32 bits, got 16
+[t+5.280601s][T42456] [NKDBG] UART3: Normal touch
+[t+5.305016s][T42456] [NKDBG] UART3: AVNSysInit+
+[t+6.301063s][T42456] [NKDBG] UART3: ++++++++++++++++++++Calib file Create error2!!! 3
+[t+6.301633s][T42456] [NKDBG] UART3: AVNSysInit[1020]-
+[t+6.316266s][T42456] [GUEST] [guest-stub] stub: DrvEnableDriver iEngineVersion 0x00040001
+[t+6.316349s][T42456] [GUEST_HOST] guest additions: driver body fetched, guest is alive - switching host input to the guest additions sources
+[t+6.316376s][T42456] [GUEST] [guest-stub] stub: body size 0x00014200
+[t+6.316457s][T42456] [GUEST] [guest-stub] map: image base 0xD3850000
+[t+6.322799s][T42456] [GUEST] [guest-stub] stub: handed carrier name to body
+[t+6.322893s][T42456] [GUEST] [guest] cerf_guest: DrvEnableDriver iEngineVersion 0x00040001
+[t+6.323330s][T42456] [GUEST] [guest] cerf_guest: GPE::SetMode allocating primary
+[t+6.324530s][T42456] [GUEST] [guest] cerf_guest: display power advertise ok 0x00000001
+[t+6.372304s][T42456] [NKDBG] UART3: Camera::WaitForGWES: done waiting for GWES
+[t+6.372371s][T42456] [NKDBG] UART3: Camera::CameraIst: entering event loop
+[t+6.381593s][T42456] [BOARD] Azera OEM init pc=C00669A8 r0=00000041 r1=00000001 r2=00000000 r3=00000001 r4=00000000 r5=D385C3B8 lr=D385C3CC target=00000000
+[t+6.381638s][T42456] [BOARD] Azera OEM init pc=C00669D4 r0=00000001 r1=FFFFFFFF r2=00010000 r3=00000001 r4=00000041 r5=D385C3B8 lr=C00669D4 target=00000000
+[t+6.382020s][T42456] [GUEST] [guest] cerf_guest: kbpump keybd_event 0xC0065494
+[t+6.382296s][T42456] [GUEST] [guest] cerf_guest: rszpump CDS proc 0xC0063680
+[t+6.382506s][T42456] [GUEST] [guest] cerf_guest: cwpump thread start
+[t+6.382527s][T42456] [GUEST] [guest] cerf_guest: cwpump SH_WMGR 0x00000051
+[t+6.382694s][T42456] [GUEST] [guest] cerf_guest: driver-in-driver starting
+[t+6.383306s][T42456] [GUEST] [guest-stub] stub: CDD_Init (device.exe carrier)
+[t+6.383462s][T42456] [GUEST] [guest] cerf_guest: CFSV(AFS) apiset handle 0x047E0003
+[t+6.383484s][T42456] [GUEST] [guest] cerf_guest: CFSF(file) apiset handle 0x047F0003
+[t+6.383500s][T42456] [GUEST] [guest] cerf_guest: CFSS(find) apiset handle 0x04800003
+[t+6.383540s][T42456] [GUEST] [guest] cerf_guest: RegisterAPISet HT_FILE ok 0x00000001
+[t+6.383565s][T42456] [GUEST] [guest] cerf_guest: RegisterAPISet HT_FIND ok 0x00000001
+[t+6.383665s][T42456] [GUEST] [guest] cerf_guest: RegisterAPISet HT_AFSVOLUME ok 0x00000001
+[t+6.383691s][T42456] [GUEST] [guest] cerf_guest: RegisterDirectMethods AFS ok 0x00000001
+[t+6.383708s][T42456] [GUEST] [guest] cerf_guest: RegisterDirectMethods file ok 0x00000001
+[t+6.383836s][T42456] [GUEST] [guest] cerf_guest: notify skipped (not CE5)
+[t+6.383931s][T42456] [GUEST] [guest] cerf_guest: foldershare AFS init complete
+[t+6.384379s][T42456] [GUEST] [guest] cerf_guest: driver-in-driver ActivateDeviceEx handle 0xD4050940
+[t+6.390201s][T42456] [GUEST] [guest] cerf_guest: shellwatch gwes ordinal 0x0000001E
+[t+6.390231s][T42456] [GUEST] [guest] cerf_guest: shellwatch poll targets 0x00000003
+[t+6.391393s][T42456] [NKDBG] UART3: TouchLogThread Start 
+[t+6.412128s][T42456] [GUEST] [guest] cerf_guest: foldershare mount-thread running
+[t+6.412370s][T42456] [GUEST] [guest] cerf_guest: foldershare mounted iAFS 0x0000000C
+[t+6.417747s][T42456] [NKDBG] UART3: CheckForceformat  
+[t+6.418107s][T42456] [NKDBG] UART3: OpenStore fail!!! (err:4319)
+[t+6.418623s][T42456] [NKDBG] UART3: ChkMode:AVN_Force_Update!!!!
+[t+6.602893s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0002B6DA
+[t+6.602927s][T42456] [BOARD] Azera timer event nowNs=5429077165 pc=40CDBB64 cpsr=20000010
+[t+6.963418s][T42456] [GUEST] [guest] cerf_guest: shellwatch shell is up - firing OnShellIsUp
+[t+8.616680s][T42456] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+8.616713s][T42456] [BOARD] Azera timer event nowNs=6422790536 pc=FFFFCBD4 cpsr=80000013
+[t+8.616789s][T42456] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+8.616803s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+8.616811s][T42456] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+8.616818s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+8.616825s][T42456] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+8.616832s][T42456] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+8.616839s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+8.617510s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+8.632093s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000336FB
+[t+8.632126s][T42456] [BOARD] Azera timer event nowNs=6430084230 pc=8401FF44 cpsr=60000093
+[t+10.313038s][T42456] [NKDBG] UART3: AVNRecovery.exe copy error 3
+[t+10.313359s][T42456] [NKDBG] UART3: AVNRecovery.exe copy error 2
+[t+10.463153s][T42456] [NKDBG] UART3: Run \Windows\explorer.exe
+[t+10.502204s][T42456] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000002 r2=0013FF00 r3=00000041 r4=000720C0 r5=00000001 lr=000205A8 target=00000000
+[t+10.502247s][T42456] [BOARD] Azera OEM init pc=40028C38 r0=0013FD10 r1=00000041 r2=00000000 r3=00000041 r4=00000002 r5=00000001 lr=40028C38 target=00000000
+[t+10.502288s][T42456] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D32AFE60 r2=0013FF00 r3=00000001 r4=00000002 r5=00000001 lr=840224C0 target=00000000
+[t+10.502299s][T42456] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D32AFE60 r2=00000041 r3=00000041 r4=000720C0 r5=00000001 lr=000205A8 target=00000000
+[t+10.704651s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0003B71B
+[t+10.704681s][T42456] [BOARD] Azera timer event nowNs=7431060793 pc=8402986C cpsr=6000011F
+[t+11.061485s][T42456] [BOARD] Azera OEM init pc=40028C1C r0=00000041 r1=00000003 r2=0013FF00 r3=00000001 r4=000720C0 r5=00000001 lr=0002070C target=00000000
+[t+11.061515s][T42456] [BOARD] Azera OEM init pc=40028C38 r0=0013FD10 r1=00000041 r2=00000000 r3=00000001 r4=00000003 r5=00000001 lr=40028C38 target=00000000
+[t+11.061544s][T42456] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D32AFE60 r2=0013FF00 r3=00000001 r4=00000003 r5=00000001 lr=840224C0 target=00000000
+[t+11.061553s][T42456] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D32AFE60 r2=00000041 r3=00000041 r4=000720C0 r5=00000001 lr=0002070C target=00000000
+[t+11.312012s][T42456] [NKDBG] UART3: Soft_Reset
+[t+11.312085s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+13.090287s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0004371B
+[t+13.090323s][T42456] [BOARD] Azera timer event nowNs=8431060798 pc=84022EB0 cpsr=60000093
+[t+15.403802s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0004B75D
+[t+15.403833s][T42456] [BOARD] Azera timer event nowNs=9433074968 pc=840277CC cpsr=80000013
+[t+16.734882s][T42456] [GUEST_HOST] Azera legacy autorun queued entry=0 ticket=1
+[t+17.047368s][T42456] [GUEST] [guest] cerf_guest: tmpump run result 0x00000001
+[t+17.047409s][T42456] [GUEST_HOST] [TaskMgr] cmd 4 (ticket 1) succeeded (err=0)
+[t+17.468984s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0005377E
+[t+17.469007s][T42456] [BOARD] Azera timer event nowNs=10434082036 pc=D3860374 cpsr=6000011F
+[t+17.639777s][T42456] [NKDBG] UART3: BTTAKE t=10643 install ok: ; Bluetooth speed patches applied (5/5: 0.5 s startup, 10 s reconnect, 256 ms AVRCP, 528 B queue clear); Bluetooth bridge installed
+[t+17.659033s][T42456] [NKDBG] UART3: BTTAKE t=10646 Bluetooth: waiting for HGaPcomH to start the bridge (fast)
+[t+17.680197s][T42456] [NKDBG] UART3: BTTAKE t=10648 UComH stand-in started (it starts the original HGaPcomH)
+[t+17.802193s][T42456] [NKDBG] UART3: ABPROBE: synthetic UCom window; unchanged supervisor startup
+[t+17.802272s][T42456] [NKDBG] UART3: ABPROBE: starting separate Bluetooth owner candidate
+[t+17.830403s][T42456] [BOARD] Azera Parrot COM4 reg index=4 value=08 lcr=07
+[t+17.830445s][T42456] [BOARD] Azera Parrot COM4 reg index=3 value=87 lcr=87
+[t+17.830453s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=0A lcr=87
+[t+17.830576s][T42456] [NKDBG] UART3: Set to DLL[0xd1800000]--> 10 / Read 10
+[t+17.830597s][T42456] [BOARD] Azera Parrot COM4 reg index=1 value=00 lcr=87
+[t+17.830622s][T42456] [NKDBG] UART3: Set to DLH[0xd1800002]--> 0 / Read 0
+[t+17.830634s][T42456] [BOARD] Azera Parrot COM4 reg index=3 value=07 lcr=07
+[t+17.830651s][T42456] [BOARD] Azera Parrot COM4 reg index=3 value=03 lcr=03
+[t+17.830665s][T42456] [BOARD] Azera Parrot COM4 reg index=3 value=BF lcr=BF
+[t+17.830673s][T42456] [BOARD] Azera Parrot COM4 reg index=3 value=03 lcr=03
+[t+17.830683s][T42456] [BOARD] Azera Parrot COM4 reg index=3 value=BF lcr=BF
+[t+17.830691s][T42456] [BOARD] Azera Parrot COM4 reg index=3 value=03 lcr=03
+[t+17.830708s][T42456] [BOARD] Azera Parrot COM4 reg index=4 value=08 lcr=03
+[t+17.830725s][T42456] [BOARD] Azera Parrot COM4 reg index=4 value=08 lcr=03
+[t+17.830804s][T42456] [BOARD] Azera Parrot COM4 reg index=3 value=83 lcr=83
+[t+17.830817s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=00 lcr=83
+[t+17.830823s][T42456] [BOARD] Azera Parrot COM4 reg index=1 value=00 lcr=83
+[t+17.830828s][T42456] [BOARD] Azera Parrot COM4 reg index=2 value=47 lcr=83
+[t+17.830833s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=0A lcr=83
+[t+17.830837s][T42456] [BOARD] Azera Parrot COM4 reg index=1 value=00 lcr=83
+[t+17.830842s][T42456] [BOARD] Azera Parrot COM4 reg index=3 value=03 lcr=03
+[t+17.831186s][T42456] [BOARD] Azera OEM init pc=40028C1C r0=00630B03 r1=00000003 r2=0002FF00 r3=00000001 r4=00031400 r5=00000000 lr=0001388C target=00000000
+[t+17.831210s][T42456] [BOARD] Azera OEM init pc=40028C38 r0=0002F9C8 r1=00630B03 r2=00000000 r3=00000001 r4=00000003 r5=00000000 lr=40028C38 target=00000000
+[t+17.831243s][T42456] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5BEFB60 r2=0002FF00 r3=00000001 r4=00000003 r5=00000000 lr=840224C0 target=00000000
+[t+17.831257s][T42456] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5BEFB60 r2=00630B03 r3=00630B03 r4=00031400 r5=00000000 lr=0001388C target=00000000
+[t+17.831574s][T42456] [BOARD] Azera OEM init pc=40028C1C r0=00640B03 r1=00000003 r2=0002FF00 r3=00000001 r4=00031420 r5=00000000 lr=0001388C target=00000000
+[t+17.831592s][T42456] [BOARD] Azera OEM init pc=40028C38 r0=0002F9C8 r1=00640B03 r2=00000000 r3=00000001 r4=00000003 r5=00000000 lr=40028C38 target=00000000
+[t+17.831612s][T42456] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5BEFB60 r2=0002FF00 r3=00000001 r4=00000003 r5=00000000 lr=840224C0 target=00000000
+[t+17.831626s][T42456] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5BEFB60 r2=00640B03 r3=00640B03 r4=00031420 r5=00000000 lr=0001388C target=00000000
+[t+19.096183s][T42456] [BOARD] Azera OEM init pc=40028C1C r0=005E0D03 r1=00000003 r2=000CFF00 r3=00000001 r4=000D4E40 r5=000D0B60 lr=0007EA70 target=00000000
+[t+19.096220s][T42456] [BOARD] Azera OEM init pc=40028C38 r0=000CFCE4 r1=005E0D03 r2=00000000 r3=00000001 r4=00000003 r5=000D0B60 lr=40028C38 target=00000000
+[t+19.096247s][T42456] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C2FE60 r2=000CFF00 r3=00000001 r4=00000003 r5=000D0B60 lr=840224C0 target=00000000
+[t+19.096314s][T42456] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C2FE60 r2=005E0D03 r3=005E0D03 r4=000D4E40 r5=000D0B60 lr=0007EA70 target=00000000
+[t+19.096825s][T42456] [BOARD] Azera OEM init pc=40028C1C r0=006A0D03 r1=00000003 r2=000CFF00 r3=00000001 r4=000D4EE0 r5=0009FAA4 lr=0007EA70 target=00000000
+[t+19.096847s][T42456] [BOARD] Azera OEM init pc=40028C38 r0=000CFCE4 r1=006A0D03 r2=00000000 r3=00000001 r4=00000003 r5=0009FAA4 lr=40028C38 target=00000000
+[t+19.096884s][T42456] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C2FE60 r2=000CFF00 r3=00000001 r4=00000003 r5=0009FAA4 lr=840224C0 target=00000000
+[t+19.096900s][T42456] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C2FE60 r2=006A0D03 r3=006A0D03 r4=000D4EE0 r5=0009FAA4 lr=0007EA70 target=00000000
+[t+19.131492s][T42456] [NKDBG] UART3: unable to open database fileunable to open database fileunable to open database fileunable to open database fileCSQLiteDB::ERROR ! Please open database! 
+[t+19.131584s][T42456] [NKDBG] UART3: CSQLiteDB::ERROR ! Please open database! 
+[t+19.131645s][T42456] [NKDBG] UART3: CSQLiteDB::ERROR ! Please open database! 
+[t+19.131702s][T42456] [NKDBG] UART3: CSQLiteDB::ERROR ! Please open database! 
+[t+19.363196s][T42456] [BOARD] Azera OEM init pc=40028C1C r0=00830D03 r1=00000000 r2=000CFF00 r3=00000001 r4=00830D03 r5=002E5BE0 lr=40CF295C target=00000000
+[t+19.363229s][T42456] [BOARD] Azera OEM init pc=40028C38 r0=000CFC00 r1=00830D03 r2=00000000 r3=00000001 r4=00000000 r5=002E5BE0 lr=40028C38 target=00000000
+[t+19.363503s][T42456] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C2FE60 r2=000CFF00 r3=00000001 r4=00000000 r5=002E5BE0 lr=840224C0 target=00000000
+[t+19.363523s][T42456] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C2FE60 r2=00830D03 r3=00830D03 r4=00830D03 r5=002E5BE0 lr=40CF295C target=00000000
+[t+19.370817s][T42456] [BOARD] Azera OEM init pc=40028C1C r0=00940D03 r1=00000003 r2=000CFF00 r3=00000001 r4=002EBCA0 r5=000B5A64 lr=0007EA70 target=00000000
+[t+19.370854s][T42456] [BOARD] Azera OEM init pc=40028C38 r0=000CFCE4 r1=00940D03 r2=00000000 r3=00000001 r4=00000003 r5=000B5A64 lr=40028C38 target=00000000
+[t+19.370887s][T42456] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C2FE60 r2=000CFF00 r3=00000001 r4=00000003 r5=000B5A64 lr=840224C0 target=00000000
+[t+19.370903s][T42456] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C2FE60 r2=00940D03 r3=00940D03 r4=002EBCA0 r5=000B5A64 lr=0007EA70 target=00000000
+[t+19.371404s][T42456] [BOARD] Azera OEM init pc=40028C1C r0=009D0D03 r1=00000003 r2=000CFF00 r3=00000001 r4=002EBD40 r5=0009FAA4 lr=0007EA70 target=00000000
+[t+19.371427s][T42456] [BOARD] Azera OEM init pc=40028C38 r0=000CFCE4 r1=009D0D03 r2=00000000 r3=00000001 r4=00000003 r5=0009FAA4 lr=40028C38 target=00000000
+[t+19.371453s][T42456] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C2FE60 r2=000CFF00 r3=00000001 r4=00000003 r5=0009FAA4 lr=840224C0 target=00000000
+[t+19.371466s][T42456] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C2FE60 r2=009D0D03 r3=009D0D03 r4=002EBD40 r5=0009FAA4 lr=0007EA70 target=00000000
+[t+19.373247s][T42456] [BOARD] Azera OEM init pc=40028C1C r0=00A90D03 r1=00000003 r2=000CFF00 r3=00000001 r4=00306460 r5=00330000 lr=0007EA70 target=00000000
+[t+19.373268s][T42456] [BOARD] Azera OEM init pc=40028C38 r0=000CFCDC r1=00A90D03 r2=00000000 r3=00000001 r4=00000003 r5=00330000 lr=40028C38 target=00000000
+[t+19.373305s][T42456] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C2FE60 r2=000CFF00 r3=00000001 r4=00000003 r5=00330000 lr=840224C0 target=00000000
+[t+19.373323s][T42456] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C2FE60 r2=00A90D03 r3=00A90D03 r4=00306460 r5=00330000 lr=0007EA70 target=00000000
+[t+19.373693s][T42456] [BOARD] Azera OEM init pc=40028C1C r0=00B30D03 r1=00000003 r2=000CFF00 r3=00000001 r4=00306500 r5=0009FAA4 lr=0007EA70 target=00000000
+[t+19.373714s][T42456] [BOARD] Azera OEM init pc=40028C38 r0=000CFCDC r1=00B30D03 r2=00000000 r3=00000001 r4=00000003 r5=0009FAA4 lr=40028C38 target=00000000
+[t+19.373745s][T42456] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C2FE60 r2=000CFF00 r3=00000001 r4=00000003 r5=0009FAA4 lr=840224C0 target=00000000
+[t+19.373763s][T42456] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C2FE60 r2=00B30D03 r3=00B30D03 r4=00306500 r5=0009FAA4 lr=0007EA70 target=00000000
+[t+19.377876s][T42456] [BOARD] Azera OEM init pc=40028C1C r0=00C30D03 r1=00000003 r2=000CFF00 r3=00000001 r4=00306A20 r5=00000000 lr=0007EA70 target=00000000
+[t+19.377902s][T42456] [BOARD] Azera OEM init pc=40028C38 r0=000CFCEC r1=00C30D03 r2=00000000 r3=00000001 r4=00000003 r5=00000000 lr=40028C38 target=00000000
+[t+19.377936s][T42456] [BOARD] Azera OEM init pc=40028C54 r0=00000001 r1=D5C2FE60 r2=000CFF00 r3=00000001 r4=00000003 r5=00000000 lr=840224C0 target=00000000
+[t+19.377954s][T42456] [BOARD] Azera OEM init pc=40028C78 r0=00000001 r1=D5C2FE60 r2=00C30D03 r3=00C30D03 r4=00306A20 r5=00000000 lr=0007EA70 target=00000000
+[t+21.323179s][T42456] [NKDBG] UART3: BTTAKE t=10941 Bluetooth: bridge btNeoP started, ms after HGaPcomH 0
+[t+21.620891s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=70023640 C9
+[t+21.621083s][T42456] [NKDBG] UART3: UCOMSIM: PCom registered; running script
+[t+21.621416s][T42456] [NKDBG] UART3: UCOMSIM: no script
+[t+21.622599s][T42456] [NKDBG] UART3: [08:00:10.000][LPHDR][BlueToothReset]reset.......!!
+[t+21.676599s][T42456] [GUEST_HOST] Azera legacy autorun result ticket=1 ok=1 error=0
+[t+21.832189s][T42456] [BOARD] Azera Parrot COM4 reset pin=92 level=1
+[t+22.263119s][T42456] [NKDBG] UART3: CSQLiteDB::ERROR ! Please open database! 
+[t+22.263214s][T42456] [NKDBG] UART3: CSQLiteDB::ERROR ! Please open database! 
+[t+22.263279s][T42456] [NKDBG] UART3: CSQLiteDB::ERROR ! Please open database! 
+[t+22.265758s][T42456] [NKDBG] UART3: ABH: entering owner setup
+[t+22.267475s][T42456] [NKDBG] UART3: ABH: checking anchor 0001100C
+[t+22.267567s][T42456] [NKDBG] UART3: ABH: checking anchor 00065480
+[t+22.267620s][T42456] [NKDBG] UART3: ABH: checking anchor 00066734
+[t+22.267668s][T42456] [NKDBG] UART3: ABH: checking anchor 00069770
+[t+22.268925s][T42456] [NKDBG] UART3: ABH: checking anchor 0006D59C
+[t+22.270185s][T42456] [NKDBG] UART3: ABH: checking anchor 00069408
+[t+22.270242s][T42456] [NKDBG] UART3: ABH: checking anchor 0006DC3C
+[t+22.270293s][T42456] [NKDBG] UART3: ABH: checking anchor 00068EE0
+[t+22.271530s][T42456] [NKDBG] UART3: ABH: checking anchor 00088B04
+[t+22.271585s][T42456] [NKDBG] UART3: ABH: checking anchor 0008EA10
+[t+22.271633s][T42456] [NKDBG] UART3: ABH: checking anchor 00089A3C
+[t+22.271681s][T42456] [NKDBG] UART3: ABH: checking anchor 00089A98
+[t+22.271727s][T42456] [NKDBG] UART3: ABH: checking anchor 00088588
+[t+22.271774s][T42456] [NKDBG] UART3: ABH: checking anchor 0008EB98
+[t+22.271830s][T42456] [NKDBG] UART3: ABH: verified owner endpoint on HMI thread
+[t+22.417116s][T42456] [NKDBG] UART3: BTTAKE t=11193 Bluetooth: G Market control ready after ms 294
+[t+22.442620s][T42456] [NKDBG] UART3: ABPROBE: IPC ping 40000001
+[t+22.443528s][T42456] [NKDBG] UART3: ABPROBE: state field0 40000000
+[t+22.444074s][T42456] [NKDBG] UART3: ABPROBE: unsupported opcode 00000007
+[t+22.444408s][T42456] [NKDBG] UART3: ABPROBE: bad magic 00000002
+[t+22.444462s][T42456] [NKDBG] UART3: ABPROBE: completed; no playback or phone action sent
+[t+22.787024s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+22.787081s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+22.787103s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+22.787114s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+22.787126s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PSTU\r\n\r\n*PBDADDR:001E4C112233\r\n banner=1
+[t+22.787301s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=1
+[t+22.787324s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=2
+[t+22.787332s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2A n=3
+[t+22.787340s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=50 n=4
+[t+22.787349s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=53 n=5
+[t+22.787354s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=54 n=6
+[t+22.787359s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=55 n=7
+[t+22.787365s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=8
+[t+22.787371s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=9
+[t+22.787378s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=10
+[t+22.787385s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=11
+[t+22.787391s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2A n=12
+[t+22.787413s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=50 n=13
+[t+22.787422s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=42 n=14
+[t+22.787427s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=44 n=15
+[t+22.787432s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=41 n=16
+[t+22.787437s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=44 n=17
+[t+22.787441s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=44 n=18
+[t+22.787446s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=52 n=19
+[t+22.787451s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=3A n=20
+[t+22.787458s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=21
+[t+22.787463s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=22
+[t+22.787468s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=31 n=23
+[t+22.787518s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=45 n=24
+[t+22.787536s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=34 n=25
+[t+22.787597s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=43 n=26
+[t+22.787617s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=31 n=27
+[t+22.787626s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=31 n=28
+[t+22.787634s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=32 n=29
+[t+22.787641s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=32 n=30
+[t+22.787648s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=33 n=31
+[t+22.787656s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=33 n=32
+[t+22.787664s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=33
+[t+22.787672s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+22.787681s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+22.787689s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=34
+[t+22.798481s][T42456] [NKDBG] UART3: \x1B[36m[00:00:11.000][NONE][BLUETOOTH]::Normal Power On Invoked..!!\x1B[0m
+[t+22.800829s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 D00126
+[t+22.908196s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0005B79F
+[t+22.908224s][T42456] [BOARD] Azera timer event nowNs=11435089111 pc=8402767C cpsr=80000013
+[t+23.808768s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=41 lcr=03
+[t+23.808800s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=54 lcr=03
+[t+23.808808s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=2B lcr=03
+[t+23.808814s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=43 lcr=03
+[t+23.808819s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=47 lcr=03
+[t+23.808827s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=4D lcr=03
+[t+23.808835s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=49 lcr=03
+[t+23.808840s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=0D lcr=03
+[t+23.808861s][T42456] [BOARD] Azera Parrot COM4 host=AT+CGMI matched=1 line=1
+[t+23.808869s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+23.808875s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+23.808899s][T42456] [BOARD] Azera Parrot COM4 module=\r\n+CGMI:PARROT\r\n\r\nOK\r\n
+[t+23.808991s][T42456] [BOARD] Azera Parrot COM4 reg index=1 value=0F lcr=03
+[t+23.809039s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=35
+[t+23.809063s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=36
+[t+23.809077s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2B n=37
+[t+23.809082s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=43 n=38
+[t+23.809087s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=47 n=39
+[t+23.809092s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=4D n=40
+[t+23.809097s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=49 n=41
+[t+23.809102s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=3A n=42
+[t+23.809106s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=50 n=43
+[t+23.809111s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=41 n=44
+[t+23.809116s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=52 n=45
+[t+23.809162s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=52 n=46
+[t+23.809179s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=4F n=47
+[t+23.809186s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=54 n=48
+[t+23.809191s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=49
+[t+23.809196s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=50
+[t+23.809201s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=51
+[t+23.809206s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=52
+[t+23.809210s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=4F n=53
+[t+23.809231s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=4B n=54
+[t+23.809241s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=55
+[t+23.809248s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=56
+[t+23.809259s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+23.809268s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+23.809334s][T42456] [BOARD] Azera Parrot COM4 reg index=1 value=0D lcr=03
+[t+23.818840s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=41 lcr=03
+[t+23.818869s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=54 lcr=03
+[t+23.818876s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=2A lcr=03
+[t+23.818881s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=50 lcr=03
+[t+23.818886s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=50 lcr=03
+[t+23.818891s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=41 lcr=03
+[t+23.818896s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=55 lcr=03
+[t+23.818900s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=3F lcr=03
+[t+23.818905s][T42456] [BOARD] Azera Parrot COM4 reg index=0 value=0D lcr=03
+[t+23.818911s][T42456] [BOARD] Azera Parrot COM4 host=AT*PPAU? matched=1 line=2
+[LOG] Category BOARD suppressed on stdout (flood: 51 lines/sec). Log file unaffected.
+[t+23.890357s][T42456] [NKDBG] UART3: \x1B[36m[00:00:11.000][NONE][BLUETOOTH]::Firmware Version is 3 . xx..!!\x1B[0m
+[t+24.040305s][T42456] [GUEST_HOST] Azera guest process pid=00400002 name=NK.EXE threads=96
+[t+24.040329s][T42456] [GUEST_HOST] Azera guest process pid=01770002 name=udevice.exe threads=5
+[t+24.040336s][T42456] [GUEST_HOST] Azera guest process pid=01A20002 name=udevice.exe threads=1
+[t+24.040342s][T42456] [GUEST_HOST] Azera guest process pid=031D0002 name=udevice.exe threads=1
+[t+24.040346s][T42456] [GUEST_HOST] Azera guest process pid=04770002 name=servicesd.exe threads=6
+[t+24.040352s][T42456] [GUEST_HOST] Azera guest process pid=04CC0002 name=explorer.exe threads=4
+[t+24.040357s][T42456] [GUEST_HOST] Azera guest process pid=05350002 name=BtTakeTest.exe threads=1
+[t+24.040362s][T42456] [GUEST_HOST] Azera guest process pid=05800002 name=AbStartupProbe.exe threads=2
+[t+24.040367s][T42456] [GUEST_HOST] Azera guest process pid=05890002 name=HGaPcomH.exe threads=3
+[t+24.040372s][T42456] [GUEST_HOST] Azera guest process pid=059D0002 name=btNeoP.exe threads=10
+[t+24.426637s][T42456] [NKDBG] UART3: Soft_Reset
+[t+24.426701s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+24.500786s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9026901
+[t+24.501477s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 D4010B
+[t+24.579177s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+26.062561s][T42456] [GUEST_HOST] Azera guest window hwnd=70023F20 pid=059D0002 visible=0 title=
+[t+26.062592s][T42456] [GUEST_HOST] Azera guest window hwnd=70027220 pid=059D0002 visible=0 title=AzeraBtOwnerBridge1
+[t+26.062600s][T42456] [GUEST_HOST] Azera guest window hwnd=70027100 pid=059D0002 visible=0 title=IDC_SHOT_BTMP3
+[t+26.062607s][T42456] [GUEST_HOST] Azera guest window hwnd=70027020 pid=059D0002 visible=0 title=IDC_SHOT_BTMAIN
+[t+26.062612s][T42456] [GUEST_HOST] Azera guest window hwnd=70026F40 pid=059D0002 visible=0 title=IDC_SHOT_BTOSD
+[t+26.062617s][T42456] [GUEST_HOST] Azera guest window hwnd=70026D60 pid=059D0002 visible=0 title=IDC_SHOT_BTMSG
+[t+26.062622s][T42456] [GUEST_HOST] Azera guest window hwnd=70022480 pid=04CC0002 visible=0 title=
+[t+26.062627s][T42456] [GUEST_HOST] Azera guest window hwnd=700222A0 pid=04CC0002 visible=1 title=
+[t+26.062633s][T42456] [GUEST_HOST] Azera guest window hwnd=700225A0 pid=04CC0002 visible=0 title=Task Manager
+[t+26.062637s][T42456] [GUEST_HOST] Azera guest window hwnd=700217C0 pid=04CC0002 visible=0 title=
+[t+26.062642s][T42456] [GUEST_HOST] Azera guest window hwnd=70021640 pid=04CC0002 visible=1 title=
+[t+26.062647s][T42456] [GUEST_HOST] Azera guest window hwnd=70023800 pid=05890002 visible=0 title=
+[t+26.062652s][T42456] [GUEST_HOST] Azera guest window hwnd=70023640 pid=05890002 visible=0 title=
+[t+26.062657s][T42456] [GUEST_HOST] Azera guest window hwnd=70023140 pid=05800002 visible=0 title=UComH
+[t+26.062662s][T42456] [GUEST_HOST] Azera guest window hwnd=70022B60 pid=04CC0002 visible=0 title=Default Ime
+[t+26.062678s][T42456] [GUEST_HOST] Azera guest window hwnd=70021EC0 pid=01770002 visible=0 title=Input Panel
+[t+26.062686s][T42456] [GUEST_HOST] Azera guest window hwnd=70020CE0 pid=01770002 visible=0 title=WinCENotify
+[t+26.062691s][T42456] [GUEST_HOST] Azera guest window hwnd=700207E0 pid=00400002 visible=0 title=CursorWindow
+[t+28.883076s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00073801
+[t+28.883107s][T42456] [BOARD] Azera timer event nowNs=14438079838 pc=84027880 cpsr=80000013
+[t+29.667292s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=34
+[t+29.667323s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+29.667332s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+29.667341s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+29.667435s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=413
+[t+29.667452s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=414
+[t+29.667458s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2A n=415
+[t+29.667463s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=50 n=416
+[t+29.667468s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=49 n=417
+[t+29.667472s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=4E n=418
+[t+29.667477s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=44 n=419
+[t+29.667482s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=3A n=420
+[t+29.667502s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=421
+[t+29.667510s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=422
+[t+29.667517s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=423
+[t+29.667523s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=424
+[t+29.667529s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=425
+[t+29.667534s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=426
+[t+29.667541s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=427
+[t+29.667548s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=428
+[t+29.667567s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=27 n=429
+[t+29.667578s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=430
+[t+29.667587s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=431
+[t+29.667601s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=432
+[t+29.667610s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=433
+[t+29.667615s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=27 n=434
+[t+29.667620s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=435
+[t+29.667624s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=436
+[t+29.667629s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=437
+[t+29.667634s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=438
+[t+29.667639s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=439
+[t+29.667643s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=440
+[t+29.667648s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=441
+[t+29.667653s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=442
+[t+29.667658s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=443
+[t+29.667726s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=444
+[t+29.667733s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=4F n=445
+[t+29.667738s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=4B n=446
+[t+29.667743s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=447
+[t+29.667748s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=448
+[t+29.667760s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+29.667770s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+30.837420s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0007B821
+[t+30.837462s][T42456] [BOARD] Azera timer event nowNs=15439056398 pc=84027790 cpsr=80000113
+[t+31.586045s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=35
+[t+31.586077s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+31.586085s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+31.586093s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+31.586190s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=449
+[t+31.586206s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=450
+[t+31.586212s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2A n=451
+[t+31.586217s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=50 n=452
+[t+31.586222s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=49 n=453
+[t+31.586227s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=4E n=454
+[t+31.586232s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=44 n=455
+[t+31.586252s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=3A n=456
+[t+31.586260s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=457
+[t+31.586265s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=458
+[t+31.586272s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=459
+[t+31.586277s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=460
+[t+31.586284s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=461
+[t+31.586289s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=462
+[t+31.586294s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=463
+[t+31.586301s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=464
+[t+31.586319s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=27 n=465
+[t+31.586328s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=466
+[t+31.586341s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=467
+[t+31.586348s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=468
+[t+31.586353s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=469
+[t+31.586358s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=27 n=470
+[t+31.586363s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=471
+[t+31.586468s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=472
+[t+31.586482s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=473
+[t+31.586488s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=474
+[t+31.586493s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=475
+[t+31.586498s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=476
+[t+31.586502s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=477
+[t+31.586507s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=478
+[t+31.586512s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=479
+[t+31.586517s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=480
+[t+31.586521s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=4F n=481
+[t+31.586526s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=4B n=482
+[t+31.586531s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=483
+[t+31.586536s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=484
+[t+31.586559s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+31.586570s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+32.807355s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00083842
+[t+32.807393s][T42456] [BOARD] Azera timer event nowNs=16440063481 pc=8400C348 cpsr=60000093
+[t+33.327761s][T42456] [NKDBG] UART3: Soft_Reset
+[t+33.327810s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+33.515128s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=36
+[t+34.833628s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+34.833699s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+34.833758s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+34.834100s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0D n=485
+[t+34.834125s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=0A n=486
+[t+34.834140s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2A n=487
+[t+34.834152s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=50 n=488
+[t+34.834165s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=49 n=489
+[t+34.834179s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=4E n=490
+[t+34.834189s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=44 n=491
+[t+34.834196s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=3A n=492
+[t+34.834203s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=493
+[t+34.834213s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=494
+[t+34.834224s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=495
+[t+34.834234s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=496
+[t+34.834249s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=497
+[t+34.834291s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=498
+[t+34.834313s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=499
+[t+34.834320s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=500
+[t+34.834328s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=27 n=501
+[t+34.834335s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=502
+[t+34.834342s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=503
+[t+34.834348s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=504
+[t+34.834357s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=505
+[t+34.834366s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=27 n=506
+[t+34.834374s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=507
+[t+34.834383s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=508
+[t+34.834390s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=509
+[t+34.834399s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=510
+[t+34.834408s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=2C n=511
+[t+34.834415s][T42456] [BOARD] Azera Parrot COM4 guest-read byte=30 n=512
+[t+34.834525s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+34.834540s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+35.623816s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020B0B
+[t+35.624500s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020B
+[t+35.625250s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020B
+[t+36.100108s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0008B863
+[t+36.100141s][T42456] [BOARD] Azera timer event nowNs=17441070560 pc=840276B4 cpsr=80000113
+[t+36.758461s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=37
+[t+36.758496s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+36.758505s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+36.758514s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+36.758631s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+36.758647s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+37.351462s][T42456] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+37.351495s][T42456] [BOARD] Azera timer event nowNs=18082946778 pc=8402767C cpsr=80000113
+[t+37.351529s][T42456] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+37.351539s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+37.351545s][T42456] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+37.351550s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+37.351554s][T42456] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+37.351560s][T42456] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+37.351565s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+37.352086s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+38.086588s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00093884
+[t+38.086616s][T42456] [BOARD] Azera timer event nowNs=18442077640 pc=FFFFCBD4 cpsr=80000113
+[t+38.819369s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=38
+[t+38.819400s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+38.819424s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+38.819442s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+38.819560s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+38.819577s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+40.157854s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0009B8A5
+[t+40.157891s][T42456] [BOARD] Azera timer event nowNs=19443084723 pc=FFFFCBD4 cpsr=80000013
+[t+40.747267s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=39
+[t+40.747307s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+40.747316s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+40.747324s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+40.747436s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+40.747456s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+42.116439s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000A38C5
+[t+42.116476s][T42456] [BOARD] Azera timer event nowNs=20444061281 pc=840276B4 cpsr=80000113
+[t+42.672100s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=40
+[t+42.672134s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+42.672155s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+42.672178s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+42.672309s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+42.672327s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+43.653830s][T42456] [NKDBG] UART3: Soft_Reset
+[t+43.653880s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+44.080147s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000AB8E6
+[t+44.080183s][T42456] [BOARD] Azera timer event nowNs=21445068360 pc=FFFFCBD4 cpsr=80000113
+[t+44.601430s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=41
+[t+44.601470s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+44.601545s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+44.601569s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+44.601695s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+44.601711s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+45.528253s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020B0B
+[t+45.528936s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020B
+[t+45.529665s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020B
+[t+46.040460s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000B3907
+[t+46.040491s][T42456] [BOARD] Azera timer event nowNs=22446075443 pc=8401FEE0 cpsr=80000113
+[t+46.504042s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=42
+[t+46.746916s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+46.747024s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+46.747043s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+46.747202s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+46.747216s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+48.231920s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000BB928
+[t+48.231957s][T42456] [BOARD] Azera timer event nowNs=23447082530 pc=FFFFCBD4 cpsr=80000113
+[t+48.657403s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=43
+[t+48.657438s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+48.657497s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+48.657522s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+48.657650s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+48.657668s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+49.136985s][T42456] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+49.137014s][T42456] [BOARD] Azera timer event nowNs=23913024910 pc=840277CC cpsr=80000113
+[t+49.137083s][T42456] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+49.137097s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+49.137103s][T42456] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+49.137108s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+49.137113s][T42456] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+49.137118s][T42456] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+49.137123s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+49.137518s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+50.197949s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000C3948
+[t+50.197982s][T42456] [BOARD] Azera timer event nowNs=24448059083 pc=FFFFCBD4 cpsr=80000113
+[t+50.594124s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=44
+[t+50.594161s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+50.594171s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+50.594182s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+50.594289s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+50.594304s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+52.175234s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000CB948
+[t+52.175269s][T42456] [BOARD] Azera timer event nowNs=25448059098 pc=840277CC cpsr=80000113
+[t+52.532883s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=45
+[t+52.532925s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+52.532938s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+52.532950s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+52.533070s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+52.533088s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+52.778714s][T42456] [NKDBG] UART3: Soft_Reset
+[t+52.778763s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+54.217184s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000D398A
+[t+54.217222s][T42456] [BOARD] Azera timer event nowNs=26450073245 pc=84027780 cpsr=80000113
+[t+54.527827s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=46
+[t+54.527858s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+54.527866s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+54.527874s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+54.527986s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+54.528001s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+55.588436s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020B0B
+[t+55.589158s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020B
+[t+55.589895s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020B
+[t+56.151665s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000DB9AA
+[t+56.151695s][T42456] [BOARD] Azera timer event nowNs=27451049818 pc=FFFFCBD4 cpsr=80000013
+[t+56.419431s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=47
+[t+56.419468s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+56.419489s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+56.419503s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+56.419618s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+56.419634s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+58.179286s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000E39CB
+[t+58.179316s][T42456] [BOARD] Azera timer event nowNs=28452056888 pc=FFFFCBD4 cpsr=80000113
+[t+58.420307s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=48
+[t+58.420347s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+58.420357s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+58.420368s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+58.420512s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+58.420530s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+60.148619s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000EB9EC
+[t+60.148648s][T42456] [BOARD] Azera timer event nowNs=29453063966 pc=84022998 cpsr=60000193
+[t+60.335257s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=49
+[t+60.335289s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+60.335298s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+60.335329s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+60.335456s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+60.335471s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+60.736230s][T42456] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+60.736494s][T42456] [BOARD] Azera timer event nowNs=29743103028 pc=8400C348 cpsr=60000093
+[t+60.736556s][T42456] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+60.736570s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+60.736641s][T42456] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+60.736650s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+60.736656s][T42456] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+60.736662s][T42456] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+60.736669s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+60.737133s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+61.817106s][T42456] [NKDBG] UART3: Soft_Reset
+[t+61.817162s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+62.199016s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000F3A0D
+[t+62.199049s][T42456] [BOARD] Azera timer event nowNs=30454071056 pc=8400BE7C cpsr=80000013
+[t+62.370528s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=50
+[t+62.370567s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+62.370627s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+62.370652s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+62.370784s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+62.370803s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+64.215439s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=000FBA2E
+[t+64.215471s][T42456] [BOARD] Azera timer event nowNs=31455078126 pc=FFFFCBD4 cpsr=80000113
+[t+64.326622s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=51
+[t+64.326660s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+64.326681s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+64.326694s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+64.326810s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+64.326827s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+65.540114s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020B0B
+[t+65.540869s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020B
+[t+65.541630s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020B
+[t+66.176014s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00103A4E
+[t+66.176051s][T42456] [BOARD] Azera timer event nowNs=32456054690 pc=8402767C cpsr=80000113
+[t+66.250632s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=52
+[t+66.250669s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+66.250679s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+66.250690s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+66.250806s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+66.250823s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+68.157483s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0010BA6F
+[t+68.157515s][T42456] [BOARD] Azera timer event nowNs=33457061781 pc=FFFFCBD4 cpsr=80000013
+[t+68.193163s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=53
+[t+68.193203s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+68.193211s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+68.193220s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+68.193338s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+68.193355s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+70.096820s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=54
+[t+70.096855s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+70.096863s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+70.096872s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+70.096979s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+70.096995s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+70.101059s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00113A90
+[t+70.101082s][T42456] [BOARD] Azera timer event nowNs=34458068850 pc=84027880 cpsr=80000013
+[t+70.775084s][T42456] [NKDBG] UART3: Soft_Reset
+[t+70.775133s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+72.052392s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=55
+[t+72.052432s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+72.052440s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+72.052448s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+72.052560s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+72.052575s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+72.095117s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0011BAB1
+[t+72.095148s][T42456] [BOARD] Azera timer event nowNs=35459075928 pc=8401FF04 cpsr=80000013
+[t+72.310682s][T42456] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+72.310715s][T42456] [BOARD] Azera timer event nowNs=35573181153 pc=840229A8 cpsr=80000113
+[t+72.310766s][T42456] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+72.310784s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+72.310794s][T42456] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+72.310803s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+72.310810s][T42456] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+72.310817s][T42456] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+72.310823s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+72.311202s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+73.269622s][T42456] [NKDBG] UART3: BTTAKE t=36042 check: module state 1
+[t+73.271327s][T42456] [NKDBG] UART3: BTTAKE t=36042 check: snapshot ok ms=0 module=1 count=0 pin_mode=0 pin=0
+[t+73.277870s][T42456] [NKDBG] UART3: BTTAKE t=36043 check: 18 single STATE reads ms=1
+[t+73.279141s][T42456] [NKDBG] UART3: BTTAKE t=36043 check: add device result 1
+[t+73.279595s][T42456] [BOARD] Azera Parrot COM4 host=AT*PSDM=1 matched=1 line=56
+[t+73.279616s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+73.279636s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+73.279648s][T42456] [BOARD] Azera Parrot COM4 module=\r\nOK\r\n
+[t+73.279764s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+73.279782s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+73.298713s][T42456] [BOARD] Azera Parrot COM4 host=AT*PSCA=1 matched=1 line=57
+[t+73.298753s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+73.298813s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+73.298838s][T42456] [BOARD] Azera Parrot COM4 module=\r\nOK\r\n
+[t+73.298961s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+73.298977s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+74.052306s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=58
+[t+74.052340s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+74.052365s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+74.052385s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+74.052502s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+74.052518s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+74.132540s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00123AD2
+[t+74.132580s][T42456] [BOARD] Azera timer event nowNs=36460083010 pc=8402767C cpsr=80000113
+[t+75.383442s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020A0B
+[t+75.384143s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020A
+[t+75.384876s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020A
+[t+75.918808s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=59
+[t+75.918845s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+75.918869s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+75.918886s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+75.919007s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+75.919024s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+76.044629s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0012BAF2
+[t+76.044658s][T42456] [BOARD] Azera timer event nowNs=37461059571 pc=840229A4 cpsr=80000113
+[t+77.801458s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=60
+[t+77.801500s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+77.801530s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+77.801552s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+77.801703s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+77.801720s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+77.958278s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00133B13
+[t+77.958313s][T42456] [BOARD] Azera timer event nowNs=38462066656 pc=8400BE7C cpsr=80000013
+[t+79.078481s][T42456] [NKDBG] UART3: BTTAKE t=39044 check: cancel result 1
+[t+79.078940s][T42456] [BOARD] Azera Parrot COM4 host=AT*PSDM=0 matched=1 line=61
+[t+79.078961s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+79.078973s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+79.078984s][T42456] [BOARD] Azera Parrot COM4 module=\r\nOK\r\n
+[t+79.079145s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+79.079163s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+79.626621s][T42456] [NKDBG] UART3: Soft_Reset
+[t+79.626672s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+79.702631s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=62
+[t+79.702671s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+79.702685s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+79.702709s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+79.702853s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+79.702870s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+79.902391s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0013BB34
+[t+79.902429s][T42456] [BOARD] Azera timer event nowNs=39463073731 pc=8401FF44 cpsr=60000193
+[t+81.608249s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=63
+[t+81.608283s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+81.608292s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+81.608300s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+81.608407s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+81.608422s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+81.844477s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00143B54
+[t+81.844508s][T42456] [BOARD] Azera timer event nowNs=40464050296 pc=8401FED4 cpsr=80000113
+[t+82.979512s][T42456] [NKDBG] UART3: BTTAKE t=41045 end: state 3
+[t+82.991328s][T42456] [NKDBG] UART3: BTTAKE t=41047 process NK.EXE
+[t+82.991719s][T42456] [NKDBG] UART3: BTTAKE t=41047 process udevice.exe
+[t+82.992036s][T42456] [NKDBG] UART3: BTTAKE t=41047 process udevice.exe
+[t+82.992355s][T42456] [NKDBG] UART3: BTTAKE t=41047 process udevice.exe
+[t+82.992681s][T42456] [NKDBG] UART3: BTTAKE t=41047 process servicesd.exe
+[t+82.992995s][T42456] [NKDBG] UART3: BTTAKE t=41047 process explorer.exe
+[t+82.993314s][T42456] [NKDBG] UART3: BTTAKE t=41047 process BtTakeTest.exe
+[t+82.993643s][T42456] [NKDBG] UART3: BTTAKE t=41047 process AbStartupProbe.exe
+[t+82.993957s][T42456] [NKDBG] UART3: BTTAKE t=41048 process HGaPcomH.exe
+[t+82.994269s][T42456] [NKDBG] UART3: BTTAKE t=41048 process btNeoP.exe
+[t+82.996529s][T42456] [NKDBG] UART3: BTTAKE t=41048 DONE
+[t+83.524568s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=64
+[t+83.524602s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+83.524610s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+83.524618s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+83.524979s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+83.524999s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+83.679549s][T42456] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+83.679581s][T42456] [BOARD] Azera timer event nowNs=41403259283 pc=8400C574 cpsr=60000193
+[t+83.679638s][T42456] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+83.679648s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+83.679654s][T42456] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+83.679674s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+83.679684s][T42456] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+83.679690s][T42456] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+83.679695s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+83.680479s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+83.797614s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0014BB76
+[t+83.797651s][T42456] [BOARD] Azera timer event nowNs=41465087891 pc=8401FF44 cpsr=60000093
+[t+85.035438s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020A0B
+[t+85.036160s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020A
+[t+85.036916s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020A
+[t+85.420480s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=65
+[t+85.420514s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+85.420523s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+85.420530s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+85.420636s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+85.420651s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+85.728292s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00153B96
+[t+85.728321s][T42456] [BOARD] Azera timer event nowNs=42466064458 pc=8401FED4 cpsr=80000113
+[t+87.283578s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=66
+[t+87.283614s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+87.283661s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+87.283685s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+87.283800s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+87.283816s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+87.621791s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0015BBB7
+[t+87.621820s][T42456] [BOARD] Azera timer event nowNs=43467071535 pc=84027874 cpsr=80000113
+[t+88.329109s][T42456] [NKDBG] UART3: Soft_Reset
+[t+88.329161s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+89.126553s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=67
+[t+89.126592s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+89.126616s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+89.126640s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+89.126765s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+89.126785s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+89.498828s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00163BD8
+[t+89.498865s][T42456] [BOARD] Azera timer event nowNs=44468078615 pc=84022998 cpsr=60000193
+[t+90.987530s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=68
+[t+90.987573s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+90.987582s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+90.987591s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+90.987711s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+90.987726s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+91.400182s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0016BBF8
+[t+91.400217s][T42456] [BOARD] Azera timer event nowNs=45469055178 pc=84022EC8 cpsr=60000193
+[t+92.815421s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=69
+[t+92.815480s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+92.815507s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+92.815534s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+92.815682s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+92.815697s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+93.268180s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00173C19
+[t+93.268219s][T42456] [BOARD] Azera timer event nowNs=46470062256 pc=8402779C cpsr=80000013
+[t+94.415808s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020A0B
+[t+94.416727s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020A
+[t+94.417710s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020A
+[t+94.662344s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=70
+[t+94.662380s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+94.662401s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+94.662414s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+94.662528s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+94.662545s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+94.708220s][T42456] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+94.708255s][T42456] [BOARD] Azera timer event nowNs=47233337410 pc=FFFFCBD4 cpsr=80000113
+[t+94.708286s][T42456] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+94.708298s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+94.708304s][T42456] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+94.708309s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+94.708314s][T42456] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+94.708321s][T42456] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+94.708345s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+94.708738s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+95.146258s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0017BC3A
+[t+95.146289s][T42456] [BOARD] Azera timer event nowNs=47471069338 pc=84027880 cpsr=80000113
+[t+96.498055s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=71
+[t+96.498093s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+96.498104s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+96.498114s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+96.498243s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+96.498261s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+96.839860s][T42456] [NKDBG] UART3: Soft_Reset
+[t+96.839905s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+97.028688s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00183C5B
+[t+97.028719s][T42456] [BOARD] Azera timer event nowNs=48472076420 pc=8401FED4 cpsr=80000113
+[t+98.349943s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=72
+[t+98.349976s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+98.349988s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+98.349998s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+98.350111s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+98.350125s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+98.915205s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0018BC7C
+[t+98.915238s][T42456] [BOARD] Azera timer event nowNs=49473083498 pc=8401FF10 cpsr=80000013
+[t+100.202290s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=73
+[t+100.202324s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+100.202332s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+100.202341s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+100.202447s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+100.202462s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+100.817306s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00193C9C
+[t+100.817337s][T42456] [BOARD] Azera timer event nowNs=50474060070 pc=FFFFCBD4 cpsr=80000113
+[t+102.068552s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=74
+[t+102.068583s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+102.068592s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+102.068600s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+102.068705s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+102.068720s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+102.731080s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0019BCBD
+[t+102.731119s][T42456] [BOARD] Azera timer event nowNs=51475067141 pc=FFFFCBD4 cpsr=80000013
+[t+103.843633s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020A0B
+[t+103.844325s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020A
+[t+103.845074s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020A
+[t+103.940487s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=75
+[t+103.940519s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+103.940529s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+103.940540s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+103.940645s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+103.940660s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+104.622029s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001A3CDE
+[t+104.622064s][T42456] [BOARD] Azera timer event nowNs=52476074220 pc=840229A4 cpsr=80000113
+[t+105.417814s][T42456] [NKDBG] UART3: Soft_Reset
+[t+105.417863s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+105.737521s][T42456] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+105.737551s][T42456] [BOARD] Azera timer event nowNs=53063415530 pc=8401FEE0 cpsr=80000113
+[t+105.737586s][T42456] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+105.737595s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+105.737600s][T42456] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+105.737606s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+105.737611s][T42456] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+105.737616s][T42456] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+105.737621s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+105.738021s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+105.800846s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=76
+[t+105.800878s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+105.800887s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+105.800895s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+105.801070s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+105.801090s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+106.515144s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001ABCFF
+[t+106.515174s][T42456] [BOARD] Azera timer event nowNs=53477081306 pc=8400C348 cpsr=60000193
+[t+107.690372s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=77
+[t+107.690410s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+107.690421s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+107.690430s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+107.690534s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+107.690549s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+108.464367s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001B3D1F
+[t+108.464404s][T42456] [BOARD] Azera timer event nowNs=54478057863 pc=8401FED4 cpsr=80000013
+[t+109.584758s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=78
+[t+109.584805s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+109.584831s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+109.584854s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+109.584969s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+109.584986s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+110.366164s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001BBD40
+[t+110.366197s][T42456] [BOARD] Azera timer event nowNs=55479064948 pc=8400BE7C cpsr=80000013
+[t+111.409374s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=79
+[t+111.409408s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+111.409417s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+111.409425s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+111.409531s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+111.409546s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+112.225955s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001C3D61
+[t+112.225991s][T42456] [BOARD] Azera timer event nowNs=56480072021 pc=8400C580 cpsr=60000193
+[t+113.227388s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=80
+[t+113.227425s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+113.227452s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+113.227473s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+113.227586s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+113.227602s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+113.277226s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020A0B
+[t+113.277930s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020A
+[t+113.278671s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020A
+[t+113.969671s][T42456] [NKDBG] UART3: Soft_Reset
+[t+113.969723s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+114.084844s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001CBD81
+[t+114.084875s][T42456] [BOARD] Azera timer event nowNs=57481048588 pc=84022EB0 cpsr=60000093
+[t+115.073002s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=81
+[t+115.073035s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+115.073044s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+115.073052s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+115.073155s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+115.073175s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+115.960813s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001D3DA2
+[t+115.960847s][T42456] [BOARD] Azera timer event nowNs=58482055668 pc=8401FED4 cpsr=80000113
+[t+116.727532s][T42456] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+116.727563s][T42456] [BOARD] Azera timer event nowNs=58893493656 pc=FFFFCBD4 cpsr=80000013
+[t+116.727597s][T42456] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+116.727606s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+116.727612s][T42456] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+116.727617s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+116.727638s][T42456] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+116.727650s][T42456] [BOARD] Azera timer IRQ40 write off=1C value=00000002 pc=C07E2430
+[t+116.727655s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000001 pc=C07E2430
+[t+116.728054s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+116.895034s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=82
+[t+116.895067s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+116.895075s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+116.895084s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+116.895190s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+116.895204s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+117.846997s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001DBDC3
+[t+117.847029s][T42456] [BOARD] Azera timer event nowNs=59483062746 pc=840229B4 cpsr=60000093
+[t+118.744763s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=83
+[t+118.744801s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+118.744810s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+118.744819s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+118.744938s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+118.744953s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+119.720152s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001E3DE4
+[t+119.720185s][T42456] [BOARD] Azera timer event nowNs=60484069835 pc=8400BE7C cpsr=80000113
+[t+120.586818s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=84
+[t+120.586850s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+120.586859s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+120.586867s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+120.586971s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+120.586986s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+121.599524s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001EBE05
+[t+121.599563s][T42456] [BOARD] Azera timer event nowNs=61485076905 pc=8401FF44 cpsr=60000193
+[t+122.413307s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=85
+[t+122.413340s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+122.413350s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+122.413361s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+122.413504s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+122.413522s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+122.452060s][T42456] [NKDBG] UART3: Soft_Reset
+[t+122.452108s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+122.610110s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020A0B
+[t+122.610793s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020A
+[t+122.611547s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020A
+[t+123.510526s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001F3E26
+[t+123.510559s][T42456] [BOARD] Azera timer event nowNs=62486083985 pc=8401FF14 cpsr=60000093
+[t+124.319422s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=86
+[t+124.319457s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+124.319466s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+124.319474s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+124.319582s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+124.319597s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+125.425565s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=001FBE46
+[t+125.425597s][T42456] [BOARD] Azera timer event nowNs=63487060550 pc=84022EC8 cpsr=60000193
+[t+126.161904s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=87
+[t+126.161940s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+126.161948s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+126.161957s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+126.162062s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+126.162076s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+127.288472s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00203E67
+[t+127.288502s][T42456] [BOARD] Azera timer event nowNs=64488067630 pc=8400C574 cpsr=60000193
+[t+127.720601s][T42456] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+127.720633s][T42456] [BOARD] Azera timer event nowNs=64723571780 pc=8402779C cpsr=80000013
+[t+127.720663s][T42456] [BOARD] Azera timer IRQ40 write off=18 value=00000002 pc=C07E2430
+[t+127.720672s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+127.720678s][T42456] [BOARD] Azera timer IRQ40 write off=2C value=FFFD15C0 pc=C07E2430
+[t+127.720683s][T42456] [BOARD] Azera timer IRQ40 write off=24 value=00000000 pc=C07E2430
+[t+127.720710s][T42456] [BOARD] Azera timer IRQ40 write off=28 value=FFFD15C0 pc=C07E2430
+[t+127.721117s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+127.987236s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=88
+[t+127.987276s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+127.987285s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+127.987293s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+127.987403s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+127.987419s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+129.136675s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0020BE88
+[t+129.136708s][T42456] [BOARD] Azera timer event nowNs=65489074711 pc=8401FF04 cpsr=80000013
+[t+129.813351s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=89
+[t+129.813383s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+129.813392s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+129.813400s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+129.813504s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+129.813519s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+130.970785s][T42456] [NKDBG] UART3: Soft_Reset
+[t+130.970830s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+131.013579s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00213EA8
+[t+131.013611s][T42456] [BOARD] Azera timer event nowNs=66490051270 pc=8401FF04 cpsr=80000013
+[t+131.675623s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=90
+[t+131.675655s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+131.675664s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+131.675672s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+131.675779s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+131.675794s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+132.011815s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020A0B
+[t+132.012514s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020A
+[t+132.013264s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020A
+[t+132.914775s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0021BEA9
+[t+132.914821s][T42456] [BOARD] Azera timer event nowNs=67490081790 pc=8400C574 cpsr=60000193
+[t+133.520578s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=91
+[t+133.520614s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+133.520623s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+133.520632s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+133.520737s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+133.520753s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+134.804492s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00223EEA
+[t+134.804532s][T42456] [BOARD] Azera timer event nowNs=68492065431 pc=8400C348 cpsr=60000193
+[t+135.356094s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=92
+[t+135.356127s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+135.356135s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+135.356144s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+135.356248s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+135.356263s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+136.661441s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0022BF0B
+[t+136.661474s][T42456] [BOARD] Azera timer event nowNs=69493072510 pc=8402779C cpsr=80000013
+[t+137.177246s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=93
+[t+137.177280s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+137.177307s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+137.177321s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+137.177436s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+137.177451s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+138.539355s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00233F2C
+[t+138.539386s][T42456] [BOARD] Azera timer event nowNs=70494079590 pc=84027790 cpsr=80000013
+[t+138.653123s][T42456] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+138.653165s][T42456] [BOARD] Azera timer event nowNs=70553649916 pc=840277CC cpsr=80000013
+[t+138.653574s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+139.032930s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=94
+[t+139.032965s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+139.032973s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+139.032996s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+139.033143s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+139.033162s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+139.486069s][T42456] [NKDBG] UART3: Soft_Reset
+[t+139.486132s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+140.471377s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0023BF4C
+[t+140.471408s][T42456] [BOARD] Azera timer event nowNs=71495056153 pc=8402788C cpsr=80000113
+[t+140.937329s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=95
+[t+140.937366s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+140.937390s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+140.937415s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+140.937541s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+140.937558s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+141.435387s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020A0B
+[t+141.436093s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020A
+[t+141.436852s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020A
+[t+142.392984s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00243F6D
+[t+142.393018s][T42456] [BOARD] Azera timer event nowNs=72496063238 pc=84022EB0 cpsr=60000193
+[t+142.836234s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=96
+[t+142.836273s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+142.836296s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+142.836309s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+142.836421s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+142.836437s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+144.359138s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0024BF8E
+[t+144.359172s][T42456] [BOARD] Azera timer event nowNs=73497070313 pc=84027790 cpsr=80000013
+[t+144.728405s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=97
+[t+144.728444s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+144.728453s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+144.728461s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+144.728568s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+144.728584s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+146.280759s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00253FAE
+[t+146.280793s][T42456] [BOARD] Azera timer event nowNs=74498046880 pc=840277CC cpsr=80000113
+[t+146.629189s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=98
+[t+146.629224s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+146.629249s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+146.629265s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+146.629376s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+146.629393s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+148.221906s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0025BFD0
+[t+148.221947s][T42456] [BOARD] Azera timer event nowNs=75499084478 pc=84022EB0 cpsr=60000193
+[t+148.254491s][T42456] [NKDBG] UART3: Soft_Reset
+[t+148.254538s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+148.532268s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=99
+[t+148.532301s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+148.532326s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+148.532343s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+148.532454s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+148.532474s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+149.925836s][T42456] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+149.925870s][T42456] [BOARD] Azera timer event nowNs=76383728028 pc=840278B4 cpsr=80000013
+[t+149.926296s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+150.147131s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00263FF0
+[t+150.147164s][T42456] [BOARD] Azera timer event nowNs=76500061041 pc=8400C348 cpsr=60000093
+[t+150.410995s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=100
+[t+150.411048s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+150.411073s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+150.411095s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+150.411236s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+150.411255s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+151.041196s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020A0B
+[t+151.041893s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020A
+[t+151.042647s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020A
+[t+152.123031s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0026C011
+[t+152.123066s][T42456] [BOARD] Azera timer event nowNs=77501068116 pc=840229A4 cpsr=80000113
+[t+152.356038s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=101
+[t+152.356077s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+152.356090s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+152.356122s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+152.356259s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+152.356276s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+154.017595s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00274031
+[t+154.017629s][T42456] [BOARD] Azera timer event nowNs=78502044680 pc=840277CC cpsr=80000013
+[t+154.206979s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=102
+[t+154.207014s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+154.207036s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+154.207050s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+154.207161s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+154.207177s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+155.913541s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0027C053
+[t+155.913575s][T42456] [BOARD] Azera timer event nowNs=79503082278 pc=8401FF24 cpsr=60000193
+[t+156.071367s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=103
+[t+156.071401s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+156.071409s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+156.071422s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+156.071523s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+156.071537s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+156.917054s][T42456] [NKDBG] UART3: Soft_Reset
+[t+156.917105s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+157.793018s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=00284073
+[t+157.793053s][T42456] [BOARD] Azera timer event nowNs=80504058843 pc=84022EB0 cpsr=60000193
+[t+157.906161s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=104
+[t+157.906194s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+157.906202s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+157.906210s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+157.906318s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+157.906334s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+159.666502s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0028C094
+[t+159.666536s][T42456] [BOARD] Azera timer event nowNs=81505065920 pc=840277CC cpsr=80000113
+[t+159.740732s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=105
+[t+159.740769s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+159.740777s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+159.740786s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+159.740889s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+159.740904s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+160.505845s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020A0B
+[t+160.506554s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020A
+[t+160.507319s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020A
+[t+161.005180s][T42456] [BOARD] Azera timer IRQ40 event=2 tisr=2 tier=2 tclr=1 count=00000000
+[t+161.005210s][T42456] [BOARD] Azera timer event nowNs=82213806158 pc=8401FF24 cpsr=60000193
+[t+161.005625s][T42456] [NKDBG] UART3: I2C Read failed Slave addr=0x48 Gyro: i2c Read error ret=(0x0)
+[t+161.554967s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=002940B5
+[t+161.554998s][T42456] [BOARD] Azera timer event nowNs=82506073001 pc=8401FF30 cpsr=60000193
+[t+161.592209s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=106
+[t+161.592245s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+161.592253s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+161.592316s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+161.592436s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+161.592451s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+163.452485s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=107
+[t+163.452522s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+163.452600s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+163.452620s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+163.452732s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+163.452747s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+163.454596s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=0029C0D5
+[t+163.454613s][T42456] [BOARD] Azera timer event nowNs=83507049563 pc=8400BE7C cpsr=80000013
+[t+165.302168s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=108
+[t+165.302202s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+165.302210s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+165.302218s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+165.302322s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+165.302337s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+165.341968s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=002A40F6
+[t+165.341998s][T42456] [BOARD] Azera timer event nowNs=84508056651 pc=8400BE7C cpsr=80000013
+[t+165.445084s][T42456] [NKDBG] UART3: Soft_Reset
+[t+165.445129s][T42456] [NKDBG] UART3: ISP1504_reset 2
+[t+167.188138s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=109
+[t+167.188175s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+167.188184s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+167.188192s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+167.188303s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+167.188321s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+167.264104s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=002AC117
+[t+167.264136s][T42456] [BOARD] Azera timer event nowNs=85509063723 pc=8401FF24 cpsr=60000193
+[t+169.006372s][T42456] [BOARD] Azera Parrot COM4 host=AT*PIND? matched=1 line=110
+[t+169.006407s][T42456] [BOARD] Azera Parrot GPIO28 request=1 was=0 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+169.006428s][T42456] [BOARD] Azera Parrot GPIO28 level=1 irqen=32000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=10000000
+[t+169.006442s][T42456] [BOARD] Azera Parrot COM4 module=\r\n*PIND:0,0,0,0,'0000',0,0,0\r\n\r\nOK\r\n
+[t+169.006552s][T42456] [BOARD] Azera Parrot GPIO28 request=0 was=1 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 oe=32000000
+[t+169.006569s][T42456] [BOARD] Azera Parrot GPIO28 level=0 irqen=22000000 lvl0=00000000 lvl1=00000000 rise=30000000 fall=02000000 status=00000000
+[t+169.119553s][T42456] [BOARD] Azera timer IRQ37 event=1 tisr=1 tier=1 tclr=43 count=002B4138
+[t+169.119584s][T42456] [BOARD] Azera timer event nowNs=86510070805 pc=8401FEE8 cpsr=80000013
+[t+169.904437s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C907FC2702020A0B
+[t+169.905124s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9050702020A
+[t+169.905866s][T42456] [NKDBG] UART3: UCOMSIM: rx dw=00000000 C9054702020A
+[t+170.001113s][T34000] [CERF] run timeout expired after 170 s
+[t+170.001147s][T34000] [CERF] CERF is exiting (code = 124)

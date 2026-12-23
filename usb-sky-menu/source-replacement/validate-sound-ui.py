@@ -22,7 +22,7 @@ cases=[]
 x=UI();text=x.paint();assert 'Observed volume: 17 / 63' in text and 'Volume draft: 17' in text
 for _,left,top,width,height in x.labels:assert 0<=left and 0<=top and left+width<=800 and top+height<=480
 x.touch(650,248);x.touch(650,248);assert x.word('gm_sound_draft')==19 and x.pop() is None and 'Observed volume: 17' in x.paint()
-x.touch(400,392);assert x.word('gm_page')==3 and x.pop() is None;x.touch(180,109);assert x.word('gm_page')==18 and x.word('gm_sound_draft')==17
+x.touch(180,392);assert x.word("gm_page")==3 and x.pop() is None;x.touch(180,109);assert x.word('gm_page')==18 and x.word('gm_sound_draft')==17
 cases.append('Centered page fits 800x480; edits and Back/Cancel do not enqueue or alter observed volume')
 x=UI();x.touch(650,248);x.touch(400,248);q=x.pop();assert q and q[5:7]==(5,18)
 assert x.word('gm_sound_ui_queued')==q[4] and x.call('gm_runtime_sound_control',6,1)==4 and x.pop() is None

@@ -3,6 +3,7 @@ typedef struct {unsigned short year,month,weekday,day,hour,minute,second,millise
 extern void GetLocalTime(GM_CLOCK_TIME*);
 extern int SetLocalTime(const GM_CLOCK_TIME*);
 static GM_CLOCK_TIME gm_clock_edit;
+static void gm_clock_save(void);   /* clock-keep.c */
 static int gm_clock_dirty,gm_clock_result,gm_clock_unavailable;
 static U32 gm_clock_error;
 static int gm_clock_leap(int y){return !(y%4)&&((y%100)||!(y%400));}
@@ -32,7 +33,7 @@ static void gm_clock_apply(void){GM_CLOCK_TIME wanted,actual;
  if(!SetLocalTime(&wanted)){gm_clock_result=2;gm_clock_error=GetLastError();return;}
  GetLocalTime(&actual);
  if(!gm_clock_matches(&wanted,&actual)){gm_clock_result=2;gm_clock_error=13;return;}
- gm_clock_edit=actual;gm_clock_dirty=0;gm_clock_unavailable=0;gm_clock_result=1;gm_clock_error=0;
+ gm_clock_edit=actual;gm_clock_dirty=0;gm_clock_unavailable=0;gm_clock_result=1;gm_clock_error=0;gm_clock_save();
 }
 static void gm_clock_button(H dc,const W*text,int x,int y,int width){gm_puffy_button(dc,x,y,width,48,1,0);gm_action_caption(dc,text,x,y,width,48,1);}
 static void gm_clock_draw(H dc){static const W*names[]={L("Year"),L("Month"),L("Day"),L("Hour"),L("Minute")};int i,v;W number[16],status[100],hour_name[16],*out;

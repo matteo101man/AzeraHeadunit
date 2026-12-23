@@ -45,7 +45,7 @@ class UI(base.UI):
   return super().hook(u,pc,size,data)
  def finish(self):
   h=self.word('gm_carplay_thread');assert h;self.jobs[h]['result']=self.call(self.jobs[h]['fn'],0);self.call('gm_carplay_poll');return h
- def open(self):self.set('gm_page',2);self.set('bt_menu_open',0);self.touch(585,273);assert self.word('gm_page')==20;self.finish()
+ def open(self):self.set('gm_page',2);self.set('bt_menu_open',0);self.touch(585,190);assert self.word('gm_page')==20;self.finish()
 cases=[]
 x=UI(False);x.open();assert not x.call('gm_carplay_ready') and not x.commands;x.touch(200,330);x.touch(585,330);assert not x.word('gm_carplay_thread') and not x.commands
 x.call('gm_key_begin',20);x.paint();x.call('gm_key_end');n=x.words(symbols['gm_key_focus']+4,1)[0];rects=[x.words(symbols['gm_key_focus']+36+i*16,4) for i in range(n)];assert (327,300,146,64) in rects and (142,300,146,64) not in rects and (512,300,146,64) not in rects

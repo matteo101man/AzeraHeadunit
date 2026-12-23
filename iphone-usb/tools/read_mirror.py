@@ -11,8 +11,8 @@ FIELDS=('magic size generation state error steps config_count active_config qt_c
         'capture_used capture_records capture_truncated last_usb_error mux_values').split()
 LOG_AT=4*(len(FIELDS)+5);LOG_MAX=48
 HEADER=LOG_AT+4+LOG_MAX*16
-EVENTS={1:'attach',2:'set_configuration',3:'enable_request_out',4:'phone_detached',5:'no_detach_10s',6:'session_start',7:'session_end',8:'get_mode',9:'set_mode_valeria',10:'borrowed_trust',11:'tls_session',12:'enable_not_submitted',13:'usbmux_connect',14:'archive_failed'}
-TRUST={0:'no HostID file',1:'no usbmux',2:'QueryType/mux failed',3:'StartSession failed',4:'InvalidHostID',5:'lockdown error',6:'session, no TLS',7:'recognized; TLS required',8:'TLS handshake failed',9:'TLS session open'}
+EVENTS={1:'attach',2:'set_configuration',3:'enable_request_out',4:'phone_detached',5:'no_detach_10s',6:'session_start',7:'session_end',8:'get_mode',9:'set_mode_valeria',10:'borrowed_trust',11:'tls_session',12:'enable_not_submitted',13:'usbmux_connect',14:'archive_failed',15:'qt_resync',16:'qt_silent'}
+TRUST={0:'no HostID file',1:'no usbmux',2:'QueryType/mux failed',3:'StartSession failed',4:'InvalidHostID',5:'lockdown error',6:'session, no TLS',7:'recognized; TLS required',8:'TLS handshake failed',9:'TLS session open',10:'making car identity',11:'Trust prompt showing',12:'phone locked (pairing)',13:'Do not Trust tapped',14:'pairing failed',15:'paired and saved'}
 MUX_STAGES={1:'mux endpoints',2:'open IN pipe',3:'open OUT pipe',4:'hello write',5:'hello read',6:'version validation',7:'v2 setup write',8:'SYN write',9:'SYN reply read',10:'phone RST/refused',11:'SYN reply validation',12:'ACK write',13:'connected',14:'lockdown request write',15:'lockdown reply read',16:'reply ACK write'}
 TLS_STAGES={1: 'pair key parsing', 2: 'ClientHello build', 3: 'ClientHello send', 4: 'record header read', 5: 'record header validation', 6: 'record body read', 7: 'record authentication', 8: 'ServerHello', 9: 'server certificate', 10: 'ServerKeyExchange', 11: 'CertificateRequest', 12: 'ServerHelloDone', 13: 'client certificate send', 14: 'ClientKeyExchange', 15: 'key derivation', 16: 'CertificateVerify', 17: 'client ChangeCipherSpec', 18: 'client Finished', 19: 'server ChangeCipherSpec', 20: 'server Finished', 21: 'Finished verification', 22: 'handshake complete', 23: 'server alert', 24: 'handshake message framing',25:'random provider'}
 MUX_STAGES.update({100+k:v for k,v in TLS_STAGES.items()})
@@ -63,6 +63,8 @@ def decode(raw,h264=None):
             elif code==13:row.update(stage=MUX_STAGES.get(a&0xffff,a&0xffff),failed=bool(a&0x10000),usb_error=hex(b))
             elif code==14:row.update(file={1:'transfers',2:'mirror',3:'visit manifest'}.get(a,a),file_error=hex(b))
             elif code==12:row.update(trust=TRUST.get(a,a),usb_error=hex(b),submitted=False)
+            elif code==15:row.update(resyncs=a,skipped_bytes=b&0xffff,buffered=b>>16)
+            elif code==16:row.update(**({'after_ms':a} if a>2 else {'step':{1:'paired, capture mode restarted',2:'second silence: pair, then capture'}[a],'trust':TRUST.get(b,b)}))
             else:row.update(a=a,b=b)
             log.append(row)
     used=min(head['capture_used'],max(0,len(raw)-HEADER));at=HEADER;records=[];investigation=[];mux_reads=[];tls_writes=[];mux_pending=bytearray();params=None;frames=[];sizes=[]
@@ -76,9 +78,9 @@ def decode(raw,h264=None):
             keys='event_code phase handle result last_error stopping abandoned abandoned_transfer device in_pipe out_pipe packet_buffered tcp_buffered tx_tcp rx_tcp transfer_flags'.split()
             if len(data)==64:
                 row=dict(zip(keys,struct.unpack('<16I',data)));row['tick']=tick
-                row['event']={1:'bulk_submit_before',2:'bulk_submit_after',3:'abort_result',4:'transfer_close_result',5:'pipe_close_result',6:'write_guard_blocked',7:'response_ack_before',8:'response_ack_after',9:'detach_callback',10:'cleanup_skipped_abandoned',11:'receive_wait_exit',12:'visit_identity',13:'pending_status_probe',14:'cancel_unresolved',15:'reap_complete_check',16:'reap_close_result',17:'tls_stage',18:'tls_record',19:'mux_tcp_input',20:'ack_only_consumed',21:'tls_record_send_before',22:'tls_record_send_after',23:'mux_port_reset'}.get(row['event_code'],row['event_code'])
+                row['event']={1:'bulk_submit_before',2:'bulk_submit_after',3:'abort_result',4:'transfer_close_result',5:'pipe_close_result',6:'write_guard_blocked',7:'response_ack_before',8:'response_ack_after',9:'detach_callback',10:'cleanup_skipped_abandoned',11:'receive_wait_exit',12:'visit_identity',13:'pending_status_probe',14:'cancel_unresolved',15:'reap_complete_check',16:'reap_close_result',17:'tls_stage',18:'tls_record',19:'mux_tcp_input',20:'ack_only_consumed',21:'tls_record_send_before',22:'tls_record_send_after',23:'mux_port_reset',24:'lockdown_length',25:'lockdown_body_failed',26:'mux_read_failed'}.get(row['event_code'],row['event_code'])
                 row['phase_name']=MUX_STAGES.get(row['phase'],row['phase'])
-                if row['event_code'] in (11,14):row['cause']={1:'detach',2:'timeout'}.get(row['result'],row['result'])
+                if row['event_code'] in (11,14):row['cause']={1:'detach',2:'timeout',3:'short packet'}.get(row['result'],row['result'])
                 if row['event_code']==17:row.update(tls_stage=TLS_STAGES.get(row['handle'],row['handle']),failed=bool(row['result']&0x80000000),detail=row['result']&0x7fffffff,cipher=hex(row['last_error']))
                 if row['event_code']==18:row.update(record_type=row['handle'],record_length=row['result'],alert_level=row['last_error']>>8,alert_description=row['last_error']&255)
                 if row['event_code']==13:row['status_ok']=bool(row['result']&0x80000000);row['reported_bytes']=row['result']&0x7fffffff
@@ -131,7 +133,7 @@ def decode(raw,h264=None):
     tls_events=[r for r in investigation if r['event']=='tls_stage']
     summary['tls_handshake']=dict(stage=tls_events[-1]['tls_stage'],failed=tls_events[-1]['failed'],detail=tls_events[-1]['detail'],cipher=tls_events[-1]['cipher']) if tls_events else None
     summary['visit_identity']={'tick':identity['handle'],'device':identity['last_error']} if identity else None
-    summary['receive_exit_cause']={1:'detach',2:'timeout'}.get(struct.unpack_from('<I',raw,44*4)[0]>>16,'none')
+    summary['receive_exit_cause']={1:'detach',2:'timeout',3:'short packet'}.get(struct.unpack_from('<I',raw,44*4)[0]>>16,'none')
     summary['state_name']=STATES.get(head['state'],head['state']);summary['error_name']=ERRORS.get(head['error'],'' if not head['error'] else hex(head['error']))
     summary['steps_reached']=[n for i,n in enumerate(STEPS) if head['steps']>>i&1]
     if span>0:summary['fps']=round((head['feeds']-1)/span,2);summary['video_kbit_s']=round(head['feed_bytes']*8/1000/span,1)

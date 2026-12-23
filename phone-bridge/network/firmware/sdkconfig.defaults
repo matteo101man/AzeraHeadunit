@@ -7,7 +7,9 @@ CONFIG_BT_NIMBLE_SM_LEGACY=n
 CONFIG_TINYUSB_CDC_ENABLED=n
 CONFIG_TINYUSB_MSC_ENABLED=n
 CONFIG_TINYUSB_HID_ENABLED=n
-CONFIG_TINYUSB_VENDOR_ENABLED=y
+# esp_tinyusb renamed VENDOR_ENABLED to VENDOR_COUNT; the old name was ignored, so the vendor
+# driver was compiled out and SET_CONFIGURATION was refused (2.0.5 car trace).
+CONFIG_TINYUSB_VENDOR_COUNT=1
 CONFIG_ESP_CONSOLE_UART_DEFAULT=y
 CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
 CONFIG_PARTITION_TABLE_CUSTOM=y
@@ -24,3 +26,14 @@ CONFIG_LWIP_PPP_MPPE_SUPPORT=n
 CONFIG_LWIP_IP_FORWARD=y
 CONFIG_LWIP_IPV4_NAPT=y
 CONFIG_LWIP_CHECK_THREAD_SAFETY=y
+
+# Crash dumps to the coredump partition (read with espcoredump after a car run).
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+CONFIG_ESP_COREDUMP_DATA_FORMAT_ELF=y
+CONFIG_ESP_COREDUMP_CHECKSUM_CRC32=y
+
+# Slave (FIFO) mode, not DMA: a 2.0.10 car trace caught a corrupted SETUP packet under
+# back-to-back control requests in DMA mode, and the board restarted within 2 s.
+CONFIG_TINYUSB_MODE_SLAVE=y
+# 2.0.14: answer the car promptly (a slow EP0 reply behind a hub means split retries and car-side aborts)
+CONFIG_TINYUSB_TASK_PRIORITY=12

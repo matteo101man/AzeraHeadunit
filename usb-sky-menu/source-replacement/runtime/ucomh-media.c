@@ -93,6 +93,8 @@ GM_U32 gm_um_receive(GM_UCOMH_MEDIA*m,const GM_U8*p,GM_U32 n,GM_U32 now){GM_U32 
    if(!m->reverse_valid||r!=m->reverse)m->reverse_changes++;m->reverse=r;m->reverse_valid=1;return GM_OK;}
   if(fun==0x04&&n>=4&&p[3]==0x50){m->bt_pending++;return GM_OK;} /* UComH 0x1DBD4 */
  }else if(dev==GM_UM_DATC){gm_um_datc(m,p,n);return GM_OK;}
+ else if(dev==0xad&&fun==0x52&&n>=4){if(p[3]==1)m->usb_seek_next++;else if(p[3]==0)m->usb_seek_prev++;return GM_OK;}
+ else if(dev==0xad&&(fun==0x58||fun==0x55||fun==0x50)&&n>=4){m->usb_random_key++;return GM_OK;}
  else if(dev==0xd0&&fun==0xba&&n>=4){m->sound_enabled=p[3]!=0;m->sound_valid=1;return GM_OK;}
  else if(dev==0xd4&&fun==0x64){m->navigation_ready=1;return GM_OK;}
  m->ignored++;return GM_OK;

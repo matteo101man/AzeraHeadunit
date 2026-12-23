@@ -110,6 +110,22 @@ static int ia_ed25519_verify(const U8 sig[64],const U8*msg,U32 n,const U8 pk[32]
 /* ---- bundle check + extract into \DiskA3\GMarket\update ---- */
 static const char ia_azup_magic[8]={'A','Z','U','P','1','\r','\n',0};
 static int ia_name_installable(const char*n){const char*b="GMarketBoot.exe";while(*n&&(*n|32)==(*b|32)){n++;b++;}return !(*n==0&&*b==0);} /* never self */
+/* Dotted version order by numbers only ("1.10.0" > "1.9.9", "1.9" == "1.9.0"): -1/0/1. */
+static int ia_version_cmp(const char*a,const char*b){
+ for(;;){U32 x=0,y=0;
+  while(*a&&!(*a>='0'&&*a<='9'))a++;while(*b&&!(*b>='0'&&*b<='9'))b++;
+  if(!*a&&!*b)return 0;
+  while(*a>='0'&&*a<='9'){if(x<100000000u)x=x*10+(U32)(*a-'0');a++;}
+  while(*b>='0'&&*b<='9'){if(y<100000000u)y=y*10+(U32)(*b-'0');b++;}
+  if(x!=y)return x<y?-1:1;}}
+/* Anti-downgrade: a bundle older than the installed version is refused (a
+ * signed old bundle must not bring back fixed bugs). The same version may be
+ * staged again (repair). No installed manifest: nothing to compare. */
+static int ia_bundle_not_older(const IA_MANIFEST*m,char*why){W ip[300];static IA_MANIFEST cur;
+ if(!ia_manifest_load(ia_path(ip,IA_DIR,L"manifest.txt"),&cur)||!cur.version[0])return 1;
+ if(!m->version[0]||ia_version_cmp(m->version,cur.version)<0){ia_scat(why,"bundle version ");ia_sappend(why,m->version[0]?m->version:"(none)");
+  ia_sappend(why," is older than the installed ");ia_sappend(why,cur.version);ia_sappend(why," (downgrade refused)");return 0;}
+ return 1;}
 /* Returns 1 and fills m when the bundle verifies; staged files end up in
  * \DiskA3\GMarket\update\ with manifest.txt last (its presence = ready). */
 static int ia_bundle_stage(const W*bundle,IA_MANIFEST*m,char*why){W up[300],part[300],dst[300],nm[64];H f,o=BAD;U32 n,i,mlen,left;IA_SHA all,one;U8 d[32],fh[32],sig[64];static char mtext[4100];int ok=0;
@@ -121,6 +137,7 @@ static int ia_bundle_stage(const W*bundle,IA_MANIFEST*m,char*why){W up[300],part
  if(!mlen||mlen>4096||!ReadFile(f,mtext,mlen,&n,0)||n!=mlen){ia_scat(why,"bad manifest length");goto out;}
  mtext[mlen]=0;ia_sha_add(&all,mtext,mlen);
  if(!ia_manifest_parse(mtext,m)){ia_scat(why,"manifest does not parse");goto out;}
+ if(!ia_bundle_not_older(m,why))goto out;
  for(i=0;i<m->count;i++)if(!ia_name_installable(m->e[i].name)){ia_scat(why,"bundle tries to replace GMarketBoot.exe");goto out;}
  if(!ia_mkdir(up)){ia_scat(why,"cannot create update folder");goto out;}
  { W mt[300];ia_path(mt,IA_UPDATE,L"manifest.txt");ia_delete(mt);}   /* not ready until the end */

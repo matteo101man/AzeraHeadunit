@@ -141,6 +141,16 @@ def run(tag='ported', guest_additions=False, application=False, seconds=40, star
             # UComH_New.exe, which launches the factory PATH_Isv slot itself.
             assert (share/'__gmarket_isv'/'emulator-only.txt').is_file()
             additions['autorun']=[r'\DiskA\__gmarket_isv\GMarketIsvStage.exe']
+        if startup=='audio-probe':
+            # Emulator only: the read-only audio path probe (install/audio_probe.c) on the original ROM.
+            assert (share/'__aprobe'/'audio_probe.exe').is_file()
+            additions['autorun']=[r'\DiskA\__aprobe\audio_probe.exe']
+        if startup=='bt-takeover':
+            # Emulator only (install/tests/run_bt_native.py): GMarketBoot's
+            # Bluetooth takeover against the ORIGINAL HGaPcomH/btNeoP, which a
+            # UComH stand-in starts after the takeover has locked btNeoP.exe.
+            assert (share/'__bttake'/'emulator-only.txt').is_file()
+            additions['autorun']=[r'\DiskA\__bttake\BtTakeTest.exe']
         if startup in ('bluetooth-bridge','bluetooth-owner-startup'):
             # Explicit isolated derived owner. No OEM startup controller or
             # factory Bluetooth process is launched in parallel by this fixture.

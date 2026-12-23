@@ -10,7 +10,7 @@ class UI(base.UI):
  def focus(self):return self.words(base.base.symbols['gm_key_focus'],9)
  def key(self,key,repeat=False):self.event(0x100,key,(1<<30) if repeat else 0)
 cases=[]
-x=UI();assert x.focus()[1]==11 and x.focus()[3]==0
+x=UI();assert x.focus()[1]==13 and x.focus()[3]==0   # 8 Settings tiles (2.0.17: + Radio view) + 5 navigation
 x.key(9);assert x.focus()[3]==1 and x.focus()[5:]==(125,74,160,70)
 x.key(39);assert x.focus()[5:]==(505,74,160,70)
 x.key(40);assert x.focus()[5:]==(505,156,160,70)

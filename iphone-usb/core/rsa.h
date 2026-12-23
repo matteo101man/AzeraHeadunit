@@ -39,13 +39,60 @@ static void ip_modmul(IPInt *r,const IPInt *a,const IPInt *b,const IPInt *m){
     }
     (void)t;
 }
-static void ip_modexp(IPInt *r,const IPInt *base,const IPInt *exp,const IPInt *m){
+static void ip_modexp_slow(IPInt *r,const IPInt *base,const IPInt *exp,const IPInt *m){
     IPInt b=*base,e=*exp,t;unsigned bits,i;ip_int_clr(r);r->v[0]=1;r->n=1;
     bits=e.n*32;while(bits&&!(e.v[(bits-1)/32]&(1u<<((bits-1)%32))))bits--;
     for(i=bits;i>0;i--){
         ip_modmul(&t,r,r,m);*r=t;
         if(e.v[(i-1)/32]&(1u<<((i-1)%32))){ip_modmul(&t,r,&b,m);*r=t;}
     }
+}
+/* ---- Montgomery arithmetic (2.0.1, car-side pairing key generation) ----
+ * CIOS multiplication for odd moduli of up to IP_RSA_LIMBS limbs; about 20x
+ * faster than the bit-serial ip_modmul. No division instructions (CE6 ARM has
+ * no UDIV and the driver links no compiler-rt divide helpers). */
+typedef struct {IPInt m,rr;uint32_t inv;unsigned n;} IPMont;
+static uint32_t ip_limb(const IPInt *a,unsigned i){return i<a->n?a->v[i]:0;}
+static void ip_mont_mul(IPInt *r,const IPInt *a,const IPInt *b,const IPMont *M){
+    uint32_t t[IP_RSA_LIMBS+2],m,bi;unsigned i,j,n=M->n;uint64_t c;
+    for(i=0;i<n+2;i++)t[i]=0;
+    for(i=0;i<n;i++){
+        bi=ip_limb(b,i);c=0;
+        for(j=0;j<n;j++){c+=(uint64_t)t[j]+(uint64_t)ip_limb(a,j)*bi;t[j]=(uint32_t)c;c>>=32;}
+        c+=t[n];t[n]=(uint32_t)c;t[n+1]=(uint32_t)(c>>32);
+        m=t[0]*M->inv;c=(uint64_t)t[0]+(uint64_t)m*M->m.v[0];c>>=32;
+        for(j=1;j<n;j++){c+=(uint64_t)t[j]+(uint64_t)m*M->m.v[j];t[j-1]=(uint32_t)c;c>>=32;}
+        c+=t[n];t[n-1]=(uint32_t)c;c>>=32;t[n]=t[n+1]+(uint32_t)c;
+    }
+    ip_int_clr(r);for(i=0;i<=n;i++)r->v[i]=t[i];r->n=n+1;while(r->n&&!r->v[r->n-1])r->n--;
+    if(ip_int_cmp(r,&M->m)>=0)ip_int_sub(r,&M->m);
+}
+/* 0 = modulus not usable (even, zero or too long). */
+static int ip_mont_init(IPMont *M,const IPInt *m){
+    uint32_t x;unsigned i;ip_zero(M,sizeof(*M));
+    if(!m->n||m->n>IP_RSA_LIMBS||!(m->v[0]&1))return 0;
+    M->m=*m;M->n=m->n;x=m->v[0];x*=2-m->v[0]*x;x*=2-m->v[0]*x;x*=2-m->v[0]*x;x*=2-m->v[0]*x;M->inv=0u-x;
+    ip_int_clr(&M->rr);M->rr.v[0]=1;M->rr.n=1;                 /* R^2 mod m by doubling: 2^(64n) */
+    for(i=0;i<64*M->n;i++){ip_int_shl(&M->rr);if(ip_int_cmp(&M->rr,&M->m)>=0)ip_int_sub(&M->rr,&M->m);}
+    return 1;
+}
+/* r = base^exp mod m, base < m. */
+static void ip_mont_exp(IPInt *r,const IPInt *base,const IPInt *exp,const IPMont *M){
+    IPInt x,b,one,t;unsigned bits,i;
+    ip_int_clr(&one);one.v[0]=1;one.n=1;
+    ip_mont_mul(&b,base,&M->rr,M);ip_mont_mul(&x,&one,&M->rr,M);
+    bits=exp->n*32;while(bits&&!(exp->v[(bits-1)/32]&(1u<<((bits-1)%32))))bits--;
+    for(i=bits;i>0;i--){
+        ip_mont_mul(&t,&x,&x,M);x=t;
+        if(exp->v[(i-1)/32]&(1u<<((i-1)%32))){ip_mont_mul(&t,&x,&b,M);x=t;}
+    }
+    ip_mont_mul(r,&x,&one,M);
+}
+static void ip_modexp(IPInt *r,const IPInt *base,const IPInt *exp,const IPInt *m){
+    IPMont M;IPInt b=*base;
+    if(!ip_mont_init(&M,m)){ip_modexp_slow(r,base,exp,m);return;}
+    if(ip_int_cmp(&b,m)>=0){IPInt one;ip_int_clr(&one);one.v[0]=1;one.n=1;ip_modmul(&b,base,&one,m);}
+    ip_mont_exp(r,&b,exp,&M);
 }
 static int ip_der_len(const uint8_t *p,unsigned n,unsigned *at,unsigned *len){
     unsigned c;if(*at>=n)return 0;c=p[(*at)++];

@@ -29,6 +29,8 @@ int main(void){
  { unsigned f=s.line[2].first;ok("enhanced word times (offset applied)",s.syl[f].start==10400&&s.syl[f].end==10900&&s.syl[f+3].start==11900);}
  ok("plain line ends at next line",s.syl[s.line[0].first].end==s.line[1].start);
  ok("LRC title",s.title[0]=='S'&&s.artist[0]=='S');
+ { const char*brk_lrc="[00:05.00] First phrase \n[00:07.25] \n[00:18.00] After solo\n[00:21.50]\n";
+   ok("LRC break lines cap previous line and trim spaces",kl_parse(&s,(const unsigned char*)brk_lrc,(unsigned)strlen(brk_lrc),KL_LRC)&&s.nline==2&&text_is(0,"First phrase")&&s.line[0].end==7250&&s.line[1].end==21500&&kl_line_at(&s,8000)==1);}
  { const unsigned char cp[]="#TITLE:Caf\xe9\n#ARTIST:A\n#BPM:100\n: 0 1 1 x\n";kl_parse(&s,cp,sizeof cp-1,KL_NONE);ok("Windows-1252 fallback",s.title[3]==0xe9);}
  { const unsigned char u8[]="\xef\xbb\xbf#TITLE:Caf\xc3\xa9\n#ARTIST:A\n#BPM:100\n: 0 1 1 x\n";kl_parse(&s,u8,sizeof u8-1,KL_NONE);ok("UTF-8 with BOM",s.title[3]==0xe9&&s.title[4]==0);}
  ok("header-only read",kl_header((const unsigned char*)us,(unsigned)strlen(us),t,a,au,96)&&t[0]=='T'&&au[0]=='t');

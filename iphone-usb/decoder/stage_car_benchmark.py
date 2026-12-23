@@ -16,7 +16,7 @@ import shutil, sys
 HERE = Path(__file__).resolve().parent
 target = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / 'build' / 'car-benchmark'
 out = target / 'AzeraDecodeBench'; out.mkdir(parents=True, exist_ok=True)
-shutil.copyfile(HERE / 'build' / 'decode_test.exe', out / 'decode_test.exe')
+shutil.copyfile(HERE / 'build' / 'decode_test_vfp.exe', out / 'decode_test.exe')   # VFP build: NEON crashes on the car
 shutil.copyfile('D:/AzeraEmulators/ffmpeg-src/testdata/bench-1170x2532.h264', out / 'capture.h264')
 (out / 'README.txt').write_text(
     'Azera H.264 decode benchmark (synthetic test pattern, no personal content)\r\n'

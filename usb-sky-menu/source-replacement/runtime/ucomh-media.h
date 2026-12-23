@@ -49,6 +49,14 @@ typedef struct {
   * (0x92 p[6] bit 3); datc_seq counts every accepted climate update. */
  GM_U32 datc_valid,datc_fahrenheit,datc_ac,datc_auto,datc_mode,datc_blower,datc_off;
  GM_U32 datc_dr_c,datc_dr_f,datc_ps_c,datc_ps_f,datc_out_c,datc_out_f,datc_osd,datc_seq;
+ /* Physical hardkeys in USB mode (LibUSB.dll 0x110634 / 0x10bd90 / 0x1102bc):
+  *   dev 0xAD, fun 0x52, p[3]==1 -> SEEK/TRACK UP (next)
+  *   dev 0xAD, fun 0x52, p[3]==0 -> SEEK/TRACK DOWN (prev)
+  *   dev 0xAD, fun 0x58          -> RANDOM/RDM key
+  *   dev 0xAD, fun 0x55          -> CAT/FOLDER rocker buttons under SEEK
+  *   dev 0xAD, fun 0x50          -> TUNE/FILE rotary knob turn & push
+  * Monotonic counters consumed by the UI thread. */
+ GM_U32 usb_seek_next,usb_seek_prev,usb_random_key;
 } GM_UCOMH_MEDIA;
 #define GM_UM_DATC 0x31u
 void gm_um_reset(GM_UCOMH_MEDIA*);

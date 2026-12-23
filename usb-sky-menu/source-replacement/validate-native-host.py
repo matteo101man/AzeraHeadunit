@@ -1,6 +1,7 @@
 """Check actual Windows host lease contention without starting an emulator."""
 from pathlib import Path
 import hashlib,json,subprocess,sys,types
+sys.path.insert(0,str(Path(__file__).resolve().parent))   # also works under python -I
 import native_host
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
 host=ROOT/'analysis/emulator-tools/cerf-source/build/Release/Win32'

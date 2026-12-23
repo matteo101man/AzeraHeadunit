@@ -144,9 +144,20 @@ static const W *controller_volume_text(void){
  else if(controller_mute==-2)controller_copy(out,L(" (off / muted)"));
  return controller_vol_label;
 }
+/* ui/usb-music.c (included later via pages.c): the home SM / Radio / Decades sources. */
+static int gm_usb_on(void);static int gm_usb_is_radio(void);static int gm_usb_is_decades(void);
+static int gm_usb_is_scripted(void);static int gm_usb_scripted_playing(void);
+static void gm_usb_play_pause(void);static void gm_decades_home_tap(void);
+static const W*gm_usb_decades_home_freq(void);static U32 gm_usb_decades_logo_idx(void);
+static int gm_decades_draw_logo_idx(H dc,U32 idx,int x,int y,int size);
+static const W*gm_fm_home_title(void);static U32 gm_fm_home_logo_idx(void);
+static int gm_fm_draw_icon(H dc,int idx,int x,int y,int size);
 static const W *controller_source_text(void){
+ if(gm_usb_is_decades())return gm_usb_decades_home_freq();
+ if(gm_usb_is_radio())return L("Radio");   /* 2.0.17: internet radio on the home page */
+ if(gm_usb_on())return L("SM");            /* Scripted Music on the home page */
  if(controller_active_source==0)return L("AM");
- if(controller_active_source==1)return L("FM");
+ if(controller_active_source==1){const W*fm_t=gm_fm_home_title();return fm_t?fm_t:L("FM");}
  if(controller_active_source==2)return L("Satellite");
  if(controller_authority==0x20)return L("Bluetooth");
  if(controller_active_source==3)return L("Media");
@@ -260,9 +271,12 @@ static int bluetooth_standalone_connected(void);
 static int bluetooth_standalone_idle(void);
 static int bluetooth_standalone_available(void);
 static void bluetooth_owner_transport(int);
-/* A verified managed standalone Bluetooth backend must supply this capability.
- * An endpoint belonging to the legacy factory runtime grants no mutation. */
-static int gm_ui_bt_control_ready(void){return 0;}
+/* The managed backend is the Bluetooth bridge GMarketBoot starts in place of the
+ * factory btNeoP (install/bt-bridge.h). Its AzeraBtOwnerBridge1 endpoint exists
+ * only in that bridge (the factory btNeoP has no ABH.dll), so a PING answered
+ * with ABI v1 is the capability. Everything else still checks live owner state. */
+static int bt_owner_available;
+static int gm_ui_bt_control_ready(void){return bt_owner_available;}
 #else
 static int gm_ui_bt_control_ready(void){return 1;}
 #endif
@@ -849,11 +863,21 @@ static void fuel_debug(void){
 }
 
 static U32 frame;static int selected=1;
+static void gm_home_sync_selected(void){if(gm_usb_is_decades())selected=2;else if(gm_usb_is_scripted())selected=4;}
+#define GM_SRC_PILL_X    36
+#define GM_SRC_PILL_W    160
+#define GM_SRC_PILL_Y0   22
+#define GM_SRC_PILL_H    52
+#define GM_SRC_PILL_STEP 60
 static U32 notice_until,control_lit_until[4],status_polled;
 static void light_control(int i){if(i>=0&&i<4)control_lit_until[i]=GetTickCount()+400;}
 static int gaze_x,gaze_y,gaze_target_x,gaze_target_y;static U32 gaze_started,gaze_clock,tap_started;static int tap_x,tap_y,tap_active;
 static int bounded(int v,int limit){return v < -limit ? -limit : v>limit?limit:v;}
 #define GM_KK_POSES 48 /* cached head-nod poses per 1.8 s cycle (~37 ms apart) */
+#define GM_CLOCK_X 646   /* home clock box (top right, over the sky) */
+#define GM_CLOCK_Y 10
+#define GM_CLOCK_W 144
+#define GM_CLOCK_H 40
 #define GM_KK_X 280 /* K.K. viewport left edge; his center is GM_KK_X+120 (screen center) */
 static void look_at(int x,int y){gaze_target_x=bounded((x-(GM_KK_X+120))/3,142);gaze_target_y=bounded((y-276)/3,100);gaze_started=GetTickCount();gaze_clock=gaze_started;}
 static void gaze_update(void){U32 now=GetTickCount(),dt=now-gaze_clock;int x,y;gaze_clock=now;if(dt>80)dt=80;
@@ -887,15 +911,23 @@ static void shape(H dc,int kind,int x,int y,int w,int h,int radius,U32 color,U32
   if(kind==1)RoundRect(dc,x,y,x+w,y+h,radius,radius);else Ellipse(dc,x,y,x+w,y+h);
   SelectObject(dc,op);SelectObject(dc,ob);if(tp)DeleteObject(tp);if(tb)DeleteObject(tb);}
 }
-static H font(int height,int weight){FONT f={0};U32 i;const W *name=L("Comic Sans MS");f.height=-height;f.weight=weight;f.quality=4;for(i=0;name[i]&&i<31;i++)f.face[i]=name[i];return CreateFontIndirectW(&f);}
-/* Fonts are created once per (size, weight) and kept: CreateFontIndirect + TrueType
+static H font_face(int height,int weight,int hangul){FONT f={0};U32 i;const W *name=hangul?L("HDR"):L("Comic Sans MS");f.height=-height;f.weight=weight;f.quality=4;for(i=0;name[i]&&i<31;i++)f.face[i]=name[i];return CreateFontIndirectW(&f);}
+static H font(int height,int weight){return font_face(height,weight,0);}
+/* 2.0.16: Korean. Text with Hangul (jamo, compatibility jamo, syllables) is drawn
+ * in the head unit's own HDR font (\Windows\hdr.ttf: all 11172 syllables plus
+ * Latin), never left to the font mapper's choice for "Comic Sans MS". */
+static int gm_text_hangul(const W*t,int n){int i;if(!t)return 0;
+ for(i=0;(n<0||i<n)&&t[i];i++){W c=t[i];if((c>=0x1100&&c<0x1200)||(c>=0x3130&&c<0x3190)||(c>=0xac00&&c<=0xd7a3))return 1;}return 0;}
+/* Fonts are created once per (size, weight, face) and kept: CreateFontIndirect + TrueType
  * setup on every label was the most expensive GDI pattern in the UI. */
-static H font_cached(int height,int weight){static H cache[24];static int key[24];static int used;int k=height|(weight<<8),i;
+static H font_cached_face(int height,int weight,int hangul){static H cache[40];static int key[40];static int used;int k=height|(weight<<8)|(hangul?1<<20:0),i;
  for(i=0;i<used;i++)if(key[i]==k)return cache[i];
- if(used<24){H f=font(height,weight);if(f){cache[used]=f;key[used]=k;used++;}return f;}
+ if(used<40){H f=font_face(height,weight,hangul);if(f){cache[used]=f;key[used]=k;used++;}return f;}
  return 0;}
-static void label(H dc,const W *text,int x,int y,int w,int h,int size,U32 color,int bold){H f=font_cached(size,bold?700:400),old;RECT r={x,y,x+w,y+h};int temp=0;
- if(!f){f=font(size,bold?700:400);temp=1;}if(!f)return;old=SelectObject(dc,f);SetBkMode(dc,1);SetTextColor(dc,color);DrawTextW(dc,text,-1,&r,0x25);SelectObject(dc,old);if(temp)DeleteObject(f);}
+static H font_cached(int height,int weight){return font_cached_face(height,weight,0);}
+static H font_for(const W*text,int n,int height,int weight){return font_cached_face(height,weight,gm_text_hangul(text,n));}
+static void label(H dc,const W *text,int x,int y,int w,int h,int size,U32 color,int bold){int hangul=gm_text_hangul(text,-1);H f=font_cached_face(size,bold?700:400,hangul),old;RECT r={x,y,x+w,y+h};int temp=0;
+ if(!f){f=font_face(size,bold?700:400,hangul);temp=1;}if(!f)return;old=SelectObject(dc,f);SetBkMode(dc,1);SetTextColor(dc,color);DrawTextW(dc,text,-1,&r,0x25);SelectObject(dc,old);if(temp)DeleteObject(f);}
 static int gm_action_caption(H,const W*,int,int,int,int,int);
 static void gm_status_label(H,const W*,int,int,int,int,int,U32,int);
 static void cloud(H dc,int x,int y,int size,U32 color){
@@ -932,11 +964,41 @@ extern int TransparentImage(H,int,int,int,int,H,int,int,int,int,U32);
 /* Note sprites for kk-fx.c: kind (2) x colour (5) x size (3), drawn once on a magenta
  * key and then stamped with one TransparentImage per note. */
 #define KK_SPRITE 48
+/* Low-poly 3-D note, the same flat-shaded facet look as K.K.'s mesh: an extruded
+ * back face (colour mixed into the app navy), then a domed head of 8 facets lit
+ * from the upper left, a two-tone stem and a flag or beam. Only used to build the
+ * cached sprites, so it costs nothing per frame. Coordinates are full size
+ * (k=16) and scaled about the sprite's lower-left anchor. */
+static U32 kk_mix(U32 a,U32 b,int t){U32 r=0;int i;for(i=0;i<24;i+=8){int x=(int)(a>>i)&255,y=(int)(b>>i)&255;r|=(U32)((x+(y-x)*t/256)&255)<<i;}return r;}
+typedef struct{H b[5],p[5];int k,ox,oy,back;} KK_INK;   /* tones: 0 shine,1 light,2 base,3 shade,4 back */
+static void kk_ink_poly(H dc,KK_INK*ink,const int*xy,int n,int tone){POINT p[10];int i;H ob,op;if(ink->back)tone=4;if(!ink->b[tone]||!ink->p[tone])return;
+ for(i=0;i<n;i++){p[i].x=2+(xy[2*i]-2)*ink->k/16+ink->ox;p[i].y=46+(xy[2*i+1]-46)*ink->k/16+ink->oy;}
+ ob=SelectObject(dc,ink->b[tone]);op=SelectObject(dc,ink->p[tone]);Polygon(dc,p,n);SelectObject(dc,op);SelectObject(dc,ob);}
+static void kk_ink_head(H dc,KK_INK*ink,int cx,int cy){static const int ca[8]={256,181,0,-181,-256,-181,0,181},sa[8]={0,181,256,181,0,-181,-256,-181};int px[8],py[8],i,xy[16];
+ for(i=0;i<8;i++){int ex=9*ca[i],ey=7*sa[i];px[i]=cx+(ex*240+ey*88)/65536;py[i]=cy+(ey*240-ex*88)/65536;xy[2*i]=px[i];xy[2*i+1]=py[i];}   /* ellipse tilted -20 deg */
+ if(ink->back){kk_ink_poly(dc,ink,xy,8,4);return;}
+ for(i=0;i<8;i++){int j=(i+1)&7,lit=-((px[i]+px[j])/2-cx+(py[i]+py[j])/2-cy),t[6];
+  t[0]=cx-2;t[1]=cy-2;t[2]=px[i];t[3]=py[i];t[4]=px[j];t[5]=py[j];kk_ink_poly(dc,ink,t,3,lit>5?1:lit<-5?3:2);}
+ {int s[8]={cx-6,cy-2,cx-4,cy-5,cx,cy-5,cx-3,cy-2};kk_ink_poly(dc,ink,s,4,0);}}
+static void kk_ink_stem(H dc,KK_INK*ink,int x,int top,int bottom){int s[8]={x,top,x+3,top,x+3,bottom,x,bottom},e[8]={x,top,x+1,top,x+1,bottom,x,bottom};
+ kk_ink_poly(dc,ink,s,4,3);kk_ink_poly(dc,ink,e,4,1);}
+static void kk_ink_note(H dc,KK_INK*ink,int kind){
+ if(!kind){static const int flag[16]={21,5,27,9,31,15,30,24,27,28,28,20,25,14,21,13},fold[14]={21,13,25,14,28,20,27,28,26,21,23,16,21,16};
+  kk_ink_stem(dc,ink,18,5,37);kk_ink_poly(dc,ink,flag,8,2);kk_ink_poly(dc,ink,fold,7,3);kk_ink_head(dc,ink,12,38);return;}
+ {static const int beam[8]={16,7,43,1,43,8,16,14},top[8]={16,7,43,1,43,3,16,9},under[8]={16,12,43,6,43,8,16,14};
+  kk_ink_stem(dc,ink,16,7,37);kk_ink_stem(dc,ink,40,1,32);kk_ink_poly(dc,ink,beam,4,2);kk_ink_poly(dc,ink,top,4,1);kk_ink_poly(dc,ink,under,4,3);
+  kk_ink_head(dc,ink,10,38);kk_ink_head(dc,ink,34,33);}}
+static void kk_note_3d(H dc,int kind,U32 color,int k){KK_INK ink;U32 navy=rgb(29,61,99),white=rgb(255,255,255),tone[5];int i,d=k>=12?2:1;
+ tone[0]=kk_mix(color,white,200);tone[1]=kk_mix(color,white,90);tone[2]=color;tone[3]=kk_mix(color,navy,96);tone[4]=kk_mix(color,navy,176);
+ for(i=0;i<5;i++){ink.b[i]=CreateSolidBrush(tone[i]);ink.p[i]=CreatePen(0,1,tone[i]);}
+ ink.k=k;ink.ox=d;ink.oy=d;ink.back=1;kk_ink_note(dc,&ink,kind);   /* extrusion */
+ ink.ox=ink.oy=0;ink.back=0;kk_ink_note(dc,&ink,kind);
+ for(i=0;i<5;i++){if(ink.b[i])DeleteObject(ink.b[i]);if(ink.p[i])DeleteObject(ink.p[i]);}}
 static int kk_note_blit(H dc,int x,int y,int kind,U32 color,int scale){static CACHE spr[2][5][3];static unsigned char ready[2][5][3];int c,s;
  for(c=0;c<5;c++)if(kk_note_colors[c]==color)break;if(c==5||kind<0||kind>1)return 0;
  s=scale<=4?0:scale<=6?1:2;
  if(!ready[kind][c][s]){CACHE*k=&spr[kind][c][s];if(!cache_create(k,dc,KK_SPRITE,KK_SPRITE))return 0;
-  shape(k->dc,0,0,0,KK_SPRITE,KK_SPRITE,0,rgb(255,0,255),0,0);kk_fx_note(k->dc,2,36,kind,color,s==0?4:s==1?6:8);ready[kind][c][s]=1;}
+  shape(k->dc,0,0,0,KK_SPRITE,KK_SPRITE,0,rgb(255,0,255),0,0);kk_note_3d(k->dc,kind,color,s==0?8:s==1?12:16);ready[kind][c][s]=1;}
  return TransparentImage(dc,x-2,y-36,KK_SPRITE,KK_SPRITE,spr[kind][c][s].dc,0,0,KK_SPRITE,KK_SPRITE,rgb(255,0,255));}
 static V3 vert(int x,int y,int z){V3 v={x,y,z};return v;}
 static void triangle(V3 a,V3 b,V3 c,int color,int turn){
@@ -978,22 +1040,67 @@ static int kk_layer;
 /* Software triangles for the live layer: when kk_soft_px is set, kk_mesh() fills its
  * triangles straight into this 240x220 RGB565 DIB instead of calling GDI Polygon
  * (one GDI call each, the main per-frame cost). Fixed-point scanline fill, clipped. */
-static unsigned short*kk_soft_px;static unsigned short kk_soft_565[16];
-static U32*kk_soft_px32;static U32 kk_soft_888[16];   /* same, for a 32-bit display */
+static unsigned short*kk_soft_px;static unsigned short kk_soft_565[16],kk_shadow_565;
+static U32*kk_soft_px32;static U32 kk_soft_888[16],kk_shadow_888;   /* same, for a 32-bit display */
+static int kk_soft_x0,kk_soft_x1=239,kk_soft_y1=219;
 extern int GetDeviceCaps(H,int);
-static void kk_soft_tri(const POINT*p,int color){int i,y,y0,y1;POINT a=p[0],b=p[1],d=p[2],t;unsigned short c=kk_soft_565[color];U32 c32=kk_soft_888[color];
+/* 32-bit aligned horizontal span writer for RGB565 (paired 32-bit writes) and RGB888. */
+static void kk_soft_span(int y,int xl,int xr,unsigned short c16,U32 c32){int x;
+ if(y<0||y>kk_soft_y1)return;
+ if(xl>xr){x=xl;xl=xr;xr=x;}
+ if(xl<kk_soft_x0)xl=kk_soft_x0;
+ if(xr>kk_soft_x1)xr=kk_soft_x1;
+ if(xl>xr)return;
+ if(kk_soft_px32){U32*row=kk_soft_px32+y*240;for(x=xl;x<=xr;x++)row[x]=c32;}
+ else{unsigned short*row=kk_soft_px+y*240+xl;int n=xr-xl+1;
+  if(n>0&&(xl&1)){*row++=c16;n--;}
+  if(n>=2){U32 pair=(U32)c16|((U32)c16<<16);U32*p32=(U32*)row;int pairs=n>>1;
+   while(pairs--)*p32++=pair;row=(unsigned short*)p32;n&=1;}
+  if(n)*row=c16;}}
+/* Fast 32-bit Q16 fixed-point scanline triangle rasterizer (ZERO 64-bit divisions!). */
+static void kk_soft_tri(const POINT*p,int color){
+ POINT a=p[0],b=p[1],d=p[2],t;unsigned short c16=kk_soft_565[color];U32 c32=kk_soft_888[color];
+ int dy_ad,step_ad,x_ad0;
  if(a.y>b.y){t=a;a=b;b=t;}if(b.y>d.y){t=b;b=d;d=t;}if(a.y>b.y){t=a;a=b;b=t;}
- if(d.y==a.y)return;y0=a.y<0?0:a.y;y1=d.y>219?219:d.y;
- for(y=y0;y<=y1;y++){int xl,xr,x;
-  xl=a.x+(int)((long long)(d.x-a.x)*(y-a.y)/(d.y-a.y));               /* long edge a->d */
-  if(y<b.y)xr=b.y==a.y?b.x:a.x+(int)((long long)(b.x-a.x)*(y-a.y)/(b.y-a.y));
-  else xr=d.y==b.y?b.x:b.x+(int)((long long)(d.x-b.x)*(y-b.y)/(d.y-b.y));
-  if(xl>xr){x=xl;xl=xr;xr=x;}if(xl<0)xl=0;if(xr>239)xr=239;
-  if(kk_soft_px32){U32*row=kk_soft_px32+y*240;for(x=xl;x<=xr;x++)row[x]=c32;}
-  else{unsigned short*row=kk_soft_px+y*240;for(x=xl;x<=xr;x++)row[x]=c;}}
- (void)i;}
+ dy_ad=d.y-a.y;
+ if(dy_ad<=0||d.y<0||a.y>kk_soft_y1)return;
+ if(a.x<-4000||a.x>4000||b.x<-4000||b.x>4000||d.x<-4000||d.x>4000)return;
+ step_ad=((d.x-a.x)*65536)/dy_ad;
+ x_ad0=(a.x+4096)*65536+32768;
+ if(b.y>a.y&&b.y>=0&&a.y<=kk_soft_y1){
+  int dy_ab=b.y-a.y,step_ab=((b.x-a.x)*65536)/dy_ab;
+  int y_end=(d.y==b.y)?b.y:(b.y-1),y0=a.y<0?0:a.y,y1=y_end>kk_soft_y1?kk_soft_y1:y_end,y;
+  int x0=x_ad0+step_ad*(y0-a.y),x1=(a.x+4096)*65536+32768+step_ab*(y0-a.y);
+  for(y=y0;y<=y1;y++){kk_soft_span(y,(int)((U32)x0>>16)-4096,(int)((U32)x1>>16)-4096,c16,c32);x0+=step_ad;x1+=step_ab;}}
+ if(d.y>b.y&&d.y>=0&&b.y<=kk_soft_y1){
+  int dy_bd=d.y-b.y,step_bd=((d.x-b.x)*65536)/dy_bd;
+  int y0=b.y<0?0:b.y,y1=d.y>kk_soft_y1?kk_soft_y1:d.y,y;
+  int x0=x_ad0+step_ad*(y0-a.y),x1=(b.x+4096)*65536+32768+step_bd*(y0-b.y);
+  for(y=y0;y<=y1;y++){kk_soft_span(y,(int)((U32)x0>>16)-4096,(int)((U32)x1>>16)-4096,c16,c32);x0+=step_ad;x1+=step_bd;}}}
+/* Soft software-rasterized ground shadow ellipse directly into DIB (zero GDI overhead). */
+static void kk_soft_shadow(int cx,int cy,int rx,int ry,unsigned short c16,U32 c32){
+ static const int hw[9]={256,254,248,237,222,200,170,128,68};int dy;
+ if(rx<2||ry<1)return;
+ for(dy=-ry;dy<=ry;dy++){int ay=dy<0?-dy:dy,idx=ay*8/ry,w;if(idx>8)idx=8;w=rx*hw[idx]/256;
+  kk_soft_span(cy+dy,cx-w,cx+w,c16,c32);}}
+/* Knuth-gap Shell sort (O(N^1.2) depth sort, zero recursion). */
+static void kk_sort_tris(void){
+ static const int gaps[5]={121,40,13,4,1};int g,i,j;
+ for(g=0;g<5;g++){int gap=gaps[g];if(gap>=nt)continue;
+  for(i=gap;i<nt;i++){TRI t=triangles[i];
+   for(j=i;j>=gap&&triangles[j-gap].depth>t.depth;j-=gap)triangles[j]=triangles[j-gap];
+   triangles[j]=t;}}}
+static void kk_flush_mesh(H dc){int i,last=-1;H ob,op;
+ if(nt<=0)return;
+ kk_sort_tris();
+ if(kk_soft_px||kk_soft_px32){for(i=0;i<nt;i++)kk_soft_tri(triangles[i].p,triangles[i].color);return;}
+ if(!dc||!meshbrush[0])return;
+ ob=SelectObject(dc,meshbrush[0]);op=SelectObject(dc,meshpen[0]);
+ for(i=0;i<nt;i++){if(triangles[i].color!=last){last=triangles[i].color;SelectObject(dc,meshbrush[last]);SelectObject(dc,meshpen[last]);}
+  Polygon(dc,triangles[i].p,3);}
+ SelectObject(dc,op);SelectObject(dc,ob);}
 static void kk_mesh(H dc,int phase){
- int i,j,sway=0,strum=music_available?music_strum:0,turn=34,last=-1;H op,ob;nt=0;
+ int i,sway=0,strum=music_available?music_strum:0,turn=34;(void)phase;nt=0;
  if(kk_layer==2){head_part=1;head_sway=sway;goto moving;}
  /* Stool, legs, torso, broad head and drooping ears. */
  solid(0,27,-10,20,4,15,13,turn);solid(-14,35,-8,3,11,3,9,turn);solid(14,35,-8,3,11,3,9,turn);
@@ -1029,21 +1136,155 @@ static void kk_mesh(H dc,int phase){
   int wx=-20+16*music_cos[theta]/32768,wy=7+(angle<0?-1:1)*16*music_sin[theta]/32768;
   kk_forearm(vert(-20,7,27),vert(wx,wy,35),4,turn);
   solid(wx+4,wy+2+2*strum/256,37,5,4,3,0,turn);}
- /* Painter sort only at pose-generation time. No depth buffer allocation. */
- for(i=1;i<nt;i++){TRI t=triangles[i];j=i;while(j>0&&triangles[j-1].depth>t.depth){triangles[j]=triangles[j-1];j--;}triangles[j]=t;}
- if(kk_soft_px||kk_soft_px32){for(i=0;i<nt;i++)kk_soft_tri(triangles[i].p,triangles[i].color);return;}
- ob=SelectObject(dc,meshbrush[0]);op=SelectObject(dc,meshpen[0]);
- for(i=0;i<nt;i++){if(triangles[i].color!=last){last=triangles[i].color;SelectObject(dc,meshbrush[last]);SelectObject(dc,meshpen[last]);}   /* skip redundant selects */
-  Polygon(dc,triangles[i].p,3);}
- SelectObject(dc,op);SelectObject(dc,ob);
+ kk_flush_mesh(dc);
 }
-static W glyph_title[64];static int glyph_count,glyph_width;
-static void glyph_init(H dc){int i,j,n=0;W title[64],*out;const W*text;static const int dx[4]={-3,3,0,0},dy[4]={0,0,-3,3};
+/* ---- Dramatic Audio-Reactive Standing/Singing/Dancing K.K. 3D Renderer (Scripted Music) ----
+ * Backface-culled closed solids + two-sided planar quads + precomputed trig + Q16 software
+ * rasterizer straight into the 240x220 DIB (~175 live tris, ~3-5 ms/frame on 600 MHz ARMv4T). */
+static int kkp_co=256,kkp_si=34,kkp_scale=620,kkp_cy=115;
+static int kkp_hon,kkp_hox,kkp_hoy,kkp_hoz,kkp_hcy,kkp_hsy,kkp_hcp,kkp_hsp,kkp_hcr,kkp_hsr;
+static int kkp_gon,kkp_gox,kkp_goy,kkp_gc,kkp_gs;
+static void kk_ptri(V3 a,V3 b,V3 c,int color,int cull){
+ TRI tmp;V3 v[3];int i,cross;if(nt>=512)return;
+ v[0]=a;v[1]=b;v[2]=c;tmp.depth=0;tmp.color=color;
+ for(i=0;i<3;i++){int x=v[i].x,y=v[i].y,z=v[i].z,rx,rz,d;
+  if(kkp_hon){int hx=x-kkp_hox,hy=y-kkp_hoy,hz=z-kkp_hoz;
+   int r1x=(hx*kkp_hcr-hy*kkp_hsr)/256,r1y=(hx*kkp_hsr+hy*kkp_hcr)/256;
+   int p1y=(r1y*kkp_hcp-hz*kkp_hsp)/256,p1z=(r1y*kkp_hsp+hz*kkp_hcp)/256;
+   int y1x=(r1x*kkp_hcy+p1z*kkp_hsy)/256,y1z=(p1z*kkp_hcy-r1x*kkp_hsy)/256;
+   x=kkp_hox+y1x;y=kkp_hoy+p1y;z=kkp_hoz+y1z;}
+  if(kkp_gon){int gx=x-kkp_gox,gy=y-kkp_goy;
+   x=kkp_gox+(gx*kkp_gc+gy*kkp_gs)/256;
+   y=kkp_goy+(-gx*kkp_gs+gy*kkp_gc)/256;}
+  rx=(x*kkp_co+z*kkp_si)/256;rz=(z*kkp_co-x*kkp_si)/256;d=420-rz;if(d<80)d=80;
+  tmp.p[i].x=120+rx*kkp_scale/d;tmp.p[i].y=kkp_cy+(y*kkp_scale-rz*90)/d;tmp.depth+=rz;}
+ if(cull){cross=(tmp.p[1].x-tmp.p[0].x)*(tmp.p[2].y-tmp.p[0].y)-(tmp.p[1].y-tmp.p[0].y)*(tmp.p[2].x-tmp.p[0].x);
+  if(cross<=0)return;}
+ triangles[nt++]=tmp;}
+static void kk_pquad(V3 a,V3 b,V3 c,V3 d,int color,int cull){kk_ptri(a,b,c,color,cull);kk_ptri(a,c,d,color,cull);}
+/* Outward CW-wound ellipsoid/octahedron matching Page 1 solid() proportions for backface culling. */
+static void kk_psolid(int x,int y,int z,int rx,int ry,int rz,int color){
+ if(rx<11&&ry<=rx*2){V3 v[6];static const int f[8][3]={{0,4,2},{0,3,4},{0,5,3},{0,2,5},{1,2,4},{1,4,3},{1,3,5},{1,5,2}};int q;
+  v[0]=vert(x,y-ry,z);v[1]=vert(x,y+ry,z);v[2]=vert(x-rx,y,z);v[3]=vert(x+rx,y,z);v[4]=vert(x,y,z+rz);v[5]=vert(x,y,z-rz);
+  for(q=0;q<8;q++)kk_ptri(v[f[q][0]],v[f[q][1]],v[f[q][2]],color==0?(q&1):color,1);return;}
+ {static const int cs[6]={256,128,-128,-256,-128,128},sn[6]={0,222,222,0,-222,-222};V3 up[6],lo[6],top=vert(x,y-ry,z),bot=vert(x,y+ry,z);int i,j;
+  for(i=0;i<6;i++){up[i]=vert(x+rx*cs[i]*4/1280,y-ry/2,z+rz*sn[i]*4/1280);if(rx>=25&&color==0)up[i].y=y-ry;lo[i]=vert(up[i].x,y+ry/2,up[i].z);}
+  for(i=0;i<6;i++){int tone=color;if(color==0)tone=(i==0||i==5)?0:(i==1||i==4)?1:2;j=(i+1)%6;
+   kk_ptri(top,up[i],up[j],tone,1);kk_ptri(up[i],lo[i],lo[j],tone,1);kk_ptri(up[i],lo[j],up[j],tone,1);kk_ptri(lo[i],bot,lo[j],tone,1);}}}
+/* Articulated 4-sided 3D limb segment (thighs, calves, arms, forearm) with outward CW winding. */
+static void kk_plimb(V3 a,V3 b,int radius){V3 p[4],q[4];int i;
+ int dx=b.x-a.x,dy=b.y-a.y,ax=dx<0?-dx:dx,ay=dy<0?-dy:dy;
+ int len=(ax>ay?ax+ay/2:ay+ax/2);if(!len)len=1;
+ int nx=-dy*radius/len,ny=dx*radius/len;
+ p[0]=vert(a.x+nx,a.y+ny,a.z);p[1]=vert(a.x,a.y,a.z+radius);p[2]=vert(a.x-nx,a.y-ny,a.z);p[3]=vert(a.x,a.y,a.z-radius);
+ q[0]=vert(b.x+nx,b.y+ny,b.z);q[1]=vert(b.x,b.y,b.z+radius);q[2]=vert(b.x-nx,b.y-ny,b.z);q[3]=vert(b.x,b.y,b.z-radius);
+ for(i=0;i<4;i++)kk_pquad(p[i],p[(i+1)&3],q[(i+1)&3],q[i],i&1,1);
+ kk_ptri(p[0],p[2],p[1],0,1);kk_ptri(p[0],p[3],p[2],1,1);
+ kk_ptri(q[0],q[1],q[2],0,1);kk_ptri(q[0],q[2],q[3],1,1);}
+/* Empty wooden stool left behind at center stage while K.K. stands and dances across the stage! */
+static void kk_mesh_stool(H dc){
+ kkp_co=256;kkp_si=34;kkp_scale=620;kkp_cy=115;kkp_hon=0;kkp_gon=0;nt=0;
+ if(kk_soft_px||kk_soft_px32)kk_soft_shadow(120,188,34,5,kk_shadow_565,kk_shadow_888);
+ else if(dc)shape(dc,2,86,183,68,10,0,rgb(159,191,193),rgb(159,191,193),1);
+ kk_psolid(0,27,-10,20,4,15,13);
+ kk_psolid(-14,35,-8,3,11,3,9);kk_psolid(14,35,-8,3,11,3,9);kk_psolid(0,35,-16,3,11,3,9);
+ kk_flush_mesh(dc);}
+/* Live full-body standing/singing/moving/dancing K.K. mesh (smoothly blended by kk_stand_t 0..256). */
+static void kk_mesh_perform(H dc){
+ int s=kk_stand_t,inv_s=256-s,i,strum=music_available?music_strum:0;
+ int tang=kk_body_turn*163/256;
+ int stand_lift=s*9/256,jump_3d=kk_jump_y*180/256,knee_3d=kk_knee_bend*2/3;
+ int pelvis_dy=-stand_lift-jump_3d+knee_3d;
+ int sway_x=kk_torso_sway*3/4,lean_z=kk_body_lean/2;
+ int tx=sway_x,ty=1+pelvis_dy,tz=lean_z/2;
+ int hip_y=ty+18,stance=10+kk_perf_energy/64,st=kk_leg_stride;
+ int l_lift=(st>2?(st-2)/3:0)+(jump_3d>0?jump_3d/4:0);
+ int r_lift=(st<-2?(-st-2)/3:0)+(jump_3d>0?jump_3d/4:0);
+ V3 h_l=vert(tx-8,hip_y,tz+1),h_r=vert(tx+8,hip_y,tz+1);
+ V3 p_l=vert(-9+(-stance+9)*s/256+st*s/1024,43+(1-jump_3d-l_lift)*s/256,13+(-9+st*3/4)*s/256);
+ V3 p_r=vert(9+(stance-9)*s/256-st*s/1024,43+(1-jump_3d-r_lift)*s/256,13+(-9-st*3/4)*s/256);
+ V3 k_l=vert((h_l.x+p_l.x)/2,(h_l.y+p_l.y)/2,(h_l.z+p_l.z)/2+3+knee_3d*2/3);
+ V3 k_r=vert((h_r.x+p_r.x)/2,(h_r.y+p_r.y)/2,(h_r.z+p_r.z)/2+3+knee_3d*2/3);
+ int sh_rx=52-s*10/256-kk_jump_y*7/10,sh_ry=6-kk_jump_y/10;
+ int hyaw,hpitch,hroll,brow_lift,eye_ry,ear_out;
+ int gx=tx-2,gy=ty+10,gz=tz+24,lift_ang=kk_neck_lift*3;
+ if(sh_rx<22)sh_rx=22;if(sh_ry<3)sh_ry=3;
+ kkp_co=kk_cos256(tang);kkp_si=kk_sin256(tang);
+ kkp_scale=620-s*48/256;kkp_cy=115+s*10/256;kkp_hon=0;kkp_gon=0;nt=0;
+ /* Ground shadow on the stage floor (shrinks subtly while jumping). */
+ if(kk_soft_px||kk_soft_px32)kk_soft_shadow(120+sway_x/3,190,sh_rx,sh_ry,kk_shadow_565,kk_shadow_888);
+ else if(dc)shape(dc,2,120+sway_x/3-sh_rx,190-sh_ry,sh_rx*2,sh_ry*2,0,rgb(159,191,193),rgb(159,191,193),1);
+ /* Articulated standing legs & paws (smoothly straighten from seated to bouncy strut). */
+ kk_plimb(h_l,k_l,6);kk_plimb(k_l,p_l,5);
+ kk_plimb(h_r,k_r,6);kk_plimb(k_r,p_r,5);
+ kk_psolid(p_l.x,p_l.y,p_l.z+3,11,5,13,0);
+ kk_psolid(p_r.x,p_r.y,p_r.z+3,11,5,13,0);
+ /* Dynamic torso. */
+ kk_psolid(tx,ty,tz,18,25,14,0);
+ /* Expressive head, floppy ears, animated eyebrows & singing mouth. */
+ kkp_hon=1;kkp_hox=tx+sway_x/4;kkp_hoy=-14+pelvis_dy;kkp_hoz=3+lean_z;
+ hyaw=kk_clamp(gaze_x+kk_perf_head_yaw-(kk_body_turn-34)/2,-90,90)*163/256;
+ hpitch=kk_clamp(-gaze_y+(head_nod*inv_s/256)-kk_perf_head_pitch,-95,95)*163/256;
+ hroll=kk_clamp(kk_torso_sway*2,-36,36)*163/256;
+ kkp_hcy=kk_cos256(hyaw);kkp_hsy=kk_sin256(hyaw);
+ kkp_hcp=kk_cos256(hpitch);kkp_hsp=kk_sin256(hpitch);
+ kkp_hcr=kk_cos256(hroll);kkp_hsr=kk_sin256(hroll);
+ kk_psolid(kkp_hox,kkp_hoy-22,kkp_hoz,27,25,23,0);
+ ear_out=kk_ear_flop>0?kk_ear_flop/2:-kk_ear_flop/4;
+ kk_psolid(kkp_hox-25-ear_out,kkp_hoy-20-kk_ear_flop*2/3,kkp_hoz+4,7,17,7,0);
+ kk_psolid(kkp_hox+25+ear_out,kkp_hoy-20-kk_ear_flop*2/3,kkp_hoz+4,7,17,7,0);
+ eye_ry=kk_vocal_belt>160?3:5;
+ kk_psolid(kkp_hox-10,kkp_hoy-19,kkp_hoz+21,4,eye_ry,2,5);
+ kk_psolid(kkp_hox+10,kkp_hoy-19,kkp_hoz+21,4,eye_ry,2,5);
+ brow_lift=kk_vocal_belt*5/256+kk_bass_pulse*2/256;
+ kk_pquad(vert(kkp_hox-18,kkp_hoy-30-brow_lift,kkp_hoz+21),vert(kkp_hox-6,kkp_hoy-26-brow_lift,kkp_hoz+23),
+  vert(kkp_hox-4,kkp_hoy-22-brow_lift,kkp_hoz+23),vert(kkp_hox-18,kkp_hoy-24-brow_lift,kkp_hoz+21),4,0);
+ kk_pquad(vert(kkp_hox+18,kkp_hoy-30-brow_lift,kkp_hoz+21),vert(kkp_hox+6,kkp_hoy-26-brow_lift,kkp_hoz+23),
+  vert(kkp_hox+4,kkp_hoy-22-brow_lift,kkp_hoz+23),vert(kkp_hox+18,kkp_hoy-24-brow_lift,kkp_hoz+21),4,0);
+ kk_psolid(kkp_hox,kkp_hoy-9,kkp_hoz+23,13,8,6,0);
+ kk_psolid(kkp_hox,kkp_hoy-11,kkp_hoz+29,5,4,3,5);
+ kk_pquad(vert(kkp_hox,kkp_hoy-8,kkp_hoz+30),vert(kkp_hox+1,kkp_hoy-8,kkp_hoz+30),
+  vert(kkp_hox+1,kkp_hoy-2,kkp_hoz+28),vert(kkp_hox,kkp_hoy-2,kkp_hoz+28),4,0);
+ if(music_available&&kk_mouth_open>0){
+  int o=kk_mouth_open+kk_vocal_belt/5,rx,ry;if(o>256)o=256;
+  rx=kk_viseme==KK_V_E?11:kk_viseme==KK_V_O?7:kk_viseme==KK_V_U?5:9;
+  ry=2+o*8/256;if(kk_viseme==KK_V_O||kk_viseme==KK_V_U)ry+=2;
+  kk_psolid(kkp_hox,kkp_hoy+ry/2,kkp_hoz+31,rx,ry,2,5);
+  if(ry>4)kk_psolid(kkp_hox,kkp_hoy+1+ry,kkp_hoz+32,rx*2/3,ry/3+1,1,8);}
+ kkp_hon=0;
+ /* Dynamic tilted acoustic guitar & fretting/strumming arms. */
+ kkp_gon=1;kkp_gox=gx;kkp_goy=gy;kkp_gc=kk_cos256(lift_ang);kkp_gs=kk_sin256(lift_ang);
+ kk_psolid(gx-2,gy+2,gz,24,16,5,7);kk_psolid(gx+10,gy-5,gz+1,16,12,5,6);
+ kk_psolid(gx-2,gy,gz+6,21,14,1,6);kk_psolid(gx+1,gy-2,gz+8,5,5,1,9);
+ kk_pquad(vert(gx+7,gy-8,gz+6),vert(gx+39,gy-20,gz+6),vert(gx+42,gy-14,gz+6),vert(gx+10,gy-1,gz+6),9,0);
+ kk_pquad(vert(gx+37,gy-21,gz+6),vert(gx+48,gy-24,gz+6),vert(gx+50,gy-16,gz+6),vert(gx+41,gy-13,gz+6),8,0);
+ for(i=0;i<4;i++)kk_pquad(vert(gx+10+i*6,gy-8-i*2,gz+8),vert(gx+11+i*6,gy-8-i*2,gz+8),vert(gx+14+i*6,gy-3-i*2,gz+8),vert(gx+13+i*6,gy-3-i*2,gz+8),10,0);
+ for(i=0;i<3;i++)kk_pquad(vert(gx-10,gy+2-i,gz+9),vert(gx+45,gy-19-i,gz+9),vert(gx+45,gy-18-i,gz+9),vert(gx-10,gy+3-i,gz+9),10,0);
+ /* Left fretting paw slides gently along the raised neck. */
+ {int slide=kk_sin256(kk_groove_phase)*3/256;
+  int lx=gx+30+slide,ly=gy-15-slide/2,lz=gz+9;
+  int flx=gx+((lx-gx)*kkp_gc+(ly-gy)*kkp_gs)/256,fly=gy+(-(lx-gx)*kkp_gs+(ly-gy)*kkp_gc)/256;
+  kkp_gon=0;
+  kk_plimb(vert(tx+18,ty-4,tz+12),vert(tx+23,ty-2,tz+20),5);
+  kk_plimb(vert(tx+23,ty-2,tz+20),vert(flx,fly,lz),4);
+  kk_psolid(flx,fly,lz+1,6,5,4,0);}
+ /* Right strumming arm & wide energetic rockstar pick stroke! */
+ {int amp=16+s*6/256,angle=strum-128,theta=angle<0?-angle:angle;
+  int ex=tx-20,ey=ty+6,ez=tz+25;
+  int wx=ex+amp*music_cos[theta]/32768,wy=ey+(angle<0?-1:1)*amp*music_sin[theta]/32768-kk_neck_lift/4;
+  kk_psolid(tx-20,ty-1,tz+19,6,11,6,0);
+  kk_plimb(vert(ex,ey,ez),vert(wx,wy,gz+11),4);
+  kk_psolid(wx+4,wy+2+2*strum/256,gz+13,5,4,3,0);}
+ kk_flush_mesh(dc);}
+static W glyph_title[64];static int glyph_count,glyph_width,glyph_has_logo;
+static void glyph_init(H dc){int i,j,n=0,has_logo=(gm_usb_decades_logo_idx()!=0)||(gm_fm_home_logo_idx()!=0),max_w;W title[64],*out;const W*text;static const int dx[4]={-3,3,0,0},dy[4]={0,0,-3,3};
  out=controller_copy(title,controller_source_text());
- if((controller_active_source==0||controller_active_source==1)&&controller_frequency>0){out=controller_copy(out,L(" "));controller_copy(out,controller_frequency_text());}
- if(same(title,glyph_title))return;
- for(i=0;i<32;i++)cache_free(&glyph[i]);controller_copy(glyph_title,title);
- while(title[n]&&n<31)n++;glyph_count=n;glyph_width=n?578/n:86;if(glyph_width>86)glyph_width=86;
+ if(!gm_usb_on()&&(controller_active_source==0||(controller_active_source==1&&!gm_fm_home_title()))&&controller_frequency>0){out=controller_copy(out,L(" "));controller_copy(out,controller_frequency_text());}
+ if(same(title,glyph_title)&&has_logo==glyph_has_logo)return;
+ for(i=0;i<32;i++)cache_free(&glyph[i]);controller_copy(glyph_title,title);glyph_has_logo=has_logo;
+ while(title[n]&&n<31)n++;glyph_count=n;
+ max_w=has_logo?490:578;
+ glyph_width=n?max_w/n:86;if(glyph_width>(has_logo?72:86))glyph_width=has_logo?72:86;
  for(i=0;i<n;i++){CACHE*c=&glyph[i];W letter[2]={title[i],0};int size=glyph_width*3/2;if(size>92)size=92;
   if(!cache_create(c,dc,glyph_width,128))continue;
   shape(c->dc,0,0,0,glyph_width,128,0,rgb(160,212,234),0,0);label(c->dc,letter,3,4,glyph_width,120,size,rgb(99,164,192),1);
@@ -1052,18 +1293,20 @@ static void glyph_init(H dc){int i,j,n=0;W title[64],*out;const W*text;static co
  }
 }
 static void scenery(H dc){
- int i,y;U32 sky;const W *names[4]={L("AM"),L("FM"),0,L("Bluetooth")};
+ int i,y;U32 sky;const W *names[5]={L("AM"),L("FM"),L("FM-T"),L("Bluetooth"),L("SM")};
  /* Solid GDI bands form a gradient that works on CE without alpha blending. */
  for(y=0;y<480;y+=8){sky=y<240?rgb(160,212,234):rgb(160+(y-240)*62/240,212+(y-240)*19/240,234+(y-240)*4/240);shape(dc,0,0,y,800,8,0,sky,sky,1);}
  sparkle(dc,291,98,7+wobble(frame/2,2),rgb(235,253,255));sparkle(dc,698,320,6+wobble(frame/2+8,2),rgb(255,255,250));
- for(i=0;i<4;i++){
-  int x=36,yy=40+(i==3?1:0)*82,active=(selected==i),lift=0;if(i==2||i==0)continue; /* AM removed: FM top, Bluetooth below */
-  yy+=lift;
-  if(active){shape(dc,1,x-9,yy-8,180,80,76,rgb(179,251,250),rgb(179,251,250),1);shape(dc,1,x-4,yy-4,170,72,68,rgb(227,255,251),rgb(227,255,251),1);}
-  shape(dc,1,x+1,yy+6,160,64,64,rgb(110,160,197),rgb(110,160,197),1);
-  shape(dc,1,x,yy,160,64,64,active?rgb(193,246,246):rgb(182,213,240),active?rgb(237,255,252):rgb(72,117,171),2);
-  shape(dc,1,x+5,yy+5,150,28,30,active?rgb(219,255,253):rgb(216,236,250),active?rgb(219,255,253):rgb(216,236,250),1);
-  label(dc,names[i],x,yy-1,160,64,i<3?30:22,rgb(29,61,99),0);
+ for(i=1;i<5;i++){
+  int x=GM_SRC_PILL_X,yy=GM_SRC_PILL_Y0+(i-1)*GM_SRC_PILL_STEP,active=(selected==i);
+  if(active){
+   shape(dc,1,x-6,yy-5,GM_SRC_PILL_W+12,GM_SRC_PILL_H+10,60,rgb(179,251,250),rgb(179,251,250),1);
+   shape(dc,1,x-3,yy-2,GM_SRC_PILL_W+6,GM_SRC_PILL_H+4,54,rgb(227,255,251),rgb(227,255,251),1);
+  }
+  shape(dc,1,x+1,yy+5,GM_SRC_PILL_W,GM_SRC_PILL_H,50,rgb(110,160,197),rgb(110,160,197),1);
+  shape(dc,1,x,yy,GM_SRC_PILL_W,GM_SRC_PILL_H,50,active?rgb(193,246,246):rgb(182,213,240),active?rgb(237,255,252):rgb(72,117,171),2);
+  shape(dc,1,x+5,yy+4,GM_SRC_PILL_W-10,22,24,active?rgb(219,255,253):rgb(216,236,250),active?rgb(219,255,253):rgb(216,236,250),1);
+  label(dc,names[i],x,yy-1,GM_SRC_PILL_W,GM_SRC_PILL_H,i==3?21:26,rgb(29,61,99),0);
  }
  /* Home top bar (phone shortcut + Close) removed 2026-11-15. */
 #ifndef AZERA_STANDALONE
@@ -1216,6 +1459,8 @@ static void bt_diag_start(void){WC c={0};if(!gm_logging||!gm_usb_present())retur
 /* Optional verified owner endpoint. Keep requests on a dedicated worker;
  * the normal factory owner has no endpoint and remains fully supported. */
 #include "bluetooth-owner-protocol.h"
+static int bt_link_row;   /* devices page: row being connected / disconnected, -1 none (defined below) */
+static U32 bt_remove_id;  /* devices page: phone being removed (defined below) */
 extern AB_H FindWindowW(const AB_W*,const AB_W*);
 extern AB_U32 GetTickCount(void);
 extern AB_U32 GetLastError(void);
@@ -1226,6 +1471,11 @@ static U32 bt_owner_argument,bt_owner_snapshot_at;
 static int bt_owner_count,bt_owner_selected,bt_owner_connection,bt_owner_pairing,bt_owner_snapshot_ready;
 static U32 bt_owner_id[5];static W bt_owner_names[5][64];
 static U32 bt_owner_pin;static int bt_owner_has_pin;
+/* Pairing session, tracked here: the factory Add-phone path (bridge
+ * PairingOperation 3) sets no owner flag the bridge can report as "pairing". */
+#define BT_PAIR_MS 180000u
+enum{BT_PAIR_NONE,BT_PAIR_DONE,BT_PAIR_TIMEOUT,BT_PAIR_REFUSED,BT_PAIR_CANCELLED};
+static int bt_pair_active,bt_pair_count0,bt_pair_result;static U32 bt_pair_at,bt_pair_refused_code;
 static int bluetooth_saved_name(W*,const unsigned char*);
 #define BT_OWNER_PHONES 1000u
 #define BT_OWNER_CALL_STATE 1001u
@@ -1247,10 +1497,14 @@ static int bt_route_state_ready;
 #ifdef AZERA_STANDALONE
 static int bluetooth_standalone_voice_idle(void){return !bt_owner_stopping&&
  (gm_ui_voice.phase==GM_VC_EMPTY||gm_ui_voice.phase==GM_VC_IDLE||gm_ui_voice.phase==GM_VC_QUIESCED);}
-static int bluetooth_standalone_local_idle(void){
+static int gm_media_reverse_clear(void);   /* ui/rear-camera.c: -1 not Media mode, 1 not reversing, 0 reversing */
+static int bluetooth_standalone_local_idle(void){int media=gm_media_reverse_clear();
+ /* 1.9.8: in Media mode reverse comes from the UComH endpoint (as for the camera);
+  * the direct-link snapshot below is never refreshed there, so it went stale after
+  * 3 s and kept Connect / Disconnect / Remove grayed out. */
  return !bt_owner_stopping&&gm_transport_view==GM_TRANSPORT_ATTACHED&&
-  (gm_ui_snapshot.valid&GM_VALID_REVERSE)&&gm_ui_snapshot.reverse==0&&
-  (U32)(GetTickCount()-gm_ui_snapshot.system_at)<=3000u&&
+  (media>=0?media==1:((gm_ui_snapshot.valid&GM_VALID_REVERSE)&&gm_ui_snapshot.reverse==0&&
+  (U32)(GetTickCount()-gm_ui_snapshot.system_at)<=3000u))&&
   bluetooth_standalone_voice_idle();
 }
 static int bluetooth_standalone_available(void){return bt_owner_available&&bt_route_state_ready&&
@@ -1277,14 +1531,80 @@ static int bluetooth_owner_read_route(AB_H window){U32 slot,count;
  if(slot<count&&(!bluetooth_owner_read(window,5,&bt_route_s3)||!bluetooth_owner_read(window,6,&bt_route_s5)))return 0;
  return 1;
 }
+/* One request for everything the UI polls (bridge op 16, AB_SNAPSHOT, into the
+ * bridge's shared block); 0 = older bridge or not ready: per-field reads below. */
+extern H CreateFileMappingW(H,void*,U32,U32,U32,const W*);
+extern void*MapViewOfFile(H,U32,U32,U32,U32);
+static AB_SNAP bt_snap;static volatile AB_SNAP*bt_snap_view;static int bt_snap_unsupported;
+static U32 bt_snap_init_done=1u,bt_snap_auto_busy;
+static int bt_snap_got_phones,bt_snap_got_call;
+static AB_H bt_owner_window_cache;
+static H(*bt_owner_create_fn)(void*,U32,U32(*)(void*),void*,U32,U32*);
+static AB_H(*bt_owner_find_fn)(const AB_W*,const AB_W*);
+/* 1-slot queued user request: if the driver taps Connect / Switch / Disconnect
+ * while a background snapshot poll is running, dispatch it the instant the poll finishes. */
+static U32 bt_pending_op,bt_pending_arg;static int bt_pending_row=-1,bt_pending_disc;
+static int bt_auto_in_flight;static U32 bt_auto_started,bt_auto_done,bt_auto_logged,bt_auto_tries,bt_auto_next_at;
+/* Contacts PBDB.dat snapshot cache: avoid re-copying up to 8 MB on every 4-row page turn. */
+static int bt_c_cache_valid;static U32 bt_c_cache_slot,bt_c_cache_id,bt_c_cache_size,bt_c_cache_w0,bt_c_cache_w1;
+static unsigned char bt_c_cache_addr[13];static H bt_c_sqlite_lib;
+static void bluetooth_contacts_cache_clear(void){
+ H core=GetModuleHandleW(L("coredll.dll"));
+ int(*unload)(H)=core?(void*)oemexport(core,L("FreeLibrary")):0;
+ int(*removefile)(const W*)=core?(void*)oemexport(core,L("DeleteFileW")):0;
+ if(bt_c_sqlite_lib&&unload)unload(bt_c_sqlite_lib);bt_c_sqlite_lib=0;
+ if(bt_c_cache_valid&&removefile)removefile(L("\\DiskA3\\GMarketRecovery\\HomebrewContacts.snapshot.dat"));
+ bt_c_cache_valid=0;}
+static int bluetooth_owner_snapshot(AB_H window){U32 result,seq,i,nbytes;const volatile U32*s;U32*d;
+ if(bt_snap_unsupported)return 0;
+ if(!bt_snap_view){H m=CreateFileMappingW((H)0xffffffffu,0,4,0,sizeof(AB_SNAP),AB_SNAP_NAME);if(m)bt_snap_view=(volatile AB_SNAP*)MapViewOfFile(m,2,0,0,sizeof(AB_SNAP));if(!bt_snap_view)return 0;}
+ result=bluetooth_owner_send(window,AB_SNAPSHOT,0);seq=bt_owner_sequence;
+ if(result==AB_UNSUPPORTED){bt_snap_unsupported=1;return 0;}
+ if(result!=(AB_VALUE|1u))return 0;
+ nbytes=bt_snap_view->bytes;
+ if(nbytes<sizeof(AB_SNAP)-140u||nbytes>sizeof(AB_SNAP)||(nbytes&3u))return 0;
+ s=(const volatile U32*)bt_snap_view;d=(U32*)&bt_snap;
+ for(i=0;i<nbytes/4;i++)d[i]=s[i];
+ for(;i<sizeof(AB_SNAP)/4;i++)d[i]=0;
+ if(nbytes<=sizeof(AB_SNAP)-140u){bt_snap.init_done=1u;bt_snap.auto_busy=0u;}
+ return bt_snap.magic==AB_SNAP_MAGIC&&bt_snap.sequence==seq&&bt_snap.complete==1&&bt_snap.count<=5&&
+  !(bt_snap.slot>=bt_snap.count&&bt_snap.slot!=255&&!(bt_snap.count==0&&bt_snap.slot==0));}
+static void bluetooth_owner_route_from_snap(void){
+ bt_route_module=bt_snap.module;bt_route_connection=bt_snap.connection;bt_route_call_state=bt_snap.call_state;
+ bt_route_s3=bt_snap.slot<bt_snap.count?bt_snap.s3:0;bt_route_s5=bt_snap.slot<bt_snap.count?bt_snap.s5:0;
+ bt_snap_init_done=bt_snap.init_done;bt_snap_auto_busy=bt_snap.auto_busy;}
+/* Unpack all snapshot fields (route + phones + call state) in one pass, double-buffering
+ * names so partial validation failures never blank or corrupt the displayed device list. */
+static int bluetooth_owner_apply_snap(void){W tmp[5][64];U32 i,k;int ok=1;
+ bluetooth_owner_route_from_snap();
+ bt_snap_got_phones=0;bt_snap_got_call=0;
+ for(i=0;i<bt_snap.count;i++)if(!bluetooth_saved_name(tmp[i],bt_snap.names[i])){ok=0;break;}
+ if(ok){
+  for(i=0;i<bt_snap.count;i++){for(k=0;k<64;k++)bt_owner_names[i][k]=tmp[i][k];bt_owner_id[i]=bt_snap.identity[i];}
+  bt_owner_count=(int)bt_snap.count;bt_owner_selected=(int)bt_snap.slot;bt_owner_connection=(int)bt_snap.connection;
+  bt_owner_pairing=(int)(bt_snap.discoverable||bt_snap.pending);
+  bt_owner_has_pin=bt_snap.pin!=0xffffffffu;if(bt_owner_has_pin)bt_owner_pin=bt_snap.pin;
+  bt_snap_got_phones=1;}
+ if(bt_snap.slot<5&&bt_snap.slot<bt_snap.count&&bt_snap.connection==1){
+  bt_call_state=bt_snap.call_state;bt_call_mic=bt_snap.mic;bt_call_audio=bt_snap.audio;bt_call_count=bt_snap.calls;
+  bt_dial_identity=(bt_snap.identity[bt_snap.slot]<<3)|bt_snap.slot;bt_snap_got_call=1;}
+ return ok;}
 static AB_H bluetooth_owner_find(void){
  /* The standalone factory-window guard remains in force. Resolve only the
-  * fixed typed endpoint; discovery does not grant managed control authority. */
- AB_H (*find)(const AB_W*,const AB_W*)=(void*)oemexport(GetModuleHandleW(L("coredll.dll")),L("FindWindowW"));
- return find?find(AB_CLASS,AB_CLASS):0;
+  * fixed typed endpoint; cache handle across polls until an IPC error invalidates it. */
+ if(bt_owner_window_cache)return bt_owner_window_cache;
+ if(!bt_owner_find_fn)bt_owner_find_fn=(void*)oemexport(GetModuleHandleW(L("coredll.dll")),L("FindWindowW"));
+ bt_owner_window_cache=bt_owner_find_fn?bt_owner_find_fn(AB_CLASS,AB_CLASS):0;
+ return bt_owner_window_cache;
 }
-static AB_U32 bluetooth_owner_worker(void *unused){AB_H window;U32 count,selected,connection,pairing,pending,identity,check,chunk,word,i,j;unsigned char name[33];
- (void)unused;window=bluetooth_owner_find();if(!window)return 0;
+static AB_U32 bluetooth_owner_worker(void *unused){AB_H window;U32 count,selected,connection,pairing,pending,identity,check,chunk,word,i,j,res;unsigned char name[33];
+ (void)unused;bt_snap_got_phones=0;bt_snap_got_call=0;
+ window=bluetooth_owner_find();if(!window)return 0;
+ if(bt_owner_operation==BT_OWNER_ROUTE_STATE||bt_owner_operation==BT_OWNER_CALL_STATE||bt_owner_operation==BT_OWNER_PHONES){
+  if(bluetooth_owner_snapshot(window)){int phones_ok=bluetooth_owner_apply_snap();
+   if(bt_owner_operation==BT_OWNER_ROUTE_STATE)return AB_OK;
+   if(bt_owner_operation==BT_OWNER_CALL_STATE)return bt_snap_got_call?AB_OK:AB_NOT_READY;
+   return phones_ok?AB_OK:AB_NOT_READY;}}
  if(bt_owner_operation==BT_OWNER_ROUTE_STATE)return bluetooth_owner_read_route(window)?AB_OK:AB_NOT_READY;
  if(bt_owner_operation==BT_OWNER_CONTACTS)return bluetooth_contacts_worker(window);
  if(bt_owner_operation==BT_OWNER_CALL_STATE){
@@ -1296,43 +1616,62 @@ static AB_U32 bluetooth_owner_worker(void *unused){AB_H window;U32 count,selecte
   if(now<=bt_owner_sequence)now=bt_owner_sequence+1;if(!now)now=1;bt_owner_sequence=now;
   request.header.magic=AB_MAGIC;request.header.version=AB_VERSION;request.header.bytes=sizeof(request);request.header.sequence=now;request.header.operation=AB_DIAL;request.header.argument=bt_owner_argument;
   for(i=0;i<40;i++)request.number[i]=bt_dial_number[i];copy.tag=AB_DIAL_COPYDATA;copy.bytes=sizeof(request);copy.data=&request;
-  if(!SendMessageTimeout(window,0x4a,0,(U32)&copy,0,250,&result))return 0x80000000u;return result;
+  if(!SendMessageTimeout(window,0x4a,0,(U32)&copy,0,250,&result)){bt_owner_window_cache=0;return 0x80000000u;}return result;
  }
- if(bt_owner_operation!=BT_OWNER_PHONES)return bluetooth_owner_send(window,bt_owner_operation,bt_owner_argument);
+ if(bt_owner_operation!=BT_OWNER_PHONES){res=bluetooth_owner_send(window,bt_owner_operation,bt_owner_argument);if(res==0x80000000u||res==0)bt_owner_window_cache=0;return res;}
  if(!bluetooth_owner_read_route(window))return AB_NOT_READY;
- bt_owner_count=0;
- if(!bluetooth_owner_read(window,8,&count)||count>5||!bluetooth_owner_read(window,7,&selected)||
-    !bluetooth_owner_read(window,1,&connection)||!bluetooth_owner_read(window,9,&pairing)||!bluetooth_owner_read(window,16,&pending))return AB_NOT_READY;
- for(i=0;i<count;i++){
-  if(!bluetooth_owner_read(window,10+i,&identity))return AB_NOT_READY;
-  for(chunk=0;chunk<11;chunk++){
-   if(!bluetooth_owner_read(window,100+i*16+chunk,&word))return AB_NOT_READY;
-   for(j=0;j<3;j++)name[chunk*3+j]=(unsigned char)(word>>(j*8));
+ {W tmp[5][64];U32 tmp_id[5];
+  if(!bluetooth_owner_read(window,8,&count)||count>5||!bluetooth_owner_read(window,7,&selected)||
+     !bluetooth_owner_read(window,1,&connection)||!bluetooth_owner_read(window,9,&pairing)||!bluetooth_owner_read(window,16,&pending))return AB_NOT_READY;
+  for(i=0;i<count;i++){
+   if(!bluetooth_owner_read(window,10+i,&identity))return AB_NOT_READY;
+   for(chunk=0;chunk<11;chunk++){
+    if(!bluetooth_owner_read(window,100+i*16+chunk,&word))return AB_NOT_READY;
+    for(j=0;j<3;j++)name[chunk*3+j]=(unsigned char)(word>>(j*8));
+   }
+   if(!bluetooth_owner_read(window,10+i,&check)||check!=identity||!bluetooth_saved_name(tmp[i],name))return AB_NOT_READY;
+   tmp_id[i]=identity;
   }
-  if(!bluetooth_owner_read(window,10+i,&check)||check!=identity||!bluetooth_saved_name(bt_owner_names[i],name))return AB_NOT_READY;
-  bt_owner_id[i]=identity;
- }
- if(!bluetooth_owner_read(window,8,&check)||check!=count)return AB_NOT_READY;
- /* Publish only after all rows remain identity-consistent. */
- bt_owner_count=(int)count;bt_owner_selected=(int)selected;bt_owner_connection=(int)connection;bt_owner_pairing=(int)(pairing||pending);
- bt_owner_has_pin=bluetooth_owner_read(window,18,&bt_owner_pin);
+  if(!bluetooth_owner_read(window,8,&check)||check!=count)return AB_NOT_READY;
+  /* Publish only after all rows remain identity-consistent. */
+  for(i=0;i<count;i++){for(j=0;j<64;j++)bt_owner_names[i][j]=tmp[i][j];bt_owner_id[i]=tmp_id[i];}
+  bt_owner_count=(int)count;bt_owner_selected=(int)selected;bt_owner_connection=(int)connection;bt_owner_pairing=(int)(pairing||pending);
+  bt_owner_has_pin=bluetooth_owner_read(window,18,&bt_owner_pin);}
  return AB_OK;
 }
-static void bluetooth_owner_start(U32 operation){H core;H(*create)(void*,U32,U32(*)(void*),void*,U32,U32*);
+/* EMULATOR-ONLY preview: BT-DEVICES-EMULATOR-ONLY.marker beside GMarket.exe
+ * (staged only by run_isv_native.py --bt-taps; package_usb.py refuses it) fills
+ * the devices page with two fake phones, the first connected, and answers every
+ * request at once without touching the Bluetooth bridge. */
+static int bt_fake=-1;static int gm_boot_sibling(W*out,const W*name);   /* boot-health.c */
+static int bluetooth_fake_devices(U32 operation){static const unsigned char*nm[2]={(const unsigned char*)"Test iPhone",(const unsigned char*)"Work Phone"};static const char*ad[2]={"A4C3F0123456","00255B9ABCDE"};int i,k;
+ if(bt_fake<0){W path[280];bt_fake=gm_boot_sibling(path,L("BT-DEVICES-EMULATOR-ONLY.marker"))&&GetFileAttributesW(path)!=0xffffffffu;}
+ if(!bt_fake)return 0;
+ if(operation==AB_CONNECT_SAVED){bt_owner_connection=1;bt_owner_selected=(int)(bt_owner_argument&7);}
+ else if(operation==AB_DISCONNECT)bt_owner_connection=0;
+ else if(operation==AB_REMOVE&&bt_owner_count>1){bt_owner_count=1;bt_owner_selected=0;}
+ if(!bt_owner_snapshot_ready){bt_owner_count=2;bt_owner_connection=1;bt_owner_selected=0;}
+ for(i=0;i<2;i++){for(k=0;nm[i][k];k++)bt_owner_names[i][k]=nm[i][k];bt_owner_names[i][k]=0;bt_owner_id[i]=0x100+i;for(k=0;k<12;k++)bt_snap.addresses[i][k]=(unsigned char)ad[i][k];}
+ bt_owner_available=1;bt_owner_snapshot_ready=1;bt_owner_snapshot_at=GetTickCount();bt_owner_operation=operation;bt_owner_result=AB_OK;bt_route_state_ready=1;bt_route_call_state=255;
+ return 1;}
+static void bluetooth_owner_start(U32 operation){
  if(bt_owner_thread||bt_owner_stopping)return;
+ if(bluetooth_fake_devices(operation))return;
 #ifdef AZERA_STANDALONE
  if(operation>=AB_PLAY&&operation<=AB_DIAL&&operation!=AB_STATE&&!gm_ui_bt_control_ready()){
   bt_owner_result=AB_NOT_READY;bt_request_status=L("Bluetooth service not initialized; request not sent.");return;}
 #endif
- core=GetModuleHandleW(L("coredll.dll"));create=(void*)oemexport(core,L("CreateThread"));
- bt_owner_exit=(void*)oemexport(core,L("GetExitCodeThread"));
- if(!create||!bt_owner_exit){bt_owner_available=0;return;}
+ if(!bt_owner_create_fn||!bt_owner_exit){H core=GetModuleHandleW(L("coredll.dll"));
+  bt_owner_create_fn=core?(void*)oemexport(core,L("CreateThread")):0;
+  bt_owner_exit=core?(void*)oemexport(core,L("GetExitCodeThread")):0;}
+ if(!bt_owner_create_fn||!bt_owner_exit){bt_owner_available=0;return;}
  bt_owner_operation=operation;bt_owner_started=GetTickCount();bt_owner_checked=bt_owner_started;bt_owner_slow=0;
- if(operation==BT_OWNER_ROUTE_STATE||operation==BT_OWNER_CALL_STATE||operation==BT_OWNER_PHONES)bt_route_state_ready=0;
- bt_owner_thread=create(0,0,bluetooth_owner_worker,0,0,0);
+ bt_owner_thread=bt_owner_create_fn(0,0,bluetooth_owner_worker,0,0,0);
  if(!bt_owner_thread)bt_owner_available=0;
 }
-static void bluetooth_owner_poll(void){U32 result=259;
+static void bluetooth_owner_manage(U32 operation,U32 argument);
+static void bluetooth_owner_call(U32 operation,U32 argument);
+static void bluetooth_owner_poll(void){U32 result=259,now;
  if(!bt_owner_thread||!bt_owner_exit)return;
  if(!bt_owner_exit(bt_owner_thread,&result)||result==259){
   if(!bt_owner_slow&&GetTickCount()-bt_owner_started>=1000u){bt_owner_slow=1;
@@ -1341,14 +1680,51 @@ static void bluetooth_owner_poll(void){U32 result=259;
  }
  if(WaitForSingleObject(bt_owner_thread,0)!=0)return;
  if(!CloseHandle(bt_owner_thread)){bt_owner_close_error=GetLastError();return;}bt_owner_thread=0;bt_owner_close_error=0;
- bt_owner_result=result;
+ bt_owner_result=result;now=GetTickCount();
+ if(result==0||result==0x80000000u)bt_owner_window_cache=0;
  if(bt_owner_operation==AB_PING){bt_owner_available=result==(AB_VALUE|AB_VERSION);
   if(bt_owner_available)bluetooth_owner_start(BT_OWNER_ROUTE_STATE);return;}
- if(bt_owner_operation==BT_OWNER_ROUTE_STATE||bt_owner_operation==BT_OWNER_CALL_STATE||bt_owner_operation==BT_OWNER_PHONES){bt_route_state_ready=result==AB_OK;bt_route_state_at=GetTickCount();}
- if(bt_owner_operation==BT_OWNER_ROUTE_STATE)return;
- if(bt_owner_operation==BT_OWNER_PHONES){bt_owner_snapshot_ready=result==AB_OK;bt_owner_snapshot_at=GetTickCount();return;}
- if(bt_owner_operation==BT_OWNER_CALL_STATE){bt_call_ready=result==AB_OK;bt_call_at=GetTickCount();return;}
+ if(bt_owner_operation==BT_OWNER_ROUTE_STATE||bt_owner_operation==BT_OWNER_CALL_STATE||bt_owner_operation==BT_OWNER_PHONES){
+  bt_route_state_ready=result==AB_OK;bt_route_state_at=now;
+  if(result==AB_OK&&bt_snap_got_phones){bt_owner_snapshot_ready=1;bt_owner_snapshot_at=now;}
+  if(result==AB_OK&&bt_snap_got_call){bt_call_ready=1;bt_call_at=now;}
+  if(bt_owner_operation==BT_OWNER_PHONES){if(result!=AB_OK)bt_owner_snapshot_ready=0;bt_owner_snapshot_at=now;}
+  if(bt_owner_operation==BT_OWNER_CALL_STATE){bt_call_ready=result==AB_OK;bt_call_at=now;}
+  if(result==AB_OK&&(bt_owner_operation==BT_OWNER_PHONES||bt_snap_got_phones)){static int logged;
+   if(!logged&&bt_snap.magic==AB_SNAP_MAGIC){W t[120],*o;U32 k;logged=1;   /* for pairing without a PIN: what the module is set to */
+    o=controller_copy(t,L("Bluetooth module: pairing mode "));o=controller_number(o,(int)bt_snap.pin_mode);o=controller_copy(o,bt_snap.pin!=0xffffffffu?L(", PIN set"):L(", no PIN"));
+    o=controller_copy(o,L(", firmware '"));for(k=0;k<23&&bt_snap.firmware[k]>=32&&bt_snap.firmware[k]<127;k++)*o++=(W)bt_snap.firmware[k];*o=0;controller_copy(o,L("'"));logline(t);}
+   if(bt_pair_active){
+    if(bt_owner_count>bt_pair_count0){bt_pair_active=0;bt_pair_result=BT_PAIR_DONE;bt_request_status=L("Phone paired.");logline(L("Bluetooth: new phone paired."));}
+    else if(bt_owner_connection==1){bt_pair_active=0;bt_pair_result=BT_PAIR_DONE;bt_request_status=L("Phone connected.");}
+    else if(now-bt_pair_at>=BT_PAIR_MS){bt_pair_active=0;bt_pair_result=BT_PAIR_TIMEOUT;bt_request_status=L("Pairing timed out. Tap Add new device to try again.");logline(L("Bluetooth: pairing timed out (3 min)."));bt_owner_argument=0;bluetooth_owner_start(AB_CANCEL_DISCOVERABLE);}}}
+  /* Dispatch any queued user switch/connect/disconnect/call tap immediately after the poll. */
+  if(bt_pending_op&&!bt_owner_thread&&!bt_owner_stopping){U32 pop=bt_pending_op,parg=bt_pending_arg;bt_pending_op=0;bt_pending_row=-1;
+   if(pop>=AB_ANSWER&&pop<=AB_TRANSFER)bluetooth_owner_call(pop,parg);
+   else bluetooth_owner_manage(pop,parg);}
+  return;}
+ if(bt_owner_operation==AB_DISCOVERABLE){
+  if(result==AB_OK){bt_pair_active=1;bt_pair_at=now;bt_pair_count0=bt_owner_count;bt_pair_result=BT_PAIR_NONE;bt_request_status=L("AZERA is visible. Pair it from your phone.");logline(L("Bluetooth: pairing started (car discoverable)."));}
+  else{bt_pair_result=BT_PAIR_REFUSED;bt_pair_refused_code=result;
+   bt_request_status=result==AB_BUSY?(bt_owner_count>=5?L("5 phones saved: remove one first."):bt_owner_connection==1?L("Disconnect the connected phone first, then add the new one."):L("Bluetooth is busy with a call or voice. Try again shortly.")):
+    result==AB_DISCONNECTED?L("The Bluetooth module is not ready yet. Try again in a few seconds."):result==0x80000000u?L("No answer from Bluetooth. Try again."):L("Pairing could not start.");
+   logline(bt_request_status);}
+  if(result==0||result==AB_NOT_READY)bt_owner_available=0;return;}
+ if(bt_owner_operation==AB_CANCEL_DISCOVERABLE){if(bt_pair_active){bt_pair_active=0;bt_pair_result=BT_PAIR_CANCELLED;bt_request_status=L("Pairing cancelled.");}return;}
  if(bt_owner_operation==BT_OWNER_CONTACTS){bt_contacts_ready=result==AB_OK;bt_request_status=result==AB_OK?L("Contacts loaded from selected phone's saved phonebook."):L("Contacts unavailable or syncing; refresh later.");return;}
+ if(bt_owner_operation==AB_CONNECT_SAVED||bt_owner_operation==AB_DISCONNECT||bt_owner_operation==AB_REMOVE){
+  if(bt_auto_in_flight&&bt_owner_operation==AB_CONNECT_SAVED){
+   bt_auto_in_flight=0;
+   if(result==AB_OK){bt_auto_done=1;logline(L("Bluetooth: auto-reconnect accepted by bridge."));}
+   else if(++bt_auto_tries>=3u){bt_auto_done=1;logline(L("Bluetooth: auto-reconnect deferred to factory cycle."));}
+   else{bt_auto_next_at=now+6000u;logline(L("Bluetooth: bridge busy; will retry auto-reconnect in 6 s."));}
+   bt_owner_snapshot_at=0;return;}
+  if(result!=AB_OK){bt_link_row=-1;bt_remove_id=0;
+   bt_request_status=result==AB_BUSY?L("Bluetooth is busy. Try again in a few seconds."):result==AB_DISCONNECTED?(bt_owner_operation==AB_DISCONNECT?L("That phone is not connected."):L("The Bluetooth module is not ready yet.")):
+    result==0x80000000u?L("No answer from Bluetooth. Try again."):L("The car refused the request. Refresh and try again.");
+   logline(bt_request_status);if(result==0||result==AB_NOT_READY)bt_owner_available=0;}
+  else logline(bt_owner_operation==AB_REMOVE?L("Bluetooth: remove sent."):bt_owner_operation==AB_DISCONNECT?L("Bluetooth: disconnect sent."):L("Bluetooth: connect sent."));
+  bt_owner_snapshot_at=0;return;}   /* refresh at once */
  if(result==AB_OK)bt_request_status=L("Factory request accepted; phone response unconfirmed.");
  else if(result==AB_BUSY)bt_request_status=L("Factory Bluetooth is busy with a call or voice.");
  else if(result==AB_DISCONNECTED)bt_request_status=L("Factory phone service is disconnected.");
@@ -1358,8 +1734,8 @@ static void bluetooth_owner_poll(void){U32 result=259;
  logline(bt_request_status);
  if(bt_owner_operation>=AB_ANSWER){bt_call_ready=0;bt_call_at=0;}
 }
-static void bluetooth_owner_probe(void){bluetooth_owner_poll();
- if(!bt_owner_thread&&GetTickCount()-bt_owner_checked>=3000u)bluetooth_owner_start(AB_PING);
+static void bluetooth_owner_probe(void){U32 now=GetTickCount();bluetooth_owner_poll();
+ if(!bt_owner_thread&&(!bt_owner_available?(now-bt_owner_checked>=2000u):(now-bt_route_state_at>=3000u&&now-bt_owner_checked>=3000u)))bluetooth_owner_start(AB_PING);
 }
 static void bluetooth_owner_play(int pause){
 #ifdef AZERA_STANDALONE
@@ -1381,15 +1757,15 @@ static void bluetooth_owner_transport(int next){
 }
 #endif
 static void bluetooth_owner_phones_refresh(void){if(!bt_owner_available||bt_owner_thread)return;
- bt_owner_snapshot_ready=0;bt_owner_argument=0;bluetooth_owner_start(BT_OWNER_PHONES);
+ bt_owner_argument=0;bluetooth_owner_start(BT_OWNER_PHONES);
 }
 static void bluetooth_owner_manage(U32 operation,U32 argument){
 #ifdef AZERA_STANDALONE
  if(!gm_ui_bt_control_ready()){bt_owner_result=AB_NOT_READY;bt_request_status=L("Bluetooth service not initialized; request not sent.");return;}
 #endif
- if(!bt_owner_available||bt_owner_thread||!bluetooth_route_idle()){bt_request_status=L("Phone controls unavailable or busy.");return;}
- if(operation==AB_CONNECT_SAVED&&(!bt_owner_snapshot_ready||GetTickCount()-bt_owner_snapshot_at>4000u)){bt_request_status=L("Refresh phones before connecting.");return;}
- bt_owner_snapshot_ready=0;bt_owner_argument=argument;bt_request_status=L("Requesting factory phone operation...");bluetooth_owner_start(operation);
+ if(!bt_owner_available||bt_owner_thread||!bluetooth_route_idle()){bt_request_status=L("Phone controls unavailable or busy.");bt_link_row=-1;return;}
+ if((operation==AB_CONNECT_SAVED||operation==AB_DISCONNECT||operation==AB_REMOVE)&&(!bt_owner_snapshot_ready||GetTickCount()-bt_owner_snapshot_at>6000u)){bt_request_status=L("Refresh phones before connecting.");bt_link_row=-1;return;}
+ bt_owner_argument=argument;bt_request_status=L("Requesting factory phone operation...");bluetooth_owner_start(operation);
 }
 static void bluetooth_owner_call(U32 operation,U32 argument){
 #ifdef AZERA_STANDALONE
@@ -1402,25 +1778,43 @@ static void bluetooth_owner_call(U32 operation,U32 argument){
 }
 static U32 bluetooth_contacts_worker(AB_H window){
  const W*source=L("\\DiskA3\\Bluetooth\\PBDB.dat"),*snapshot=L("\\DiskA3\\GMarketRecovery\\HomebrewContacts.snapshot.dat");
- H core=GetModuleHandleW(L("coredll.dll")),library=0,file;U32 slot,id,after,word,i,j,high=0,size;int rows=0,result=AB_NOT_READY,rc;void*db=0,*statement=0;W query[256],*p;unsigned char address[13];
+ H core=GetModuleHandleW(L("coredll.dll")),file,fh;U32 slot,id,after,word,i,j,high=0,size,w0=0,w1=0;int rows=0,result=AB_NOT_READY,rc,used_snap=0,cache_hit=0;void*db=0,*statement=0;W query[256],*p;unsigned char address[13];
  int(*copyfile)(const W*,const W*,int)=(void*)oemexport(core,L("CopyFileW"));
  int(*removefile)(const W*)=(void*)oemexport(core,L("DeleteFileW"));
  U32(*filesize)(H,U32*)=(void*)oemexport(core,L("GetFileSize"));
- H(*load)(const W*)=(void*)oemexport(core,L("LoadLibraryW"));int(*unload)(H)=(void*)oemexport(core,L("FreeLibrary"));
+ H(*load)(const W*)=(void*)oemexport(core,L("LoadLibraryW"));
+ H(*findfirst)(const W*,void*)=(void*)oemexport(core,L("FindFirstFileW"));
+ int(*findclose)(H)=(void*)oemexport(core,L("FindClose"));
  int(*open)(const W*,void**);int(*prepare)(void*,const W*,int,void**,const W**);int(*step)(void*);int(*finalize)(void*);int(*close)(void*);const W*(*column)(void*,int);int(*bytes)(void*,int);
  bt_contacts_count=0;bt_contacts_more=0;
- if(!copyfile||!removefile||!filesize||!load||!unload||!bluetooth_owner_read(window,7,&slot)||slot>=5||!bluetooth_owner_read(window,10+slot,&id))return result;
- for(i=0;i<4;i++){if(!bluetooth_owner_read(window,200+i,&word))return result;for(j=0;j<3;j++){unsigned char ch=(unsigned char)(word>>(j*8));if(!((ch>='0'&&ch<='9')||(ch>='A'&&ch<='F')||(ch>='a'&&ch<='f')))return result;address[i*3+j]=ch;}}address[12]=0;
+ if(!copyfile||!removefile||!filesize||!load)return result;
+ if(bluetooth_owner_snapshot(window)&&bt_snap.slot<5&&bt_snap.slot<bt_snap.count){
+  slot=bt_snap.slot;id=bt_snap.identity[slot];
+  for(i=0;i<12;i++){unsigned char ch=bt_snap.address[i];if(!((ch>='0'&&ch<='9')||(ch>='A'&&ch<='F')||(ch>='a'&&ch<='f')))return result;address[i]=ch;}
+  address[12]=0;used_snap=1;
+ }else{
+  if(!bluetooth_owner_read(window,7,&slot)||slot>=5||!bluetooth_owner_read(window,10+slot,&id))return result;
+  for(i=0;i<4;i++){if(!bluetooth_owner_read(window,200+i,&word))return result;for(j=0;j<3;j++){unsigned char ch=(unsigned char)(word>>(j*8));if(!((ch>='0'&&ch<='9')||(ch>='A'&&ch<='F')||(ch>='a'&&ch<='f')))return result;address[i*3+j]=ch;}}address[12]=0;}
  /* Do not copy a database with an active rollback journal. SQLite opens only
   * the disposable private snapshot; it never opens the factory database. */
  if(GetFileAttributesW(L("\\DiskA3\\Bluetooth\\PBDB.dat-journal"))!=0xffffffffu||GetFileAttributesW(L("\\DiskA3\\Bluetooth\\PBDB.dat-wal"))!=0xffffffffu)return result;
- file=CreateFileW(source,0x80000000u,3,0,3,0x80,0);if(file==(H)0xffffffffu)return result;size=filesize(file,&high);CloseHandle(file);if(high||size<512||size>8388608)return result;
- if(!copyfile(source,snapshot,0))return result;
- if(GetFileAttributesW(L("\\DiskA3\\Bluetooth\\PBDB.dat-journal"))!=0xffffffffu||GetFileAttributesW(L("\\DiskA3\\Bluetooth\\PBDB.dat-wal"))!=0xffffffffu)goto done;
- library=load(L("\\DiskA\\application\\BT\\sqlite.dll"));if(!library)goto done;
- open=(void*)oemexport(library,L("sqlite3_open16"));prepare=(void*)oemexport(library,L("sqlite3_prepare16"));step=(void*)oemexport(library,L("sqlite3_step"));finalize=(void*)oemexport(library,L("sqlite3_finalize"));close=(void*)oemexport(library,L("sqlite3_close"));column=(void*)oemexport(library,L("sqlite3_column_text16"));bytes=(void*)oemexport(library,L("sqlite3_column_bytes16"));
+ {U32 fd[150];fh=(findfirst&&findclose)?findfirst(source,fd):(H)0xffffffffu;if(fh!=(H)0xffffffffu){w0=fd[5];w1=fd[6];high=fd[7];size=fd[8];findclose(fh);}
+  else{file=CreateFileW(source,0x80000000u,3,0,3,0x80,0);if(file==(H)0xffffffffu)return result;size=filesize(file,&high);CloseHandle(file);}}
+ if(high||size<512||size>8388608)return result;
+ /* Reuse cached snapshot if phone identity + PBDB.dat size/timestamp are unchanged. */
+ if(bt_c_cache_valid&&bt_c_cache_slot==slot&&bt_c_cache_id==id&&bt_c_cache_size==size&&bt_c_cache_w0==w0&&bt_c_cache_w1==w1&&GetFileAttributesW(snapshot)!=0xffffffffu){
+  cache_hit=1;for(i=0;i<12;i++)if(bt_c_cache_addr[i]!=address[i])cache_hit=0;}
+ if(!cache_hit){
+  bt_c_cache_valid=0;
+  if(!copyfile(source,snapshot,0))return result;
+  if(GetFileAttributesW(L("\\DiskA3\\Bluetooth\\PBDB.dat-journal"))!=0xffffffffu||GetFileAttributesW(L("\\DiskA3\\Bluetooth\\PBDB.dat-wal"))!=0xffffffffu){removefile(snapshot);return result;}
+  bt_c_cache_slot=slot;bt_c_cache_id=id;bt_c_cache_size=size;bt_c_cache_w0=w0;bt_c_cache_w1=w1;
+  for(i=0;i<13;i++)bt_c_cache_addr[i]=address[i];bt_c_cache_valid=1;}
+ if(!bt_c_sqlite_lib)bt_c_sqlite_lib=load(L("\\DiskA\\application\\BT\\sqlite.dll"));
+ if(!bt_c_sqlite_lib)goto done;
+ open=(void*)oemexport(bt_c_sqlite_lib,L("sqlite3_open16"));prepare=(void*)oemexport(bt_c_sqlite_lib,L("sqlite3_prepare16"));step=(void*)oemexport(bt_c_sqlite_lib,L("sqlite3_step"));finalize=(void*)oemexport(bt_c_sqlite_lib,L("sqlite3_finalize"));close=(void*)oemexport(bt_c_sqlite_lib,L("sqlite3_close"));column=(void*)oemexport(bt_c_sqlite_lib,L("sqlite3_column_text16"));bytes=(void*)oemexport(bt_c_sqlite_lib,L("sqlite3_column_bytes16"));
  if(!open||!prepare||!step||!finalize||!close||!column||!bytes)goto done;
- if(open(snapshot,&db)!=0)goto done;
+ if(open(snapshot,&db)!=0){bt_c_cache_valid=0;removefile(snapshot);goto done;}
  p=controller_copy(query,L("SELECT DISPLAY_NAME,MOBILE_PHONE,HOME_PHONE,OFFICE_PHONE FROM PBTABLE_"));for(i=0;i<12;i++)*p++=address[i];p=controller_copy(p,L(" ORDER BY DISPLAY_NAME,ENTRY_ID LIMIT 5 OFFSET "));controller_signed_number(p,(int)(bt_contacts_page*4));
  if(bt_contacts_page>25000||prepare(db,query,-1,&statement,0)!=0)goto done;
  while((rc=step(statement))==100){if(rows==4){bt_contacts_more=1;break;}
@@ -1430,11 +1824,15 @@ static U32 bluetooth_contacts_worker(AB_H window){
   }rows++;
  }
  if(rc!=101&&!(rc==100&&rows==4))goto done;
- if(!bluetooth_owner_read(window,7,&after)||after!=slot||!bluetooth_owner_read(window,10+slot,&after)||after!=id)goto done;
- for(i=0;i<4;i++){if(!bluetooth_owner_read(window,200+i,&word))goto done;for(j=0;j<3;j++)if((unsigned char)(word>>(j*8))!=address[i*3+j])goto done;}
+ if(used_snap){
+  if(!bluetooth_owner_snapshot(window)||bt_snap.slot!=slot||bt_snap.slot>=bt_snap.count||bt_snap.identity[slot]!=id)goto done;
+  for(i=0;i<12;i++)if(bt_snap.address[i]!=address[i])goto done;
+ }else{
+  if(!bluetooth_owner_read(window,7,&after)||after!=slot||!bluetooth_owner_read(window,10+slot,&after)||after!=id)goto done;
+  for(i=0;i<4;i++){if(!bluetooth_owner_read(window,200+i,&word))goto done;for(j=0;j<3;j++)if((unsigned char)(word>>(j*8))!=address[i*3+j])goto done;}}
  bt_contacts_identity=(id<<3)|slot;bt_contacts_count=rows;result=AB_OK;
 done:
- if(statement)finalize(statement);if(db&&close)close(db);if(library)unload(library);removefile(snapshot);return result;
+ if(statement)finalize(statement);if(db&&close)close(db);return result;
 }
 
 /* Homebrew Bluetooth pages. State comes from the original OEM getters;
@@ -1485,9 +1883,43 @@ static U32 bluetooth_saved_worker(void*unused){
  }
  bt_saved_result_count=count;return 0;
 }
+/* Faster reconnect: during the first 3 minutes, with the Bluetooth menu closed,
+ * find the bridge, wait for btNeoP init (+0x2F94) to complete and auto-connect
+ * not already busy, then request the last-used saved phone (retrying up to 3x
+ * if the bridge reports busy). */
+#define BT_AUTO_WINDOW_MS 180000u
+static void bluetooth_auto_connect(void){U32 now=GetTickCount(),slot;
+ if(bt_auto_done||bt_menu_open||bt_owner_stopping||bt_auto_in_flight)return;
+ if(!bt_auto_started)bt_auto_started=now|1u;
+ if(now-bt_auto_started>=BT_AUTO_WINDOW_MS){bt_auto_done=1;return;}
+ if(bt_owner_thread)return;
+ if(!bt_owner_available){if(now-bt_owner_checked>=1500u)bluetooth_owner_start(AB_PING);return;}
+ if(!bt_owner_snapshot_ready||now-bt_owner_snapshot_at>=1500u){bluetooth_owner_phones_refresh();return;}
+ if(bt_route_module!=1||!bt_snap_init_done)return;              /* module or 31-cmd init still starting */
+ if(bt_owner_connection==1){bt_auto_done=1;logline(L("Bluetooth: a phone is already connected; no reconnect request needed."));return;}
+ if(bt_owner_count<=0){bt_auto_done=1;return;}
+ if(bt_snap_auto_busy)return;                                   /* factory auto-connect already active */
+ if(bt_auto_next_at&&(int)(now-bt_auto_next_at)<0)return;
+ if(!bluetooth_route_idle()){if(!bt_auto_logged){bt_auto_logged=1;logline(L("Bluetooth: reconnect waits for the car link / reverse / call to be idle."));}return;}
+ slot=bt_owner_selected>=0&&bt_owner_selected<bt_owner_count?(U32)bt_owner_selected:0u;
+ bt_auto_in_flight=1;logline(L("Bluetooth: asking the bridge to reconnect the last phone."));
+ bluetooth_owner_manage(AB_CONNECT_SAVED,(bt_owner_id[slot]<<3)|slot);
+ if(!bt_owner_thread)bt_auto_in_flight=0;}
+static int gm_call_cs_active(void);
+static void gm_call_cs_start(int demo,U32 now);
+static void gm_call_cs_poll(U32 now);
 static void bluetooth_menu_poll(void){U32 result=259;
  bluetooth_owner_poll();
- if(bt_menu_open&&!bt_owner_stopping){bluetooth_owner_probe();if(bt_menu_page==1&&!bt_owner_thread&&bt_owner_available&&GetTickCount()-bt_owner_snapshot_at>=2000u)bluetooth_owner_phones_refresh();
+#ifdef AZERA_STANDALONE
+ bluetooth_auto_connect();
+ if(!bt_owner_stopping&&!bt_owner_thread&&bt_owner_available&&(gm_call_cs_active()||(!bt_menu_open&&bt_owner_connection==1))){
+  U32 gap=gm_call_cs_active()?400u:1200u;
+  if((U32)(GetTickCount()-bt_route_state_at)>=gap)bluetooth_owner_start(BT_OWNER_ROUTE_STATE);
+ }
+#endif
+ gm_call_cs_poll(GetTickCount());
+ if(bt_menu_open&&!bt_owner_stopping){bluetooth_owner_probe();
+  if(bt_menu_page==1&&!bt_owner_thread&&bt_owner_available&&GetTickCount()-bt_owner_snapshot_at>=(bt_link_row>=0||bt_remove_id?500u:bt_pair_active?1000u:2000u))bluetooth_owner_phones_refresh();
   if(bt_menu_page==0&&!bt_owner_thread&&bt_owner_available&&(U32)(GetTickCount()-bt_route_state_at)>=1000u)bluetooth_owner_start(BT_OWNER_ROUTE_STATE);
   if(bt_menu_page==2&&!bt_owner_thread&&bt_owner_available&&GetTickCount()-bt_call_at>=1000u)bluetooth_owner_start(BT_OWNER_CALL_STATE);
   if(bt_menu_page==3&&bt_contacts_requested&&!bt_owner_thread&&bt_owner_available){bt_contacts_requested=0;bluetooth_owner_start(BT_OWNER_CONTACTS);}
@@ -1508,7 +1940,8 @@ static void bluetooth_menu_poll(void){U32 result=259;
  logline(result?L("BT saved phones: background read failed; file left untouched."):L("BT saved phones: read-only list refreshed; no connection inferred or file write."));
 }
 static void bluetooth_workers_shutdown(void){
- bt_owner_stopping=1;bt_contacts_requested=0;
+ bt_owner_stopping=1;bt_contacts_requested=0;bt_pending_op=0;bt_pending_row=-1;
+ bluetooth_contacts_cache_clear();
  /* Retain handles and inline payloads until the actual jobs terminate. */
  bt_request_status=L("Finishing phone work before closing...");
 }
@@ -1528,7 +1961,7 @@ static void bluetooth_menu_button(H dc,const W*text,int x,int y,int width,int en
  if(!gm_action_caption(dc,text,x,y,width,38,enabled))label(dc,text,x+3,y+1,width-6,36,18,enabled?rgb(29,61,99):rgb(105,121,131),0);
 }
 static void bluetooth_menu_show(void){
- bt_menu_open=1;bt_menu_page=0;selected=3;bluetooth_poll();
+ bt_menu_open=1;bt_menu_page=0;selected=3;bt_auto_done=1;bluetooth_poll();
  if(!bt_owner_thread)bluetooth_owner_start(AB_PING);
  logline(L("Homebrew Bluetooth music menu opened; OEM connection/source state only."));
 }
@@ -1605,6 +2038,7 @@ static void bluetooth_menu_draw_inner(H dc){W text[180],*out;int idle;
   bluetooth_menu_button(dc,L("Contacts"),511,263,138,bt_owner_available&&!bt_owner_thread);
   bluetooth_menu_button(dc,bt_call_mic?L("Unmute"):L("Mute"),362,301,136,gm_ui_bt_control_ready()&&bt_call_ready&&bt_call_state==0&&!bt_owner_thread);
   bluetooth_menu_button(dc,L("Audio transfer"),511,301,138,gm_ui_bt_control_ready()&&bt_call_ready&&bt_call_state==0&&!bt_owner_thread);
+  bluetooth_menu_button(dc,L("Test call"),426,340,158,!gm_call_cs_active());
   gm_status_label(dc,bluetooth_request_text(),231,378,548,25,14,rgb(29,61,99),0);
  }else if(bt_menu_page==3){int i;
   bluetooth_menu_button(dc,L("Previous"),232,166,150,!bt_owner_thread&&bt_contacts_page>0);
@@ -1639,6 +2073,7 @@ static int bluetooth_menu_tap_inner(int x,int y){
   if(y>=225&&y<263){if(x>=362&&x<498)bluetooth_owner_call(AB_DIAL,0);else if(x>=511&&x<649)bluetooth_owner_call(AB_ANSWER,0);return 1;}
   if(y>=263&&y<301){if(x>=362&&x<498)bluetooth_owner_call(AB_HANGUP,0);else if(x>=511&&x<649&&!bt_owner_thread&&bt_owner_available){bt_menu_page=3;bt_contacts_page=0;bt_contacts_ready=0;bluetooth_owner_start(BT_OWNER_CONTACTS);}return 1;}
   if(y>=301&&y<339){if(x>=362&&x<498)bluetooth_owner_call(AB_MIC,!bt_call_mic);else if(x>=511&&x<649)bluetooth_owner_call(AB_TRANSFER,bt_call_audio==0?1:0);return 1;}
+  if(y>=340&&y<378&&x>=426&&x<584){gm_call_cs_start(1,GetTickCount());return 1;}
  }
  if(bt_menu_page==3){
   if(y>=166&&y<204){if(x>=662){bt_menu_page=2;bt_call_at=0;}else if(!bt_owner_thread&&bt_owner_available){if(x>=232&&x<382&&bt_contacts_page)bt_contacts_page--;else if(x>=392&&x<522&&bt_contacts_more)bt_contacts_page++;else if(x<532||x>=652)return 1;bt_contacts_ready=0;bluetooth_owner_start(BT_OWNER_CONTACTS);}return 1;}
@@ -1675,48 +2110,155 @@ static int bluetooth_menu_tap_inner(int x,int y){
 
 static void bluetooth_menu_draw(H dc);static int bluetooth_menu_tap(int x,int y);
 #include "pages.c"
+#include "call-cutscene.c"
 /* ---- Bluetooth devices (iPhone-style), centered. Opened from Phone > Pair phone. ---- */
 #define GM_BT_SHIFT 105 /* legacy panel 214..796 drawn centered on the 800 px screen */
 enum{GM_BT_L=100,GM_BT_W=600,GM_BT_ROW0=104,GM_BT_ROWH=46};
-static void bluetooth_devices_draw(H dc){int i,n,y,idle=bluetooth_route_idle(),ready=bt_owner_available&&bt_owner_snapshot_ready;W text[60],*out;
+/* Bluetooth engine mode switcher (Fast Bridge <-> Standard Bridge <-> Factory BT).
+ * Persisted as marker files next to GMarket.exe (\DiskA3\GMarket\bt-standard.txt
+ * or bt-factory.txt) and read by GMarketBoot (install/bt-bridge.h) at startup. */
+static int bt_engine_mode=-1;   /* 0=Fast, 1=Standard (stock timing), 2=Factory */
+static int bluetooth_engine_mode_read(void){W p[280];
+ if(bt_engine_mode>=0)return bt_engine_mode;
+ bt_engine_mode=0;
+ if(gm_boot_sibling(p,L("bt-factory.txt"))&&GetFileAttributesW(p)!=0xffffffffu)bt_engine_mode=2;
+ else if(gm_boot_sibling(p,L("bt-standard.txt"))&&GetFileAttributesW(p)!=0xffffffffu)bt_engine_mode=1;
+ return bt_engine_mode;}
+static void bluetooth_engine_mode_cycle(void){W pf[280],ps[280];H f;U32 n=0;int next=(bluetooth_engine_mode_read()+1)%3;
+ if(!gm_boot_sibling(pf,L("bt-factory.txt"))||!gm_boot_sibling(ps,L("bt-standard.txt"))){
+  bt_request_status=L("BT mode switch requires installed G Market.");return;}
+ DeleteFileW(pf);DeleteFileW(ps);
+ if(next==1){f=CreateFileW(ps,0x40000000u,0,0,2,0x80,0);if(f!=(H)0xffffffffu){WriteFile(f,"std\r\n",5,&n,0);CloseHandle(f);}}
+ else if(next==2){f=CreateFileW(pf,0x40000000u,0,0,2,0x80,0);if(f!=(H)0xffffffffu){WriteFile(f,"off\r\n",5,&n,0);CloseHandle(f);}}
+ bt_engine_mode=next;
+ bt_request_status=next==0?L("BT mode: Fast (applies next restart)."):next==1?L("BT mode: Standard timing (applies next restart)."):L("BT mode: Factory Bluetooth (applies next restart).");
+ logline(bt_request_status);}
+/* Connect / disconnect in flight: which row, since when (cleared when the
+ * snapshot shows the result, or after BT_LINK_MS). */
+#define BT_LINK_MS 25000u
+static int bt_link_row=-1;static int bt_link_disconnect;static U32 bt_link_at;
+static void bluetooth_link_track(void){int done;if(bt_link_row<0)return;
+ done=bt_link_disconnect?!(bt_owner_connection==1&&bt_owner_selected==bt_link_row):(bt_owner_connection==1&&bt_owner_selected==bt_link_row);
+ if(bt_owner_snapshot_ready&&done){bt_request_status=bt_link_disconnect?L("Disconnected."):L("Connected.");logline(bt_link_disconnect?L("Bluetooth: phone disconnected."):L("Bluetooth: phone connected."));bt_link_row=-1;return;}
+ if(GetTickCount()-bt_link_at>=BT_LINK_MS){bt_request_status=bt_link_disconnect?L("The phone did not disconnect. Try again."):L("Could not connect. Check that Bluetooth is on and the phone is nearby.");logline(bt_request_status);bt_link_row=-1;}}
+static void bluetooth_link_request(int i,int disconnect){U32 op,arg;
+ if(!bt_owner_available||!bt_owner_snapshot_ready||i<0||i>=bt_owner_count)return;
+ if(!bluetooth_route_idle()){bt_request_status=L("Bluetooth is busy (call or voice). Try again shortly.");return;}
+ op=disconnect?AB_DISCONNECT:AB_CONNECT_SAVED;arg=(bt_owner_id[i]<<3)|(U32)i;
+ bt_link_row=i;bt_link_disconnect=disconnect;bt_link_at=GetTickCount();
+ bt_request_status=disconnect?L("Disconnecting..."):bt_owner_connection==1?L("Switching phones..."):L("Connecting...");
+ if(bt_owner_thread){   /* background refresh in flight: queue so the tap is never dropped */
+  bt_pending_op=op;bt_pending_arg=arg;bt_pending_row=i;bt_pending_disc=disconnect;return;}
+ bt_pending_op=0;bt_pending_row=-1;
+ bluetooth_owner_manage(op,arg);
+ if(bt_link_row==i)bt_request_status=disconnect?L("Disconnecting..."):bt_owner_connection==1?L("Switching phones..."):L("Connecting...");}
+/* Bluetooth devices, iPhone style. Every saved phone is a row with its own
+ * Connect / Switch / Disconnect button; tapping the phone itself opens its info
+ * (status, address) with Connect/Disconnect and Remove device. "Add new device"
+ * makes the car visible for pairing. Header pill switches BT Fast / Std / Factory. */
+static int bt_info_row=-1;static U32 bt_info_id,bt_remove_armed_at,bt_remove_at;
+static int gm_bt_return=-1;   /* page to go back to when the devices page closes */
+#define BT_BTN_W 130
+static void bluetooth_devices_close(void){bt_menu_open=0;bt_info_row=-1;bt_pending_op=0;bt_pending_row=-1;if(gm_bt_return>=0){gm_page=gm_bt_return;gm_bt_return=-1;}}
+static void gm_bt_devices_open(int from){gm_cs_open(GM_MODE_LOCAL);gm_bt_return=from;gm_page=2;bt_info_row=-1;bluetooth_menu_open_page(1);}
+static void bluetooth_remove_track(void){int i,found=0;if(!bt_remove_id)return;
+ if(bt_owner_snapshot_ready){for(i=0;i<bt_owner_count;i++)if(bt_owner_id[i]==bt_remove_id)found=1;
+  if(!found){bt_remove_id=0;bt_request_status=L("Device removed.");logline(L("Bluetooth: phone removed."));return;}}
+ if(GetTickCount()-bt_remove_at>=BT_LINK_MS){bt_remove_id=0;bt_request_status=L("The device was not removed. Try again.");logline(bt_request_status);}}
+static void bluetooth_remove_request(int i){
+ if(!bt_owner_available||!bt_owner_snapshot_ready||i<0||i>=bt_owner_count)return;
+ if(!bluetooth_route_idle()){bt_request_status=L("Bluetooth is busy (call or voice). Try again shortly.");return;}
+ bt_remove_id=bt_owner_id[i];bt_remove_at=GetTickCount();bt_info_row=-1;
+ if(bt_owner_thread){bt_pending_op=AB_REMOVE;bt_pending_arg=(bt_owner_id[i]<<3)|(U32)i;bt_request_status=L("Removing device...");return;}
+ bluetooth_owner_manage(AB_REMOVE,(bt_owner_id[i]<<3)|(U32)i);bt_request_status=L("Removing device...");}
+/* "12:34:56:78:9A:BC" from the 12 hex digits the module reports */
+static void bluetooth_address_text(W*out,int i){int k,o=0;const unsigned char*a=bt_snap.addresses[i];
+ for(k=0;k<12;k++){unsigned char c=a[k];if(!((c>='0'&&c<='9')||(c>='A'&&c<='F')||(c>='a'&&c<='f'))){out[0]=0;return;}
+  if(k&&!(k&1))out[o++]=':';out[o++]=(W)(c>='a'?c-32:c);}out[o]=0;}
+static int bluetooth_row_connected(int i){return bt_owner_available&&bt_owner_connection==1&&bt_owner_selected==i;}
+static void bluetooth_link_button(H dc,int i,int x,int y,int w,int h,int size,int can){int connected=bluetooth_row_connected(i),other=!connected&&bt_owner_connection==1;
+ if(bt_link_row==i){label(dc,bt_link_disconnect?L("Disconnecting..."):other?L("Switching..."):L("Connecting..."),x-10,y,w+20,h,size-2,rgb(72,117,171),1);return;}
+ shape(dc,1,x,y,w,h,h/2,!can?rgb(232,236,238):connected?rgb(255,236,232):rgb(227,255,251),connected?rgb(190,90,70):rgb(72,117,171),2);
+ label(dc,connected?L("Disconnect"):other?L("Switch"):L("Connect"),x,y,w,h,size,!can?rgb(130,145,155):connected?rgb(170,60,40):rgb(29,61,99),1);}
+static void bluetooth_devices_draw(H dc){int i,n,y,idle=bluetooth_route_idle(),ready=bt_owner_available&&bt_owner_snapshot_ready,can;W text[60],*out;
+ bluetooth_link_track();bluetooth_remove_track();
+ if(bt_info_row>=0&&(!ready||bt_info_row>=bt_owner_count||bt_owner_id[bt_info_row]!=bt_info_id))bt_info_row=-1;   /* the list changed under us */
+ can=ready&&idle&&bt_link_row<0&&!bt_remove_id;
  shape(dc,1,GM_BT_L-4,24,GM_BT_W+8,392,30,rgb(110,160,197),rgb(110,160,197),1);
  shape(dc,1,GM_BT_L,20,GM_BT_W,392,30,rgb(255,253,230),rgb(72,117,171),3);
- label(dc,L("Bluetooth"),GM_BT_L,26,GM_BT_W,36,26,rgb(29,61,99),1);
- gm_symbol(dc,GM_ICON_REFRESH,GM_BT_L+16,28,32,!bt_owner_thread);   /* refresh, top-left */
  gm_symbol(dc,GM_ICON_CANCEL,GM_BT_L+GM_BT_W-48,28,32,1);           /* close, top-right */
+ if(bt_info_row>=0){int connected;i=bt_info_row;connected=bluetooth_row_connected(i);
+  gm_symbol(dc,GM_ICON_PREVIOUS,GM_BT_L+16,28,32,1);                 /* back to the list */
+  label(dc,bt_owner_names[i],GM_BT_L+60,26,GM_BT_W-120,36,24,rgb(29,61,99),1);
+  gm_aero_icon(dc,GM_AERO_PHONE,GM_BT_L+GM_BT_W/2-32,74,64);
+  label(dc,L("Status"),GM_BT_L+60,148,160,30,17,rgb(100,134,155),0);
+  label(dc,bt_link_row==i?(bt_link_disconnect?L("Disconnecting..."):L("Connecting...")):connected?L("Connected"):L("Not connected"),GM_BT_L+230,148,320,30,17,connected?rgb(40,150,90):rgb(29,61,99),1);
+  label(dc,L("Address"),GM_BT_L+60,180,160,30,17,rgb(100,134,155),0);
+  bluetooth_address_text(text,i);label(dc,text[0]?text:L("Unknown"),GM_BT_L+230,180,320,30,17,rgb(29,61,99),0);
+  label(dc,L("Saved phone"),GM_BT_L+60,212,160,30,17,rgb(100,134,155),0);
+  out=controller_number(text,i+1);out=controller_copy(out,L(" of "));controller_number(out,bt_owner_count);label(dc,text,GM_BT_L+230,212,320,30,17,rgb(29,61,99),0);
+  bluetooth_link_button(dc,i,GM_BT_L+GM_BT_W/2-130,256,260,46,18,can);
+  { int armed=bt_remove_armed_at&&GetTickCount()-bt_remove_armed_at<4000u;
+    shape(dc,1,GM_BT_L+GM_BT_W/2-130,314,260,46,23,can?(armed?rgb(240,120,100):rgb(255,236,232)):rgb(232,236,238),rgb(190,90,70),2);
+    label(dc,armed?L("Tap again to remove"):L("Remove device"),GM_BT_L+GM_BT_W/2-130,314,260,46,18,can?(armed?rgb(255,255,255):rgb(170,60,40)):rgb(130,145,155),1);}
+  label(dc,bt_request_status&&(bt_link_row>=0||bt_owner_result!=AB_OK)?bt_request_status:L("Removing it also deletes its saved contacts in the car."),GM_BT_L+24,370,GM_BT_W-48,28,14,rgb(72,117,171),0);
+  return;}
+ label(dc,L("Bluetooth"),GM_BT_L+60,26,GM_BT_W-256,36,26,rgb(29,61,99),1);
+ gm_symbol(dc,GM_ICON_REFRESH,GM_BT_L+16,28,32,!bt_owner_thread);   /* refresh, top-left */
+ {int bm=bluetooth_engine_mode_read();
+  shape(dc,1,GM_BT_L+GM_BT_W-190,28,130,32,16,bm==0?rgb(227,255,251):bm==1?rgb(241,251,255):rgb(255,238,190),rgb(72,117,171),1);
+  label(dc,bm==0?L("BT: Fast"):bm==1?L("BT: Std"):L("BT: Factory"),GM_BT_L+GM_BT_W-190,28,130,32,14,rgb(29,61,99),1);}
  label(dc,L("MY DEVICES"),GM_BT_L+24,74,300,24,14,rgb(100,134,155),1);
- n=bt_owner_available?(bt_owner_snapshot_ready?bt_owner_count:0):bt_saved_count;
- for(i=0;i<n&&i<5;i++){int connected=bt_owner_available&&bt_owner_connection==1&&bt_owner_selected==i;y=GM_BT_ROW0+i*GM_BT_ROWH;
+ n=bt_owner_available?(ready?bt_owner_count:0):bt_saved_count;
+ for(i=0;i<n&&i<5;i++){int connected=bluetooth_row_connected(i);y=GM_BT_ROW0+i*GM_BT_ROWH;
   shape(dc,1,GM_BT_L+16,y,GM_BT_W-32,GM_BT_ROWH-6,14,rgb(241,251,255),rgb(72,117,171),1);
   gm_aero_icon(dc,GM_AERO_PHONE,GM_BT_L+24,y+4,32);
-  label(dc,bt_owner_available?bt_owner_names[i]:bt_saved_names[i],GM_BT_L+66,y,330,GM_BT_ROWH-6,18,rgb(29,61,99),0);
-  label(dc,connected?L("Connected"):L("Not connected"),GM_BT_L+GM_BT_W-190,y,160,GM_BT_ROWH-6,15,connected?rgb(40,150,90):rgb(120,135,150),connected);
+  label(dc,bt_owner_available?bt_owner_names[i]:bt_saved_names[i],GM_BT_L+66,y,250,GM_BT_ROWH-6,18,rgb(29,61,99),0);
+  if(connected&&bt_link_row!=i)label(dc,L("Connected"),GM_BT_L+316,y,110,GM_BT_ROWH-6,14,rgb(40,150,90),1);
+  if(bt_owner_available)bluetooth_link_button(dc,i,GM_BT_L+GM_BT_W-28-BT_BTN_W,y+4,BT_BTN_W,GM_BT_ROWH-14,15,can);
  }
  y=GM_BT_ROW0+(n<5?n:5)*GM_BT_ROWH;
- if(bt_owner_available&&ready&&bt_owner_pairing){
+ if(bt_owner_available&&ready&&(bt_pair_active||bt_owner_pairing)){U32 left=bt_pair_active&&GetTickCount()-bt_pair_at<BT_PAIR_MS?(BT_PAIR_MS-(GetTickCount()-bt_pair_at))/1000u:0;
   shape(dc,1,GM_BT_L+16,y,GM_BT_W-32,GM_BT_ROWH-6,14,rgb(227,255,251),rgb(72,117,171),2);
-  out=controller_copy(text,L("Pairing: choose AZERA on your phone"));
-  if(bt_owner_has_pin){U32 pin=bt_owner_pin;out=controller_copy(out,L("  PIN "));out[0]=(W)('0'+pin/1000);out[1]=(W)('0'+pin/100%10);out[2]=(W)('0'+pin/10%10);out[3]=(W)('0'+pin%10);out[4]=0;}
-  label(dc,text,GM_BT_L+30,y,GM_BT_W-170,GM_BT_ROWH-6,15,rgb(29,61,99),0);
+  /* step 1: find AZERA on the phone; step 2: the PIN, only if the phone asks */
+  out=controller_copy(text,L("On your phone: Bluetooth > AZERA"));
+  if(bt_owner_has_pin){U32 pin=bt_owner_pin;out=controller_copy(out,L("   PIN "));out[0]=(W)('0'+pin/1000);out[1]=(W)('0'+pin/100%10);out[2]=(W)('0'+pin/10%10);out[3]=(W)('0'+pin%10);out[4]=0;}
+  label(dc,text,GM_BT_L+30,y,GM_BT_W-170,GM_BT_ROWH-6,bt_owner_has_pin?17:16,rgb(29,61,99),0);
   label(dc,L("Cancel"),GM_BT_L+GM_BT_W-130,y,100,GM_BT_ROWH-6,16,rgb(72,117,171),1);
- }else if(n<5){int can=bt_owner_available&&ready&&!bt_owner_thread&&idle&&bt_owner_connection!=1;
-  shape(dc,1,GM_BT_L+16,y,GM_BT_W-32,GM_BT_ROWH-6,14,can?rgb(241,251,255):rgb(232,236,238),rgb(72,117,171),1);
-  gm_symbol(dc,GM_ICON_PLUS,GM_BT_L+26,y+4,30,can);
-  label(dc,L("Add new device"),GM_BT_L+66,y,330,GM_BT_ROWH-6,18,can?rgb(29,61,99):rgb(130,145,155),0);
+  if(left){out=controller_copy(text,L("Visible for "));out=controller_number(out,(int)(left/60));*out++=':';*out++=(W)('0'+left%60/10);*out++=(W)('0'+left%10);*out=0;
+   label(dc,text,GM_BT_L+GM_BT_W-300,y,160,GM_BT_ROWH-6,13,rgb(100,134,155),0);}
+ }else if(n<5){int add=can&&bt_owner_connection!=1;
+  shape(dc,1,GM_BT_L+16,y,GM_BT_W-32,GM_BT_ROWH-6,14,add?rgb(241,251,255):rgb(232,236,238),rgb(72,117,171),1);
+  gm_symbol(dc,GM_ICON_PLUS,GM_BT_L+26,y+4,30,add);
+  label(dc,L("Add new device"),GM_BT_L+66,y,330,GM_BT_ROWH-6,18,add?rgb(29,61,99):rgb(130,145,155),0);
  }
- label(dc,!bt_owner_available?L("Bluetooth service unavailable; showing saved phones only."):bt_owner_thread?L("Updating..."):!ready?L("Tap refresh to load your devices."):
-  bt_owner_connection==1?L("To disconnect, turn off Bluetooth on the phone."):L("Tap a device to connect."),GM_BT_L+24,370,GM_BT_W-48,28,15,rgb(72,117,171),0);
+ label(dc,!bt_owner_available?L("Bluetooth service unavailable; showing saved phones only."):
+  (bt_pair_active||bt_pair_result)&&bt_request_status?bt_request_status:     /* pairing step / result / why it could not start */
+  bt_link_row>=0||bt_remove_id||bt_request_status?bt_request_status:
+  bt_owner_thread&&!ready?L("Updating..."):!ready?L("Tap refresh to load your devices."):
+  n?L("Tap Switch to change phones, or tap a phone for details."):L("No devices yet. Tap Add new device."),GM_BT_L+24,370,GM_BT_W-48,28,15,rgb(72,117,171),0);
 }
-static int bluetooth_devices_tap(int x,int y){int i,n,ready=bt_owner_available&&bt_owner_snapshot_ready;
+static int bluetooth_devices_tap(int x,int y){int i,n,ready=bt_owner_available&&bt_owner_snapshot_ready,can=ready&&bt_link_row<0&&!bt_remove_id;
  if(x<GM_BT_L||x>=GM_BT_L+GM_BT_W||y<20||y>=412)return 1;
- if(y<64&&x>=GM_BT_L+GM_BT_W-60){bt_menu_open=0;return 1;}
+ if(y<64&&x>=GM_BT_L+GM_BT_W-60){bluetooth_devices_close();return 1;}
+ if(bt_info_row>=0){i=bt_info_row;
+  if(y<64&&x<GM_BT_L+60){bt_info_row=-1;bt_remove_armed_at=0;return 1;}
+  if(x>=GM_BT_L+GM_BT_W/2-130&&x<GM_BT_L+GM_BT_W/2+130){
+   if(y>=256&&y<302&&can)bluetooth_link_request(i,bluetooth_row_connected(i));
+   else if(y>=314&&y<360&&can){if(bt_remove_armed_at&&GetTickCount()-bt_remove_armed_at<4000u){bt_remove_armed_at=0;bluetooth_remove_request(i);}else bt_remove_armed_at=GetTickCount()|1u;}}
+  return 1;}
  if(y<64&&x<GM_BT_L+60){if(bt_owner_available)bluetooth_owner_phones_refresh();else bluetooth_saved_refresh();return 1;}
+ if(y<64&&x>=GM_BT_L+GM_BT_W-194&&x<GM_BT_L+GM_BT_W-60){bluetooth_engine_mode_cycle();return 1;}
  n=bt_owner_available?(ready?bt_owner_count:0):bt_saved_count;if(n>5)n=5;
- if(y>=GM_BT_ROW0&&y<GM_BT_ROW0+n*GM_BT_ROWH){i=(y-GM_BT_ROW0)/GM_BT_ROWH;
-  if(ready&&!bt_owner_thread&&!(bt_owner_connection==1&&bt_owner_selected==i))bluetooth_owner_manage(AB_CONNECT_SAVED,(bt_owner_id[i]<<3)|(U32)i);return 1;}
- if(y>=GM_BT_ROW0+n*GM_BT_ROWH&&y<GM_BT_ROW0+(n+1)*GM_BT_ROWH&&ready&&!bt_owner_thread){
-  if(bt_owner_pairing){if(x>=GM_BT_L+GM_BT_W-140)bluetooth_owner_manage(AB_CANCEL_DISCOVERABLE,0);}
-  else if(n<5&&bluetooth_route_idle()&&bt_owner_connection!=1)bluetooth_owner_manage(AB_DISCOVERABLE,0);
+ if(y>=GM_BT_ROW0&&y<GM_BT_ROW0+n*GM_BT_ROWH){i=(y-GM_BT_ROW0)/GM_BT_ROWH;if(!ready)return 1;
+  if(x>=GM_BT_L+GM_BT_W-38-BT_BTN_W){if(can)bluetooth_link_request(i,bluetooth_row_connected(i));}   /* the row's Connect / Switch / Disconnect button */
+  else{bt_info_row=i;bt_info_id=bt_owner_id[i];bt_remove_armed_at=0;}                                /* the phone itself: its info */
+  return 1;}
+ if(y>=GM_BT_ROW0+n*GM_BT_ROWH&&y<GM_BT_ROW0+(n+1)*GM_BT_ROWH&&ready){
+  if(bt_pair_active||bt_owner_pairing){if(x>=GM_BT_L+GM_BT_W-140){if(bt_owner_thread){bt_pending_op=AB_CANCEL_DISCOVERABLE;bt_pending_arg=0;}else bluetooth_owner_manage(AB_CANCEL_DISCOVERABLE,0);}}
+  else if(n<5){bt_pair_result=BT_PAIR_NONE;
+   if(bluetooth_route_idle()&&bt_owner_connection!=1){if(bt_owner_thread){bt_pending_op=AB_DISCOVERABLE;bt_pending_arg=0;bt_request_status=L("Starting pairing...");}else bluetooth_owner_manage(AB_DISCOVERABLE,0);}
+   else{bt_pair_result=BT_PAIR_REFUSED;bt_request_status=bt_owner_connection==1?L("Disconnect the connected phone first, then add the new one."):L("Bluetooth is busy (call, voice or reversing). Try again shortly.");}}
   return 1;}
  return 1;
 }
@@ -1728,12 +2270,14 @@ static int bluetooth_menu_tap(int x,int y){if(!bt_menu_open)return 0;
  return bluetooth_menu_tap_inner(x+GM_BT_SHIFT,y);}
 /* Home speech bubble: the current synchronized lyric line (and the next one)
  * while a song with a matching .lrc is playing; hidden otherwise. */
-static void lyrics_bubble(H dc){const W*line;U32 units,next;int y=83;POINT tail[3];
- if(!gm_lyrics_clock.valid||gm_lyrics_clock.paused||!gm_lyrics_ready||gm_lyrics_cue==0xffffffffu)return;
+static void gm_usb_bubble_draw(H dc,int x,int y,int width,int height);   /* ui/usb-music.c */
+static void lyrics_bubble(H dc){const W*line;U32 units,next;int y=83;POINT tail[3];W usb_now[200],usb_next[200];int usb=gm_usb_bubble_line();
+ if(!usb&&(!gm_lyrics_clock.valid||gm_lyrics_clock.paused||!gm_lyrics_ready||gm_lyrics_cue==0xffffffffu))return;
  shape(dc,1,222,y+5,574,120,30,rgb(110,160,197),rgb(110,160,197),1);
  tail[0]=(POINT){GM_KK_X+106,y+116};tail[1]=(POINT){GM_KK_X+138,y+116};tail[2]=(POINT){GM_KK_X+124,y+144};icon_poly(dc,tail,3,rgb(72,117,171));
  shape(dc,1,218,y,574,120,30,rgb(255,253,230),rgb(72,117,171),3);
  tail[0]=(POINT){GM_KK_X+112,y+116};tail[1]=(POINT){GM_KK_X+132,y+116};tail[2]=(POINT){GM_KK_X+124,y+136};icon_poly(dc,tail,3,rgb(255,253,230));
+ if(usb){(void)usb_now;(void)usb_next;gm_usb_bubble_draw(dc,233,y+6,544,108);return;}   /* 1.9.9: wrapped, words coloured as sung */
  line=gm_lrc_text(&gm_lyrics_job.cues,gm_lyrics_cue,&units);label(dc,line,233,y+10,544,60,24,rgb(29,61,99),1);
  next=gm_lyrics_cue+1;if(next<gm_lyrics_job.cues.count){line=gm_lrc_text(&gm_lyrics_job.cues,next,&units);label(dc,line,233,y+70,544,40,17,rgb(100,134,155),0);}
 }
@@ -1743,7 +2287,13 @@ static void home_clouds(H dc){if(cloudstrip.dc){U32 now=GetTickCount()-started;
  BitBlt(dc,640+wobble_ms(now,10240,4),338,160,86,cloudstrip.dc,0,0,0x00cc0020);BitBlt(dc,198+wobble_ms(now,10240,8),338,200,86,cloudstrip.dc,0,0,0x00cc0020);}}
 static void home_title(H dc){int i;glyph_init(dc);if(!reply_active){const W*title=controller_source_text();
   if(gm_status_contains(title,L("unavailable"))||gm_status_contains(title,L("disconnect")))gm_status_badge(dc,GM_ICON_UNAVAILABLE,title,GM_KK_X+120-40,112,80);
-  else for(i=0;i<glyph_count;i++){int total=glyph_count*glyph_width,left=GM_KK_X+120-total/2,x,y=91+wobble_ms(GetTickCount()-started+(U32)i*120u,1280,5);CACHE*c=&glyph[i];if(left+total>796)left=796-total;if(left<205)left=205;x=left+i*glyph_width;if(c->dc)BitBlt(dc,x,y,glyph_width,128,c->dc,0,0,0x00cc0020);}
+  else{U32 dec_logo=gm_usb_decades_logo_idx(),fm_logo=dec_logo?0u:gm_fm_home_logo_idx();
+   int has_logo=(dec_logo||fm_logo)?1:0,logo_pad=has_logo?74:0,text_w=glyph_count*glyph_width,total=logo_pad+text_w;
+   int left=GM_KK_X+120-total/2;if(left+total>796)left=796-total;if(left<205)left=205;
+   if(has_logo){int ly=118+wobble_ms(GetTickCount()-started,1280,5);
+    if(dec_logo)gm_decades_draw_logo_idx(dc,dec_logo-1u,left,ly,62);
+    else gm_fm_draw_icon(dc,(int)(fm_logo-1u),left,ly,62);}
+   for(i=0;i<glyph_count;i++){int x=left+logo_pad+i*glyph_width,y=91+wobble_ms(GetTickCount()-started+(U32)(i+has_logo)*120u,1280,5);CACHE*c=&glyph[i];if(c->dc)BitBlt(dc,x,y,glyph_width,128,c->dc,0,0,0x00cc0020);}}
  }
 }
 static void home_kk(H dc,int phase,int height){
@@ -1756,23 +2306,54 @@ static void home_kk(H dc,int phase,int height){
    head_nod=(nl<512?music_sin[nl]:-music_sin[nl-512])*28/32768;
   shape(pose[phase].dc,2,72,184,105,13,0,rgb(159,191,193),rgb(159,191,193),1);kk_mesh(pose[phase].dc,phase);rendered_poses|=1ull<<phase;gaze_x=gx;gaze_y=gy;beat_bob=bb;music_available=ma;head_nod=hn;}
  }
- if(music_available&&!gaze_x&&!gaze_y&&!beat_bob&&backdrop.dc&&meshbrush[0]){
-  /* Music: cached body for this nod pose (every other of the 48), then only the
-   * strumming forearm, picking hand and mouth drawn live on top. */
+ static H dib_dc,dib;static void*px;static int dib_failed,deep;
+ if(!dib_dc&&!dib_failed&&(kk_stand_t>0||music_available)){
+  /* DIB in the display's own depth: 565 on the car's panel, 32-bit elsewhere (no colour shift). */
+  struct{U32 size;int w,h;unsigned short planes,bits;U32 comp,image,xppm,yppm,used,important,mask[3];} bi={40,240,-220,1,16,3,0,0,0,0,0,{0xf800,0x07e0,0x001f}};int k;
+  deep=GetDeviceCaps(dc,12)>16;if(deep){bi.bits=32;bi.comp=0;}
+  dib=CreateDIBSection(dc,&bi,0,&px,0,0);dib_dc=dib?CreateCompatibleDC(dc):0;
+  if(!dib||!dib_dc||!px){if(dib)DeleteObject(dib);if(dib_dc)DeleteDC(dib_dc);dib=dib_dc=0;dib_failed=1;}
+  else{SelectObject(dib_dc,dib);for(k=0;k<16;k++){kk_soft_565[k]=(unsigned short)(((colors[k][0]>>3)<<11)|((colors[k][1]>>2)<<5)|(colors[k][2]>>3));
+    kk_soft_888[k]=(U32)colors[k][2]|((U32)colors[k][1]<<8)|((U32)colors[k][0]<<16);}
+   kk_shadow_565=(unsigned short)(((159>>3)<<11)|((191>>2)<<5)|(193>>3));
+   kk_shadow_888=(U32)193u|((U32)191u<<8)|((U32)159u<<16);}}
+ /* Dramatic live standing/singing/dancing K.K. performance mode (Scripted Music):
+  * 1) Plant the empty wooden stool at center stage (GM_KK_X) behind K.K.
+  * 2) Copy the live sky+clouds+empty-stool slice into dib_dc, software-rasterize
+  *    K.K.'s articulated 3D performance mesh straight into dib_px, and BitBlt back!
+  * ZERO TransparentImage overhead and ZERO cached dance bitmaps. */
+ if(kk_stand_t>0&&backdrop.dc&&meshbrush[0]){
+  int bx=GM_KK_X+kk_dance_dx,sx=bx<KK_FX_L?KK_FX_L-bx:0,rx=bx+240>KK_FX_R?KK_FX_R-bx:240,cw=rx-sx;
+  int stool_h=height>136?(height-136>68?68:height-136):0;POINT old;
+  if(dib_dc){
+   if(stool_h>0){
+    BitBlt(dib_dc,60,136,120,stool_h,dc,GM_KK_X+60,218+136,0x00cc0020);
+    if(deep)kk_soft_px32=(U32*)px;else kk_soft_px=(unsigned short*)px;
+    kk_soft_x0=60;kk_soft_x1=179;kk_soft_y1=136+stool_h-1;
+    kk_mesh_stool(0);
+    kk_soft_px=0;kk_soft_px32=0;kk_soft_x0=0;kk_soft_x1=239;kk_soft_y1=219;
+    BitBlt(dc,GM_KK_X+60,218+136,120,stool_h,dib_dc,60,136,0x00cc0020);}
+   if(cw>0){
+    BitBlt(dib_dc,sx,0,cw,height,dc,bx+sx,218,0x00cc0020);
+    if(deep)kk_soft_px32=(U32*)px;else kk_soft_px=(unsigned short*)px;
+    kk_soft_x0=sx;kk_soft_x1=rx-1;kk_soft_y1=height-1;
+    kk_mesh_perform(0);
+    kk_soft_px=0;kk_soft_px32=0;kk_soft_x0=0;kk_soft_x1=239;kk_soft_y1=219;
+    BitBlt(dc,bx+sx,218,cw,height,dib_dc,sx,0,0x00cc0020);}
+  }else{
+   SetViewportOrgEx(dc,GM_KK_X,218,&old);kk_mesh_stool(dc);SetViewportOrgEx(dc,old.x,old.y,0);
+   SetViewportOrgEx(dc,bx,218,&old);kk_mesh_perform(dc);SetViewportOrgEx(dc,old.x,old.y,0);}
+  return;}
+ if(music_available&&!gaze_x&&!gaze_y&&!beat_bob)if(backdrop.dc&&meshbrush[0]){
+  /* Seated music: cached body for this nod pose (every other of the 48), then only
+   * the strumming forearm, picking hand and mouth drawn live in software on top. */
   static CACHE body[GM_KK_POSES/2];static U32 body_ready;int b=phase/2,hn=head_nod;POINT old;
   {U32 nl=(U32)(b*2)*1024u/GM_KK_POSES;head_nod=(nl<512?music_sin[nl]:-music_sin[nl-512])*28/32768;}
   if(!(body_ready&(1u<<b))&&cache_create(&body[b],dc,240,220)){
    BitBlt(body[b].dc,0,0,240,220,backdrop.dc,GM_KK_X,218,0x00cc0020);
    shape(body[b].dc,2,72,184,105,13,0,rgb(159,191,193),rgb(159,191,193),1);
    kk_layer=1;kk_mesh(body[b].dc,b*2);kk_layer=0;body_ready|=1u<<b;}
-  if(body_ready&(1u<<b)){static H dib_dc,dib;static void*px;static int dib_failed,deep;
-   if(!dib_dc&&!dib_failed){   /* DIB in the display's own depth: 565 on the car's panel, 32-bit elsewhere (no colour shift) */
-    struct{U32 size;int w,h;unsigned short planes,bits;U32 comp,image,xppm,yppm,used,important,mask[3];} bi={40,240,-220,1,16,3,0,0,0,0,0,{0xf800,0x07e0,0x001f}};int k;
-    deep=GetDeviceCaps(dc,12)>16;if(deep){bi.bits=32;bi.comp=0;}
-    dib=CreateDIBSection(dc,&bi,0,&px,0,0);dib_dc=dib?CreateCompatibleDC(dc):0;
-    if(!dib||!dib_dc||!px){if(dib)DeleteObject(dib);if(dib_dc)DeleteDC(dib_dc);dib=dib_dc=0;dib_failed=1;}
-    else{SelectObject(dib_dc,dib);for(k=0;k<16;k++){kk_soft_565[k]=(unsigned short)(((colors[k][0]>>3)<<11)|((colors[k][1]>>2)<<5)|(colors[k][2]>>3));
-      kk_soft_888[k]=(U32)colors[k][2]|((U32)colors[k][1]<<8)|((U32)colors[k][0]<<16);}}}
+  if(body_ready&(1u<<b)){
    if(dib_dc){   /* body -> DIB, moving parts filled in software, one blit to the frame */
     BitBlt(dib_dc,0,0,240,220,body[b].dc,0,0,0x00cc0020);
     if(deep)kk_soft_px32=(U32*)px;else kk_soft_px=(unsigned short*)px;kk_layer=2;kk_mesh(0,b*2);kk_layer=0;kk_soft_px=0;kk_soft_px32=0;
@@ -1789,28 +2370,59 @@ static void home_kk(H dc,int phase,int height){
   }else if(pose[phase].dc)BitBlt(dc,GM_KK_X,218,240,height,pose[phase].dc,0,0,0x00cc0020);
  }else if(pose[phase].dc)BitBlt(dc,GM_KK_X,218,240,height,pose[phase].dc,0,0,0x00cc0020);
 }
+/* Previous / play-pause / next under the 4 source pills while SM / Radio / FM-T is the source,
+ * plus a Random jump button below when FM-T (Decades) is playing. */
+#define GM_USB_CTL_Y 266
+#define GM_DEC_RND_X 36
+#define GM_DEC_RND_Y 326
+#define GM_DEC_RND_W 152
+#define GM_DEC_RND_H 34
+static void home_usb_controls(H dc){int i;static const int kinds[3]={GM_ICON_PREVIOUS,GM_ICON_PLAY,GM_ICON_NEXT};
+ if(!gm_usb_on())return;
+ for(i=0;i<3;i++){int x=36+i*55,k=kinds[i];if(i==1&&gm_usb_playing())k=GM_ICON_PAUSE;gm_puffy_button(dc,x,GM_USB_CTL_Y,50,50,1,0);gm_action_icon(dc,k,x,GM_USB_CTL_Y,50,50,1);}
+ if(gm_usb_is_decades()){
+  gm_puffy_button(dc,GM_DEC_RND_X,GM_DEC_RND_Y,GM_DEC_RND_W,GM_DEC_RND_H,1,0);
+  gm_symbol(dc,GM_ICON_REFRESH,GM_DEC_RND_X+10,GM_DEC_RND_Y+7,20,1);
+  label(dc,L("Random jump"),GM_DEC_RND_X+34,GM_DEC_RND_Y,GM_DEC_RND_W-40,GM_DEC_RND_H,14,rgb(29,61,99),1);}}
 static void home_bars(H dc){
- shape(dc,1,218,18,578,28,20,rgb(227,255,251),rgb(72,117,171),1);gm_status_label(dc,(notice_until&&(int)(notice_until-GetTickCount())>0)?controller_status:controller_source_text(),225,18,564,28,18,rgb(29,61,99),0);
+ /* No source strip at the top: the animated title above K.K. already shows the
+  * source. A tap's notice (controller_status) appears as a toast instead. */
+ {static const W*shown;if(notice_until&&(int)(notice_until-GetTickCount())>0&&controller_status&&controller_status!=shown){shown=controller_status;gm_toast_show(GM_TOAST_TEXT,controller_status,0);}
+  else if(!notice_until||(int)(notice_until-GetTickCount())<=0)shown=0;}
  gm_status_label(dc,controller_volume_text(),30,376,166,28,14,rgb(29,61,99),0);
 }
+/* 1.9.4: the time, top right of the home page (24-hour unless Clock format says 12). */
+static int gm_home_clock_key=-1;
+static void home_clock(H dc){GM_CLOCK_TIME t;W s[16],*o=s;int hour;
+ GetLocalTime(&t);if(!gm_clock_valid(&t)){gm_home_clock_key=-2;return;}gm_home_clock_key=t.hour*60+t.minute;
+ hour=gm_clock_format24?t.hour:gm_clock_display_hour(t.hour);
+ if(gm_clock_format24&&hour<10)*o++='0';o=controller_number(o,hour);*o++=':';if(t.minute<10)*o++='0';o=controller_number(o,t.minute);
+ if(!gm_clock_format24){*o++=' ';o=controller_copy(o,gm_clock_period(t.hour));}*o=0;
+ label(dc,s,GM_CLOCK_X+2,GM_CLOCK_Y+2,GM_CLOCK_W,GM_CLOCK_H,30,rgb(255,255,255),1);
+ label(dc,s,GM_CLOCK_X,GM_CLOCK_Y,GM_CLOCK_W,GM_CLOCK_H,30,rgb(29,61,99),1);}
 static void scene(H dc){gm_status_present=0;if(gm_page){gm_draw_page(dc);return;}int i,phase=(int)(((GetTickCount()-started)%1800u)*GM_KK_POSES/1800u);if(bt_menu_open){bluetooth_menu_background(dc);bluetooth_menu_draw(dc);ripple(dc);gm_status_modal_draw(dc);return;}
  {U32 loop=((GetTickCount()-started)%1800u)*1024u/1800u;head_nod=(loop<512?music_sin[loop]:-music_sin[loop-512])*28/32768;}
  if(reply_active&&(U32)(GetTickCount()-reply_started)>=(reply_listening?10000u:3800u))reply_active=reply_listening=0;
  if(!backdrop.dc&&cache_create(&backdrop,dc,800,480)){glyph_init(dc);for(i=0;i<16;i++){meshbrush[i]=CreateSolidBrush(rgb(colors[i][0],colors[i][1],colors[i][2]));meshpen[i]=CreatePen(0,1,rgb(colors[i][0],colors[i][1],colors[i][2]));}}
+ gm_home_sync_selected();
  if(backdrop.dc){if(cached_selection!=selected){scenery(backdrop.dc);cached_selection=selected;}BitBlt(dc,0,0,800,480,backdrop.dc,0,0,0x00cc0020);}else scenery(dc);
 
  if(!cloudstrip.dc&&backdrop.dc&&cache_create(&cloudstrip,dc,240,100)){BitBlt(cloudstrip.dc,0,0,240,100,backdrop.dc,300,338,0x00cc0020);cloud(cloudstrip.dc,5,15,46,rgb(239,248,246));}
- home_clouds(dc);
-home_title(dc);
+ {int lyrics=(gm_lyrics_clock.valid&&!gm_lyrics_clock.paused&&gm_lyrics_ready&&gm_lyrics_cue!=0xffffffffu)||gm_usb_bubble_line();
+  int stt_card=gm_stt_enabled&&!lyrics&&!reply_active;
+  gm_stt_last_home_card=stt_card;
+  home_clouds(dc);
+  if(!stt_card)home_title(dc);
 
- home_kk(dc,phase,220);kk_fx_draw(dc,GetTickCount());
-home_bars(dc);
+  home_kk(dc,phase,220);kk_fx_draw(dc,GetTickCount());
+  home_bars(dc);home_usb_controls(dc);home_clock(dc);home_weather(dc);gm_home_weather_key=gm_wx_key(GetTickCount());
+  gm_stt_draw_home_pill(dc);
 #ifndef AZERA_STANDALONE
- label(dc,L("Return to Hyundai"),610,418,180,34,18,rgb(29,61,99),0);
+  label(dc,L("Return to Hyundai"),610,418,180,34,18,rgb(29,61,99),0);
 #endif
-lyrics_bubble(dc);ripple(dc);gm_draw_navigation(dc);
+  lyrics_bubble(dc);if(stt_card)gm_stt_draw_home_card(dc);ripple(dc);gm_draw_navigation(dc);}
 }
-static void release_cache(void){int i;gm_aero_release();cache_free(&gm_nav_cache);gm_nav_key=-1;cache_free(&bt_modal_sky);PlaySoundW(0,0,0);cache_free(&gaze_pose);cache_free(&cloudstrip);cache_free(&backdrop);for(i=0;i<32;i++)cache_free(&glyph[i]);glyph_title[0]=0;glyph_count=0;for(i=0;i<GM_KK_POSES;i++)cache_free(&pose[i]);for(i=0;i<16;i++){if(meshbrush[i])DeleteObject(meshbrush[i]);if(meshpen[i])DeleteObject(meshpen[i]);meshbrush[i]=meshpen[i]=0;}rendered_poses=0;cached_selection=-2;}
+static void release_cache(void){int i;gm_call_cs_release();gm_aero_release();gm_decades_release_art();gm_fm_release_art();gm_map_art_release();gm_aerial_release();gm_cam_release_art();cache_free(&gm_nav_cache);gm_nav_key=-1;cache_free(&bt_modal_sky);PlaySoundW(0,0,0);cache_free(&gaze_pose);cache_free(&cloudstrip);cache_free(&backdrop);for(i=0;i<32;i++)cache_free(&glyph[i]);glyph_title[0]=0;glyph_count=0;for(i=0;i<GM_KK_POSES;i++)cache_free(&pose[i]);for(i=0;i<16;i++){if(meshbrush[i])DeleteObject(meshbrush[i]);if(meshpen[i])DeleteObject(meshpen[i]);meshbrush[i]=meshpen[i]=0;}rendered_poses=0;cached_selection=-2;}
 static void release_surface(void){release_cache();if(surface){SelectObject(surface,oldbitmap);if(bitmap)DeleteObject(bitmap);DeleteDC(surface);}surface=0;bitmap=0;oldbitmap=0;}
 /* Standalone owns the whole 800x480 panel: origin 0, topmost over the CE taskbar.
  * The legacy HGAMedia popup keeps its original -16 offset. */
@@ -1827,47 +2439,99 @@ static void release_surface(void){release_cache();if(surface){SelectObject(surfa
 #include "redraw-policy.h"
 #include "pen-policy.h"
 static GM_PEN_POLICY gm_pen;
-static int gm_pen_mode(void){return gm_page*256+gm_status_modal*128+bt_menu_open*64+bt_menu_page*2+(reply_active?1:0);}
+static int gm_pen_mode(void){return gm_page*256+gm_status_modal*128+bt_menu_open*64+bt_menu_page*2+(reply_active?1:0)+(gm_call_cs_active()?16384:0);}
 static void gm_pen_drop(H h){gm_pen_cancel(&gm_pen);if(GetCapture()==h)ReleaseCapture();}
 static int gm_pen_ready(H h){return IsWindowVisible(h)&&GetForegroundWindow()==h&&GetCapture()==h;}
 static GM_REDRAW_POLICY gm_redraw;
-static int gm_redraw_mode(void){return gm_page*2+(bt_menu_open?1:0);}
+static int gm_redraw_mode(void){return gm_page*2+(bt_menu_open?1:0)+(gm_call_cs_active()?1024:0);}
 /* ---- Home partial update: only the regions that animate ----
  * The last full frame stays in `surface`. On an animation tick with nothing else
  * changed, restore just the moving regions from the cached backdrop, redraw those
  * layers, and copy only those rectangles to the screen (instead of two full
  * 800x480 copies per frame). Taps, page changes and forced redraws stay full. */
 extern H GetDC(H);extern int ReleaseDC(H,H);
-static int gm_home_full_valid;static U32 gm_home_pulse=0xffffffffu;
+static int gm_home_full_valid,gm_home_bubble_dirty;static U32 gm_home_pulse=0xffffffffu;
 static int gm_home_partial_ok(void){
- return !gm_page&&!bt_menu_open&&!gm_status_modal&&!reply_active&&!gm_key_focus.visible&&surface&&backdrop.dc&&gm_home_full_valid&&
+ return !gm_call_cs_active()&&!gm_page&&!bt_menu_open&&!gm_status_modal&&!reply_active&&!gm_key_focus.visible&&surface&&backdrop.dc&&gm_home_full_valid&&
   !(tap_active&&(U32)(GetTickCount()-tap_started)<600);}
-static U32 gm_home_kk_key=0xffffffffu,gm_home_cloud_key=0xffffffffu,gm_home_title_key=0xffffffffu;
+static int ks_sing_partial_ok(void){
+ return !gm_call_cs_active()&&gm_page==27&&ks_ready&&surface&&ks_sing_full_valid&&!gm_status_modal&&!gm_key_focus.visible&&
+  !(tap_active&&(U32)(GetTickCount()-tap_started)<600);}
+/* Partial Karaoke Sing update: redraws only the lyric band + progress bar at 25 fps,
+ * skipping GDI completely when syllable highlight and progress bar have not moved. */
+static void ks_sing_partial(H h){U32 now=GetTickCount(),t,dur,key,st;int cur,bar,sung=0;KS_LINE_CACHE*c;H wdc;RECT d[2];int n=0,i;
+ if((U32)(now-ks_sing_last_draw)<40u)return;
+ st=gm_music?gm_music->state:0xffffffffu;
+ if(gm_music_failed||st!=ks_sing_last_state){ks_sing_full_valid=0;InvalidateRect(h,0,0);return;}
+ t=ks_time(now);cur=kl_line_at(&ks_song,t);
+ dur=gm_music&&gm_music->duration_ms?gm_music->duration_ms:ks_song.duration_ms;
+ bar=dur?(int)((unsigned long long)(t>dur?dur:t)*676/dur):0;
+ if(cur>=0){c=ks_line_prepare(surface,0,cur,38,1);if(c)sung=ks_line_sung(c,cur,t);}
+ key=((U32)(cur+2)<<20)^((U32)(sung>>1)<<10)^(U32)bar;
+ if(key==ks_sing_last_key)return;
+ ks_sing_last_draw=now;ks_sing_last_key=key;
+ shape(surface,0,26,144,748,152,0,rgb(46,84,140),rgb(46,84,140),0);
+ if(cur<0)label(surface,L("Get ready..."),40,170,720,50,26,rgb(255,255,255),1);
+ else{ks_draw_line(surface,cur,t,150,38,1);ks_draw_line(surface,cur+1,t,236,24,0);}
+ d[n++]=(RECT){26,144,774,296};
+ if(bar!=ks_sing_last_bar){ks_sing_last_bar=bar;
+  shape(surface,1,60,328,680,12,6,rgb(29,61,99),rgb(29,61,99),1);
+  if(bar>4)shape(surface,1,62,330,bar,8,4,rgb(255,214,92),rgb(255,214,92),1);
+  d[n++]=(RECT){58,326,742,342};}
+ wdc=GetDC(h);if(wdc){for(i=0;i<n;i++)BitBlt(wdc,d[i].left,d[i].top,d[i].right-d[i].left,d[i].bottom-d[i].top,surface,d[i].left,d[i].top,0x00cc0020);ReleaseDC(h,wdc);}}
+static U32 gm_home_kk_key=0xffffffffu,gm_home_cloud_key=0xffffffffu,gm_home_title_key=0xffffffffu,gm_home_dance_at;
 /* Work only when something visibly changed: in the emulator each GDI call costs
  * ~5-10 ms regardless of size, so fewer calls matter more than fewer pixels. */
-static void gm_home_partial(H h){U32 now=GetTickCount()-started,key;RECT d[6];int n=0,i,saved=gm_status_present,phase=(int)((now%1800u)*GM_KK_POSES/1800u),kk_dirty=0;
+static void gm_home_partial(H h){U32 tick=GetTickCount(),now=tick-started,key;RECT d[12];int n=0,i,saved=gm_status_present,phase=(int)((now%1800u)*GM_KK_POSES/1800u),kk_dirty=0;
  const W*title=controller_source_text();H wdc;int badge=gm_status_contains(title,L("unavailable"))||gm_status_contains(title,L("disconnect"));
- int lyrics=gm_lyrics_clock.valid&&!gm_lyrics_clock.paused&&gm_lyrics_ready&&gm_lyrics_cue!=0xffffffffu;
+ int lyrics=(gm_lyrics_clock.valid&&!gm_lyrics_clock.paused&&gm_lyrics_ready&&gm_lyrics_cue!=0xffffffffu)||gm_usb_bubble_line();
+ int stt_card=gm_stt_enabled&&!lyrics;
+ gm_home_sync_selected();
+ if(stt_card!=gm_stt_last_home_card||cached_selection!=selected){gm_home_full_valid=0;InvalidateRect(h,0,0);return;}
  {U32 loop=(now%1800u)*1024u/1800u;head_nod=(loop<512?music_sin[loop]:-music_sin[loop-512])*28/32768;}
  /* Clouds: they drift ~1 px every few hundred ms. One band restore + both clouds. */
  key=(U32)(wobble_ms(now,10240,4)+16)|((U32)(wobble_ms(now,10240,8)+16)<<8);
- if(key!=gm_home_cloud_key){gm_home_cloud_key=key;BitBlt(surface,190,338,610,86,backdrop.dc,190,338,0x00cc0020);home_clouds(surface);d[n++]=(RECT){190,338,800,424};kk_dirty=1;}
+ if(key!=gm_home_cloud_key){gm_home_cloud_key=key;BitBlt(surface,190,338,610,86,backdrop.dc,190,338,0x00cc0020);home_clouds(surface);gm_stt_draw_home_pill(surface);gm_stt_pill_dirty=0;d[n++]=(RECT){190,338,800,424};kk_dirty=1;}
  /* Title: glyph wobble step, or the status badge pulse (every 160 ms). */
- key=badge?(GetTickCount()/160):lyrics?0:(now/40);
- if(!lyrics&&key!=gm_home_title_key){gm_home_title_key=key;
+ key=badge?(tick/160):(lyrics||stt_card)?0:(now/40);
+ if(!lyrics&&!stt_card&&key!=gm_home_title_key){gm_home_title_key=key;
   if(badge){BitBlt(surface,GM_KK_X+78,104,86,92,backdrop.dc,GM_KK_X+78,104,0x00cc0020);d[n++]=(RECT){GM_KK_X+78,104,GM_KK_X+164,196};}
-  else{int total=glyph_count*glyph_width,left=GM_KK_X+120-total/2;if(left+total>796)left=796-total;if(left<205)left=205;BitBlt(surface,left,84,total,134,backdrop.dc,left,84,0x00cc0020);d[n++]=(RECT){left,84,left+total,218};}
+  else{int logo_pad=(gm_usb_decades_logo_idx()||gm_fm_home_logo_idx())?74:0,total=logo_pad+glyph_count*glyph_width,left=GM_KK_X+120-total/2;if(left+total>796)left=796-total;if(left<205)left=205;BitBlt(surface,left,84,total,134,backdrop.dc,left,84,0x00cc0020);d[n++]=(RECT){left,84,left+total,218};}
   home_title(surface);}
- /* K.K.: new nod pose every ~56 ms; always while following a tap or the beat. */
+ /* K.K.: new nod pose every ~56 ms; always while following a tap or the beat.
+  * Performance dance mode is paced smoothly at ~30-33 FPS (30 ms) unless clouds forced a redraw. */
  key=(gaze_x||gaze_y||beat_bob||music_available)?0xfffffffeu:(U32)phase;
- if(kk_fx_active()||kk_fx_was_active){   /* notes fly outside K.K.'s box: restore the whole stage */
-  kk_fx_was_active=kk_fx_active();BitBlt(surface,KK_FX_L,KK_FX_T,KK_FX_R-KK_FX_L,338-KK_FX_T,backdrop.dc,KK_FX_L,KK_FX_T,0x00cc0020);
-  if(!kk_dirty){BitBlt(surface,190,338,610,86,backdrop.dc,190,338,0x00cc0020);home_clouds(surface);d[n++]=(RECT){190,338,800,424};}
-  gm_home_kk_key=key;home_kk(surface,phase,206);kk_fx_draw(surface,GetTickCount());d[n++]=(RECT){KK_FX_L,KK_FX_T,KK_FX_R,338};}
+ if(kk_fx_active()||kk_fx_was_active||kk_dance){
+  if(!kk_dance||kk_dirty||(U32)(tick-gm_home_dance_at)>=30u){
+   if(kk_dance)gm_home_dance_at=tick;
+   kk_fx_was_active=kk_fx_active()||kk_dance;BitBlt(surface,KK_FX_L,KK_FX_T,KK_FX_R-KK_FX_L,338-KK_FX_T,backdrop.dc,KK_FX_L,KK_FX_T,0x00cc0020);
+   if(!kk_dirty){BitBlt(surface,190,338,610,86,backdrop.dc,190,338,0x00cc0020);home_clouds(surface);gm_stt_draw_home_pill(surface);gm_stt_pill_dirty=0;d[n++]=(RECT){190,338,800,424};}
+   gm_home_kk_key=key;home_kk(surface,phase,206);kk_fx_draw(surface,tick);d[n++]=(RECT){KK_FX_L,KK_FX_T,KK_FX_R,kk_dance?424:338};
+   if(lyrics)gm_home_bubble_dirty=1;}}
  else if(key!=gm_home_kk_key||key==0xfffffffeu||kk_dirty){gm_home_kk_key=key;home_kk(surface,phase,206);d[n++]=(RECT){GM_KK_X,218,GM_KK_X+240,424};}
+ /* Partial lyric bubble repaint: avoids full 800x480 WM_PAINT on every word colour tick. */
+ if(gm_home_bubble_dirty&&lyrics){gm_home_bubble_dirty=0;
+  BitBlt(surface,218,83,578,146,backdrop.dc,218,83,0x00cc0020);
+  lyrics_bubble(surface);d[n++]=(RECT){218,83,796,229};}
+ else gm_home_bubble_dirty=0;
+ /* Partial Live Caption card & CC pill status repaint. */
+ if(gm_stt_bubble_dirty&&stt_card){gm_stt_bubble_dirty=0;
+  BitBlt(surface,GM_STT_CARD_X,GM_STT_CARD_Y,GM_STT_CARD_W,GM_STT_CARD_H,backdrop.dc,GM_STT_CARD_X,GM_STT_CARD_Y,0x00cc0020);
+  gm_stt_draw_home_card(surface);d[n++]=(RECT){GM_STT_CARD_X,GM_STT_CARD_Y,GM_STT_CARD_X+GM_STT_CARD_W,GM_STT_CARD_Y+GM_STT_CARD_H};}
+ else gm_stt_bubble_dirty=0;
+ if(gm_stt_pill_dirty){gm_stt_pill_dirty=0;
+  BitBlt(surface,636,338,164,86,backdrop.dc,636,338,0x00cc0020);
+  if(cloudstrip.dc)BitBlt(surface,640+wobble_ms(now,10240,4),338,160,86,cloudstrip.dc,0,0,0x00cc0020);
+  gm_stt_draw_home_pill(surface);d[n++]=(RECT){636,338,800,424};}
  /* Status bar and volume icons pulse every 160 ms. */
  if(GetTickCount()/160!=gm_home_pulse){gm_home_pulse=GetTickCount()/160;
   BitBlt(surface,30,376,166,28,backdrop.dc,30,376,0x00cc0020);home_bars(surface);d[n++]=(RECT){218,18,796,46};d[n++]=(RECT){30,376,196,404};}
+ /* Clock: only when the minute changes. */
+ {GM_CLOCK_TIME t;GetLocalTime(&t);if((gm_clock_valid(&t)?t.hour*60+t.minute:-2)!=gm_home_clock_key){
+  BitBlt(surface,GM_CLOCK_X,GM_CLOCK_Y,GM_CLOCK_W+2,GM_CLOCK_H+2,backdrop.dc,GM_CLOCK_X,GM_CLOCK_Y,0x00cc0020);home_clock(surface);
+  d[n++]=(RECT){GM_CLOCK_X,GM_CLOCK_Y,GM_CLOCK_X+GM_CLOCK_W+2,GM_CLOCK_Y+GM_CLOCK_H+2};}}
+ /* Weather (ui/cloud-weather.c): only when a new reading arrives or it goes stale. */
+ if(gm_wx_partial(surface,backdrop.dc,GetTickCount(),&d[n]))n++;
  gm_status_present=saved; /* keep the tap targets registered by the last full frame */
  if(!n)return;
  wdc=GetDC(h);if(wdc){for(i=0;i<n;i++)BitBlt(wdc,d[i].left,d[i].top,d[i].right-d[i].left,d[i].bottom-d[i].top,surface,d[i].left,d[i].top,0x00cc0020);ReleaseDC(h,wdc);}
@@ -1888,20 +2552,27 @@ static void gm_perf_add(int kind,U32 ms){U32 now=GetTickCount();gm_perf_n[kind]+
    if(on&&gm_boot_sibling(p,L("GMarketPerf.log"))){H f=CreateFileW(p,0x40000000u,1,0,4,0x80,0);if(f!=(H)0xffffffffu){char a[170];U32 i,w=0;
     for(i=0;t[i]&&i<160;i++)a[i]=(char)t[i];a[i++]='\r';a[i++]='\n';SetFilePointer(f,0,0,2);WriteFile(f,a,i,&w,0);CloseHandle(f);}}}}}
 static void gm_redraw_request(H h,int force){
+ if(gm_cam.showing)return;   /* 1.9.7: reverse - any paint (home partial frames went through GetDC) tore the camera overlay */
  int visible=IsWindowVisible(h)&&GetForegroundWindow()==h;
- int animated=(tap_active&&(U32)(GetTickCount()-tap_started)<480)||(!gm_page&&!bt_menu_open)||(gm_page==21&&gm_lyrics_thread)||(gm_page==19&&gm_microphone_thread&&!gm_microphone_closing)||(gm_page==22&&gm_iphone_armed&&gm_iphone_needs_paint())||(gm_page==20&&gm_carplay_video_thread);
- if(gm_redraw_due(&gm_redraw,GetTickCount(),gm_redraw_mode(),visible,animated,force)){if(!force&&animated&&gm_home_partial_ok()){U32 t0=GetTickCount();gm_home_partial(h);gm_perf_add(1,GetTickCount()-t0);}else InvalidateRect(h,0,0);}
+ int animated=gm_call_cs_needs_anim()||(tap_active&&(U32)(GetTickCount()-tap_started)<480)||(!gm_page&&!bt_menu_open)||(gm_page==21&&gm_lyrics_thread)||(gm_page==19&&gm_microphone_thread&&!gm_microphone_closing)||(gm_page==22&&gm_iphone_armed&&gm_iphone_needs_paint())||(gm_page==20&&gm_carplay_video_thread)||(gm_page==27&&ks_sing_active())||(gm_page==29&&gm_globe_dragging())||(gm_page==30&&gm_chat_state==GM_CHAT_REC);
+ if(gm_redraw_due(&gm_redraw,GetTickCount(),gm_redraw_mode(),visible,animated,force)){
+  if(!force&&animated&&gm_home_partial_ok()){U32 t0=GetTickCount();gm_home_partial(h);gm_perf_add(1,GetTickCount()-t0);}
+  else if(!force&&animated&&ks_sing_partial_ok()){U32 t0=GetTickCount();ks_sing_partial(h);gm_perf_add(1,GetTickCount()-t0);}
+  else InvalidateRect(h,0,0);}
 }
 #ifdef AZERA_STANDALONE
 static U32 voice_close_pending;
-static void gm_app_request_close(H h){GM_U32 e=gm_ui_voice_shutdown();gm_dimmer_control_disable();gm_brightness_close();gm_storage_close();gm_lyrics_close();gm_files_close();gm_wifi_close();gm_carplay_close();gm_iphone_close();gm_music_close();gm_fx_close();gm_sfx_close();gm_microphone_shutdown();bluetooth_workers_shutdown();voice_close_pending=1;if(e==GM_OK&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_lyrics_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_iphone_drained()&&gm_fx_drained()&&gm_microphone_drained()&&bluetooth_workers_drained())DestroyWindow(h);}
+static void gm_app_request_close(H h){GM_U32 e=gm_ui_voice_shutdown();gm_stt_close();gm_cloud_close();gm_dimmer_control_disable();gm_brightness_close();gm_storage_close();gm_decades_close();gm_lyrics_close();gm_files_close();gm_wifi_close();gm_carplay_close();gm_iphone_close();gm_music_close();gm_fx_close();gm_sfx_close();gm_microphone_shutdown();bluetooth_workers_shutdown();voice_close_pending=1;if(e==GM_OK&&gm_cloud_drained()&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_decades_drained()&&gm_lyrics_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_iphone_drained()&&gm_fx_drained()&&gm_microphone_drained()&&bluetooth_workers_drained())DestroyWindow(h);}
 #else
 static void gm_app_request_close(H h){DestroyWindow(h);}
 #endif
-static int appproc(H h,U32 m,U32 w,U32 l){
+/* Home FM pill (1.9.7): ask the car for the radio source; Radio controls stay under Sources > FM / HD. */
+static void gm_home_fm(void){int r;gm_decades_cancel_autostart();r=gm_runtime_source_request(GM_MODE_RADIO);
+ controller_status=r==GM_ACCEPTED?L("FM radio"):r==GM_UNAVAILABLE?L("FM: waiting for the car's controller."):L("FM: the car didn't take the request.");logline(controller_status);}
+static int appproc(H h,U32 m,U32 w,U32 l){gm_heartbeat_msg(m,w);
  if(gm_carplay_touch_event(h,m,w,l))return 0;
  if(m==0x14)return 1;
- if(gm_cam_intercept(h,m))return 0;   /* reverse camera up: black under the overlay, no touches */
+ if(gm_cam_intercept(h,m,l))return 0;   /* reverse camera up: split/full overlay + camera HUD buttons */
  if(m==0x101&&w==16){gm_key_focus.shift=0;return 0;}
  if(m==0x100){int x=0,y=0,action;gm_pen_drop(h);if(!IsWindowVisible(h)||GetForegroundWindow()!=h){gm_key_cancel();return 0;}action=gm_key_press((int)w,gm_pen_mode(),(l>>30)&1,&x,&y);
   if(action==2){U32 point=(U32)x|((U32)y<<16);appproc(h,0x201,1,point);appproc(h,0x202,0,point);gm_key_focus.visible=0;}
@@ -1909,50 +2580,99 @@ static int appproc(H h,U32 m,U32 w,U32 l){
  if(m==0x201){int x=(short)(l&65535),y=(short)(l>>16);
   gm_key_focus.visible=0;
   if(!IsWindowVisible(h)||GetForegroundWindow()!=h){gm_pen_drop(h);return 0;}
+#ifdef AZERA_STANDALONE
+  if(!gm_call_cs_active()){
+   if(!gm_page&&!bt_menu_open&&!gm_status_modal&&!reply_active&&gm_cv_in_area(x,y))gm_cv_press(x,y,GetTickCount());   /* hold K.K.: voice assistant */
+   if(gm_page==29&&!gm_status_modal)gm_globe_press(x,y);   /* drag spins the radio globe */
+   if(gm_page==31&&!gm_status_modal)gm_map_press(x,y);     /* 2.0.21: drag pans the map */
+  }
+#endif
   if(gm_pen_begin(&gm_pen,x,y,GetTickCount(),gm_pen_mode())){SetCapture(h);if(GetCapture()!=h)gm_pen_drop(h);}
   else gm_pen_drop(h);return 0;}
- if(m==0x200){if(gm_pen.active&&(!(w&1)||!gm_pen_ready(h)||!gm_pen_move(&gm_pen,(short)(l&65535),(short)(l>>16),GetTickCount(),gm_pen_mode())))gm_pen_drop(h);return 0;}
- if(m==0x1f||m==8||m==0x215||(m==6&&!(w&65535))||(m==0x18&&!w)){gm_pen_drop(h);gm_key_cancel();return DefWindowProcW(h,m,w,l);}
- if(m==0x100||m==0x10||m==2)gm_pen_drop(h);
- if(m==0x8053){status_update();gm_redraw_request(h,1);return 0;}
- if(m==0x113&&w==7){if(gm_pen.active&&(!gm_pen_ready(h)||!gm_pen_current(&gm_pen,GetTickCount(),gm_pen_mode())))gm_pen_drop(h);earcon_update(GetTickCount());beat_update(GetTickCount());voice_poll(GetTickCount(),beat_available());
+ if(m==0x200){
 #ifdef AZERA_STANDALONE
- gm_brightness_poll();gm_storage_poll();gm_files_poll();gm_wifi_poll();gm_carplay_poll();gm_iphone_poll();gm_microphone_poll();gm_fx_poll();gm_music_poll(GetTickCount());gm_events_poll(GetTickCount());gm_sfx_poll(GetTickCount());
- gm_runtime_snapshot();gm_toast_poll(h,GetTickCount());gm_dimmer_control_poll();if(!gm_lyrics_started)gm_lyrics_open();if(gm_lyrics_poll())gm_redraw_request(h,1);
- bluetooth_menu_poll();
- if(voice_close_pending&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_lyrics_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_iphone_drained()&&gm_fx_drained()&&gm_microphone_drained()&&bluetooth_workers_drained()){DestroyWindow(h);return 0;}
+  if(!gm_call_cs_active()){
+   gm_cv_move((short)(l&65535),(short)(l>>16));
+   if(gm_page==29&&gm_globe_move((short)(l&65535),(short)(l>>16)))InvalidateRect(h,0,0);
+   if(gm_page==31&&gm_map_move((short)(l&65535),(short)(l>>16)))InvalidateRect(h,0,0);
+  }
 #endif
- /* Polling stays on every tick; only painting is paced on static pages. */homebrew_foreground_sync();if(GetTickCount()-status_polled>=120)status_update();beat_bob=0;gaze_update();frame=(GetTickCount()-started)/40;gm_redraw_request(h,0);return 0;}
- if(m==0x202){int x=gm_pen.x,y=gm_pen.y,i,accept=gm_pen_ready(h)&&gm_pen_end(&gm_pen,(short)(l&65535),(short)(l>>16),GetTickCount(),gm_pen_mode());W trace[100],*out;
+  if(gm_pen.active&&(!(w&1)||!gm_pen_ready(h)||!gm_pen_move(&gm_pen,(short)(l&65535),(short)(l>>16),GetTickCount(),gm_pen_mode())))gm_pen_drop(h);return 0;}
+ if(m==0x1f||m==8||m==0x215||(m==6&&!(w&65535))||(m==0x18&&!w)){if(m==6&&!(w&65535))gm_call_cs_on_activate(0,GetTickCount());gm_pen_drop(h);gm_key_cancel();return DefWindowProcW(h,m,w,l);}
+ if(m==0x100||m==0x10||m==2)gm_pen_drop(h);
+ if(m==0x8053){status_update();gm_home_sync_selected();gm_redraw_request(h,1);return 0;}
+ if(m==0x113&&w==7){if(gm_pen.active&&(!gm_pen_ready(h)||!gm_pen_current(&gm_pen,GetTickCount(),gm_pen_mode())))gm_pen_drop(h);gm_heartbeat_step_set(10);earcon_update(GetTickCount());gm_heartbeat_step_set(11);beat_update(GetTickCount());gm_heartbeat_step_set(12);voice_poll(GetTickCount(),beat_available());
+#ifdef AZERA_STANDALONE
+ gm_heartbeat_step_set(13);gm_brightness_poll();gm_heartbeat_step_set(14);gm_storage_poll();gm_heartbeat_step_set(15);gm_files_poll();gm_heartbeat_step_set(16);gm_wifi_poll();gm_heartbeat_step_set(17);gm_carplay_poll();gm_heartbeat_step_set(18);gm_iphone_poll();gm_heartbeat_step_set(19);gm_microphone_poll();gm_heartbeat_step_set(20);gm_fx_poll();gm_heartbeat_step_set(21);gm_music_poll(GetTickCount());gm_heartbeat_step_set(22);gm_events_poll(GetTickCount());gm_heartbeat_step_set(23);gm_sfx_poll(GetTickCount());
+ gm_heartbeat_step_set(24);gm_runtime_snapshot();gm_heartbeat_step_set(25);gm_toast_poll(h,GetTickCount());gm_heartbeat_step_set(26);gm_dimmer_control_poll();gm_clock_keep_poll();gm_heartbeat_step_set(27);if(!gm_lyrics_started)gm_lyrics_open();gm_heartbeat_step_set(28);{int lp=gm_lyrics_poll(),up=gm_usb_poll(GetTickCount());if(lp||up==2)gm_redraw_request(h,1);else if(up==1){if(gm_home_partial_ok()){gm_home_bubble_dirty=1;gm_redraw_request(h,0);}else gm_redraw_request(h,1);}}
+ /* Physical dash / steering-wheel SEEK (0xAD/0x52) & RANDOM / CAT-FOLDER / TUNE-FILE (0xAD/0x58,0x55,0x50) controls. */
+ {static U32 seen_kn,seen_kp,seen_kr,keys_init,last_kr_at;GM_U32 kn=0,kp=0,kr=0;
+  if(gm_runtime_usb_keys(&kn,&kp,&kr)){
+   if(!keys_init){keys_init=1;seen_kn=kn;seen_kp=kp;seen_kr=kr;}
+   else{
+    if(kn!=seen_kn){seen_kn=kn;if(gm_usb_on()){gm_ui_sound(GM_SFX_TICK);gm_usb_seek(1);gm_redraw_request(h,1);}}
+    if(kp!=seen_kp){seen_kp=kp;if(gm_usb_on()){gm_ui_sound(GM_SFX_TICK);gm_usb_seek(0);gm_redraw_request(h,1);}}
+    if(kr!=seen_kr){U32 rnow=GetTickCount();seen_kr=kr;if(gm_usb_is_decades()&&(!last_kr_at||(U32)(rnow-last_kr_at)>=350u)){last_kr_at=rnow|1u;gm_ui_sound(GM_SFX_SELECT);gm_usb_decades_random();gm_redraw_request(h,1);}}}}}
+ gm_heartbeat_step_set(29);bluetooth_menu_poll();
+ gm_heartbeat_step_set(33);if(gm_cloud_poll(GetTickCount()))gm_redraw_request(h,1);   /* internet features (ui/cloud.c) */
+ {int dp=gm_decades_poll(),da=gm_decades_autostart_poll(GetTickCount());if((dp&&gm_page==32)||da)gm_redraw_request(h,1);}   /* Decades USB catalog scan & startup auto-resume */
+ if(gm_tuner_poll(GetTickCount()))gm_redraw_request(h,1);   /* FM page 17 live updates & safe auto-step tuning */
+ if(gm_stt_poll(GetTickCount())){if(gm_page==0){if(gm_home_partial_ok())gm_redraw_request(h,0);else gm_redraw_request(h,1);}else if(gm_page==17||gm_page==32)gm_redraw_request(h,1);}   /* Live Captions (ui/live-captions.c) */
+ gm_heartbeat_step_set(34);if(gm_gps_poll(GetTickCount())&&gm_page==6)gm_redraw_request(h,1);   /* 2.0.20: position (ui/gps-feed.c) */
+ if(gm_page==31&&gm_map_poll())gm_redraw_request(h,1);   /* 2.0.21: the map follows the car */
+ if(voice_close_pending&&gm_cloud_drained()&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_decades_drained()&&gm_lyrics_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_iphone_drained()&&gm_fx_drained()&&gm_microphone_drained()&&bluetooth_workers_drained()){DestroyWindow(h);return 0;}
+#endif
+ /* Polling stays on every tick; only painting is paced on static pages. */gm_heartbeat_step_set(30);homebrew_foreground_sync();gm_heartbeat_step_set(31);if(GetTickCount()-status_polled>=120){status_update();gm_home_sync_selected();}beat_bob=0;gm_heartbeat_step_set(32);gaze_update();frame=(GetTickCount()-started)/40;gm_redraw_request(h,0);gm_heartbeat_step_set(0);return 0;}
+ if(m==0x202){
+#ifdef AZERA_STANDALONE
+  if(gm_cv_release(GetTickCount())){gm_pen_drop(h);InvalidateRect(h,0,0);return 0;}   /* the hold was a voice question (or K.K. is busy answering) */
+  if(gm_page==29&&gm_globe_release()){gm_pen_drop(h);InvalidateRect(h,0,0);return 0;}   /* the touch spun the globe: not a tap */
+  if(gm_page==31&&gm_map_release()){gm_pen_drop(h);InvalidateRect(h,0,0);return 0;}       /* the touch panned the map: not a tap */
+#endif
+  {int x=gm_pen.x,y=gm_pen.y,i,accept=gm_pen_ready(h)&&gm_pen_end(&gm_pen,(short)(l&65535),(short)(l>>16),GetTickCount(),gm_pen_mode());W trace[100],*out;
  gm_pen_drop(h);if(!accept)return 0;
+ if(gm_call_cs_active()){gm_call_cs_tap(x,y);InvalidateRect(h,0,0);return 0;}
  out=controller_copy(trace,L("BTDIAG tap x="));out=controller_number(out,x);out=controller_copy(out,L(" y="));out=controller_number(out,y);out=controller_copy(out,L(" menu="));out=controller_signed_number(out,bt_menu_open?bt_menu_page:-1);controller_copy(out,L(" (screen tap only)"));logline(trace);tap_feedback(x,y);gm_heartbeat_step_set(100u+(U32)gm_page);if(gm_page_tap(x,y)){gm_heartbeat_step_set(0);InvalidateRect(h,0,0);return 0;}gm_heartbeat_step_set(0);if(bt_menu_open){bluetooth_menu_tap(x,y);InvalidateRect(h,0,0);return 0;}
  if(reply_accepts_tap()&&x>=230&&x<776&&y>=167&&y<226){int col=(x-230)/185,row=(y-167)/31;if(col<3&&row<2&&(x-230)%185<176&&(y-167)%31<28){voice_execute_command((U32)(row*3+col+1));InvalidateRect(h,0,0);return 0;}}
  if(!reply_active&&bluetooth_menu_tap(x,y)){look_at(x,y);selection_sound(bt_menu_page);InvalidateRect(h,0,0);return 0;}
  if(x>=435&&x<588&&y>=228&&y<370){
 #ifdef AZERA_STANDALONE
- GM_U32 e=gm_ui_voice_start();controller_status=e==GM_UNAVAILABLE?L("Voice unavailable: initialization pending."):(e==GM_ACCEPTED?L("Voice request accepted."):L("Voice request could not start."));notice_until=GetTickCount()+3000;logline(controller_status);
+ GM_U32 e;kk_mic_close();kk_mic_wanted_at=0;kk_mic_failed_at=GetTickCount()|1u;e=gm_ui_voice_start();   /* voice gets the microphone; K.K. waits 30 s */controller_status=e==GM_UNAVAILABLE?L("Voice unavailable: initialization pending."):(e==GM_ACCEPTED?L("Voice request accepted."):L("Voice request could not start."));notice_until=GetTickCount()+3000;logline(controller_status);
 #else
  logline(L("KK reply: manual preview; not a recognized wake event."));kk_wake_reply(0);
 #endif
 InvalidateRect(h,0,0);return 0;}
- if(x>=36&&x<196){for(i=1;i<4;i++)if(i!=2&&y>=40+(i==3?1:0)*82&&y<104+(i==3?1:0)*82){
+ if(!reply_active&&gm_stt_home_tap(x,y,GetTickCount())){InvalidateRect(h,0,0);return 0;}
+ if(x>=36&&x<196&&y>=GM_USB_CTL_Y&&y<GM_USB_CTL_Y+50&&gm_usb_on()){int b=(x-36)/55;if((x-36)%55<50){look_at(x,y);selection_sound(b==1?1:b?3:2);notice_until=GetTickCount()+1800;
+  if(b==1)gm_usb_play_pause();else gm_usb_seek(b==2);}InvalidateRect(h,0,0);return 0;}
+ if(x>=GM_DEC_RND_X&&x<GM_DEC_RND_X+GM_DEC_RND_W&&y>=GM_DEC_RND_Y&&y<GM_DEC_RND_Y+GM_DEC_RND_H&&gm_usb_is_decades()){
+  look_at(x,y);selection_sound(3);notice_until=GetTickCount()+1800;gm_usb_decades_random();InvalidateRect(h,0,0);return 0;}
+ if(x>=GM_SRC_PILL_X&&x<GM_SRC_PILL_X+GM_SRC_PILL_W){for(i=1;i<5;i++){int yy=GM_SRC_PILL_Y0+(i-1)*GM_SRC_PILL_STEP;if(y>=yy&&y<yy+GM_SRC_PILL_H){
 #ifdef AZERA_STANDALONE
  selected=i;
 #endif
- notice_until=GetTickCount()+1800;look_at(x,y);selection_sound(i);if(i==3){gm_page=2;bluetooth_menu_open_page(0);}else{bt_menu_open=0;controller_source(i);}break;}}
- InvalidateRect(h,0,0);return 0;}
- if(m==0x100){if(bt_menu_open){if(w==27){bt_menu_open=0;InvalidateRect(h,0,0);}return 0;}notice_until=GetTickCount()+1800;if(w==38||w==40){selected=selected==1?3:1;look_at(116,72+(selected==3?1:0)*82);selection_sound(selected);}
- else if(w==13||w==32){if(selected>=0){look_at(116,72+(selected==3?1:0)*82);selection_sound(selected);if(selected==3){gm_page=2;bluetooth_menu_open_page(0);}else{bt_menu_open=0;controller_source(selected);}}}
- else if(w==37||w==39){light_control(w==37?0:1);look_at(w==37?300:714,318);selection_sound(w==37?2:3);bluetooth_poll();if(bluetooth_source_active()){if(w==37)bluetooth_previous();else bluetooth_next();controller_status=bluetooth_request_text();}else controller_action(w==37?2:3);}
+ notice_until=GetTickCount()+1800;look_at(x,y);selection_sound(i==4?1:i);bt_menu_open=0;
+ if(i==4){gm_usb_tap();break;}   /* SM: Scripted Music folder playing on the home page */
+ if(i==2){gm_decades_home_tap();break;}   /* FM-T: Decades vintage radio band */
+ gm_usb_leave();gm_decades_cancel_autostart();if(i==3)gm_bt_devices_open(0);else gm_home_fm();break;}}}   /* Bluetooth: devices; FM: switches the source */
+ InvalidateRect(h,0,0);return 0;}}
+ if(m==0x100){if(bt_menu_open){if(w==27){bt_menu_open=0;InvalidateRect(h,0,0);}return 0;}notice_until=GetTickCount()+1800;
+ if(w==38||w==40){if(selected<1||selected>4)selected=1;else selected=w==40?(selected==4?1:selected+1):(selected==1?4:selected-1);look_at(GM_SRC_PILL_X+GM_SRC_PILL_W/2,GM_SRC_PILL_Y0+(selected-1)*GM_SRC_PILL_STEP+GM_SRC_PILL_H/2);selection_sound(selected==4?1:selected);}
+ else if(w==13||w==32){if(selected>=1&&selected<=4){look_at(GM_SRC_PILL_X+GM_SRC_PILL_W/2,GM_SRC_PILL_Y0+(selected-1)*GM_SRC_PILL_STEP+GM_SRC_PILL_H/2);selection_sound(selected==4?1:selected);bt_menu_open=0;if(selected==4)gm_usb_tap();else if(selected==2)gm_decades_home_tap();else{gm_usb_leave();gm_decades_cancel_autostart();if(selected==3)gm_bt_devices_open(0);else gm_home_fm();}}}
+ else if(w==37||w==39){light_control(w==37?0:1);look_at(w==37?300:714,318);selection_sound(w==37?2:3);bluetooth_poll();if(gm_usb_on())gm_usb_seek(w==39);else if(bluetooth_source_active()){if(w==37)bluetooth_previous();else bluetooth_next();controller_status=bluetooth_request_text();}else controller_action(w==37?2:3);}
  else if(w==27){if(bt_menu_open){bt_menu_open=0;InvalidateRect(h,0,0);return 0;}logline(L("Homebrew close: Escape pressed."));gm_app_request_close(h);return 0;}InvalidateRect(h,0,0);return 0;}
  if(m==0xf){unsigned char ps[64] __attribute__((aligned(8)))={0};H dc=BeginPaint(h,ps);if(dc){if(!surface){surface=CreateCompatibleDC(dc);if(surface){bitmap=CreateCompatibleBitmap(dc,800,480);if(bitmap)oldbitmap=SelectObject(surface,bitmap);else release_surface();}}
-  U32 perf_t0=GetTickCount();gm_key_begin(gm_pen_mode());scene(surface?surface:dc);gm_key_end();{int toast_drawn=gm_toast_draw(surface?surface:dc);
-  if(gm_key_focus.visible){GM_KEY_RECT r=gm_key_focus.chosen;H target=surface?surface:dc;U32 color=rgb(72,117,171);gm_icon_line(target,r.x+8,r.y+5,r.w-16,0,1,color);gm_icon_line(target,r.x+8,r.y+r.h-7,r.w-16,0,1,color);}
-  gm_home_full_valid=surface&&!gm_page&&!bt_menu_open&&!toast_drawn;}gm_home_pulse=gm_home_kk_key=gm_home_cloud_key=gm_home_title_key=0xffffffffu;
+  U32 perf_t0=GetTickCount();gm_heartbeat_step_set(50u+(U32)gm_page%50u);gm_key_begin(gm_pen_mode());
+  if(!gm_call_cs_active()||cs_capture_needed)scene(surface?surface:dc);
+  if(gm_call_cs_active())gm_call_cs_draw(surface?surface:dc);
+  gm_key_end();gm_heartbeat_step_set(100u+99u);{int toast_drawn=gm_call_cs_active()?0:gm_toast_draw(surface?surface:dc);gm_heartbeat_step_set(0);
+  if(!gm_call_cs_active()&&gm_key_focus.visible){GM_KEY_RECT r=gm_key_focus.chosen;H target=surface?surface:dc;U32 color=rgb(72,117,171);gm_icon_line(target,r.x+8,r.y+5,r.w-16,0,1,color);gm_icon_line(target,r.x+8,r.y+r.h-7,r.w-16,0,1,color);}
+  gm_home_full_valid=surface&&!gm_call_cs_active()&&!gm_page&&!bt_menu_open&&!toast_drawn;gm_home_bubble_dirty=0;gm_stt_bubble_dirty=0;gm_stt_pill_dirty=0;
+  ks_sing_full_valid=surface&&!gm_call_cs_active()&&gm_page==27&&ks_ready&&!toast_drawn;ks_sing_last_key=0xffffffffu;}gm_home_pulse=gm_home_kk_key=gm_home_cloud_key=gm_home_title_key=0xffffffffu;
   if(surface)BitBlt(dc,0,0,800,480,surface,0,0,0x00cc0020);gm_perf_add(0,GetTickCount()-perf_t0);EndPaint(h,ps);gm_redraw_mark(&gm_redraw,GetTickCount(),gm_redraw_mode());if(frame<3)logline(L("Azera native sky paint complete."));}return 0;}
  if(m==0x10){logline(L("Homebrew close: WM_CLOSE from window system."));gm_app_request_close(h);return 0;}
- if(m==6){logline(w?L("Homebrew window activated."):L("Homebrew window deactivated; OEM foreground changed."));}
- if(m==2){bt_diag_enabled=0;if(bt_diag_window)KillTimer(bt_diag_window,91);logline(L("Homebrew window destroyed; private voice/mic closing."));if(timer)KillTimer(h,timer);timer=0;bluetooth_route_close();music_close();voice_close();earcon_close();beat_close();release_surface();app=0;PostQuitMessage(0);
+ if(m==6){gm_call_cs_on_activate(w!=0,GetTickCount());logline(w?L("Homebrew window activated."):L("Homebrew window deactivated; OEM foreground changed."));}
+ if(m==2){bt_diag_enabled=0;if(bt_diag_window)KillTimer(bt_diag_window,91);logline(L("Homebrew window destroyed; private voice/mic closing."));if(timer)KillTimer(h,timer);timer=0;gm_stt_close();bluetooth_route_close();music_close();voice_close();earcon_close();beat_close();release_surface();app=0;PostQuitMessage(0);
 #ifndef AZERA_STANDALONE
   if(button&&IsWindow(button))ShowWindow(button,5);
 #endif
@@ -1971,6 +2691,7 @@ static void openapp(void){H owner=parent;if(app&&IsWindow(app)){SetWindowPos(app
 #ifndef AZERA_STANDALONE
  selected=bt_menu_open?3:controller_active_source;if(!bt_menu_open&&selected==3&&!bluetooth_source_active())selected=-1;
 #endif
+ gm_home_sync_selected();
 #ifndef AZERA_STANDALONE
  /* Keep the overlay under Media's own window tree as OEM source shots change.
     Never attach to Desktop or a different process, and do not become topmost. */
@@ -2046,7 +2767,7 @@ static int buttonproc(H h,U32 m,U32 w,U32 l){
   EndPaint(h,ps);}return 0;}
  if(m==2){if(h==ce_button)ce_button=0;else button=0;return 0;}return DefWindowProcW(h,m,w,l);
 }
-__attribute__((used)) U32 DllEntry(H h,U32 why,void*reserved){(void)reserved;if(why==1)instance=h;if(why==0){music_close();voice_close();ce_close_process();earcon_close();beat_close();}if(why==0)runtime_log_detach();return 1;}
+__attribute__((used)) U32 DllEntry(H h,U32 why,void*reserved){(void)reserved;if(why==1)instance=h;if(why==0){gm_stt_close();music_close();voice_close();ce_close_process();earcon_close();beat_close();}if(why==0)runtime_log_detach();return 1;}
 __attribute__((used)) int MatM_WndProc(const MSG *message){RECT r;WC c={0};
  if(message){U32 now=GetTickCount();controller_observe(message->msg,message->lp);if(message->msg==0xb003||message->msg==0x4a)status_update_schedule();bluetooth_route_observe(message->msg,message->lp);earcon_observe(message->msg,message->lp);earcon_update(now);if(!app)beat_cleanup(now);}if(app&&IsWindow(app)&&message){H front=GetForegroundWindow();U32 pid=0,other=0;RECT r;GetWindowThreadProcessId(app,&pid);GetWindowThreadProcessId(front,&other);
   if(front!=app&&pid&&other==pid&&entryshot(front,&r,pid)){logline(L("OEM radio/sound/clock shot foreground: restoring open Homebrew popup."));SetWindowPos(app,GM_APP_Z,GM_APP_X,0,0,0,0x41);}

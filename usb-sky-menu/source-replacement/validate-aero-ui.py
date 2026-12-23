@@ -27,7 +27,7 @@ assert len(x.dibs)==24
 for left,top,width,height,source_w,source_h,digest in x.dibs:assert (left,top)==(300,100) and width==height and source_w==source_h==(64 if width==56 else 40)
 assert len(x.gdi_bitmaps)==24
 assert len({d[-1] for d in x.dibs})==24
-for args in [(12,0,0,32),(0,0,0,48),(0,790,0,32),(0,0,470,32)]:x.call('gm_aero_icon',1,*args)
+for args in [(13,0,0,32),(0,0,0,48),(0,790,0,32),(0,0,470,32)]:x.call('gm_aero_icon',1,*args)
 assert len(x.dibs)==24
 x.call('gm_aero_icon',1,0,300,100,40);assert len(x.gdi_bitmaps)==24
 x.call('gm_aero_icon',1,0,300,100,64);assert len(x.gdi_bitmaps)==24
@@ -35,7 +35,7 @@ assert x.dibs[-1][2:6]==(64,64,64,64)
 x.call('gm_aero_release');assert len(x.gdi_deleted)==48
 cases.append('All 24 premultiplied alpha DIBs retain distinct pixels, reuse native caches, reject invalid bounds and release GDI handles')
 x=UI();x.set('gm_page',3);text=x.paint();assert text=='Settings' or ('Settings' in text and 'Sound / amplifier' not in text)
-assert len(x.dibs)==11 # six illustrated settings tiles and five navigation icons
+assert len(x.dibs)==12 # seven illustrated settings tiles (1.9.7: Files uses the storage art, Lyrics removed) and five navigation icons
 for point,page in [((180,109),18),((580,109),5),((400,448),2)]:
  y=UI();y.set('gm_page',3);y.touch(*point);assert y.word('gm_page')==page
 cases.append('Settings hub and footer render icon-only controls while keeping original touch navigation')

@@ -28,7 +28,8 @@ class VM(base.VM):
    req=struct.unpack('<BBHHH',u.mem_read(v[4],8))
    if req[1] in (0x44,0x45,0x46):
     self.req=req;self.expected=req[4];self.radio.append(req);self.aborted=False;r=20
-    self.dma=v[5]
+    assert req[4]<=64,('2.0.8: no multi-packet control transfer',req)
+    if req[1]!=0x45 or req[2]<=1:self.dma=v[5]
     if req[1]==0x44:
      p=status(self.revision)
      if self.case=='legacy':p=b'\0'*32
@@ -40,8 +41,12 @@ class VM(base.VM):
      p=ap(req[2],self.revision)
      if self.case=='corrupt-ap':p=p[:-1]+bytes((p[-1]^1,))
      u.mem_write(v[5],p)
-    else:
-     self.transmitted=bytes(u.mem_read(v[5],112));assert self.transmitted==self.command
+    else:   # the 112-byte command as chunks 1 (64 bytes) and 2 (48 bytes), in order
+     assert req[2] in (1,2) and req[4]==(64 if req[2]==1 else 48),req
+     if req[2]==1:self.cmd_parts=b'';self.transmitted=bytes(u.mem_read(v[5],112));assert self.transmitted==self.command
+     else:assert len(self.cmd_parts)==64
+     self.cmd_parts+=bytes(u.mem_read(v[5],req[4]))
+     if req[2]==2:assert self.cmd_parts==self.command
     if self.case=='short-status' and req[1]==0x44:self.expected-=1
   elif name=='complete' and getattr(self,'req',(0,0))[1]==0x44:
    if self.case=='stuck':r=0
@@ -90,7 +95,7 @@ for case in ['normal','no-phone','legacy','corrupt-status','bad-count','short-st
     assert s[76:124]==ap(0,revision) and s[124:172]==ap(1,revision),(case,revision)
   if case=='no-phone':assert 0x41 not in v.calls and 0x43 not in v.calls
   if case=='command':
-   assert v.transmitted==v.command and sum(r[1]==0x45 for r in v.radio)==1
+   assert v.transmitted==v.command and [r[2] for r in v.radio if r[1]==0x45]==[1,2]
    assert any(struct.unpack_from('<I',s,28)[0]==1 for s in v.snapshots)
    assert bytes(v.u.mem_read(v.wifi+460,112))==b'\0'*112
   if case=='invalid-command':assert v.sent and not any(r[1]==0x45 for r in v.radio)

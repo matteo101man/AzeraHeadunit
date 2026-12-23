@@ -10,7 +10,8 @@
 typedef struct {U32 magic,size,generation,state,error,heartbeat,command,vid,pid,release,config_count,active_config;} GM_IP_STATUS_HEAD;
 typedef struct {U32 magic,size,generation,state,error,steps,config_count,active_config,qt_config,qt_interface,ep_in,ep_out,
  enable_count,session,display_w,display_h,clear_halt,width,height,codec,profile,level,pings,syncs,asyns,feeds,eats,rels,unknown,feed_bytes,max_feed,
- start_tick,first_feed_tick,last_feed_tick,end_tick,rx_bytes,tx_frames;} GM_IP_MIRROR_HEAD;
+ start_tick,first_feed_tick,last_feed_tick,end_tick,rx_bytes,tx_frames,
+ capture_used,capture_records,capture_truncated,last_usb_error,mux_values,reserved[5];} GM_IP_MIRROR_HEAD;   /* reserved[0]: trust/pairing code (2.0.1) */
 static GM_IP_STATUS_HEAD gm_iphone_status;static GM_IP_MIRROR_HEAD gm_iphone_mirror;
 static H gm_iphone_status_map,gm_iphone_status_lock,gm_iphone_mirror_map,gm_iphone_mirror_lock;
 static GM_IP_STATUS*gm_iphone_status_view;static GM_IP_MIRROR*gm_iphone_mirror_view;
@@ -133,6 +134,7 @@ static void gm_iphone_unmap(void){gm_iphone_decoder_release();gm_iphone_dib_clos
 /* Send a driver command under the status lock (zero wait: retried next poll). */
 static int gm_iphone_command(U32 command){U32 r;if(!gm_iphone_map_status())return 0;r=WaitForSingleObject(gm_iphone_status_lock,0);if(r!=0&&r!=0x80)return 0;
  if(gm_iphone_status_view->magic==GM_IP_MAGIC)gm_iphone_status_view->command=command;ReleaseMutex(gm_iphone_status_lock);return 1;}
+static U32 gm_iphone_retry_at,gm_iphone_retries;
 static void gm_iphone_poll(void){U32 r,now=GetTickCount();
  if(!gm_iphone_registered)gm_iphone_register();
  if(!gm_iphone_available||(U32)(now-gm_iphone_polled)<250)return;gm_iphone_polled=now;
@@ -144,8 +146,13 @@ static void gm_iphone_poll(void){U32 r,now=GetTickCount();
    gm_iphone_status.error=gm_iphone_status_view->error;gm_iphone_status.command=gm_iphone_status_view->command;gm_iphone_status.pid=gm_iphone_status_view->pid;
    gm_iphone_status.config_count=gm_iphone_status_view->config_count;gm_iphone_status.active_config=gm_iphone_status_view->active_config;
    /* Ask the driver for capture once per USB attachment (the phone re-enumerates into capture mode). */
-   if(gm_iphone_armed&&gm_iphone_status.state==GM_IP_DESCRIPTORS&&!gm_iphone_status.command&&gm_iphone_status.generation!=gm_iphone_scheduled){
-    gm_iphone_status_view->command=GM_IP_CMD_CAPTURE;gm_iphone_scheduled=gm_iphone_status.generation;}
+   if(gm_iphone_armed&&(gm_iphone_status.state==GM_IP_DESCRIPTORS||gm_iphone_status.state==GM_IP_QT_DONE)&&!gm_iphone_status.command&&gm_iphone_status.generation!=gm_iphone_scheduled){   /* 2.0.1: QT_DONE = stopped earlier on this plug-in */
+    gm_iphone_status_view->command=GM_IP_CMD_CAPTURE;gm_iphone_scheduled=gm_iphone_status.generation;gm_iphone_retry_at=now;}
+   /* 1.9.9: a capture that failed because the phone was locked or not yet trusted
+    * is retried every 5 s while Start is on (the driver accepts a new attempt after a
+    * capture fault without unplugging), and at once when the page is reopened. */
+   else if(gm_iphone_armed&&!gm_iphone_status.command&&(U32)(now-gm_iphone_retry_at)>=5000u&&
+    ((gm_iphone_status.state==GM_IP_FAULT&&gm_iphone_status.error>=0x2100&&gm_iphone_status.error<0x2200)||gm_iphone_status.state==GM_IP_QT_DONE)){   /* 2.0.1: 0x212c (stale session reset) and QT_DONE are retried too */gm_iphone_status_view->command=GM_IP_CMD_CAPTURE;gm_iphone_retry_at=now;gm_iphone_retries++;}
    if(gm_iphone_stop_pending){gm_iphone_status_view->command=GM_IP_CMD_STOP;gm_iphone_stop_pending=0;}
   }ReleaseMutex(gm_iphone_status_lock);}}
  if((gm_iphone_armed||gm_iphone_visible)&&gm_iphone_map_mirror()){r=WaitForSingleObject(gm_iphone_mirror_lock,0);if(r==0||r==0x80){
@@ -153,7 +160,7 @@ static void gm_iphone_poll(void){U32 r,now=GetTickCount();
   if(gm_iphone_mirror_valid)ab_copy(&gm_iphone_mirror,gm_iphone_mirror_view,sizeof gm_iphone_mirror);
   ReleaseMutex(gm_iphone_mirror_lock);}}
 }
-static void gm_iphone_open(void){gm_iphone_visible=1;gm_iphone_polled=0;}
+static void gm_iphone_open(void){gm_iphone_visible=1;gm_iphone_polled=0;gm_iphone_retry_at=GetTickCount()-6000u;}
 static void gm_iphone_leave(void){gm_iphone_visible=0;gm_iphone_decoder_release();gm_iphone_dib_close();}
 static void gm_iphone_close(void){if(gm_iphone_armed){gm_iphone_armed=0;gm_iphone_command(GM_IP_CMD_STOP);}gm_iphone_visible=0;gm_iphone_unmap();}
 static int gm_iphone_drained(void){return !gm_iphone_status_view&&!gm_iphone_mirror_view&&!gm_iphone_frame&&!gm_iphone_dib_dc;}
@@ -161,17 +168,20 @@ static int gm_iphone_streaming(void){return gm_iphone_mirror_valid&&gm_iphone_mi
 static const W*gm_iphone_fault(U32 e){switch(e){
  case 0x2120:return L("Capture mode is present but not selected. Unplug and reconnect the iPhone.");
  case 0x2121:return L("The iPhone did not restart its USB link. Unlock it and try again.");
- case 0x2122:return L("The iPhone did not offer screen capture. Unlock it, tap Trust if asked, and try again.");
+ case 0x2122:return L("The iPhone did not offer screen capture yet. Unlock it and tap Trust if asked; G Market keeps retrying.");
  case 0x2126:return L("Screen capture stopped: USB receive error.");case 0x2127:return L("Screen capture stopped: unexpected data from the iPhone.");
  case 0x212a:return L("Capture opened but no video arrived.");case 0x212c:return L("Resetting a stale capture session...");
  default:return L("iPhone screen capture stopped.");}}
 /* Full-screen mirror view: shown while the phone streams. Shows the decoder's
  * newest picture centred on black; the phone outline until the first picture. */
 static int gm_iphone_fullscreen(void){return gm_iphone_streaming();}
+static int gm_iphone_had_picture;   /* 2.0.10: auto log copy when mirroring never showed a picture */
+static void gm_autolog_user(const char*reason);
 static void gm_iphone_fullscreen_draw(H dc){int ph=468,pw,px,py=6;U32 w=gm_iphone_mirror.width,h=gm_iphone_mirror.height;W exe[260];
  gm_iphone_decoder_keep(GetTickCount());
  shape(dc,0,0,0,800,480,0,rgb(0,0,0),rgb(0,0,0),1);
- if(!gm_iphone_picture(dc)){
+ if(gm_iphone_picture(dc))gm_iphone_had_picture=1;
+ else{
   pw=(w&&h)?(int)(w*(U32)ph/h):216;if(pw>780)pw=780;px=(800-pw)/2;
   shape(dc,1,px,py,pw,ph,28,rgb(12,14,18),rgb(60,66,76),2);
   label(dc,L("iPhone screen connected"),px,py+ph/2-30,pw,26,16,rgb(150,160,175),0);
@@ -183,13 +193,27 @@ static void gm_iphone_fullscreen_draw(H dc){int ph=468,pw,px,py=6;U32 w=gm_iphon
   shape(dc,1,bx+(GM_IPHONE_VIEW_W-gw)/2,32-gh/2,gw,gh,3,on?rgb(72,117,171):rgb(235,240,245),rgb(29,61,99),2);
   if(m==2){shape(dc,0,bx+(GM_IPHONE_VIEW_W-6)/2,32-gh/2+3,6,gh-6,0,rgb(235,240,245),rgb(235,240,245),1);}}}
 }
-static void gm_iphone_draw(H dc){const W*note;U32 present;
+/* 2.0.1: the driver pairs the car with the iPhone itself (iphone-usb/core/pairing.h).
+ * Its trust code (mirror reserved[0], core/lockdown.h IP_TRUST_*) explains the wait. */
+static const W*gm_iphone_trust_note(void){U32 t;
+ if(!gm_iphone_armed||!gm_iphone_mirror_valid||gm_iphone_mirror.generation!=gm_iphone_status.generation)return 0;
+ t=gm_iphone_mirror.reserved[0];
+ switch(t){
+ case 10:return L("Setting up iPhone pairing for this car (first time only, up to a minute)...");
+ case 11:return L("Tap Trust on your iPhone, then enter its passcode.");
+ case 12:return L("Unlock your iPhone to see the Trust prompt.");
+ case 13:return L("Don't Trust was tapped. Unplug and reconnect the iPhone to be asked again.");
+ case 14:return L("Pairing with the iPhone failed. Unplug and reconnect it to try again.");
+ case 15:return L("iPhone trusted. Starting screen capture...");
+ default:return 0;}}
+static void gm_iphone_draw(H dc){const W*note,*trust;U32 present;
  present=gm_iphone_status_valid&&gm_iphone_status.state!=GM_IP_OFFLINE;
  shape(dc,1,80,72,640,206,22,rgb(241,251,255),rgb(72,117,171),2);gm_action_icon(dc,GM_ICON_IPHONE,327,86,146,64,present);
  if(!gm_iphone_available)note=L("iPhone mirroring is not installed.");
  else if(gm_iphone_reg_stage)note=L("iPhone mirroring could not be set up on this head unit.");
  else if(!present)note=gm_iphone_armed?L("Plug in your iPhone and unlock it."):L("Plug in your iPhone, unlock it, then tap Start.");
- else if(gm_iphone_status.state==GM_IP_FAULT&&gm_iphone_status.error!=0x212c&&!(gm_iphone_armed&&gm_iphone_status.error==0x2001))note=gm_iphone_fault(gm_iphone_status.error);
+ else if((trust=gm_iphone_trust_note())!=0)note=trust;
+ else if(gm_iphone_status.state==GM_IP_FAULT&&gm_iphone_status.error!=0x212c)note=gm_iphone_status.error==0x2001?L("The iPhone's USB link stopped. Unplug the iPhone and plug it back in."):gm_iphone_fault(gm_iphone_status.error);   /* 2.0.1: 0x2001 is never retried, so say so */
  else if(gm_iphone_mirror_valid&&gm_iphone_mirror.state==GM_IP_FAULT&&gm_iphone_mirror.generation==gm_iphone_status.generation&&gm_iphone_mirror.error!=0x212c)note=gm_iphone_fault(gm_iphone_mirror.error);
  else if(gm_iphone_armed)note=L("Connecting to your iPhone screen...");
  else note=L("iPhone connected. Tap Start to mirror its screen.");
@@ -199,9 +223,10 @@ static void gm_iphone_draw(H dc){const W*note;U32 present;
 }
 static void gm_iphone_tap(int x,int y){
  if(gm_iphone_fullscreen()){ /* exit: stop mirroring, back to the Phone menu */
-  if(x<84&&y<64){gm_iphone_armed=0;gm_iphone_stop_pending=1;gm_iphone_polled=0;gm_iphone_leave();gm_page=2;}
+  if(x<84&&y<64){if(!gm_iphone_had_picture)gm_autolog_user("iPhone mirroring ended without a picture");gm_iphone_had_picture=0;
+   gm_iphone_armed=0;gm_iphone_stop_pending=1;gm_iphone_polled=0;gm_iphone_leave();gm_page=2;}
   else if(y<64&&x>=GM_IPHONE_VIEW_X&&x<GM_IPHONE_VIEW_X+3*GM_IPHONE_VIEW_STEP){U32 m=(U32)(x-GM_IPHONE_VIEW_X)/GM_IPHONE_VIEW_STEP;
    if(m!=gm_iphone_rotate){gm_iphone_rotate=m;gm_iphone_frame_seq=0;if(gm_iphone_frame)gm_iphone_frame->rotate=m;}gm_ui_sound(GM_SFX_SELECT);}return;}
  if(y<300||y>=364||!gm_iphone_available)return;
- if(x>=234&&x<380&&!gm_iphone_armed){gm_iphone_armed=1;gm_iphone_scheduled=0;gm_iphone_polled=0;}
+ if(x>=234&&x<380&&!gm_iphone_armed){gm_iphone_armed=1;gm_iphone_scheduled=0;gm_iphone_polled=0;gm_iphone_retry_at=GetTickCount()-6000u;gm_iphone_retries=0;}
  else if(x>=420&&x<566&&gm_iphone_armed){gm_iphone_armed=0;gm_iphone_stop_pending=1;gm_iphone_polled=0;}}

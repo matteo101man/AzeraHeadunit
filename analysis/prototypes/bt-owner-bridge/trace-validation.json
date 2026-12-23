@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "cases": [
+    "No marker on the stick: driver log untouched, nothing opened",
+    "Marker checks are rate-limited (no retry inside 5 s)",
+    "Marker present: original 0x8EA10 opens bt-module-trace-1.txt (wbc) under the logger lock, original 0x89A3C enables it",
+    "Received module line (via the original writer 0x89A98, format at 0x9EED0 = '%s') lands in the trace file, timestamped",
+    "Stops itself after 15 minutes, closes the file with the original 0x8EB98 (fclose) under the logger lock, never restarts in the same run",
+    "Test marker BT-TRACE-1MIN.txt: same trace, closed after 1 minute",
+    "Earlier traces kept: next free name is used",
+    "Factory driver log already on: left alone"
+  ],
+  "executed_original": [
+    "0x8ea10",
+    "0x89a3c",
+    "0x89a98",
+    "0x8eb98"
+  ],
+  "note": "0x88588 calls 0x89a98(logger,3,0x9eed0,line) for every received line before parsing (decompiled); module, stick and CRT are fixtures",
+  "device_tested": false
+}

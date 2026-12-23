@@ -28,6 +28,13 @@ static void controller_poll(void){GM_SNAPSHOT*s;gm_runtime_snapshot();s=&gm_ui_s
  controller_ready=s->hardware_ready&&s->initialization_ready;
  if(s->last.sequence&&s->last.result==GM_UNAVAILABLE)controller_status=L("This hardware function is not ready.");
  controller_radio_poll();
+ /* Media mode: the car's own source report (E0 14 via the mode module) wins
+  * over the held radio values, which stay set after leaving the radio. */
+ {GM_U32 cs=0,ca=0,cw=0;if(!(s->valid&GM_VALID_SOURCE)&&gm_runtime_source(&cs,&ca,&cw)&&cs){
+  if(cs==0x71)controller_active_source=0;else if(cs>=0x70&&cs<=0x83)controller_active_source=1;
+  else if(cs==0xc9){controller_active_source=-1;controller_authority=0x20;}
+  else if(cs>=0xc0&&cs<=0xc3){controller_active_source=-1;controller_authority=0x12;}
+  else if(cs==0xa1||cs==0xa2||cs==0xad)controller_active_source=3;}}
 }
 static void gm_ui_command(GM_U32 operation,int argument){GM_U32 result=gm_runtime_command(operation,argument);
  controller_status=result==GM_ACCEPTED?L("Request queued; awaiting controller."):

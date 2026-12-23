@@ -25,12 +25,23 @@ static void gm_time_zone_prepare(void){int z=gm_time_zone_selected;
  }
  gm_time_zone_dirty=1;gm_time_zone_result=0;gm_time_zone_error=0;
 }
+#define GM_TIME_ZONE_INCLUDED 1
+static int gm_time_zone_user_set;
+static void gm_clock_tz_changed(void);
+static void gm_time_zone_save_pref(int bias,int dst){W p[280];char b[24];int n=0;U32 w=0;H f;
+ if(!gm_boot_sibling(p,L("timezone.txt")))return;
+ if(bias<0){b[n++]='-';bias=-bias;}
+ if(bias>=100)b[n++]=(char)('0'+bias/100%10);
+ if(bias>=10)b[n++]=(char)('0'+bias/10%10);
+ b[n++]=(char)('0'+bias%10);b[n++]=' ';b[n++]=(char)(dst?'1':'0');b[n++]='\r';b[n++]='\n';
+ f=CreateFileW(p,0x40000000u,0,0,2,0x80,0);if(f==(H)0xffffffffu)return;WriteFile(f,b,(U32)n,&w,0);CloseHandle(f);}
 static void gm_time_zone_apply(void){GM_ZONE_INFO actual;U32 status;
  if(!gm_time_zone_dirty||gm_time_zone_selected<0)return;
  if(!SetTimeZoneInformation(&gm_time_zone_edit)){gm_time_zone_result=2;gm_time_zone_error=GetLastError();return;}
  gm_time_zone_zero(&actual);status=GetTimeZoneInformation(&actual);
  if(status>2||!gm_time_zone_equal(&actual,&gm_time_zone_edit)){gm_time_zone_result=2;gm_time_zone_error=status>2?GetLastError():13;return;}
  gm_time_zone_current=actual;gm_time_zone_status=status;gm_time_zone_dirty=0;gm_time_zone_result=1;gm_time_zone_error=0;
+ gm_time_zone_user_set=1;gm_time_zone_save_pref(actual.bias,actual.daylight_bias==-60);gm_clock_tz_changed();
 }
 static W*gm_time_zone_signed(W*out,int value){U32 v=(U32)value,n=0;W tmp[10];if(value<0){*out++='-';v=0u-v;}do{tmp[n++]=(W)('0'+v%10);v/=10;}while(v);while(n)*out++=tmp[--n];*out=0;return out;}
 static void gm_time_zone_button(H dc,const W*text,int x,int y,int width,int selected){gm_puffy_button(dc,x,y,width,46,1,selected);if(!gm_action_caption(dc,text,x,y,width,46,1))label(dc,text,x,y,width,46,20,rgb(29,61,99),0);}

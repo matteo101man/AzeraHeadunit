@@ -1,0 +1,3 @@
+Use this GA.azmap and GA.azroute together. They retain the original map geometry with conservative Census road-name additions. places.azpoi supplies offline names. Copy to DiskB/Maps or DiskA3/GMarket/Maps. The three favorites are built into GMarket.exe. Fisher Hall routes to connected Rice Road about 164m from the facility; the destination pin marks the facility itself. No driveway is invented. Full sources: analysis/navigation/FORT-GORDON-MAP-SOURCES.md
+
+fort-gordon-aerial.azr adds offline aerial imagery around all three favorites. Use the Satellite toggle in the lower-right map corner, in 2D or 3D. Image coverage is bounded; vector maps remain outside it.

@@ -17,6 +17,7 @@ base=base.replace('void Reset(void)', 'void BaseReset(void)')
 base=base.replace('static void label(H h,const W*s,int a,int b,int c,int d,int e,U32 f,int g){brightness_draw_labels++;if((U32)(b+d)>brightness_draw_bottom)brightness_draw_bottom=b+d;}','U32 draw_bad,draw_bottom,draw_labels;static void label(H h,const W*s,int a,int b,int c,int d,int e,U32 f,int g){draw_labels++;if(b+d>424)draw_bad++;if((U32)(b+d)>draw_bottom)draw_bottom=b+d;}')
 base=base.replace('U32 config[13]', '''GM_SNAPSHOT gm_ui_snapshot;
 enum{GM_TRANSPORT_ATTACHED=3};U32 gm_transport_view;
+#define gm_status_label label   /* scene.c helper; these harnesses compile the page alone */
 #include "../../ui/dimmer-control.c"
 U32 config[13]''')
 harness=base+'''

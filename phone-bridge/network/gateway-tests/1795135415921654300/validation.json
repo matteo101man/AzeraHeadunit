@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "sourceSHA256": {
+    "phone-bridge\\network\\gateway-test.c": "50c2951702bf20e655014dd77d2015b4fcfb7ec33eb4ac22f72926697b7ef390",
+    "phone-bridge\\network\\gateway-fixture.h": "963ac49a39480f3cca421283bada254fd43cabb6b1db5d676301c1da6e371f65",
+    "phone-bridge\\network\\firmware\\main\\gateway.c": "32b819756f7a8655aba1237d30fabe7a576a5239b9205728f4b60a4435a9b218",
+    "phone-bridge\\network\\firmware\\main\\gateway.h": "3faa4afd3e96a81d7dbe96875805550293463b9922c7a41cf386f1175de26756",
+    "phone-bridge\\firmware\\main\\wifi_service.h": "2da7efcd16057c4d555ac7c7c72f1aa8165c588b407c8febe6c9fde662324df0",
+    "phone-bridge\\shared\\wifi_control.h": "c33caa281839919b1a735c856196a0c75522648ba973238d14427d6c768913b4",
+    "phone-bridge\\shared\\bridge_protocol.h": "de2d74e72f5ac027d19851528321f84c7436f4bdf6de86d70c343b8fc36a7844",
+    "phone-bridge\\network\\test-gateway.py": "d9ec8016556f6a0fe16566da6aacaf523ccb428c4f07c7e7dc7aa0cb8ac053fa"
+  },
+  "checks": [
+    "single worker, port 8080, wildcard GET/POST, 3 sockets with LRU purge",
+    "only PPP peer 10.77.0.2 to 10.77.0.1 accepted (IPv4 and v4-mapped IPv6)",
+    "SNTP starts once, only after Wi-Fi is online",
+    "GET forwarded to https://<host>/api/<path>?<query> with X-Car-Key, certificate bundle, no redirects, 10 s I/O timeout",
+    "HTTP/1.0 response with Content-Length when known, none (close-delimited) when chunked",
+    "build-time host, validated NVS override read once, invalid override ignored",
+    "POST body streamed with Content-Type, receive timeouts retried",
+    "Range forwarded, 206/Content-Range and upstream errors passed through",
+    "second request while busy gets 503 error=busy without upstream work, then next request accepted",
+    "radio passthrough denied before /radio",
+    "/radio learns only complete 200 responses, only http:// URLs, exact match after percent-decoding",
+    "radio stream: plain TCP, no X-Car-Key, no certificate bundle, no redirects",
+    "malformed, https, truncated-line, traversal, space and bad-escape stream URLs denied",
+    "failed, truncated and oversized /radio keep the previous list; empty list clears it",
+    "bad paths, queries, methods, oversized uploads and malformed keys rejected",
+    "connect failure gives 502 and cleans up",
+    "120 s cap stops a stalled stream"
+  ],
+  "scope": "Actual gateway.c executes on the host; esp_http_server, esp_http_client, FreeRTOS, NVS, SNTP and sockets are controlled fixtures. No TLS handshake, Xtensa execution, Wi-Fi or PPP traffic."
+}

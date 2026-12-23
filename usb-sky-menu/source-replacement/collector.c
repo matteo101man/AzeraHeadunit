@@ -10,7 +10,7 @@ extern int DispatchMessageW(const MSG*);
 extern void PostQuitMessage(int);
 typedef struct{U32 tag,bytes;const void*data;} GM_COPYDATA;
 static H gm_controller_window;
-static int gm_controller_proc(H h,U32 m,U32 w,U32 l){
+static int gm_controller_body(H h,U32 m,U32 w,U32 l){
 #ifdef GM_VEHICLE_UI_FIXTURE
  /* The private peer can request the real worker's cooperative shutdown.
   * It cannot assign transport, snapshot, readiness or reply state. */
@@ -207,6 +207,8 @@ static int gm_vehicle_fixture_enabled(void){
  * source/radio/volume can be previewed. Never copy this file to the car. */
 static int gm_transport_emulator_marker(void){W path[260];U32 n=GetModuleFileNameW(0,path,260),i;const W*name=L("GM-TRANSPORT-EMULATOR-ONLY.marker");
  if(!n||n>=200)return 0;while(n&&path[n-1]!='\\'&&path[n-1]!='/')n--;if(!n)return 0;for(i=0;name[i];i++)path[n+i]=name[i];path[n+i]=0;return GetFileAttributesW(path)!=0xffffffffu;}
+/* Freeze diagnosis: cross-process requests land here inside GetMessage. */
+static int gm_controller_proc(H h,U32 m,U32 w,U32 l){int r;gm_heartbeat_controller(m,1);r=gm_controller_body(h,m,w,l);gm_heartbeat_controller(m,0);return r;}
 void CollectorEntry(void){WC c={0};MSG message={0};
 #ifdef GM_VEHICLE_UI_FIXTURE
  if(!gm_vehicle_fixture_enabled()||!gm_runtime_start_mode(1)){gm_runtime_close();ExitThread(1);return;}
@@ -215,6 +217,8 @@ void CollectorEntry(void){WC c={0};MSG message={0};
  if(!gm_runtime_start_mode(gm_runtime_media_requested()?2:gm_transport_emulator_marker())){gm_runtime_close();ExitThread(1);return;}
 #endif
  gm_clock_format_load();
+ triedlog=1;startlog();
+ gm_clock_keep_start();   /* after the log opens: the start-up clock fix is logged */   /* runtime log on the USB stick (before 1.6.0 only the old menu hook started it) */
  instance=GetModuleHandleW(0);c.instance=instance;c.proc=(void*)gm_controller_proc;
  c.name=L("GMarketController-v1");
  if(!RegisterClassW(&c))goto failed;
@@ -224,7 +228,7 @@ void CollectorEntry(void){WC c={0};MSG message={0};
  if(!RegisterClassW(&c))goto failed;
  parent=0;openapp();if(!app)goto failed;
  gm_runtime_media_ready();
- while(app&&GetMessageW(&message,0,0,0)>0){TranslateMessage(&message);DispatchMessageW(&message);}
+ while(app&&GetMessageW(&message,0,0,0)>0){volatile U32 here=0;gm_heartbeat_dispatch(&message,(U32)&here,1);TranslateMessage(&message);DispatchMessageW(&message);gm_heartbeat_dispatch(&message,(U32)&here,0);}
  {GM_U32 start=GetTickCount();while(!gm_ui_voice_drained()&&(GM_U32)(GetTickCount()-start)<3500){gm_ui_voice_shutdown();gm_ui_voice_poll();Sleep(10);}if(!gm_ui_voice_drained())ExitThread(3);}
  bluetooth_workers_shutdown();
  while(!bluetooth_workers_drained()){bluetooth_workers_shutdown();bluetooth_menu_poll();Sleep(10);}

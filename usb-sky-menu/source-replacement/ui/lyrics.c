@@ -32,10 +32,13 @@ static U32 gm_lyrics_export(void*unused){H module;(void)unused;module=GetModuleH
 static int gm_lyrics_read(void*unused,U32 address,void*out,U32 bytes){U32 got=0;(void)unused;return gm_lyrics_process&&ReadProcessMemory(gm_lyrics_process,(void*)address,out,bytes,&got)&&got==bytes;}
 static void gm_lyrics_open(void){gm_lyrics_started=1;gm_lyrics_last_poll=GetTickCount()-250;}
 static int gm_lyrics_select(const W*path){if(!gm_lyrics_is_lrc(path))return 0;if(gm_lyrics_thread||gm_lyrics_closing){controller_status=L("Lyrics file reader is still busy.");return 1;}gm_lyrics_open();gm_lyrics_path(gm_lyrics_selected,path);gm_lyrics_start(path,gm_lyrics_clock.valid?gm_lyrics_clock.path:L(""));gm_page=21;return 1;}
-static int gm_lyrics_poll(void){U32 now=GetTickCount(),previous=gm_lyrics_cue,was=gm_lyrics_clock.valid,paused=gm_lyrics_clock.paused;W next[260];GM_CODEC_READER reader={0,gm_lyrics_export,gm_lyrics_read};int changed=0;
+static int gm_lyrics_poll(void){U32 now=GetTickCount(),previous=gm_lyrics_cue,was=gm_lyrics_clock.valid,paused=gm_lyrics_clock.paused;W next[260];GM_CODEC_READER reader={0,gm_lyrics_export,gm_lyrics_read};int changed=0;U32 interval;
  if(gm_lyrics_thread&&WaitForSingleObject(gm_lyrics_thread,0)==0){if(CloseHandle(gm_lyrics_thread)){gm_lyrics_thread=0;gm_lyrics_ready=!gm_lyrics_closing&&!gm_lyrics_job.error&&gm_lyrics_job.result==GM_LRC_OK;changed=1;}}
  if(gm_lyrics_closing){if(!gm_lyrics_thread&&gm_lyrics_job.file){U32 id;gm_lyrics_job.cancel=1;gm_lyrics_thread=CreateThread(0,0,gm_lyrics_read_job,&gm_lyrics_job,0,&id);}return changed;}
- if(!gm_lyrics_started||now-gm_lyrics_last_poll<250)return changed;gm_lyrics_last_poll=now;
+ /* Skip OEM LibMMCodec ReadProcessMemory while AzeraMusic owns USB/Decades/Karaoke playback. */
+ if(gm_page!=21&&(gm_page==27||gm_usb_on())){if(gm_lyrics_clock.valid||gm_lyrics_cue!=0xffffffffu){gm_lyrics_clock.valid=0;gm_lyrics_cue=0xffffffffu;return 1;}return changed;}
+ interval=(gm_page==21||gm_lyrics_ready)?100u:500u;
+ if(!gm_lyrics_started||now-gm_lyrics_last_poll<interval)return changed;gm_lyrics_last_poll=now;
  if(!gm_lyrics_process){U32 pid=0;GetWindowThreadProcessId(app,&pid);if(pid)gm_lyrics_process=OpenProcess(0x10,0,pid);}
  gm_codec_clock_read(&reader,(gm_ui_snapshot.valid&GM_VALID_SOURCE)&&gm_ui_snapshot.hardware_ready&&gm_ui_snapshot.initialization_ready&&(gm_ui_snapshot.source==GM_USB||gm_ui_snapshot.source==GM_CD),&gm_lyrics_clock);
  if(gm_lyrics_clock.valid){

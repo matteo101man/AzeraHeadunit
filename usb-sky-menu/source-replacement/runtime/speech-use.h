@@ -4,6 +4,7 @@
 enum {GM_SPEECH_IDLE,GM_SPEECH_ACQUIRING,GM_SPEECH_GRANTED,GM_SPEECH_RELEASING,GM_SPEECH_RELEASED,GM_SPEECH_UNKNOWN,GM_SPEECH_DETACHED};
 typedef struct {
  GM_U32 phase,epoch,ticket,inflight,attempts,written,ack,started_at,wait_at,error,cause_error,action,submitted,detached;
+ GM_U32 no_ack;   /* Media mode: the car's D0 12/13 reply goes to the factory voice handler, never to us: a submitted request counts as done */
 } GM_SPEECH_USE;
 void gm_speech_reset(GM_SPEECH_USE*);
 GM_U32 gm_speech_begin(GM_SPEECH_USE*,GM_U32);

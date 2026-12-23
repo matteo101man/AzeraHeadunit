@@ -25,22 +25,39 @@ static void gm_boot_read_version(void){W path[280];H f;char t[128];U32 n=0,i,k=0
  * (install/boot.c boot_auto_logs: USB present, at most 3 per boot, 2 min apart). */
 extern int WriteFile(H,const void*,U32,U32*,void*);
 static U32 gm_autolog_last,gm_autolog_link_reported;
-static void gm_autolog_state(const char*reason);static U32 gm_music_failed_view(void);
+static void gm_autolog_state(const char*reason);static U32 gm_music_failed_view(void);static void gm_cloud_logs_fault(const char*reason);   /* ui/cloud.c */
 static void gm_autolog_request(const char*reason){W path[280];H f;U32 n=0,len=0,now=GetTickCount();
  if(gm_autolog_last&&(U32)(now-gm_autolog_last)<120000u)return;
  if(!gm_boot_sibling(path,L("collect-logs.txt"))||GetFileAttributesW(path)!=0xffffffffu)return;   /* one already waiting */
  gm_autolog_state(reason);
  f=CreateFileW(path,0x40000000u,0,0,2,0x80,0);if(f==(H)0xffffffffu)return;
  while(reason[len]&&len<240)len++;WriteFile(f,reason,len,&n,0);CloseHandle(f);gm_autolog_last=now|1u;
+ gm_cloud_logs_fault(reason);   /* also to the G Market cloud when Wi-Fi is online (rate-limited there) */
  logline(L("Diagnostics: asked GMarketBoot to copy logs to the USB stick."));}
+/* The driver asked for it (RAM report, a mirroring attempt they ended): no 2-minute gate,
+ * and "user: " tells GMarketBoot to copy even right after an automatic copy. */
+static void gm_autolog_user(const char*reason){W path[280];H f;U32 n=0,len=0;char line[260];const char*pre="user: ";
+ if(!gm_boot_sibling(path,L("collect-logs.txt"))||GetFileAttributesW(path)!=0xffffffffu)return;   /* one already waiting */
+ gm_autolog_state(reason);
+ while(pre[len]){line[len]=pre[len];len++;}{U32 i;for(i=0;reason[i]&&len<250;i++)line[len++]=reason[i];}
+ f=CreateFileW(path,0x40000000u,0,0,2,0x80,0);if(f==(H)0xffffffffu)return;
+ WriteFile(f,line,len,&n,0);CloseHandle(f);logline(L("Diagnostics: asked GMarketBoot to copy logs to the USB stick."));}
 /* UI heartbeat for GMarketBoot's freeze watchdog: shared memory
  * "AzeraGMarket.Heartbeat.v1" = {magic, beat, page, tick}, bumped on every UI
  * timer tick. The launcher copies logs when it stops for 8 s and restarts
  * G Market after 20 s (install/boot.c boot_watch_heartbeat). */
-typedef struct{U32 magic,beat,page,tick,step;} GM_HEARTBEAT;   /* step: what the UI thread is doing (gm_heartbeat_step_set) */
+typedef struct{U32 magic,beat,page,tick,step,msg,wparam,msg_tick,spare[8];} GM_HEARTBEAT;   /* 64 bytes; step: what the UI thread is doing (gm_heartbeat_step_set); msg/wparam/msg_tick: the window message it last started handling */
 static GM_HEARTBEAT*gm_heartbeat;static H gm_heartbeat_map;
 /* 0 idle; 1 camera show, 2 camera hide; 100+page while a tap is handled (scene.c). */
 static void gm_heartbeat_step_set(U32 step){if(gm_heartbeat)gm_heartbeat->step=step;}
+/* spare[]: 0 'STK1', 1 stack address in the message loop (the launcher scans
+ * below it for return addresses on a freeze), 2/3/4 message / hwnd / tick of
+ * the message being dispatched, 5 1 while DispatchMessage runs (0 = back in
+ * GetMessage), 6 controller-window message (top bit set while inside), 7 its tick. */
+static void gm_heartbeat_dispatch(const void*msg,U32 sp,int in){const U32*q=msg;if(!gm_heartbeat)return;gm_heartbeat->spare[0]=0x53544b31u;gm_heartbeat->spare[1]=sp;
+ if(in){gm_heartbeat->spare[2]=q[1];gm_heartbeat->spare[3]=q[0];gm_heartbeat->spare[4]=GetTickCount();}gm_heartbeat->spare[5]=(U32)in;}
+static void gm_heartbeat_controller(U32 m,int in){if(!gm_heartbeat)return;gm_heartbeat->spare[6]=m|(in?0x80000000u:0);if(in)gm_heartbeat->spare[7]=GetTickCount();}
+static void gm_heartbeat_msg(U32 m,U32 w){if(gm_heartbeat){gm_heartbeat->msg=m;gm_heartbeat->wparam=w;gm_heartbeat->msg_tick=GetTickCount();}}
 static void gm_heartbeat_poll(U32 now){
  if(!gm_heartbeat){if(!gm_heartbeat_map)gm_heartbeat_map=CreateFileMappingW((H)0xffffffffu,0,4,0,sizeof(GM_HEARTBEAT),L("AzeraGMarket.Heartbeat.v1"));
   if(gm_heartbeat_map)gm_heartbeat=MapViewOfFile(gm_heartbeat_map,2,0,0,sizeof(GM_HEARTBEAT));if(!gm_heartbeat)return;}

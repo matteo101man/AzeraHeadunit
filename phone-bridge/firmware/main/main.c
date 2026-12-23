@@ -41,6 +41,9 @@ static void open_pairing(void) {
     portENTER_CRITICAL(&guard);pair_until=esp_timer_get_time()+60000000;portEXIT_CRITICAL(&guard);
 }
 static uint8_t usb_data[112];
+#ifdef AZERA_WIFI_LAB
+static uint8_t aw_chunk[112];static unsigned aw_chunk_next;   /* chunked AW_COMMAND (wValue 1, 2) */
+#endif
 /* UUID base 83f6a100-97a8-4ed7-9de9-47c8ef236a10; final byte identifies characteristic. */
 static const ble_uuid128_t service_uuid=BLE_UUID128_INIT(0x10,0x6a,0x23,0xef,0xc8,0x47,0xe9,0x9d,0xd7,0x4e,0xa8,0x97,0x00,0xa1,0xf6,0x83);
 static const ble_uuid128_t tx_uuid=BLE_UUID128_INIT(0x11,0x6a,0x23,0xef,0xc8,0x47,0xe9,0x9d,0xd7,0x4e,0xa8,0x97,0x00,0xa1,0xf6,0x83);
@@ -140,14 +143,29 @@ bool tud_vendor_control_xfer_cb(uint8_t rhport,uint8_t stage,tusb_control_reques
         }
         if(!in&&r->bRequest==AW_COMMAND&&r->wLength==AW_COMMAND_BYTES&&!r->wValue)
             return tud_control_xfer(rhport,r,usb_data,AW_COMMAND_BYTES);
+        /* 2.0.8: the same command in 64-byte chunks (wValue = chunk + 1), because a
+         * multi-packet control transfer hung the car's USB stack (2.0.7 car run). */
+        if(!in&&r->bRequest==AW_COMMAND&&(r->wValue==1||r->wValue==2)&&r->wLength==(r->wValue==1?64:AW_COMMAND_BYTES-64)) {
+            if(r->wValue==1)aw_chunk_next=1;else if(aw_chunk_next!=2)return false;
+            return tud_control_xfer(rhport,r,aw_chunk+(r->wValue==1?0:64),r->wLength);
+        }
     }
-    if(stage==CONTROL_STAGE_DATA&&!in&&r->bRequest==AW_COMMAND)return aw_service_submit(usb_data,AW_COMMAND_BYTES);
-    if(r->bRequest>=AW_STATUS&&r->bRequest<=AW_AP)return stage==CONTROL_STAGE_ACK;
+    if(stage==CONTROL_STAGE_DATA&&!in&&r->bRequest==AW_COMMAND) {
+        if(!r->wValue)return aw_service_submit(usb_data,AW_COMMAND_BYTES);
+        if(r->wValue==1){aw_chunk_next=2;return true;}
+        aw_chunk_next=0;return aw_service_submit(aw_chunk,AW_COMMAND_BYTES);
+    }
+    /* 2.0.13: an IN read's DATA stage must return true. False made TinyUSB stall the
+     * status stage of every AW_STATUS/AW_AP read (2.0.12 car run: scans finished
+     * but no network ever reached the car). */
+    if(r->bRequest>=AW_STATUS&&r->bRequest<=AW_AP)return stage==CONTROL_STAGE_ACK||(stage==CONTROL_STAGE_DATA&&in);
 #endif
     if(stage==CONTROL_STAGE_SETUP) {
         if(in&&r->bRequest==AB_INFO&&r->wLength==16&&!r->wValue) {
             ab_zero(usb_data,20);usb_data[0]='A';usb_data[1]='Z';usb_data[2]='B';usb_data[3]='R';usb_data[4]=1;usb_data[5]=20;
-            portENTER_CRITICAL(&guard);usb_data[6]=authorized?1:0;ab_w32(usb_data+8,epoch);portEXIT_CRITICAL(&guard);
+            /* 2.0.14: bit 1 of byte 6 = byte 7 holds the frames waiting for the car, so
+             * the car reads AB_PEEK only when one is waiting (was 20 empty reads a second). */
+            portENTER_CRITICAL(&guard);usb_data[6]=(authorized?1:0)|2;usb_data[7]=(uint8_t)to_ce.count;ab_w32(usb_data+8,epoch);portEXIT_CRITICAL(&guard);
             return tud_control_xfer(rhport,r,usb_data,16);
         }
         if(in&&r->bRequest==AB_PEEK&&r->wLength==20&&!r->wValue) {

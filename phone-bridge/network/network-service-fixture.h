@@ -60,9 +60,12 @@ static ppp_pcb*pppos_create(struct netif*n,u32_t(*out)(ppp_pcb*,const void*,u32_
  (void)arg;EXPECT(core_context&&!critical_depth);memset(&fixture_pcb,0,sizeof(fixture_pcb));fixture_iface=n;memset(n,0,sizeof(*n));
  n->num=7;output_cb=out;status_cb=state;freed=false;create_calls++;return &fixture_pcb;}
 static int ppp_listen(ppp_pcb*p){EXPECT(core_context&&!freed);p->phase=1;listen_calls++;return 0;}
+/* Like ESP-IDF 5.4 ip4_napt.c: enabling allocates the NAT tables once; ip_napt_enable_no(n,0)
+   frees them unconditionally, and mem_free(NULL) asserts (the 2.0.15 car crash). */
+static bool napt_tables;
 static int ip_napt_enable_netif(struct netif*n,int enable){EXPECT(core_context&&!critical_depth);if(!n->up)return 0;if(enable)EXPECT(n->up&&n->link&&!freed);
- n->napt=enable;if(enable)nat_on_calls++;return 1;}
-static void ip_napt_enable_no(unsigned number,int enable){EXPECT(core_context&&!critical_depth&&number==fixture_iface->num&&!enable);fixture_iface->napt=0;}
+ if(enable&&!n->napt)napt_tables=true;n->napt=enable;if(enable)nat_on_calls++;return 1;}
+static void ip_napt_enable_no(unsigned number,int enable){EXPECT(core_context&&!critical_depth&&number==fixture_iface->num&&!enable);EXPECT(napt_tables);napt_tables=false;fixture_iface->napt=0;}
 static int ppp_close(ppp_pcb*p,unsigned carrier){(void)carrier;EXPECT(core_context&&!freed);close_calls++;p->phase=0;fixture_iface->up=fixture_iface->link=0;status_cb(p,PPPERR_USER,0);return 0;}
 static int ppp_free(ppp_pcb*p){EXPECT(core_context&&p->phase==0&&!fixture_iface->napt&&!freed);freed=true;free_calls++;return 0;}
 static int pppos_input_tcpip(ppp_pcb*p,const uint8_t*data,unsigned n){EXPECT(!core_context&&!freed&&p==&fixture_pcb&&n+received_size<=sizeof(received));

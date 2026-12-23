@@ -39,7 +39,7 @@ class Lyrics(base.UI):
   self.clock+=300;return self.call('gm_lyrics_poll')
  def finish_file(self):
   handle=self.word('gm_lyrics_thread');job=self.jobs[handle];job['result']=self.call(job['fn'],job['arg']);self.tick()
- def open_lyrics(self):self.touch(200,350);assert self.word('gm_page')==21;self.tick()
+ def open_lyrics(self):self.set('gm_page',21);self.call('gm_lyrics_open');assert self.word('gm_page')==21;self.tick()   # 1.9.7: no Settings tile any more (opened from Files with a .lrc)
 cases=[]
 x=Lyrics();x.open_lyrics();assert x.word('gm_lyrics_thread') and not x.reads;assert 'Loading' in '\n'.join(x.status_details()) if x.paint() else True
 x.finish_file();assert x.reads==['\\DiskB\\Music\\song.lrc'] and x.word('gm_lyrics_ready')

@@ -160,3 +160,21 @@ float atan2f(float y, float x) { return (float)atan2(y, x); }
 float atanf(float a) { return (float)atan(a); }
 float cbrtf(float a) { return (float)cbrt(a); }
 long long llrintf(float a) { return (long long)rint(a); }
+
+/* ---- no NEON from the toolchain runtime (ce_build --vfp-c builds) ----
+ * Zig's compiler_rt emits NEON in its int64->double helpers even for a CPU
+ * without NEON; the car's CE kernel kills a process on a NEON instruction that
+ * is the first FP instruction after a thread switch (0xC000001D). coredll's
+ * own __i64tod/__u64tod do the same conversion with VFP only. memcpy/memset/
+ * memmove/tan/log10 are bound to coredll through --extra-imports. */
+#ifdef AZERA_CE_VFP_ONLY
+extern double __i64tod(long long);
+extern double __u64tod(unsigned long long);
+double __aeabi_l2d(long long x) { return __i64tod(x); }
+double __aeabi_ul2d(unsigned long long x) { return __u64tod(x); }
+/* zig's sin/cos/sinf/cosf use compiler_rt rem_pio2_large, which has NEON: coredll's instead */
+extern double sin(double);
+extern double cos(double);
+float sinf(float x) { return (float)sin(x); }
+float cosf(float x) { return (float)cos(x); }
+#endif

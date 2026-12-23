@@ -12,7 +12,7 @@ pe=pefile.PE(data=data)
 dep=next(d for d in pe.DIRECTORY_ENTRY_IMPORT if d.dll.lower()==b'hmi.dll')
 names=[i.name.decode() for i in dep.imports]
 assert len(names)==21 and names[18]=='hmiGetMessage'
-anchors=[0x1100c,0x65480,0x66734,0x69770,0x6d59c,0x69408,0x6dc3c]
+anchors=[0x1100c,0x65480,0x66734,0x69770,0x6d59c,0x69408,0x6dc3c,0x68ee0,0x88b04,0x8ea10,0x89a3c,0x89a98,0x88588,0x8eb98]
 header=[f'#define AB_ANCHORS {len(anchors)}','static const AB_U32 ab_anchor_va[]={'+','.join(hex(v) for v in anchors)+'};',
         f'static const unsigned char ab_anchor_bytes[{len(anchors)}][32]={{']
 header += ['{'+','.join(str(x) for x in pe.get_data(v-0x10000,32))+'},' for v in anchors]

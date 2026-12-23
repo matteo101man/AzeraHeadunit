@@ -73,9 +73,18 @@ static int run(const unsigned char *buf, unsigned size, int skip_loop_filter, in
         frames ? (GetTickCount() - t0) / frames : 0, worst);
     av_frame_free(&fr); av_packet_free(&pkt); avcodec_free_context(&ctx); av_parser_close(parser); return (int)frames;
 }
-void CollectorEntry(void) {
+/* CE starts threads with SP only 4-byte aligned: realign before any C code runs
+ * (as video_main.c does). The car build is VFP-only (build_bench.py): the car's
+ * kernel rejects NEON. */
+static void bench_main(void) __attribute__((noreturn, used));
+__attribute__((naked)) void CollectorEntry(void) { __asm__ volatile("bic sp, sp, #15\n\tb bench_main"); }
+static void bench_main(void) {
     unsigned size = 0; unsigned char *buf;
-    put("decode-test v1: %s", av_version_info());
+#ifdef AZERA_CE_VFP_ONLY
+    put("decode-test v2 (VFP, car build): %s", av_version_info());
+#else
+    put("decode-test v2: %s", av_version_info());
+#endif
     buf = load(&size); if (!buf) { put("could not read capture.h264 next to the exe"); ExitThread(1); }
     put("input %u bytes", size);
     run(buf, size, 0, 1);

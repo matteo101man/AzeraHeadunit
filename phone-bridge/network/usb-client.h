@@ -67,6 +67,9 @@ static int ac_tick(ACClient*c,const ACIO*io){uint8_t status[AU_STATUS_BYTES],fra
   }else if(++c->tx_errors>=8)return ac_fault(c,io,session,AC_IO);
  }
  if(rx!=c->rx_next&&!(c->rx_next&&rx==c->rx_next-1))return ac_fault(c,io,session,AC_SEQUENCE);
+ /* 2.0.14: nothing waiting for the car (status out_count 0, no unacked frame,
+  * rx in step, nothing sent this tick): skip the 256-byte peek, 4 chunked control transfers per tick */
+ if(!progress&&!ab_u16(status+20)&&rx==c->rx_next)return 0;   /* a tick that sent data still peeks: replies arrive at once */
  if(!io->transfer(io->ctx,1,AU_PEEK,frame,sizeof(frame))){if(++c->ack_errors>=8)return ac_fault(c,io,session,AC_IO);return progress;}
  if(!au_valid_frame(frame,sizeof(frame),1)||ab_u32(frame+8)!=session)return ac_fault(c,io,session,AC_SEQUENCE);
  n=ab_u16(frame+6);seq=ab_u32(frame+12);

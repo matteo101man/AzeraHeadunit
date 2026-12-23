@@ -27,10 +27,12 @@ static void gm_sound_page_draw(H dc){W text[100],*end;int valid=gm_runtime_sound
  gm_sound_button(dc,L("Higher"),540,218,230,60,ready&&gm_sound_draft_valid&&gm_sound_draft<63);
  gm_sound_button(dc,valid&&gm_sound_page_view.capable&&gm_sound_page_view.mute_code!=1?L("Unmute"):L("Mute"),30,294,350,60,ready);
  gm_sound_button(dc,L("Refresh status"),420,294,350,60,valid&&gm_sound_page_view.owner_ok&&!gm_sound_page_view.busy);
- gm_sound_button(dc,L("Back to settings"),235,368,330,48,1);
+ gm_sound_button(dc,L("Back to settings"),30,368,300,48,1);
+ gm_sound_button(dc,kk_mic_on()?L("K.K. hears car music: On"):L("K.K. hears car music: Off"),360,368,410,48,1);   /* cabin microphone (kk-listen.c) */
 }
 static void gm_sound_page_tap(int x,int y){GM_SOUND_VIEW view;GM_U32 result=GM_UNAVAILABLE;
- if(x>=235&&x<565&&y>=368&&y<416){gm_sound_dirty=0;gm_page=3;return;}
+ if(x>=30&&x<330&&y>=368&&y<416){gm_sound_dirty=0;gm_page=3;return;}
+ if(x>=360&&x<770&&y>=368&&y<416){kk_mic_toggle();gm_ui_sound(GM_SFX_SELECT);return;}
  if(!gm_runtime_sound(&view))return;
  if(x>=420&&x<770&&y>=294&&y<354){gm_runtime_sound_refresh();return;}
  if(!view.capable||view.busy)return;

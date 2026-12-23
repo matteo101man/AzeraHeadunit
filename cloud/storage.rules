@@ -1,0 +1,3 @@
+rules_version = '2';
+// Only the Cloud Function (admin SDK) and the owner's CLI tools touch Storage.
+service firebase.storage { match /b/{bucket}/o { match /{all=**} { allow read, write: if false; } } }

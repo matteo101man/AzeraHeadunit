@@ -25,10 +25,22 @@ class UI(base.UI):
   if not name:return
   a=[u.reg_read(r) for r in base.REGS];sp=u.reg_read(base.UC_ARM_REG_SP)
   if name=='GetModuleFileNameW':self.ret(0);return # Explicit missing optional module fixture.
+  if name=='CreateFileW':   # 2.0.16 saved networks: \DiskA3\GMarket\wifi-saved.dat only
+   path=self.wide(a[0]);disp=self.words(sp,1)[0];assert path=='\DiskA3\GMarket\wifi-saved.dat',path
+   if disp==3 and path not in FILES:self.ret(0xffffffff);return
+   if disp==2:FILES[path]=b''
+   self.open_file=path;self.ret(70);return
+  if name=='ReadFile':
+   assert a[0]==70;data=FILES[self.open_file][:a[2]];u.mem_write(a[1],data);self.put(a[3],len(data));self.ret(1);return
+  if name=='WriteFile':
+   assert a[0]==70;FILES[self.open_file]+=self.raw(a[1],a[2]);self.put(a[3],a[2]);self.ret(1);return
+  if name=='DeleteFileW':FILES.pop(self.wide(a[0]),None);self.ret(1);return
   if name=='CreateMutexW':self.ret(62 if a[2] else 61);return
   if name=='CreateEventW':self.ret(63);return
   if name=='EventModify':self.stop=True;self.ret(1);return
+  if name=='GetFileAttributesW':self.ret(0xffffffff);return   # no USB stick: wifi-bridge.log stays off (no module path either)
   if name=='CreateFileMappingW':
+   if self.wide(self.words(sp+4,1)[0])=='AzeraBridgeLab.Mail.v1':self.ret(0);return   # 2.0.1 diagnostics peek: optional, absent here
    assert self.words(sp,1)==(572,) and self.wide(self.words(sp+4,1)[0])=='AzeraBridgeLab.Wifi.v1';self.ret(64);return
   if name=='MapViewOfFile':self.ret(self.mapping);return
   if name=='UnmapViewOfFile':self.ret(1);return
@@ -64,6 +76,7 @@ class UI(base.UI):
   handle=self.word('gm_wifi_thread');job=self.jobs[handle];self.call(job['fn'],job['arg']);self.done=True
   self.call('gm_wifi_poll');assert self.call('gm_wifi_drained')==1
 
+FILES={}
 cases=[]
 x=UI();x.open();assert not x.requests and not x.word('gm_wifi_request_pending')
 x.paint();assert any('Waiting for' in d for d in x.status_details())
@@ -94,11 +107,26 @@ for y,n in [(150,10),(204,9),(258,7)]:
 for i in range(8):x.touch(60+i*74,172)
 assert x.word('gm_wifi_password_length')==8
 password=x.raw(base.symbols['gm_wifi_password'],8);assert password==b'qwertyui'
-text=x.paint();assert '********' in text and 'qwertyui' not in text
+text=x.paint();assert 'qwertyui' in text and '********' not in text   # 2.0.16: shown as typed
 for _,xx,yy,w,h in x.labels:assert xx>=0 and yy>=0 and xx+w<=800 and yy+h<=480
 x.touch(100,390);assert x.word('gm_page')==15 and x.word('gm_wifi_password_length')==0
 x.run();assert len(x.requests)==1 and x.requests[0][5]==2 and x.requests[0][44:52]==password and x.requests[0][12:15]==b'lab'
-cases.append('Every printable password character is tapped through actual centered keyboard rows; typing is masked and JOIN carries the exact selected SSID/password')
+cases.append('Every printable password character is tapped through actual centered keyboard rows; typing is shown as typed and JOIN carries the exact selected SSID/password')
+assert not FILES,'nothing saved before the network is joined'
+def online(x,state):
+ p=bytearray(status());p[5]=state;struct.pack_into('<I',p,28,zlib.crc32(p[:28]))
+ for name in ('gm_wifi_view','gm_wifi_published'):x.u.mem_write(base.symbols[name]+44,bytes(p))
+x.clock+=4000;online(x,5);x.call('gm_wifi_poll');assert not FILES and not x.word('gm_wifi_joined_at')   # rejected password: not saved
+x.set('gm_wifi_joined_at',x.clock|1);x.set('gm_wifi_joined_password_length',8);x.u.mem_write(base.symbols['gm_wifi_joined_password'],password)
+online(x,4);x.call('gm_wifi_poll');saved=FILES['\DiskA3\GMarket\wifi-saved.dat']
+assert len(saved)==800 and saved[:2]==bytes((3,8)) and saved[2:5]==b'lab' and saved[34:42]==password and not any(saved[100:])
+assert not x.word('gm_wifi_joined_at') and not any(x.raw(base.symbols['gm_wifi_joined_password'],64))
+x=UI();x.open();x.seed();text=x.paint();assert 'lab  (saved)' in text and 'second  (saved)' not in text
+x.touch(100,160);assert x.word('gm_page')==16 and x.word('gm_wifi_password_length')==8 and x.raw(base.symbols['gm_wifi_password'],8)==password
+assert 'qwertyui' in x.paint() and any(l[0]=='Forget' and l[1]==280 for l in x.labels)
+x.touch(400,390);assert not FILES and not x.word('gm_wifi_password_length')
+x.touch(650,390);assert x.word('gm_page')==15;x.touch(100,214);assert x.word('gm_page')==16 and not x.word('gm_wifi_password_length')
+cases.append('A password is saved only after the ESP32 reports the network joined; saved networks are marked, prefill the password, and Forget deletes the saved file')
 
 for point in [(580,390),(250,448)]:
  x=UI();x.open();x.seed();x.touch(100,160);x.touch(60,172);x.touch(*point)

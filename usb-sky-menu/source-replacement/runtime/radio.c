@@ -1,6 +1,8 @@
 #include "radio.h"
 static int gm_radio_band(GM_U32 band){return band==0x71||band==0x81||band==0x82;}
-static int gm_radio_fresh(GM_U32 now,GM_U32 at){return (GM_U32)(now-at)<=3000;}
+/* Media mode: UComH forwards radio state on change only; keep the last report (set by ce-runtime.c). */
+static int gm_radio_hold;
+static int gm_radio_fresh(GM_U32 now,GM_U32 at){return gm_radio_hold||(GM_U32)(now-at)<=3000;}
 static int gm_radio_frequency(GM_U32 band,GM_U32 channel,GM_U32 half,GM_U32*out){
  GM_U32 value=band==0x71?(53+channel)*10:(1750+channel*4+half)*5;
  if(!gm_radio_band(band)||(band==0x71?(value<100||value>3000):(value<6500||value>12000)))return 0;

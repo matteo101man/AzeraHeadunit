@@ -23,6 +23,8 @@ static void shape(H h,int a,int b,int c,int d,int e,int f,U32 g,U32 i,int j){dra
 static U32 label_value(const W*s){return same(s,L("Off"))?1:same(s,L("On"))?2:same(s,L("Stale / unavailable"))?3:same(s,L("Connection unavailable"))?4:same(s,L("Invalid / unavailable"))?5:same(s,L("Unavailable"))?0:99;}
 static void label(H h,const W*s,int x,int y,int a,int b,int c,U32 d,int e){label_calls++;if(x==360&&y==80)reverse_label=label_value(s);if(x==360&&y==188)illumination_label=label_value(s);}
 U32 GetTickCount(void){return now;}
+#define gm_status_label label   /* scene.c helper; these harnesses compile the page alone */
+static int gm_action_caption(H dc,const W*t,int x,int y,int w,int h,int e){(void)dc;(void)t;(void)x;(void)y;(void)w;(void)h;(void)e;return 0;}   /* action-icons.c helper */
 #include "../../ui/vehicle-status.c"
 void Entry(void){}
 void Reset(void){gm_reset(&core,123);gm_ui_snapshot=core.state;gm_transport_view=GM_TRANSPORT_DISABLED;now=label_calls=draw_calls=0;reverse_label=illumination_label=99;}

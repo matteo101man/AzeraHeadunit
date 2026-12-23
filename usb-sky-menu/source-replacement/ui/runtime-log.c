@@ -2,6 +2,7 @@
 /* Runtime logging defaults ON with the known CE USB mount, OFF without it.
  * A manual disable marker overrides USB presence. No writes during probing. */
 extern U32 GetLastError(void);
+extern int CreateDirectoryW(const W*,void*);
 static int gm_logging;
 static U32(*gm_usb_attr)(const W*);
 __attribute__((used,noinline)) static int gm_usb_present(void){U32 a;if(!gm_usb_attr)return 0;a=gm_usb_attr(L("\\DiskB"));return a!=0xffffffffu&&(a&16)!=0;}
@@ -34,8 +35,10 @@ static void logline(const W*s){U32 n;if(!gm_logging||!s||!runtime_started||runti
  n=runtime_format(runtime_queue[runtime_tail],s,GetTickCount());runtime_lengths[runtime_tail]=n;runtime_tail=(runtime_tail+1)%RUNTIME_SLOTS;runtime_count++;runtime_exchange(&runtime_lock,0);
 }
 static int runtime_write(H h,const void*data,U32 bytes){if(!gm_usb_present())return 0;U32 done=0,n;while(done<bytes){n=0;if(!WriteFile(h,(const unsigned char*)data+done,bytes-done,&n,0)||!n||n>bytes-done)return 0;done+=n;}return 1;}
-static U32 runtime_writer(void*unused){W path[80],batch[2048] __attribute__((aligned(8)));const W*stem=L("\\DiskA3\\GMarket-v2\\Logs\\Azera-menu-runtime-");const W*hex=L("0123456789ABCDEF");unsigned char bom[2] __attribute__((aligned(8)))={255,254};H file=(H)0xffffffffu;U32 n=0,i,j,used,drops,lastflush,pending=0,empty=0; (void)unused;
+static U32 runtime_writer(void*unused){W path[80],batch[2048] __attribute__((aligned(8)));const W*stem=L("\\DiskB\\GMarketLogs\\Runtime\\Azera-menu-runtime-");const W*hex=L("0123456789ABCDEF");unsigned char bom[2] __attribute__((aligned(8)))={255,254};H file=(H)0xffffffffu;U32 n=0,i,j,used,drops,lastflush,pending=0,empty=0; (void)unused;
  while(!runtime_published)runtime_sleep(1);if(!gm_usb_present())goto ended;
+ /* Written live to the USB stick (it survives a freeze or a crash); nothing on the head unit drives. */
+ CreateDirectoryW(L("\\DiskB\\GMarketLogs"),0);CreateDirectoryW(L("\\DiskB\\GMarketLogs\\Runtime"),0);
  while(stem[n]){path[n]=stem[n];n++;}
  for(i=1;i<1000&&!runtime_stop;i++){for(j=0;j<8;j++)path[n+j]=hex[(i>>(28-j*4))&15];for(j=0;j<5;j++)path[n+8+j]=L(".txt")[j];if(GetFileAttributesW(path)!=0xffffffffu)continue;file=CreateFileW(path,0x40000000u,1,0,1,0x80,0);if(file!=(H)0xffffffffu)break;if(GetLastError()!=80&&GetLastError()!=183)break;}
  if(file==(H)0xffffffffu)goto ended;

@@ -14,7 +14,7 @@
 typedef struct{W title[64],artist[48],lyrics[160],audio[160];} KS_ENTRY;
 static KS_ENTRY ks_songs[KS_MAX];static volatile U32 ks_count,ks_scanning;static U32 ks_scanned_once;static H ks_thread;
 static unsigned short ks_filter[KS_MAX];static U32 ks_nfilter,ks_top;static W ks_query[32];static U32 ks_qlen;
-static KL_SONG ks_song;static int ks_ready;static U32 ks_pos_seen,ks_pos_tick;static const W*ks_note;
+static KL_SONG ks_song;static int ks_ready;static const W*ks_note;
 static unsigned char ks_file[262144];
 static const W*ks_roots[2]={L("\\DiskB\\Karaoke"),L("\\DiskA3\\Karaoke")};
 
@@ -32,7 +32,7 @@ static int ks_read(const W*path,U32 cap){H f=CreateFileW(path,0x80000000u,1,0,3,
 /* Add one lyrics file (dir = its folder, name = file name). */
 static void ks_add(const W*dir,const W*name){KS_ENTRY e;W path[260],*o;int n;U32 i;unsigned short t[64],a[48],au[128];
  if(ks_count>=KS_MAX)return;o=ks_cat(path,dir);*o++='\\';ks_cat(o,name);
- n=ks_read(path,16384);if(n<=0)return;
+ n=ks_read(path,2048);if(n<=0)return;
  for(i=0;i<sizeof e;i++)((unsigned char*)&e)[i]=0;ks_cat(e.lyrics,path);
  kl_header(ks_file,(U32)n,t,a,au,48);
  if(ks_ext(name,"txt")){                                    /* UltraStar: audio named in the header */
@@ -63,43 +63,108 @@ static void ks_filter_update(void){U32 i,k;ks_nfilter=0;ks_top=0;
 static void ks_rescan(void){if(ks_scanning)return;ks_nfilter=0;ks_top=0;ks_scanning=1;ks_scanned_once=1;
  ks_thread=CreateThread(0,0,ks_scan_run,0,0,0);if(!ks_thread)ks_scanning=0;else{CloseHandle(ks_thread);ks_thread=0;}}
 static void gm_karaoke_open(void){gm_page=26;if(!ks_scanned_once)ks_rescan();}
-static void gm_karaoke_poll(U32 now){static U32 shown_count=0xffffffffu;(void)now;
- if(!ks_scanning&&shown_count!=ks_count){shown_count=ks_count;ks_filter_update();}}
+static int ks_sync_ms,ks_sync_dirty;static U32 ks_sync_dirty_at;static W ks_sync_file[300];
+static U32 ks_song_gen;
+static int ks_sing_full_valid,ks_sing_last_bar=-1;static U32 ks_sing_last_draw,ks_sing_last_key=0xffffffffu,ks_sing_last_state=0xffffffffu;
+static void ks_sync_save(void);
+static void gm_karaoke_poll(U32 now){static U32 shown_count=0xffffffffu;
+ if(!ks_scanning&&shown_count!=ks_count){shown_count=ks_count;ks_filter_update();}
+ if(ks_sync_dirty&&(U32)(now-ks_sync_dirty_at)>=800u){ks_sync_dirty=0;ks_sync_save();}}
 
 /* ---- sing page ---- */
+/* 1.9.7 / 2.0.31 lyric sync: Earlier / Later on the sing page shift the lookup
+ * clock non-destructively by 0.10 s (never mutating ks_song timestamps) and
+ * remember the offset per song in "<lyrics file>.sync" (flushed to storage). */
+static int ks_sync_parse(const char*b,U32 n){U32 i=0;int neg=0,digits=0,v=0;
+ while(i<n&&(b[i]==' '||b[i]=='\t'))i++;
+ if(i<n&&(b[i]=='-'||b[i]=='+')){neg=(b[i]=='-');i++;}
+ while(i<n&&b[i]>='0'&&b[i]<='9'){digits++;v=v*10+(b[i]-'0');if(v>60000)return 0;i++;}
+ if(!digits)return 0;
+ while(i<n){char c=b[i++];if(c!=' '&&c!='\t'&&c!='\r'&&c!='\n')return 0;}
+ return neg?-v:v;}
+static int ks_sync_read_path(const W*path){H f;char b[32];U32 n=0;
+ f=CreateFileW(path,0x80000000u,1,0,3,0x80,0);if(f==(H)0xffffffffu)return 0;
+ if(!ReadFile(f,b,31,&n,0))n=0;CloseHandle(f);
+ return ks_sync_parse(b,n);}
+static int ks_sync_load(const W*lyrics){
+ ks_cat(ks_cat(ks_sync_file,lyrics),L(".sync"));
+ return ks_sync_read_path(ks_sync_file);}
+static void ks_sync_save(void){H f;char b[16];U32 n=0,w=0,v,d=100000;
+ if(!ks_sync_file[0]||ks_sync_ms>60000||ks_sync_ms<-60000)return;
+ f=CreateFileW(ks_sync_file,0x40000000u,0,0,2,0x80,0);if(f==(H)0xffffffffu)return;
+ v=(U32)(ks_sync_ms<0?-ks_sync_ms:ks_sync_ms);
+ if(ks_sync_ms<0)b[n++]='-';while(d>1&&v/d==0)d/=10;while(d){b[n++]=(char)('0'+v/d%10);d/=10;}b[n++]=13;b[n++]=10;
+ WriteFile(f,b,n,&w,0);FlushFileBuffers(f);CloseHandle(f);}
+static void ks_sync_nudge(int d){if(ks_sync_ms+d>60000||ks_sync_ms+d<-60000)return;ks_sync_ms+=d;ks_sync_dirty=1;ks_sync_dirty_at=GetTickCount()|1u;ks_sing_full_valid=0;ks_sing_last_key=0xffffffffu;}
+static void gm_decades_cancel_autostart(void);
 static void ks_play(U32 index){const KS_ENTRY*e=&ks_songs[index];int n;U32 i,now=GetTickCount();
- ks_ready=0;ks_note=0;n=ks_read(e->lyrics,sizeof ks_file);
+ gm_decades_cancel_autostart();
+ if(ks_sync_dirty){ks_sync_dirty=0;ks_sync_save();}
+ ks_ready=0;ks_note=0;ks_sync_ms=0;ks_sync_file[0]=0;ks_sing_full_valid=0;ks_song_gen++;
+ n=ks_read(e->lyrics,sizeof ks_file);
  if(n<=0||!kl_parse(&ks_song,ks_file,(U32)n,ks_ext(e->lyrics,"txt")?KL_ULTRASTAR:KL_LRC)){ks_note=L("These lyrics could not be read.");gm_ui_sound(GM_SFX_ERROR);return;}
+ ks_sync_ms=ks_sync_load(e->lyrics);
  for(i=0;i<63&&e->title[i];i++)ks_song.title[i]=e->title[i];ks_song.title[i]=0;for(i=0;i<47&&e->artist[i];i++)ks_song.artist[i]=e->artist[i];ks_song.artist[i]=0;
  if(!gm_music_map_open()){ks_note=L("Music player unavailable.");gm_ui_sound(GM_SFX_ERROR);return;}
  for(i=0;i<259&&e->audio[i];i++)gm_music->path[i]=e->audio[i];gm_music->path[i]=0;
- gm_music_retry_allowed();gm_music->viewer=now|1u;gm_music_active=1;gm_music_launch(now);gm_music_command(GM_MUSIC_CMD_PLAY);
- gm_runtime_source_request(GM_MODE_USB);ks_ready=1;ks_pos_seen=0xffffffffu;gm_page=27;gm_ui_sound(GM_SFX_OPEN);}
-/* Song time now: the player's position, advanced by the local clock between its updates. */
-static U32 ks_time(U32 now){U32 pos;if(!gm_music||!gm_music_alive(now))return 0;pos=gm_music->position_ms;
- if(pos!=ks_pos_seen){ks_pos_seen=pos;ks_pos_tick=now;}
- if(gm_music->state!=GM_MUSIC_PLAYING)return pos;return pos+((U32)(now-ks_pos_tick)>600u?600u:(U32)(now-ks_pos_tick));}
+ gm_music->start_ms=0;gm_music->flags=0;
+ gm_music_retry_allowed();gm_music->viewer=now|1u;gm_music_active=1;gm_music_launch(now);gm_music_clock_reset();gm_music_command(GM_MUSIC_CMD_PLAY);
+ gm_runtime_source_request(GM_MODE_USB);ks_ready=1;ks_sing_last_key=0xffffffffu;gm_page=27;gm_ui_sound(GM_SFX_OPEN);}
+/* Song time now: shared lock-free monotonic playback clock plus non-destructive
+ * per-song lyric sync offset (- = lyrics earlier -> lookup clock ahead). */
+static U32 ks_time(U32 now){U32 base;long t;
+ if(!gm_music||!gm_music_alive(now)||gm_music_cmd_switching())return 0;
+ base=gm_music_time_ms(now);
+ t=(long)base-(long)ks_sync_ms;
+ return t>0?(U32)t:0u;}
 /* Width of text in a font (CE DrawTextW with DT_CALCRECT). */
 static int ks_width(H dc,H f,const W*t,int n){RECT r={0,0,2000,100};W buf[200];int i;H old;if(n<=0)return 0;if(n>199)n=199;
  for(i=0;i<n;i++)buf[i]=t[i];buf[n]=0;old=SelectObject(dc,f);DrawTextW(dc,buf,n,&r,0x400|0x20|0x800);SelectObject(dc,old);return r.right-r.left;}
+/* Per-line layout cache (current + next line): avoids CreateFontIndirect/DeleteObject
+ * and repeated DrawTextW(DT_CALCRECT) calls on every karaoke animation frame. */
+#define KS_MAX_SYL_LINE 64
+typedef struct{U32 gen;int index,base_size,size,n,w,hangul,nsyl;W text[200];unsigned short syl_x[KS_MAX_SYL_LINE+1];H font;} KS_LINE_CACHE;
+static KS_LINE_CACHE ks_lcache[2];
+static KS_LINE_CACHE*ks_line_prepare(H dc,int slot,int index,int base_size,int need_syl){
+ KS_LINE_CACHE*c=&ks_lcache[slot&1];const KL_LINE*l;int i,n=0,fit=base_size,w,cum=0;
+ if(index<0||(U32)index>=ks_song.nline)return 0;
+ if(c->gen==ks_song_gen&&c->index==index&&c->base_size==base_size&&(!need_syl||c->nsyl>=0)&&c->font)return c;
+ l=&ks_song.line[index];
+ for(i=0;i<l->count&&n<190;i++){const KL_SYL*s=&ks_song.syl[l->first+i];int k;for(k=0;k<s->len&&n<190;k++)c->text[n++]=ks_song.pool[s->off+k];}
+ c->text[n]=0;while(n&&c->text[n-1]==' ')n--;
+ c->hangul=gm_text_hangul(c->text,n);
+ c->font=font_cached_face(fit,700,c->hangul);if(!c->font)return 0;
+ w=ks_width(dc,c->font,c->text,n);
+ if(w>740){fit=(fit*740/w)&~1;if(fit<14)fit=14;c->font=font_cached_face(fit,700,c->hangul);if(!c->font)return 0;w=ks_width(dc,c->font,c->text,n);}
+ c->gen=ks_song_gen;c->index=index;c->base_size=base_size;c->size=fit;c->n=n;c->w=w;
+ if(need_syl){int ns=l->count<KS_MAX_SYL_LINE?l->count:KS_MAX_SYL_LINE;c->syl_x[0]=0;
+  for(i=0;i<ns;i++){const KL_SYL*s=&ks_song.syl[l->first+i];cum+=s->len;if(cum>n)cum=n;c->syl_x[i+1]=(unsigned short)ks_width(dc,c->font,c->text,cum);}
+  c->nsyl=ns;}
+ else c->nsyl=-1;
+ return c;}
+static int ks_line_sung(const KS_LINE_CACHE*c,int index,U32 t){const KL_LINE*l=&ks_song.line[index];int i,sung=0;
+ if(t<=l->start)return 0;
+ if(t>=l->end)return c->w;
+ if(l->count==1){U32 span=l->end>l->start?l->end-l->start:1u;return (int)((unsigned long long)(t-l->start)*(U32)c->w/span);}
+ for(i=0;i<l->count;i++){int p=kl_syl_progress(&ks_song,l->first+i,t);
+  if(p>=256)continue;
+  if(i<c->nsyl){int a=c->syl_x[i],b=c->syl_x[i+1];sung=p>0?a+(b-a)*p/256:a;}
+  else sung=c->w;
+  return sung;}
+ return c->w;}
 /* One lyric line centred at y: sung part (and the current syllable's share)
  * in the highlight colour, the rest in the base colour. */
-static void ks_draw_line(H dc,int index,U32 t,int y,int size,int live){W text[200];int n=0,i,w,x,sung=0;H f;const KL_LINE*l;RECT r;
- if(index<0||(U32)index>=ks_song.nline)return;l=&ks_song.line[index];
- for(i=0;i<l->count&&n<190;i++){const KL_SYL*s=&ks_song.syl[l->first+i];int k;for(k=0;k<s->len&&n<190;k++)text[n++]=ks_song.pool[s->off+k];}
- text[n]=0;while(n&&text[n-1]==' ')n--;
- f=font(size,700);if(!f)return;w=ks_width(dc,f,text,n);
- if(w>740){DeleteObject(f);size=size*740/w;f=font(size,700);if(!f)return;w=ks_width(dc,f,text,n);}
- x=400-w/2;
- if(live){int pre=0;for(i=0;i<l->count;i++){const KL_SYL*s=&ks_song.syl[l->first+i];int p=kl_syl_progress(&ks_song,l->first+i,t);
-   if(p>=256){pre+=s->len;continue;}if(p>0){int a=ks_width(dc,f,text,pre),b=ks_width(dc,f,text,pre+s->len);sung=a+(b-a)*p/256;}else sung=ks_width(dc,f,text,pre);break;}
-  if(i==l->count)sung=w;}
- {H old=SelectObject(dc,f);SetBkMode(dc,1);
-  r.left=x+2;r.top=y+2;r.right=x+w+2;r.bottom=y+size+12;SetTextColor(dc,rgb(29,61,99));DrawTextW(dc,text,n,&r,0x20|0x800);           /* shadow */
-  r.left=x;r.top=y;r.right=x+w;r.bottom=y+size+10;SetTextColor(dc,live?rgb(255,255,255):rgb(214,232,248));DrawTextW(dc,text,n,&r,0x20|0x800);
-  if(live&&sung>0){r.right=x+sung;SetTextColor(dc,rgb(255,214,92));DrawTextW(dc,text,n,&r,0x20|0x800);}   /* clipped to the sung part */
-  SelectObject(dc,old);}
- DeleteObject(f);}
+static void ks_draw_line(H dc,int index,U32 t,int y,int size,int live){
+ KS_LINE_CACHE*c=ks_line_prepare(dc,live?0:1,index,size,live);int x,sung=0;RECT r;H old;
+ if(!c)return;
+ x=400-c->w/2;
+ if(live)sung=ks_line_sung(c,index,t);
+ old=SelectObject(dc,c->font);SetBkMode(dc,1);
+ r.left=x+2;r.top=y+2;r.right=x+c->w+2;r.bottom=y+c->size+12;SetTextColor(dc,rgb(29,61,99));DrawTextW(dc,c->text,c->n,&r,0x20|0x800);           /* shadow */
+ r.left=x;r.top=y;r.right=x+c->w;r.bottom=y+c->size+10;SetTextColor(dc,live?rgb(255,255,255):rgb(214,232,248));DrawTextW(dc,c->text,c->n,&r,0x20|0x800);
+ if(live&&sung>0){r.right=x+sung;SetTextColor(dc,rgb(255,214,92));DrawTextW(dc,c->text,c->n,&r,0x20|0x800);}   /* clipped to the sung part */
+ SelectObject(dc,old);}
+static int ks_sing_active(void){return gm_page==27&&ks_ready&&gm_music&&gm_music->state==GM_MUSIC_PLAYING;}
 static void gm_karaoke_sing_draw(H dc){U32 now=GetTickCount(),t=ks_time(now),dur;int cur,bar;W line[160],*o;
  shape(dc,1,20,60,760,300,26,rgb(46,84,140),rgb(29,61,99),3);                 /* night-sky stage */
  sparkle(dc,60,90,6,rgb(255,241,170));sparkle(dc,740,100,5,rgb(255,241,170));sparkle(dc,700,320,4,rgb(255,241,170));
@@ -114,15 +179,23 @@ static void gm_karaoke_sing_draw(H dc){U32 now=GetTickCount(),t=ks_time(now),dur
  dur=gm_music&&gm_music->duration_ms?gm_music->duration_ms:ks_song.duration_ms;
  shape(dc,1,60,328,680,12,6,rgb(29,61,99),rgb(29,61,99),1);bar=dur?(int)((unsigned long long)(t>dur?dur:t)*676/dur):0;
  if(bar>4)shape(dc,1,62,330,bar,8,4,rgb(255,214,92),rgb(255,214,92),1);
+ ks_sing_last_bar=bar;ks_sing_last_state=gm_music?gm_music->state:0xffffffffu;ks_sing_last_draw=now;
  gm_puffy_button(dc,96,372,180,60,1,0);gm_action_icon(dc,GM_ICON_PREVIOUS,96,372,180,60,1);
  gm_puffy_button(dc,310,372,180,60,1,0);gm_action_icon(dc,gm_music&&gm_music->state==GM_MUSIC_PLAYING?GM_ICON_PAUSE:GM_ICON_PLAY,310,372,180,60,1);
- gm_puffy_button(dc,524,372,180,60,1,0);gm_action_icon(dc,GM_ICON_REFRESH,524,372,180,60,1);}
-static void gm_karaoke_stop(void){if(gm_music_map_open())gm_music_command(GM_MUSIC_CMD_STOP);ks_ready=0;}
+ gm_puffy_button(dc,524,372,180,60,1,0);gm_action_icon(dc,GM_ICON_REFRESH,524,372,180,60,1);
+ /* lyric sync: Earlier (left) / Later (right), current shift shown under the title */
+ gm_puffy_button(dc,20,372,70,60,ks_ready,0);label(dc,L("Lyrics earlier"),20,372,70,60,12,rgb(29,61,99),1);
+ gm_puffy_button(dc,710,372,70,60,ks_ready,0);label(dc,L("Lyrics later"),710,372,70,60,12,rgb(29,61,99),1);
+ if(ks_ready&&ks_sync_ms){U32 v=(U32)(ks_sync_ms<0?-ks_sync_ms:ks_sync_ms);o=ks_cat(line,L("Lyrics sync: "));*o++=ks_sync_ms<0?'-':'+';o=controller_number(o,(int)(v/1000));*o++='.';*o++=(W)('0'+v/100%10);*o++=(W)('0'+v/10%10);
+  ks_cat(o,ks_sync_ms<0?L(" s (earlier)"):L(" s (later)"));label(dc,line,40,96,720,24,14,rgb(170,200,230),1);}}
+static void gm_karaoke_stop(void){if(ks_sync_dirty){ks_sync_dirty=0;ks_sync_save();}if(gm_music_map_open())gm_music_command(GM_MUSIC_CMD_STOP);ks_ready=0;ks_sing_full_valid=0;}
 static void gm_karaoke_sing_tap(int x,int y){
  if(y<372||y>=432)return;
+ if(ks_ready&&(x>=20&&x<90)){ks_sync_nudge(-100);gm_ui_sound(GM_SFX_SELECT);return;}
+ if(ks_ready&&(x>=710&&x<780)){ks_sync_nudge(100);gm_ui_sound(GM_SFX_SELECT);return;}
  if(x>=96&&x<276){gm_karaoke_stop();gm_page=26;gm_ui_sound(GM_SFX_BACK);}
- else if(x>=310&&x<490&&gm_music_map_open()){if(gm_music->state==GM_MUSIC_PLAYING)gm_music_command(GM_MUSIC_CMD_PAUSE);else if(gm_music->state==GM_MUSIC_PAUSED)gm_music_command(GM_MUSIC_CMD_RESUME);else gm_music_command(GM_MUSIC_CMD_PLAY);gm_ui_sound(GM_SFX_SELECT);}
- else if(x>=524&&x<704&&gm_music_map_open()){gm_music_command(GM_MUSIC_CMD_PLAY);ks_pos_seen=0xffffffffu;gm_ui_sound(GM_SFX_SELECT);}}
+ else if(x>=310&&x<490&&gm_music_map_open()){if(gm_music->state==GM_MUSIC_PLAYING)gm_music_command(GM_MUSIC_CMD_PAUSE);else if(gm_music->state==GM_MUSIC_PAUSED)gm_music_command(GM_MUSIC_CMD_RESUME);else gm_music_command(GM_MUSIC_CMD_PLAY);ks_sing_full_valid=0;gm_ui_sound(GM_SFX_SELECT);}
+ else if(x>=524&&x<704&&gm_music_map_open()){if(ks_sync_dirty){ks_sync_dirty=0;ks_sync_save();}gm_music_clock_reset();gm_music_command(GM_MUSIC_CMD_PLAY);ks_sing_full_valid=0;ks_sing_last_key=0xffffffffu;gm_ui_sound(GM_SFX_SELECT);}}
 
 /* ---- library page ---- */
 static void gm_karaoke_draw(H dc){U32 i;W line[200],*o;

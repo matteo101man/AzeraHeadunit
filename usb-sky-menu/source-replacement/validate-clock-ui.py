@@ -21,7 +21,11 @@ static U32 GetLastError(void){return 5;}
 static int gm_clock_format24=1;
 static int gm_clock_display_hour(int hour){return hour;}
 static const W*gm_clock_period(int hour){return L("");}
+#define gm_status_label label   /* scene.c helper; these harnesses compile the page alone */
+static int gm_puffy_button(){return 0;}   /* drawing helper stand-in (pixels are not checked here) */
+static int gm_action_caption(H dc,const W*t,int x,int y,int w,int h,int e){(void)dc;(void)t;(void)x;(void)y;(void)w;(void)h;(void)e;return 0;}   /* action-icons.c helper */
 #include "../../ui/clock.c"
+static void gm_clock_save(void){}   /* clock-keep.c writes clock.txt after a set; not part of this page test */
 GM_CLOCK_TIME clock_now,forced_readback,requested;
 U32 writes,reads,fail,force_readback;
 void GetLocalTime(GM_CLOCK_TIME*p){reads++;*p=force_readback&&writes?forced_readback:clock_now;}

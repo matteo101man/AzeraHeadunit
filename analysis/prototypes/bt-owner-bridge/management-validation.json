@@ -26,14 +26,104 @@
       "passed": true
     },
     {
-      "case": "connected phone cannot be silently replaced",
+      "case": "connect request for the phone that is already connected rejected",
       "passed": true
     },
     {
-      "case": "no saved phone: original discoverability enable request",
+      "case": "another phone connected: original operation2 switch (*PSBD current phone, follow-up 0x13 = connect the tapped one)",
       "commands": [
         {
-          "command": "0x12",
+          "command": "0x19",
+          "logical_count": 2,
+          "stack_words": [
+            86,
+            120,
+            0,
+            8322556
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "disconnect: *PSBD=<connected phone>,0 through the original sender, auto-reconnect flag cleared",
+      "commands": [
+        {
+          "command": "0x19",
+          "logical_count": 2,
+          "stack_words": [
+            86,
+            120,
+            0,
+            0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "disconnect of a phone that is not the connected one refused",
+      "passed": true
+    },
+    {
+      "case": "disconnect refused while a delete follow-up is pending",
+      "passed": true
+    },
+    {
+      "case": "disconnect with no phone connected refused",
+      "passed": true
+    },
+    {
+      "case": "remove a saved phone that is not connected: original PairingOperation 0, *PPDE",
+      "commands": [
+        {
+          "command": "0x18",
+          "logical_count": 1,
+          "stack_words": [
+            18,
+            52,
+            0,
+            17956916
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "remove the connected phone: *PSBD first with follow-up 0x40 (delete), as the factory does",
+      "commands": [
+        {
+          "command": "0x19",
+          "logical_count": 2,
+          "stack_words": [
+            86,
+            120,
+            0,
+            22413432
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "remove with a stale identity refused",
+      "passed": true
+    },
+    {
+      "case": "no saved phone: factory Add-phone request (*PSDM=1, *PSCA=1) via PairingOperation 3",
+      "commands": [
+        {
+          "command": "0xe",
+          "logical_count": 1,
+          "stack_words": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "command": "0xc",
           "logical_count": 1,
           "stack_words": [
             1,
@@ -46,29 +136,30 @@
       "passed": true
     },
     {
-      "case": "active discoverability: original cancel request",
+      "case": "cancel: factory 0x68EE0 operation 4 (*PSDM=0)",
       "commands": [
         {
-          "command": "0x12",
+          "command": "0xe",
           "logical_count": 1,
           "stack_words": [
             0,
             0,
             0,
-            0
+            4325441
           ]
         }
       ],
       "passed": true
     },
     {
-      "case": "cancel without active pairing state rejected",
+      "case": "cancel while a phone is connected rejected",
       "passed": true
     }
   ],
   "executed_original": [
     "0x6d59c",
     "0x69408",
+    "0x68ee0",
     "0x65e14",
     "0x864fc",
     "0x862d0"
@@ -77,6 +168,6 @@
     "connection/service/pairing flags are synthetic owner fixtures",
     "OS locks and terminal module submission intercepted",
     "module acknowledgement, PIN handling, profile negotiation and completion not emulated",
-    "disconnect/delete and calls are intentionally not assigned unverified private operation selectors"
+    "delete is not exposed; disconnect uses the *PSBD step of the factory delete/switch paths; the phone-side result is not emulated"
   ]
 }

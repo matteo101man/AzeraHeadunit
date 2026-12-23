@@ -80,7 +80,9 @@ GM_U32 BootPhase(void){return boot.phase;}GM_U32 BootEpoch(void){return boot.epo
 GM_U32 InitPhase(void){return init.phase;}GM_U32 InitEpoch(void){return init.epoch;}GM_U32 InitSubmitted(void){return init.submitted;}
 GM_U32 Dropped(void){return m.dropped;}GM_U32 Display(void){return m.display_valid?m.display_mode:0xffffffff;}GM_U32 Nav(void){return m.navigation_window;}
 GM_U32 PowerOn(GM_U32 i){return m.power_on_bytes[i];}
-GM_U32 Datc(GM_U32 i){GM_U32 v[15]={m.datc_valid,m.datc_fahrenheit,m.datc_ac,m.datc_auto,m.datc_mode,m.datc_blower,m.datc_off,m.datc_dr_c,m.datc_dr_f,m.datc_ps_c,m.datc_ps_f,m.datc_out_c,m.datc_out_f,m.datc_osd,m.datc_seq};return v[i];}GM_U32 InKind(void){return in.kind;}GM_U32 InBytes(void){return in.bytes;}
+GM_U32 Datc(GM_U32 i){GM_U32 v[15]={m.datc_valid,m.datc_fahrenheit,m.datc_ac,m.datc_auto,m.datc_mode,m.datc_blower,m.datc_off,m.datc_dr_c,m.datc_dr_f,m.datc_ps_c,m.datc_ps_f,m.datc_out_c,m.datc_out_f,m.datc_osd,m.datc_seq};return v[i];}
+GM_U32 UsbKeys(GM_U32 i){GM_U32 v[3]={m.usb_seek_next,m.usb_seek_prev,m.usb_random_key};return v[i];}
+GM_U32 InKind(void){return in.kind;}GM_U32 InBytes(void){return in.bytes;}
 ''')
 OK,ACCEPTED,UNAVAILABLE,INVALID,BUSY,SUBMITTED,CONFIRMED,UNKNOWN,REJECTED=range(9)
 DETACHED,REGISTERING,REGISTERED,READY,FAILED,UNKNOWN_PHASE=range(6)
@@ -169,6 +171,11 @@ check('DATC 0x93 updates temperatures, no popup',receive(bytes.fromhex('3108930a
 check('DATC blower 0 / vents 7 / off 3 keep the old values',receive(bytes.fromhex('310b9257000003'+'3f213f21ffff'))==OK and D(5)==4 and D(4)==3 and D(6)==1 and D(1)==0 and D(3)==1 and D(13)==1)
 check('DATC 0x9A full status is a silent sync',receive(bytes.fromhex('31129a0300020908'+'0c3f216e56'+'00000000000000'))==OK and D(1)==0 and D(5)==2 and D(6)==1 and D(13)==1)
 check('DATC short 0x92 ignored',receive(bytes.fromhex('310592d3000400'))==OK and D(5)==2)
+check('USB SEEK up/down 0xAD/0x52 counted',receive(bytes.fromhex('ad025201'))==OK and receive(bytes.fromhex('ad025200'))==OK and [M.call('UsbKeys',i) for i in range(3)]==[1,1,0])
+check('USB RDM (0x58), CAT/FOLDER under SEEK (0x55), and TUNE/FILE (0x50) count random jumps',
+ receive(bytes.fromhex('ad025801'))==OK and receive(bytes.fromhex('ad025500'))==OK and receive(bytes.fromhex('ad025501'))==OK and
+ receive(bytes.fromhex('ad03500101'))==OK and receive(bytes.fromhex('ad03500201'))==OK and receive(bytes.fromhex('ad025000'))==OK and
+ M.call('UsbKeys',2)==6 and drain()==[])
 module_cases=len(cases)
 
 # ---------------------------------------------------------------- Part 2

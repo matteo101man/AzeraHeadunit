@@ -35,7 +35,7 @@ original=(ROOT/'My Device/DiskA/application/systemCfg.xml').read_bytes()
 payload=(HERE.parent/'GMarket-replacement-v1-candidate/GMarket.exe').read_bytes()
 class Fixture:
     def __init__(self,fault=None,running=False):
-        self.cpu=Uc(UC_ARCH_ARM,UC_MODE_ARM);self.cpu.mem_map(0x10000,0x100000);self.cpu.mem_map(0x700000,0x20000)
+        self.cpu=Uc(UC_ARCH_ARM,UC_MODE_ARM);self.cpu.mem_map(0x10000,0x200000);self.cpu.mem_map(0x700000,0x20000)   # the manager is 1.33 MB now
         for a,data in sections:self.cpu.mem_write(a,data)
         self.files={CONFIG:original};self.dirs={'\\diska','\\diska\\application','\\diska3'}
         self.handles={};self.next_handle=100;self.error=0;self.fault=fault;self.running=running;self.writes=0

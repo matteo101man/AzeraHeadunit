@@ -15,6 +15,9 @@ static W*controller_number(W*out,int v){W tmp[12];int n=0;do{tmp[n++]='0'+v%10;v
 static U32 rgb(int a,int b,int c){return a|b<<8|c<<16;}
 static void shape(H h,int a,int b,int c,int d,int e,int f,U32 g,U32 i,int j){}
 static void label(H h,const W*s,int a,int b,int c,int d,int e,U32 f,int g){}
+#define gm_status_label label   /* scene.c helper; these harnesses compile the page alone */
+static int gm_puffy_button(){return 0;}   /* drawing helper stand-in (pixels are not checked here) */
+static int gm_action_caption(H dc,const W*t,int x,int y,int w,int h,int e){(void)dc;(void)t;(void)x;(void)y;(void)w;(void)h;(void)e;return 0;}   /* action-icons.c helper */
 #include "../../ui/clock-format.c"
 U32 config[13],counts[6],bad_contract;
 static int equal(const W*a,const W*b){while(*a&&*a==*b){a++;b++;}return *a==*b;}

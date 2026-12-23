@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "sourceSHA256": {
+    "phone-bridge\\network\\ams-client-test.c": "8fb94ed6f07743bec4ed385473304c5bbb27ee4ee573fb07363b8836c093156b",
+    "phone-bridge\\network\\ams-fixture.h": "70c4b616d56b23ef2c80dd5d58d4a499a880854956d43e7fab5542347743f6ff",
+    "phone-bridge\\network\\firmware\\main\\ams_client.c": "7d962fffee006586bce133f5419dcf3877525beb3e7273a195bc67181bfba863",
+    "phone-bridge\\network\\firmware\\main\\ams_client.h": "8247122d0ae312059c5562e54df518dd5275a22f7caf627345dfffbc64b83ae9",
+    "phone-bridge\\network\\firmware\\main\\now_playing.h": "356d9cb7ed020c25473c7cd2b0f228eb067348b8ef88cfe5159f6e1ddd43df0b",
+    "phone-bridge\\shared\\bridge_protocol.h": "de2d74e72f5ac027d19851528321f84c7436f4bdf6de86d70c343b8fc36a7844",
+    "phone-bridge\\network\\test-ams-client.py": "22dd4c9405440fe5d24780d274771051f5446faa38a330e3892f3b1c7b57dc2a"
+  },
+  "decodedMailboxes": [
+    {
+      "flags": 7,
+      "state": 1,
+      "generation": 8,
+      "duration_ms": 354947,
+      "elapsed_ms": 12500,
+      "rate_milli": 1000,
+      "age_ms": 2250,
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen"
+    },
+    {
+      "flags": 3,
+      "state": 255,
+      "generation": 21,
+      "duration_ms": 4294967295,
+      "elapsed_ms": 0,
+      "rate_milli": 0,
+      "age_ms": 0,
+      "title": "Agætis byrjun",
+      "artist": "Björk Live "
+    }
+  ],
+  "checks": [
+    "listener registered from the NimBLE host queue only after host sync",
+    "discovery only on an encrypted, authenticated and bonded link; one attempt per link",
+    "AMS service, Entity Update characteristic and its CCCD found by UUID inside the service range",
+    "CCCD notify, then Track (Artist, Title, Duration), then Player (PlaybackInfo) subscriptions, one write at a time",
+    "notifications accepted from the Track subscription onward, only from the bonded link and Entity Update handle",
+    "Title/Artist/Duration and PlaybackInfo state, rate, elapsed parsed to integers; malformed values rejected without generation change",
+    "empty PlaybackInfo clears player state; unknown state and negative elapsed handled; oversized duration saturates",
+    "mailbox truncation at UTF-8 boundaries, iPhone truncation flag kept, incomplete trailing UTF-8 trimmed, control bytes blanked",
+    "disconnect clears the mailbox and advances generation; stale notifications ignored",
+    "missing service, missing notify property, missing CCCD and write errors stop without retries",
+    "192-byte mailbox decoded independently in Python (zlib CRC32, field layout, zero padding)"
+  ],
+  "scope": "Actual ams_client.c and now_playing.h execute on the host with NimBLE GAP/GATT fixtures. No iPhone, radio, Xtensa execution or USB transfer; the 0x4b dispatch in main.c is covered by the firmware build only."
+}

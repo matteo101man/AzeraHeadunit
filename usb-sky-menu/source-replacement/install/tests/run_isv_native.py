@@ -37,6 +37,9 @@ emuboot = build / 'GMarketBoot-emulator.exe'   # boot.c with IA_EMULATOR_ROOT (t
 ce(HERE / 'boot_emulator.c', emuboot, [INSTALL / n for n in ('boot.c', 'isv.h', 'update.h', 'common.h')])
 
 app = ROOT / 'usb-sky-menu/GMarket-replacement-v1-candidate/GMarket.exe'; bootexe = build / 'GMarketBoot.exe'
+FREEZE = '--freeze' in sys.argv   # a fake ARM G Market that hangs: checks the launcher's freeze capture (pc/lr/stack)
+if FREEZE:
+    app = build / 'GMarketFreezeTest.exe'; ce(HERE / 'freeze_app_ce.c', app, [INSTALL / 'common.h'])
 assert app.is_file() and bootexe.is_file(), 'build G Market and install/build_install.py first'
 
 sys.path.insert(0, str(EMU)); import test_azera_boot as boot
@@ -54,17 +57,36 @@ stage = share / '__gmarket_isv'
 if stage.exists(): shutil.rmtree(stage)
 stage.mkdir(); (stage / 'emulator-only.txt').write_text('Azera emulator RAM staging fixture\n')
 shutil.copyfile(stager, stage / 'GMarketIsvStage.exe'); shutil.copyfile(emuboot, stage / 'GMarketBoot.exe')
-gm = stage / 'root/DiskA3/GMarket'; gm.mkdir(parents=True); shutil.copyfile(app, gm / 'GMarket.exe')   # the install, under the emulator root
+gm = stage / 'root/DiskA3/GMarket'; gm.mkdir(parents=True); shutil.copyfile(app, gm / 'GMarket.exe')
+if '--bt-taps' in sys.argv: (gm / 'BT-DEVICES-EMULATOR-ONLY.marker').write_text('emulator preview only')   # fake phones for the devices page (scene.c)   # the install, under the emulator root
 (stage / 'root/DiskB').mkdir()   # the emulator launcher's \DiskB (USB stick) for automatic log copies
 (gm / 'manifest.txt').write_bytes(make_update.manifest_text('isv-test', [('GMarket.exe', app.read_bytes())]))
 result_file = stage / 'isv-result.txt'
-TAPS = '--taps' in sys.argv   # scripted touches after G Market is up: Sources, then FM, CD, AUX, Karaoke (frames captured)
+SWITCH = '--switch' in sys.argv   # G Market -> HGaMedia (Information button) -> G Market (HGaMedia button): does UComH accept each new Media app?
+BTTAPS = '--bt-taps' in sys.argv   # Sources > Bluetooth > Bluetooth devices (frames captured): the devices page renders
+USBTAPS = '--usb-taps' in sys.argv   # home USB pill: plays \DiskB\Music (the Music folder songs + .lrc from the desktop) on the home page
+if USBTAPS:
+    shutil.copytree(Path.home() / 'Desktop/Music', stage / 'root/DiskB/Music')
+    shutil.copyfile(ROOT / 'iphone-usb/decoder/build/AzeraMusic.exe', gm / 'AzeraMusic.exe')
+    (gm / 'AzeraMusic.device1').write_text('emulator only: wave device 1')
+TAPS = '--taps' in sys.argv or BTTAPS or USBTAPS   # scripted touches after G Market is up: Sources, then FM, CD, AUX, Karaoke (frames captured)
 schedule = None
+if SWITCH: (stage / 'switch.marker').write_text('x')
 if TAPS:
     (stage / 'taps.marker').write_text('x')
     nav = (248, 448); tiles = {'FM': (205, 109), 'CD': (205, 191), 'AUX': (585, 191), 'Karaoke': (585, 273)}
-    rows, at = [], 75
-    for name in ('FM', 'CD', 'AUX', 'Karaoke'):
+    if BTTAPS:
+        rows = []
+        for at, (x, y) in ((75, nav), (83, (205, 273)), (93, (300, 124)), (103, (116, 44)), (111, (600, 170))):
+            rows += [{'at': at, 'action': 'PENDOWN', 'x': x, 'y': y}, {'at': at + 0.3, 'action': 'PENUP', 'x': x, 'y': y}]
+        tiles = {}
+    if USBTAPS:   # USB pill, then (after a song plays a while) Next under it
+        rows = []
+        for at, (x, y) in ((75, (116, 236)), (140, (174, 305))):
+            rows += [{'at': at, 'action': 'PENDOWN', 'x': x, 'y': y}, {'at': at + 0.3, 'action': 'PENUP', 'x': x, 'y': y}]
+        tiles = {}
+    rows, at = (rows if BTTAPS or USBTAPS else []), 75
+    for name in [n for n in ('FM', 'CD', 'AUX', 'Karaoke') if n in tiles]:
         for (x, y) in (nav, tiles[name]):
             rows += [{'at': at, 'action': 'PENDOWN', 'x': x, 'y': y}, {'at': at + 0.3, 'action': 'PENUP', 'x': x, 'y': y}]; at += 8
     schedule = build / 'isv-taps.json'; schedule.write_text(json.dumps(rows))
@@ -75,7 +97,15 @@ try:
 finally:
     cfg.write_bytes(before)
 log = (EMU / 'azera-gmarket-isv-boot.log').read_text(errors='replace')
-blp = stage / 'root/DiskA3/GMarketRecovery/boot.log'; bootlog = blp.read_text(errors='replace') if blp.exists() else ''
+if FREEZE:
+    blp = stage / 'root/DiskB/GMarketLogs/boot.log'; bl = blp.read_text(errors='replace') if blp.exists() else '(no boot.log)'
+    print(bl); sys.path.insert(0, str(ROOT / 'analysis/collector-tools')); import pefile as _pe
+    pe = _pe.PE(str(app)); base = pe.OPTIONAL_HEADER.ImageBase
+    sym = {'freeze_here': None}
+    print('freeze app image base 0x%x, size 0x%x' % (base, pe.OPTIONAL_HEADER.SizeOfImage))
+    ok = 'freeze where: inside DispatchMessage: msg 0x00000113 hwnd 0x00001234' in bl and 'freeze stack:  -' in bl
+    print('FREEZE CAPTURE', 'OK' if ok else 'MISSING'); sys.exit(0 if ok else 1)
+blp = stage / 'root/DiskB/GMarketLogs/boot.log'; bootlog = blp.read_text(errors='replace') if blp.exists() else ''
 procs = [p.strip().lower() for p in (stage / 'processes.txt').read_text(errors='replace').splitlines()] if (stage / 'processes.txt').exists() else []
 outcome = result_file.read_text(encoding='utf-16') if result_file.exists() else 'NO COMPLETION'
 sysmag = [l.split('UART3: ', 1)[1].strip() for l in log.splitlines() if 'UART3: [SysMag' in l]
@@ -101,5 +131,10 @@ report = {'passed': all(checks.values()) and unchanged, 'checks': checks, 'outco
           'physicalCarTested': False, 'launcherSHA256': digest(bootexe), 'appSHA256': digest(app), 'boot': res}
 (HERE / 'isv-native-validation.json').write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps({'passed': report['passed'], 'checks': checks, 'outcome': outcome}, indent=2))
+if SWITCH:
+    print('--- switch: UComH registrations / init, in order ---')
+    for l in sysmag:
+        if re.search(r'[Rr]egister|initOfAvApp|Change current APP|PATH_Av', l): print('  ', l[:160])
+    print('--- launcher ---'); print((stage / 'root/DiskB/GMarketLogs/boot.log').read_text(errors='replace') if (stage / 'root/DiskB/GMarketLogs/boot.log').exists() else '(no boot.log)')
 print('\n'.join(bootlog.splitlines()[-25:]))
 sys.exit(0 if report['passed'] else 1)

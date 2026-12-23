@@ -31,7 +31,7 @@ class Peer:
 
 class Bridge:
     def __init__(self):
-        self.arm,self.ctrl,self.ui,self.commands=setup();a=self.arm;self.thread=17;self.tls={};self.proc=None;self.forward_calls=[];self.peer=Peer()
+        self.arm,self.ctrl,self.ui,self.commands=setup();a=self.arm;self.thread=17;self.tick=1000;self.files=set();self.file_attributes=lambda path:(0x20 if path in self.files else 0xffffffff);self.tls={};self.proc=None;self.forward_calls=[];self.peer=Peer()
         original_run=a.run
         def bounded_run(address,*args):a.done=False;original_run(address,*args)
         a.run=bounded_run
@@ -58,7 +58,11 @@ class Bridge:
         api={'LoadLibraryW':load,'GetProcAddressW':resolve,'IsPrimaryThread':lambda args:int(self.thread==17),
              'ReadProcessMemory':read,'GetWindowThreadProcessId':lambda args:a.word(args[1],99) or 17,
              'OpenProcess':lambda args:321,'RegisterClassW':register,
-             'CreateWindowExW':lambda args:0x444,'DefWindowProcW':lambda args:0,'OutputDebugStringW':lambda args:0}
+             'CreateWindowExW':lambda args:0x444,'DefWindowProcW':lambda args:0,'OutputDebugStringW':lambda args:0,
+             'GetFileAttributesW':lambda args:self.file_attributes(wide(args[0])),'CreateDirectoryW':lambda args:1,'GetTickCount':lambda args:self.tick,
+             'EnterCriticalSection':lambda args:0,'LeaveCriticalSection':lambda args:0,
+             'CreateFileMappingW':lambda args:(assert_snapshot_name(wide(struct.unpack('<I',bytes(a.u.mem_read(a.u.reg_read(UC_ARM_REG_SP)+4,4)))[0])),0x555)[1],'MapViewOfFile':lambda args:0x30000000}
+        a.u.mem_map(0x30000000,0x1000)   # AB_SNAPSHOT shared block
         for dep in proxy.DIRECTORY_ENTRY_IMPORT:
             for imp in dep.imports:
                 endpoint=0x7b0000+len(a.hooks)*16
@@ -81,6 +85,7 @@ class Bridge:
         a.u.mem_write(0x710000,payload);a.u.mem_write(0x710100,struct.pack('<III',tag,length,0x710000))
         a.run(self.proc,0x444,0x4a,0,0x710100);return a.u.reg_read(UC_ARM_REG_R0)
 
+def assert_snapshot_name(name):assert name=='AzeraBtOwnerBridge1.Snapshot',name
 cases=[]
 def case(name,body):body();cases.append({'name':name,'passed':True})
 for operation,key in ((1,5),(2,6),(3,7),(4,8),(5,4)):
@@ -132,6 +137,16 @@ def state():
     b=Bridge();assert b.request(0)==0x40000001
     assert [b.request(6,argument=i)&255 for i in range(9)]==[1,1,255,0,0,1,0,0,1]
 case('fresh numerical state reads and version handshake',state)
+def snapshot():
+ b=Bridge();assert b.request(16,sequence=55)==0x40000001
+ s=struct.unpack('<25I',bytes(b.arm.u.mem_read(0x30000000,100)))
+ assert s[0]==0x41425353 and s[2]==55 and s[3]==1
+ single=[b.request(6,sequence=100+i,argument=i)&0xffffff for i in range(9)]
+ assert list(s[4:13])==single,(s[4:13],single)
+ assert s[13]==b.request(6,sequence=200,argument=9)&0xffffff and s[14]==b.request(6,sequence=201,argument=16)&0xffffff
+ for i in range(s[12]):assert s[20+i]==b.request(6,sequence=300+i,argument=10+i)&0xffffff
+ assert b.request(16,sequence=56,argument=1)==2 and not b.commands
+case('AB_SNAPSHOT copies every polled STATE field in one read-only request',snapshot)
 def forwards():
     b=Bridge();a=b.arm
     for i in range(21):

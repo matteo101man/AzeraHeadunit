@@ -12,6 +12,11 @@ static void ip_w32(uint8_t *p,uint32_t v){unsigned i;for(i=0;i<4;i++)p[i]=(uint8
 #define IP_PACKET_MAX 65536
 #define IP_TEXT_MAX 192
 #define IP_APP_PORT 32413
+/* 2.0.17: receive window advertised to the phone, in usbmux units of 256 bytes.
+ * The car HCD loses all but the last packet of a multi-packet bulk IN transfer
+ * (2.0.16 car run: DevicePublicKey reply = 512 + 438 bytes, only the 438 arrived).
+ * One unit keeps every phone segment at 36 + 256 bytes: one short USB packet. */
+#define IP_RX_WINDOW 1
 typedef struct {unsigned found,number,alt;uint8_t in[7],out[7];} IPInterface;
 /* Full raw configuration, descriptor-order independent, alternate zero only. */
 static int ip_config(const uint8_t *p,unsigned n,unsigned wanted,IPInterface *out){
@@ -52,7 +57,7 @@ static unsigned ip_setup(IPMux *m,uint8_t *p){unsigned n;m->tx_mux=0;m->rx_mux=6
 static unsigned ip_tcp(IPMux *m,uint8_t *p,unsigned flags,const uint8_t *data,unsigned len){
     unsigned n=ip_header(m,p,6,20+len);uint8_t *t=p+n;ip_zero(t,20);
     ip_w16(t,1);ip_w16(t+2,m->target_port?m->target_port:IP_APP_PORT);ip_w32(t+4,m->tx_tcp);ip_w32(t+8,m->rx_tcp);
-    t[12]=0x50;t[13]=(uint8_t)flags;ip_w16(t+14,256);if(len)ip_copy(t+20,data,len);return n+20+len;
+    t[12]=0x50;t[13]=(uint8_t)flags;ip_w16(t+14,IP_RX_WINDOW);if(len)ip_copy(t+20,data,len);return n+20+len;
 }
 /* iPhone 13 car replies use FACEFACE, while the earlier synthetic fixtures
  * use FEEDFACE. Accept these observed mux-v2 markers on receive only; the
@@ -73,7 +78,8 @@ static int ip_tcp_input(IPMux *m,const uint8_t *p,unsigned n,int syn,const uint8
         if(!ip_be16(t+14))return 0;
         m->tx_tcp++;m->acked=m->tx_tcp;m->rx_tcp=seq+1;m->connected=1;
     }else{
-        if(t[13]!=0x10||ack<m->acked||ack>m->tx_tcp)return 0;
+        /* ACK, optionally with PSH (0x18): a split lockdown reply may push its last segment. */
+        if((t[13]&~0x08)!=0x10||ack<m->acked||ack>m->tx_tcp)return 0;
         *len=n-h-tcp;*data=t+tcp;
         if(seq!=m->rx_tcp){if(*len&&seq+*len==m->rx_tcp){if(h==16){m->rx_mux=muxseq;m->have_rx=1;}return 2;}return 0;}
         m->rx_tcp+=*len;m->acked=ack;

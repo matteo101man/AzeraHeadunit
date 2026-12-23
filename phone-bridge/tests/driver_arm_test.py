@@ -48,6 +48,7 @@ class VM:
                 # Set the driver stopping flag using the address recorded from atomic writes.
                 self.put(self.stopaddr,1)
         elif n=='WaitForSingleObject':r=0
+        elif n=='GetLastError':r=0
         elif n=='CreateMutexW':r=10
         elif n=='CreateFileMappingW':r=11 if v[4]==1372 else 13
         elif n=='MapViewOfFile':r=self.mail if v[0]==11 else 0x730000
@@ -69,10 +70,12 @@ class VM:
             else:
                 if req[1]==0x40:
                     data=b'AZBR\x01\x14\x01\0'+struct.pack('<I',1)+b'\0'*4
+                    # 2.0.14 firmware: byte 6 bit 1 = byte 7 counts frames waiting (1 on the first INFO only)
+                    if self.mode=='counted':data=b'AZBR\x01\x14\x03'+bytes([1 if self.calls.count(0x40)==1 else 0])+struct.pack('<I',1)+b'\0'*4
                     if self.mode=='fingerprint':data=b'FAIL'+data[4:]
                     u.mem_write(v[5],data)
                 elif req[1]==0x41:
-                    u.mem_write(v[5],frame())
+                    u.mem_write(v[5],frame() if self.mode!='counted' or self.calls.count(0x41)==1 else b'\0'*20)
                     if self.mode=='good' and 0x43 not in self.calls:
                         # Application queues an outgoing frame after INFO established the epoch.
                         u.mem_write(self.mail+28,frame());self.put(self.mail+28+664,1)
@@ -90,15 +93,24 @@ results=[]
 for field,value in [('vid',0),('table',100),('unregister',0)]:
     v=VM();v.put(v.settings+4 if field=='vid' else v.table if field=='table' else v.table+16,value)
     assert v.attach()==0 and v.get(v.accept)==0;results.append('reject '+field)
-for mode in ['good','fingerprint','short','usb_error','null','timeout','stuck','threadfail']:
+for mode in ['good','counted','fingerprint','short','usb_error','null','timeout','stuck','threadfail']:
     v=VM(mode);r=v.attach()
     if mode=='threadfail':assert r==0 and 'unregister' in v.calls
     else:
         assert r==1 and v.get(v.accept)==1
         v.call(v.worker,[0])
-        if mode=='good':
+        if mode=='counted':
+            assert v.get(v.mail+28+672+664)==1 # the waiting frame arrived
+            infos=[i for i,x in enumerate(v.calls) if x==0x40]
+            assert len(infos)>=2,v.calls[:20]
+            # once INFO reports nothing waiting, no AB_PEEK follows
+            assert 0x41 not in v.calls[infos[1]:],v.calls[infos[1]:infos[1]+12]
+        elif mode=='good':
             assert 0x42 in v.calls and 0x43 in v.calls and v.get(v.mail+28+664)==0
             assert v.get(v.mail+28+672+664)==1 # exactly one incoming frame despite retries
+        # 2.0.8: one timed-out INFO is retried and the link recovers (car run: the first
+        # request after attach failed); persistent failures still end in FAULT.
+        elif mode=='timeout':assert v.get(v.mail+12)!=3 and v.calls[:3]==[0x40,'abort','close'] and v.calls.count(0x40)>=2,v.calls[:6]
         else:assert v.get(v.mail+12)==3
         if mode in ('timeout','stuck'):assert 'abort' in v.calls
         if mode=='stuck':assert 'close' not in v.calls and v.attach()==0

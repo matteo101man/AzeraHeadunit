@@ -38,20 +38,38 @@ class VM(base.VM):
   elif name=='vendor':
    req=struct.unpack('<BBHHH',u.mem_read(v[4],8))
    if 0x47<=req[1]<=0x4a:
-    self.req=req;self.expected=req[4];self.aborted=False;self.dma=v[5];self.network_calls.append(req[1]);self.net_error=0;r=20
-    assert req[2:4]==(0,0)
+    self.req=req;self.expected=req[4];self.aborted=False;self.network_calls.append(req[1]);self.net_error=0;r=20
+    value=req[2];assert req[3]==0
+    # 2.0.8: frames over 64 bytes come as numbered 64-byte chunks (wValue = chunk + 1), never one multi-packet transfer
+    assert req[4]<=64 and (value==0 or req[1] in (0x49,0x4a)),('multi-packet or bad chunk',req)
+    if value>1:assert req[1]==self.chunk_op and value==self.chunk_next,('chunk order',req)
+    if value<=1:self.dma=v[5]
     if req[1] in [0x47,0x4a]:
-     buffer=ctypes.create_string_buffer(req[4]);ok=model.Status(buffer) if req[1]==0x47 else model.Peek(buffer)
-     data=buffer.raw
-     if self.case=='legacy' and req[1]==0x47:data=bytes(32)
-     if self.case=='corrupt-frame' and req[1]==0x4a and struct.unpack_from('<H',data,6)[0]:data=data[:20]+bytes((data[20]^1,))+data[21:]
+     if req[1]==0x4a and value>1:data=self.peek_full[(value-1)*64:(value-1)*64+req[4]];self.chunk_next=value+1
+     else:
+      full=256 if req[1]==0x4a and value==1 else req[4]
+      buffer=ctypes.create_string_buffer(full);ok=model.Status(buffer) if req[1]==0x47 else model.Peek(buffer)
+      data=buffer.raw
+      if self.case=='legacy' and req[1]==0x47:data=bytes(32)
+      if self.case=='corrupt-frame' and req[1]==0x4a and struct.unpack_from('<H',data,6)[0]:data=data[:20]+bytes((data[20]^1,))+data[21:]
+      if value==1:self.peek_full=data;self.chunk_op=0x4a;self.chunk_next=2;data=data[:req[4]]
      u.mem_write(v[5],data)
     else:
-     data=bytes(u.mem_read(v[5],req[4]));assert zlib.crc32(data[:-4])==struct.unpack_from('<I',data,len(data)-4)[0]
-     ok=model.Command(data) if req[1]==0x48 else model.Put(data);self.net_error=0 if ok else 1
-     if req[1]==0x49 and self.case=='lost-put-completion' and not self.dropped:self.dropped=True;self.net_error=1
-     if req[1]==0x48 and data[5]==3 and self.case=='lost-ack-completion' and not self.dropped:self.dropped=True;self.net_error=1
-     if req[1]==0x49:self.last_put=data
+     if req[1]==0x49 and value:
+      if value==1:self.put_parts=b'';self.chunk_op=0x49;self.last_put=bytes(u.mem_read(v[5],256))
+      self.put_parts+=bytes(u.mem_read(v[5],req[4]));self.chunk_next=value+1
+      if len(self.put_parts)<256:return_early=True
+      else:return_early=False
+     else:return_early=False
+     if return_early:
+      pass
+     else:
+      data=self.put_parts if req[1]==0x49 and value else bytes(u.mem_read(v[5],req[4]))
+      assert zlib.crc32(data[:-4])==struct.unpack_from('<I',data,len(data)-4)[0]
+      ok=model.Command(data) if req[1]==0x48 else model.Put(data);self.net_error=0 if ok else 1
+      if req[1]==0x49 and self.case=='lost-put-completion' and not self.dropped:self.dropped=True;self.net_error=1
+      if req[1]==0x48 and data[5]==3 and self.case=='lost-ack-completion' and not self.dropped:self.dropped=True;self.net_error=1
+      if req[1]==0x49:self.last_put=data
   elif name=='status' and getattr(self,'req',(0,0))[1]>=0x47:
    self.put(v[1],self.expected);self.put(v[2],self.net_error);r=1
   elif name=='complete' and getattr(self,'req',(0,0))[1]==0x49 and self.case=='stuck':r=0

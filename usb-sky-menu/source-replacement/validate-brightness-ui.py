@@ -17,6 +17,9 @@ static void shape(H h,int a,int b,int c,int d,int e,int f,U32 g,U32 i,int j){}
 U32 brightness_draw_bottom,brightness_draw_labels;
 static void label(H h,const W*s,int a,int b,int c,int d,int e,U32 f,int g){brightness_draw_labels++;if((U32)(b+d)>brightness_draw_bottom)brightness_draw_bottom=b+d;}
 extern U32 GetTickCount(void);
+#define gm_status_label label   /* scene.c helper; these harnesses compile the page alone */
+static int gm_puffy_button(){return 0;}   /* drawing helper stand-in (pixels are not checked here) */
+static int gm_action_caption(H dc,const W*t,int x,int y,int w,int h,int e){(void)dc;(void)t;(void)x;(void)y;(void)w;(void)h;(void)e;return 0;}   /* action-icons.c helper */
 #include "../../ui/brightness.c"
 U32 config[13],counts[6],api_error,bad_contract,done;
 U32(*entry)(void*);void*entry_arg;

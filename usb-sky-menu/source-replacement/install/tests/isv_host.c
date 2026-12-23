@@ -4,6 +4,7 @@
 #include <string.h>
 #include "../ops-files.h"
 #include "../ops-logs.h"
+#include "../bt-bridge.h"
 static int bad;
 static void ok(const char*name,int c,const char*why){printf("%s %s%s%s\n",c?"PASS":"FAIL",name,why&&*why?"  -> ":"",why?why:"");if(!c)bad++;}
 static void dir(const W*rel){W p[300];CreateDirectoryW(ia_path(p,rel,0),0);}
@@ -45,16 +46,29 @@ int main(int argc,char**argv){char why[300];U32 copied;W src[300];int r;
 
  put(L"\\DiskA3\\GMarketRecovery\\boot.log","t=1 GMarketBoot start\r\n",23);put(L"\\DiskA3\\GMarket\\boot.pending","1\r\n",3);
  put(L"\\DiskA3\\GMarketRecovery\\AzeraIPhone.pair","secret",6);
- dir(L"\\DiskA3\\GMarket-v2");dir(L"\\DiskA3\\GMarket-v2\\Logs");
- { static const char*runs[]={"Azera-menu-runtime-00000001.txt","Azera-menu-runtime-00000002.txt","Azera-menu-runtime-00000003.txt","Azera-menu-runtime-00000004.txt","Azera-menu-runtime-00000005.txt"};int k;
-   for(k=0;k<5;k++){W rel[120],*o=ia_cat(rel,L"\\DiskA3\\GMarket-v2\\Logs\\");ia_ascii(o,runs[k]);put(rel,"log",3);}}
+ dir(L"\\DiskA3\\DumpFiles");dir(L"\\DiskA3\\DumpFiles\\Ce111706-01");put(L"\\DiskA3\\DumpFiles\\Ce111706-01\\Ce111706-01.kdmp","MDMP",4);
  why[0]=0;r=op_collect_logs("Setup 1.2","Setup: Copy logs to USB",why);
  ok("logs: state.txt and logs copied to the stick",r&&has(L"\\DiskB\\GMarketLogs\\state.txt")&&has(L"\\DiskB\\GMarketLogs\\Recovery-boot.log")&&has(L"\\DiskB\\GMarketLogs\\DiskA-systemCfg.xml"),why);
  ok("logs: pairing record not copied",!has(L"\\DiskB\\GMarketLogs\\Recovery-AzeraIPhone.pair"),0);
- ok("logs: only the 3 newest G Market runtime logs",has(L"\\DiskB\\GMarketLogs\\GMarketRuntime-Azera-menu-runtime-00000005.txt")&&has(L"\\DiskB\\GMarketLogs\\GMarketRuntime-Azera-menu-runtime-00000003.txt")
-   &&!has(L"\\DiskB\\GMarketLogs\\GMarketRuntime-Azera-menu-runtime-00000002.txt"),0);
+ ok("logs: Windows CE crash dumps copied",has(L"\\DiskB\\GMarketLogs\\Dump-Ce111706-01-Ce111706-01.kdmp"),0);
  ok("logs: reason recorded in history.txt",has(L"\\DiskB\\GMarketLogs\\history.txt"),0);
  { W p[300];static char t[24576];int n=ia_read_small(ia_path(p,L"\\DiskB\\GMarketLogs\\state.txt",0),t,sizeof t);
    ok("logs: state.txt names the ISV slot, factory mode and the folders",n>0&&strstr(t,"ISV slot")&&strstr(t,"factory-mode.txt: present")&&strstr(t,"MatWindowsCE_ha.exe  ")&&strstr(t,"factory HGaMedia"),t);}
  { W p[300];RemoveDirectoryW(ia_path(p,L"\\DiskB\\GMarketLogs",0));}
+
+ /* ---- Bluetooth bridge (bt-bridge.h), with the car's real factory BT files ---- */
+ { W p[300],q[300];static char t[IA_BT_NEO_SIZE+16];static char sbuf[IA_BT_NEO_SIZE+16];int n,ns,diff=0,sdiff=0;U32 k;
+   dir(L"\\DiskA3\\GMarket");put(L"\\DiskA3\\GMarket\\ABH.dll","ABH-test",8);
+   why[0]=0;r=ia_bt_install(why);ok("bt: install patches the factory btNeoP and copies its files",r&&ia_bt_installed()&&strstr(why,"Bluetooth bridge installed")&&has(L"\\DiskA3\\GMarketBT\\btNeoP-std.exe")&&has(L"\\DiskA3\\GMarketBT\\BTDB.dll")&&has(L"\\DiskA3\\GMarketBT\\sqlite.dll")&&is(L"\\DiskA3\\GMarketBT\\ABH.dll","ABH-test",8),why);
+   { H f=CreateFileW(ia_path(p,L"\\DiskA3\\GMarketBT\\btNeoP.exe",0),0x80000000u,1,0,3,0x80,0);U32 got=0;
+     H fs=CreateFileW(ia_path(p,L"\\DiskA3\\GMarketBT\\btNeoP-std.exe",0),0x80000000u,1,0,3,0x80,0);U32 gots=0;
+     static U8 o[IA_BT_NEO_SIZE];H g=CreateFileW(ia_path(q,IA_BT_FACTORY_DIR,L"btNeoP.exe"),0x80000000u,1,0,3,0x80,0);U32 got2=0;
+     ReadFile(f,t,sizeof t,&got,0);CloseHandle(f);ReadFile(fs,sbuf,sizeof sbuf,&gots,0);CloseHandle(fs);ReadFile(g,o,sizeof o,&got2,0);CloseHandle(g);n=(int)got;ns=(int)gots;
+     for(k=0;k<got&&k<got2;k++)if((U8)t[k]!=o[k])diff++;
+     for(k=0;k<gots&&k<got2;k++)if((U8)sbuf[k]!=o[k])sdiff++;
+     ok("bt: btNeoP-std.exe differs from factory btNeoP only in the import name (ABH.dll)",ns==(int)IA_BT_NEO_SIZE&&got2==IA_BT_NEO_SIZE&&sdiff==3&&!memcmp(sbuf+IA_BT_NEO_PATCH,"ABH.dll",7)&&!memcmp(o+IA_BT_NEO_PATCH,"HMI.dll",7),0);
+     ok("bt: btNeoP.exe differs from factory btNeoP only in ABH.dll and the 5 verified speed patches",n==(int)IA_BT_NEO_SIZE&&got2==IA_BT_NEO_SIZE&&diff==14&&!memcmp(t+IA_BT_NEO_PATCH,"ABH.dll",7)&&!memcmp(o+IA_BT_NEO_PATCH,"HMI.dll",7)&&!memcmp(t+IA_BT_NEO_DELAY,ia_bt_delay_new,4)&&!memcmp(o+IA_BT_NEO_DELAY,ia_bt_delay_old,4)&&!memcmp(t+IA_BT_NEO_RECON_TO,ia_bt_recon_new,8)&&!memcmp(o+IA_BT_NEO_RECON_TO,ia_bt_recon_old,8)&&!memcmp(t+IA_BT_NEO_INIT_SLP,ia_bt_initslp_new,4)&&!memcmp(o+IA_BT_NEO_INIT_SLP,ia_bt_initslp_old,4)&&!memcmp(t+IA_BT_NEO_AVRC_SLP,ia_bt_avrcslp_new,4)&&!memcmp(o+IA_BT_NEO_AVRC_SLP,ia_bt_avrcslp_old,4)&&!memcmp(t+IA_BT_NEO_QMEMSET,ia_bt_qmemset_new,4)&&!memcmp(o+IA_BT_NEO_QMEMSET,ia_bt_qmemset_old,4),0);}
+   ia_bt_remove(why);ok("bt: restore factory removes \\DiskA3\\GMarketBT, factory files untouched",!ia_bt_installed()&&!has(L"\\DiskA3\\GMarketBT\\btNeoP-std.exe")&&!has(L"\\DiskA3\\GMarketBT\\BTDB.dll")&&!ia_isdir(ia_path(p,IA_BT_DIR,0))&&has(L"\\DiskA\\Application\\BT\\btNeoP.exe"),0);
+   put(L"\\DiskA\\Application\\BT\\btNeoP.exe","another version",15);
+   why[0]=0;r=ia_bt_install(why);ok("bt: a different btNeoP version is skipped (nothing installed, Setup not failed)",r&&!ia_bt_installed()&&strstr(why,"different btNeoP"),why);}
  return bad?1:0;}

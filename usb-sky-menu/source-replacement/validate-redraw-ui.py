@@ -7,7 +7,7 @@ with contextlib.redirect_stdout(io.StringIO()):spec.loader.exec_module(base)
 class UI(base.UI):
  def __init__(self,page):
   super().__init__();self.visible=True;self.front=1;self.capture=0;self.capture_failure=False;self.draws=0;self.paints=0;self.polls={};self.set('app',1);self.set('gm_page',page)
-  self.skipped=('earcon_update','beat_update','voice_poll','beat_available','gm_brightness_poll','gm_storage_poll','gm_files_poll','gm_wifi_poll','gm_runtime_snapshot','gm_dimmer_control_poll','bluetooth_menu_poll','homebrew_foreground_sync','status_update','gaze_update','scene')
+  self.skipped=('gm_cloud_poll','gm_clock_keep_poll','earcon_update','beat_update','voice_poll','beat_available','gm_brightness_poll','gm_storage_poll','gm_files_poll','gm_wifi_poll','gm_runtime_snapshot','gm_dimmer_control_poll','bluetooth_menu_poll','homebrew_foreground_sync','status_update','gaze_update','scene')
   for name in self.skipped:self.hooks[base.symbols[name]]=name
  def hook(self,u,pc,size,data):
   name=self.hooks.get(pc)
@@ -39,7 +39,7 @@ for page,expected in ((14,5),(15,5),(16,5),(0,25)):
  x=UI(page)
  for time in range(40,1001,40):x.clock=10000+time;x.event(0x113,7)
  assert x.draws==x.paints==expected,(page,x.draws,x.paints)
- for worker in ('gm_brightness_poll','gm_storage_poll','gm_files_poll','gm_wifi_poll','gm_runtime_snapshot','gm_dimmer_control_poll'):
+ for worker in ('gm_brightness_poll','gm_storage_poll','gm_files_poll','gm_wifi_poll','gm_cloud_poll','gm_runtime_snapshot','gm_dimmer_control_poll'):
   assert x.polls[worker]==25,(worker,x.polls)
  cases.append({'page':page,'timerTicks':25,'paints':x.paints,'workerPollsEach':25})
 x=UI(14);x.clock=10000;x.event(0x113,7);before=x.draws

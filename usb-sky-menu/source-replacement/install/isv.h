@@ -67,4 +67,24 @@ static int ia_isv_remove(char*why){W fm[300],dst[300],orig[300],dir[300],gm[300]
   if(ia_exists(orig)){U8 h[32];U32 n;if(ia_hash_file(orig,h,&n)&&ia_copy_verified(orig,dst,h,n))ia_delete(orig);}
   else RemoveDirectoryW(ia_path(dir,IA_ISV_DIR,0));}   /* only if empty */
  return 1;}
+
+/* \DiskA3\Isv\MatMessage.dll (hgamedia-hook/hook.c): HGaMedia loads it at every
+ * start and it adds "Open G Market" / "Copy logs to USB" to HGaMedia's Sound
+ * screen. Another DLL already there (an older Homebrew loader) is kept in
+ * GMarketRecovery and put back by Restore factory / Uninstall. */
+#define IA_HOOK_DLL      L"\\DiskA3\\Isv\\MatMessage.dll"
+#define IA_HOOK_ORIGINAL L"\\DiskA3\\GMarketRecovery\\MatMessage.original.dll"
+static int ia_hook_install(char*why){W src[300],dst[300],orig[300];U8 h[32],d[32];U32 n,dn,k;
+ ia_path(src,IA_DIR,L"MatMessage.dll");if(!ia_hash_file(src,h,&n)){ia_sappend(why,"; HGaMedia buttons skipped (MatMessage.dll not installed)");return 1;}
+ ia_path(dst,IA_HOOK_DLL,0);ia_path(orig,IA_HOOK_ORIGINAL,0);
+ if(ia_exists(dst)&&ia_hash_file(dst,d,&dn)&&(dn!=n||ia_mcmp(d,h,32))&&ia_absent(orig)){   /* someone else's DLL: keep it */
+  U8 o[32];U32 on;if(!ia_hash_file(dst,o,&on)||!ia_copy_verified(dst,orig,o,on)){ia_sappend(why,"; HGaMedia buttons: could not back up the existing MatMessage.dll");return 0;}}
+ for(k=0;k<2;k++)if(ia_copy_verified(src,dst,h,n)){ia_sappend(why,"; HGaMedia buttons installed");return 1;}
+ ia_sappend(why,"; HGaMedia buttons: MatMessage.dll copy failed (HGaMedia may be using it: restart and Repair)");return 1;}
+static void ia_hook_remove(char*why){W src[300],dst[300],orig[300];U8 h[32],d[32];U32 n,dn;
+ ia_path(src,IA_DIR,L"MatMessage.dll");ia_path(dst,IA_HOOK_DLL,0);ia_path(orig,IA_HOOK_ORIGINAL,0);
+ if(ia_exists(dst)&&ia_hash_file(src,h,&n)&&ia_hash_file(dst,d,&dn)&&dn==n&&!ia_mcmp(d,h,32)){
+  if(!ia_delete(dst)){if(why)ia_sappend(why,"; HGaMedia buttons stay until the next Restore after a restart (file in use)");return;}
+  if(ia_exists(orig)){U8 o[32];U32 on;if(ia_hash_file(orig,o,&on)&&ia_copy_verified(orig,dst,o,on))ia_delete(orig);}
+  if(why)ia_sappend(why,"; HGaMedia buttons removed");}}
 #endif

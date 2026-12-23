@@ -46,6 +46,9 @@ static void wifi_poll(void) {
         return;
     }
     wifi_failures=0;count=wire[6];revision=ab_u32(wire+24);
+    /* 2.0.14: settled (idle/off/online, no command running, AP list complete):
+     * one status read a second instead of two */
+    if(!wire[7]&&wire[5]!=AW_SCANNING&&wire[5]!=AW_CONNECTING&&(revision==wifi_revision&&wifi_ap_next>=count))wifi_next=GetTickCount()+1000;
     if(revision!=wifi_revision){wifi_revision=revision;wifi_ap_next=0;ab_zero(wifi_aps,sizeof(wifi_aps));}
     if(lock()) {
         wifi_mail->link=AW_LINK_READY;wifi_mail->error=0;

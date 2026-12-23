@@ -37,7 +37,7 @@ class Navigation(UI):
   self.verified();self.sfinish();assert self.screen_commands==[(1,4,71,1,9)];self.screen_commands.clear()
   self.set('gm_carplay_video_presented',1);self.u.mem_write(symbols['gm_carplay_video_present'],struct.pack('<32I',0x46565a41,1,128,71,1,1,self.clock,800,480,1600,768000,1,1,1,self.clock,100,60,600,360,*([0]*13)))
  def leave(self):self.touch(95,448);assert self.word('gm_page')==0;self.call('gm_carplay_poll')
- def reopen(self):self.touch(400,448);assert self.word('gm_page')==2;self.touch(585,273);assert self.word('gm_page')==20;self.call('gm_carplay_poll')
+ def reopen(self):self.touch(400,448);assert self.word('gm_page')==2;self.touch(585,190);assert self.word('gm_page')==20;self.call('gm_carplay_poll')
  def sfinish(self):
   h=self.word('gm_carplay_screen_thread');assert h;self.jobs[h]['result']=self.call(self.jobs[h]['fn'],0);self.call('gm_carplay_screen_poll');return h
 cases=[]

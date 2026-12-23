@@ -7,6 +7,7 @@
 #include "libavcodec/avcodec.h"
 #include "libavutil/mem.h"
 #include "libavutil/log.h"
+#include "libavutil/cpu.h"
 #include <stdint.h>
 #include <string.h>
 typedef void *HANDLE;typedef unsigned DWORD;
@@ -98,6 +99,21 @@ static inline uint8_t clip(int v) { return (uint8_t)(v < 0 ? 0 : v > 255 ? 255 :
 /* Unscaled YUV 4:2:0 -> RGB565 with NEON, 8 pixels per step (BT.601, 1/64 fixed
  * point, full or limited range). Loads are byte-element (no alignment needed);
  * stores are 16-bit elements into 2-aligned rows, so CE's strict alignment holds. */
+#ifdef AZERA_CE_VFP_ONLY
+/* Car build (build_video.py): no NEON anywhere, so the same conversion in C. */
+static void convert_neon(const AVFrame *f, uint16_t *out, unsigned w, unsigned h, int full) {
+    unsigned x, y;
+    for (y = 0; y < h; y++) {
+        const uint8_t *yr = f->data[0] + y * f->linesize[0], *ur = f->data[1] + (y / 2) * f->linesize[1], *vr = f->data[2] + (y / 2) * f->linesize[2];
+        uint16_t *o = out + y * w;
+        for (x = 0; x < w; x++) {
+            unsigned cu = ur[x / 2], cv = vr[x / 2]; int luma = tab_y[yr[x]];
+            uint8_t r = clip(luma + tab_rv[cv]), g = clip(luma - tab_gu[cu] - tab_gv[cv]), bl = clip(luma + tab_bu[cu]);
+            o[x] = (uint16_t)((r >> 3) << 11 | (g >> 2) << 5 | bl >> 3);
+        }
+    }
+}
+#else
 #include <arm_neon.h>
 static void convert_neon(const AVFrame *f, uint16_t *out, unsigned w, unsigned h, int full) {
     const int16x8_t c128 = vdupq_n_s16(128), c16 = vdupq_n_s16(16);
@@ -123,6 +139,7 @@ static void convert_neon(const AVFrame *f, uint16_t *out, unsigned w, unsigned h
         }
     }
 }
+#endif
 static void show(const AVFrame *f) {
     if (!frame->shown) vlog("first picture %dx%d fmt=%d decoded=%u", f->width, f->height, f->format, frame->decoded);
     unsigned sw = (unsigned)f->width, sh = (unsigned)f->height, dw, dh, x, y, b;
@@ -223,6 +240,9 @@ static void video_main(void) {
     {
         const AVCodec *codec;
         av_log_set_level(AV_LOG_QUIET); av_log_set_callback(quiet_log);
+#ifdef AZERA_CE_VFP_ONLY
+        av_force_cpu_flags(AV_CPU_FLAG_ARMV5TE | AV_CPU_FLAG_ARMV6 | AV_CPU_FLAG_ARMV6T2 | AV_CPU_FLAG_VFP | AV_CPU_FLAG_VFPV3);
+#endif
         codec = avcodec_find_decoder(AV_CODEC_ID_H264);
         ctx = codec ? avcodec_alloc_context3(codec) : 0; pkt = av_packet_alloc(); pic = av_frame_alloc();
         if (!ctx || !pkt || !pic) { frame->state = IP_FRAME_ENDED; frame->error = 1; ExitThread(3); }
@@ -230,6 +250,7 @@ static void video_main(void) {
         ctx->skip_loop_filter = AVDISCARD_ALL;  /* invisible after the ~5x downscale; saves ~30% decode time */
         if (avcodec_open2(ctx, codec, 0) < 0) { frame->state = IP_FRAME_ENDED; frame->error = 2; ExitThread(4); }
     }
+    vlog("decoder ready");
     session = 0; audio_start();
     for (;;) {
         DWORD now = GetTickCount(); uint32_t w, len, flags, next, number;

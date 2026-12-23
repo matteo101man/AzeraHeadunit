@@ -56,6 +56,7 @@ extern IA_API U32 SetFilePointer(H,int,int*,U32);
 static W ia_root[160];                   /* "" on the car; test folder on the PC */
 
 static U32 ia_len(const W*s){U32 n=0;while(s[n])n++;return n;}
+static U32 ia_len_c(const char*s){U32 n=0;while(s[n])n++;return n;}
 static W*ia_cat(W*p,const W*s){while(*s)*p++=*s++;*p=0;return p;}
 static W*ia_append(W*p,const W*s){while(*p)p++;return ia_cat(p,s);}   /* p += s */
 static int ia_eq(const W*a,const W*b){W x,y;do{x=*a++;y=*b++;if(x>='A'&&x<='Z')x+=32;if(y>='A'&&y<='Z')y+=32;if(x!=y)return 0;}while(x);return 1;}
@@ -72,7 +73,10 @@ static int ia_isdir(const W*p){U32 a=GetFileAttributesW(p);return a!=0xffffffffu
 static int ia_mkdir(const W*p){if(ia_isdir(p))return 1;return CreateDirectoryW(p,0)||ia_isdir(p);}
 /* Clears read-only so later replace/delete work; harmless if already clear. */
 static void ia_writable(const W*p){U32 a=GetFileAttributesW(p);if(a!=0xffffffffu&&(a&1))SetFileAttributesW(p,a&~1u);}
-static int ia_delete(const W*p){if(ia_absent(p))return 1;ia_writable(p);return DeleteFileW(p)&&ia_absent(p);}
+/* 1 = p is gone. Some CE stores (the emulator's RAM drive) answer GetFileAttributesW
+ * for a missing file with another error than 2/3; DeleteFileW's own "not found" counts. */
+static int ia_delete(const W*p){U32 e;if(ia_absent(p))return 1;ia_writable(p);
+ if(DeleteFileW(p))return GetFileAttributesW(p)==0xffffffffu;e=GetLastError();return (e==2||e==3)&&GetFileAttributesW(p)==0xffffffffu;}
 
 /* ---- SHA-256 ---- */
 typedef struct{U32 h[8];U8 buf[64];U64 n;U32 fill;} IA_SHA;
@@ -120,13 +124,22 @@ static int ia_write_verified(const W*p,const void*data,U32 size){W tmp[300];H f;
  if(!ok||!ia_hash_file(tmp,b,&got)||got!=size||ia_mcmp(a,b,32)){ia_delete(tmp);return 0;}
  if(!ia_delete(p)||!MoveFileW(tmp,p)){ia_delete(tmp);return 0;}
  return ia_hash_file(p,b,&got)&&got==size&&!ia_mcmp(a,b,32);}
+/* Plain read/write copy, for file systems without CopyFileW (the emulator's shared folder). */
+static int ia_copy_plain(const W*src,const W*dst){H a=CreateFileW(src,0x80000000u,1,0,3,0x80,0),b;U32 n,w;int ok=1;
+ if(a==BAD)return 0;b=CreateFileW(dst,0x40000000u,0,0,2,0x80,0);if(b==BAD){CloseHandle(a);return 0;}
+ for(;;){n=0;if(!ReadFile(a,ia_io,sizeof ia_io,&n,0)){ok=0;break;}if(!n)break;if(!WriteFile(b,ia_io,n,&w,0)||w!=n){ok=0;break;}}
+ if(!FlushFileBuffers(b))ok=0;CloseHandle(a);if(!CloseHandle(b))ok=0;return ok;}
 /* Copy src to dst through "<dst>.pending" and check dst has the expected hash. */
-static int ia_copy_verified(const W*src,const W*dst,const U8 want[32],U32 want_size){W tmp[300];U8 h[32];U32 got;
+static int ia_copy_try(const W*src,const W*dst,const U8 want[32],U32 want_size,int plain){W tmp[300];U8 h[32];U32 got;
  ia_cat(ia_cat(tmp,dst),L".pending");ia_delete(tmp);
- if(!CopyFileW(src,tmp,0)){ia_delete(tmp);return 0;}ia_writable(tmp);
+ if(!(plain?ia_copy_plain(src,tmp):CopyFileW(src,tmp,0))){ia_delete(tmp);return 0;}ia_writable(tmp);
  if(!ia_hash_file(tmp,h,&got)||got!=want_size||ia_mcmp(h,want,32)){ia_delete(tmp);return 0;}
  if(!ia_delete(dst)||!MoveFileW(tmp,dst)){ia_delete(tmp);return 0;}
  return ia_hash_file(dst,h,&got)&&got==want_size&&!ia_mcmp(h,want,32);}
+/* CopyFileW (the path proven on the car), then the same again with a plain
+ * read/write copy if any step failed. */
+static int ia_copy_verified(const W*src,const W*dst,const U8 want[32],U32 want_size){
+ return ia_copy_try(src,dst,want,want_size,0)||ia_copy_try(src,dst,want,want_size,1);}
 static int ia_file_is(const W*p,const U8 want[32],U32 want_size){U8 h[32];U32 got;return ia_hash_file(p,h,&got)&&got==want_size&&!ia_mcmp(h,want,32);}
 
 /* ---- manifest.txt: "version=<text>" then "<name> <size> <sha256hex>" lines ----

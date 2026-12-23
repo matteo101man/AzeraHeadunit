@@ -2,11 +2,13 @@
  * Uninstall, and USB driver backup/restore; the work is in ops-startup.h and
  * ops-files.h. The window sits at x=0, 700 px wide (the right edge of this
  * screen is clipped), buttons are 216x88, and every action asks first.
- * Log: \DiskA3\GMarketRecovery\setup.log (+ \DiskB\GMarketSetup-report.txt). */
+ * Log: \DiskB\GMarketSetup-report.txt, on the USB stick only. */
 #include "ops-startup.h"
 #include "ops-files.h"
 #include "ops-manual.h"
 #include "ops-logs.h"
+#include "bt-bridge.h"
+#include "net-bridge.h"   /* ESP32 Wi-Fi bridge USB driver (AzeraBridgeNet.dll) */
 #include "setup-draw.h"
 extern IA_API U32 GetModuleFileNameW(H,W*,U32);
 extern IA_API H GetModuleHandleW(const W*);
@@ -23,6 +25,7 @@ extern IA_API H BeginPaint(H,void*);
 extern IA_API int EndPaint(H,const void*);
 extern IA_API H CreateThread(void*,U32,U32(*)(void*),void*,U32,U32*);
 extern IA_API H CreateMutexW(void*,int,const W*);
+extern IA_API W*GetCommandLineW(void);
 extern IA_API int CreateProcessW(const W*,W*,void*,void*,int,U32,void*,const W*,void*,void*);
 extern IA_API U32 WaitForSingleObject(H,U32);
 extern void ExitThread(U32);
@@ -34,8 +37,9 @@ static volatile int su_busy;static int su_confirm;static char su_msg[400]="Choos
 static char su_ver[40];static int su_state,su_pending,su_has_backup,su_installed,su_isv,su_factory_mode;
 static int su_manual,su_show_manual;   /* manual steps offered (after a failure) / currently shown */
 
-static void su_log(const char*what,const char*result){char line[600],*p=line;p=ia_scat(p,what);p=ia_scat(p,": ");ia_scat(p,result);
- ia_log(su_log_path,line);if(ia_isdir(ia_path(su_usb_log,IA_USB,0)))ia_log(ia_path(su_usb_log,IA_USB,L"GMarketSetup-report.txt"),line);}
+static void su_log(const char*what,const char*result){char line[720],*p=line;p=ia_scat(p,what);p=ia_scat(p,": ");ia_scat(p,result);
+ (void)su_log_path;   /* logs go to the USB stick only, never to the head unit's drives */
+ if(ia_isdir(ia_path(su_usb_log,IA_USB,0)))ia_log(ia_path(su_usb_log,IA_USB,L"GMarketSetup-report.txt"),line);}
 static void su_refresh(void){W p[300];IA_MANIFEST m;
  su_installed=ia_manifest_load(ia_path(p,IA_DIR,L"manifest.txt"),&m);ia_mset(su_ver,0,sizeof su_ver);if(su_installed)ia_mcpy(su_ver,m.version,31);
  su_state=op_startup_state();su_pending=op_pending(0);su_isv=ia_isv_state();su_factory_mode=ia_factory_mode();
@@ -59,23 +63,27 @@ static void su_bx(int a,int*x,int*y){int i=a-1;*x=12+(i%3)*228;*y=152+(i/3)*98;}
 #define SU_CLOSE_H 44
 
 static U32 su_worker(void*arg) __attribute__((used));
-static U32 su_worker(void*arg){int a=(int)(__SIZE_TYPE__)arg,r,manual=0;char why[300];U32 copied=0;why[0]=0;
+static U32 su_worker(void*arg){int a=(int)(__SIZE_TYPE__)arg,r,manual=0;char why[640];U32 copied=0;why[0]=0;
  switch(a){
  case A_INSTALL:
   if(su_pending){r=op_startup(su_pending,why);manual=r!=OP_DONE;break;}
   if(!op_quiesce(why)){op_release();manual=1;break;}
   if(op_install_files(su_dir,why,&copied)){char s[300];s[0]=0;
-   if(ia_isv_install(s))ia_sappend(why,". G Market starts from \\DiskA3\\Isv at the next restart. Restart the head unit.");
+   if(ia_isv_install(s)){char b[160];b[0]=0;if(!ia_bt_install(b))manual=1;ia_hook_install(b);ia_sappend(why,b);   /* bt-bridge.h, isv.h */
+    b[0]=0;ia_net_install(b);ia_sappend(why,b);   /* net-bridge.h: never fails the install */
+    ia_sappend(why,". G Market starts from \\DiskA3\\Isv at the next restart. Restart the head unit.");}
    else{ia_sappend(why,". ");ia_sappend(why,s);manual=1;}
    { char d[200];d[0]=0;W b[300];ia_path(b,OP_DRV_HOME,0);op_join(b,b,OP_DRIVER);if(ia_absent(b))op_driver_backup(d);}}
   else manual=1;
   op_release();break;
  case A_FACTORY:
   if(!ia_isv_remove(why)){manual=1;break;}
+  ia_bt_remove(why);ia_hook_remove(why);ia_net_remove(why);
   if(op_startup_state()==SC_GMARKET){char s[300];s[0]=0;r=op_startup(SC_FACTORY,s);if(why[0])ia_sappend(why,". ");ia_sappend(why,s);if(r!=OP_DONE){manual=1;break;}}
   if(why[0])ia_sappend(why,". ");ia_sappend(why,"The factory HGaMedia starts at the next restart. Restart the head unit.");break;
  case A_UNINSTALL:
   if(!ia_isv_remove(why)){manual=1;break;}
+  ia_bt_remove(why);ia_hook_remove(why);ia_net_remove(why);
   if(op_startup_state()==SC_GMARKET){char s[300];s[0]=0;r=op_startup(SC_FACTORY,s);if(why[0])ia_sappend(why,". ");ia_sappend(why,s);
    if(r==OP_RESTART){ia_sappend(why,". Then press Uninstall again.");manual=1;break;}
    if(r!=OP_DONE){manual=1;break;}}
@@ -90,6 +98,7 @@ static U32 su_worker(void*arg){int a=(int)(__SIZE_TYPE__)arg,r,manual=0;char why
   op_join(np,su_dir,"neon_probe.exe");
   if(ia_exists(np)&&ia_absent(ia_path(res,L"\\DiskA3\\neon-probe.txt",0))){U32 pi[4]={0,0,0,0};
    if(CreateProcessW(np,0,0,0,0,0,0,0,0,pi)){WaitForSingleObject((H)pi[0],20000);CloseHandle((H)pi[0]);CloseHandle((H)pi[1]);}}
+  /* audio_probe.exe is no longer run here: it now loads a kernel-mode driver, so only Information > Audio path test runs it */
   ia_scat(v,"Setup ");if(ia_manifest_load(mp,&m)){ia_mcpy(v+6,m.version,31);v[37]=0;}op_collect_logs(v,"Setup: Copy logs to USB",why);}break;}
  if(manual&&op_manual_prepare()){su_manual=1;ia_sappend(why,". Tap Manual steps to do it by hand.");}
  ia_mcpy(su_msg,why,sizeof su_msg-1);su_msg[sizeof su_msg-1]=0;su_log("action",why);su_refresh();su_busy=0;InvalidateRect(su_win,0,1);return 0;}
@@ -147,6 +156,8 @@ static void su_main(void){struct{U32 style;void*proc;int cls,win;H inst,icon,cur
  n=GetModuleFileNameW(0,su_exe,260);if(!n||n>=260)ExitThread(2);
  ia_cat(su_dir,su_exe);{W*e=su_dir+ia_len(su_dir);while(e>su_dir&&*e!='\\')e--;*e=0;}
  { W r[300];ia_mkdir(ia_path(r,IA_RECOVERY,0));ia_path(su_log_path,IA_RECOVERY,L"setup.log");}
+ /* HGaMedia's "Copy logs to USB" button (hgamedia-hook) runs "GMarketSetup.exe /collect-logs": logs only, no window */
+ { const W*cl=GetCommandLineW(),*k=L"/collect-logs";U32 i;if(cl)for(;*cl;cl++){for(i=0;k[i]&&cl[i]==k[i];i++);if(!k[i]){char why[300];why[0]=0;op_collect_logs("Setup (HGaMedia button)","HGaMedia: Copy logs to USB",why);ExitThread(0);}}}
  su_refresh();if(su_pending)ia_scat(su_msg,"A startup change is waiting. Press Finish after restart.");
  su_big=sd_font(30,1);su_mid=sd_font(21,1);su_small=sd_font(17,0);
  inst=GetModuleHandleW(0);ia_mset(&c,0,sizeof c);c.proc=(void*)su_proc;c.inst=inst;c.name=L"GMarketSetup";

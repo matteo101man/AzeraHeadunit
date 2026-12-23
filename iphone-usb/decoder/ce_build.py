@@ -19,6 +19,7 @@ BASE = 0x10000
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--out', required=True); ap.add_argument('--cpu', default='arm7tdmi'); ap.add_argument('--neon', action='store_true')
+ap.add_argument('--vfp-c', action='store_true', help='with --neon: compile C for VFPv3 only (no NEON); .S files keep NEON. The car CE kernel enables the FP unit lazily and does not recognise NEON instructions in that trap (AzeraMusic crashed with 0xC000001D on vmov.i32)')
 ap.add_argument('-I', action='append', default=[]); ap.add_argument('-D', action='append', default=[]); ap.add_argument('-O', default='2')
 ap.add_argument('--build', default=None); ap.add_argument('--extra-imports', default='', help='comma-separated coredll imports used only from assembly')
 ap.add_argument('--target', default='arm-freestanding-eabi', help='compile target (arm-linux-musleabi for code that needs C headers)')
@@ -68,6 +69,7 @@ SECTIONS {
 ''')
 cpu = ['-target', a.target, f'-mcpu={zcpu}', '-marm']
 if a.neon: cpu += ['-mfpu=neon', '-mfloat-abi=softfp']
+cpu_c = ['-target', a.target, f'-mcpu={zcpu.replace("cortex_a8", "cortex_a8-neon")}', '-marm', '-mfpu=vfpv3', '-mfloat-abi=softfp'] if a.vfp_c else cpu
 def run(args, check=True):
     r = subprocess.run(args, cwd=build, capture_output=True, text=True)
     if r.returncode and check: raise SystemExit(' '.join(args[:6]) + '...\n' + r.stdout + r.stderr)
@@ -80,8 +82,9 @@ base_flags = [f'-O{a.O}', '-fno-pic', '-fno-pie', '-fno-stack-protector', '-fno-
 if free: base_flags += ['-ffreestanding', '-fno-builtin', '-fshort-wchar']  # CE wide strings; musl targets use u"" literals instead
 base_flags += [f'-I{d}' for d in a.I] + [f'-D{d}' for d in a.D] + shlex.split(a.cflags)
 sig = hashlib.sha1(' '.join(cpu + base_flags + ['static-model']).encode()).hexdigest()[:8]
+sig_c = hashlib.sha1(' '.join(cpu_c + base_flags + ['static-model']).encode()).hexdigest()[:8]
 def compile_one(s):
-    o = build / f'{s.stem}_{hashlib.sha1(str(s).encode()).hexdigest()[:8]}_{sig}.o'
+    o = build / f'{s.stem}_{hashlib.sha1(str(s).encode()).hexdigest()[:8]}_{sig_c if s.suffix == ".c" else sig}.o'
     if not o.exists() or o.stat().st_mtime < s.stat().st_mtime:
         # zig's linux targets compile as PIC even with -fno-pic, loading extern addresses via GOT_PREL (96); the CE image has no GOT
         static = ['-Xclang', '-mrelocation-model', '-Xclang', 'static'] if s.suffix == '.c' and not free else []
@@ -94,11 +97,11 @@ def compile_one(s):
                 for d in [s.parent] + [Path(x) for x in a.I]:
                     if (d / inc).exists(): h.update((d / inc).read_bytes()); break
             static = [f'-DAZERA_ASM_DEPS_{h.hexdigest()[:12]}']
-        run([str(ZIG), 'cc'] + cpu + base_flags + static + ['-c', str(s), '-o', str(o)])
+        run([str(ZIG), 'cc'] + (cpu_c if s.suffix == '.c' else cpu) + base_flags + static + ['-c', str(s), '-o', str(o)])
     return o.name
 with ThreadPoolExecutor(a.jobs) as pool: objs = list(pool.map(compile_one, srcs))
 run([str(ZIG), 'cc'] + cpu + ['-c', 'imports.s', '-o', 'imports.o'])
-link = [str(ZIG), 'build-exe'] + objs + ['imports.o', '-target', 'arm-freestanding-eabi', f'-mcpu={zcpu}', '-T', 'layout.ld', '--emit-relocs', '-femit-bin=prog.elf', '-fentry=__ce_entry', '-OReleaseFast']
+link = [str(ZIG), 'build-exe'] + objs + ['imports.o', '-target', 'arm-freestanding-eabi', f'-mcpu={zcpu.replace("cortex_a8", "cortex_a8-neon") if a.vfp_c else zcpu}', '-T', 'layout.ld', '--emit-relocs', '-femit-bin=prog.elf', '-fentry=__ce_entry', '-OReleaseFast']
 res = run(link, check=not a.list_unresolved)
 if a.list_unresolved:
     und = sorted(set(re.findall(r'undefined symbol: (\S+)', res.stdout + res.stderr)))

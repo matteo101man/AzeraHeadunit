@@ -29,7 +29,9 @@ extern IA_API int TerminateProcess(H,U32);
 extern IA_API H LoadLibraryW(const W*);
 extern IA_API int FreeLibrary(H);
 extern IA_API H CreateFileMappingW(H,void*,U32,U32,U32,const W*);
-extern IA_API void*MapViewOfFile(H,U32,U32,U32,U32);
+extern IA_API void*MapViewOfFile(H,U32,U32,U32,__SIZE_TYPE__);
+extern IA_API H GetForegroundWindow(void);
+extern IA_API U32 GetWindowThreadProcessId(H,U32*);   /* SIZE_T: 64-bit in the PC test build */
 #ifndef IA_HOST_TEST
 extern void*GetProcAddressW(H,const W*);
 #endif
@@ -42,6 +44,11 @@ extern IA_API int FindNextFileW(H,void*);
 extern IA_API int FindClose(H);
 #ifndef IA_HOST_TEST
 extern void ExitThread(U32);
+extern IA_API U32 SuspendThread(H);
+extern IA_API U32 ResumeThread(H);
+extern IA_API int GetThreadContext(H,void*);
+extern IA_API int ReadProcessMemory(H,const void*,void*,U32,U32*);
+extern IA_API H GetModuleHandleW(const W*);
 #endif
 
 #define BOOT_UPDATE_EXIT 0x4155u          /* G Market exit code: "apply update and restart me" */
@@ -51,23 +58,38 @@ typedef struct{U32 attr;U32 c[2],a[2],w[2];U32 hi,lo;U32 r0,r1;W name[260];W alt
 #else
 typedef struct{U32 attr;U32 c[2],a[2],w[2];U32 hi,lo;U32 oid;W name[260];} IA_FIND;                    /* CE WIN32_FIND_DATAW */
 #endif
-/* Start a process; returns its handle (thread handle closed) or 0. */
+static H boot_child_thread;        /* main thread of the last process started (freeze capture) */
+/* Start a process; returns its handle (main thread kept in boot_child_thread) or 0. */
 static H boot_spawn(const W*exe,W*args){
 #ifdef IA_HOST_TEST
  struct{U32 cb;void*r,*d,*t;U32 x,y,w,h,cx,cy,fill,flags;unsigned short show,r2;void*r3,*in,*out,*err;} si={0};struct{H p,t;U32 pid,tid;} pi={0};
  si.cb=sizeof si;if(!CreateProcessW(exe,args,0,0,0,0,0,0,&si,&pi))return 0;CloseHandle(pi.t);return pi.p;
 #else
- U32 pi[4]={0,0,0,0};if(!CreateProcessW(exe,args,0,0,0,0,0,0,0,pi))return 0;CloseHandle((H)pi[1]);return (H)pi[0];
+ U32 pi[4]={0,0,0,0};if(!CreateProcessW(exe,args,0,0,0,0,0,0,0,pi))return 0;
+ if(boot_child_thread)CloseHandle(boot_child_thread);boot_child_thread=(H)pi[1];   /* main thread = G Market's UI thread (collector.c CollectorEntry) */
+ return (H)pi[0];
 #endif
 }
 
 volatile U32 boot_build_tag=0x47424f54u;   /* keeps a .data section for ce_build.py */
-static W boot_log_path[300];
-static void blog(const char*a,const char*b){char line[400],*p=line;p=ia_scat(p,"t=");p=ia_utoa(p,GetTickCount());p=ia_scat(p," ");p=ia_scat(p,a);if(b){p=ia_scat(p,": ");ia_scat(p,b);}ia_log(boot_log_path,line);}
-static void boot_log_open(void){W rec[300],old[300];U32 a;H f;
- ia_path(rec,IA_RECOVERY,0);ia_mkdir(rec);ia_path(boot_log_path,IA_RECOVERY,L"boot.log");
+/* Log: \DiskB\GMarketLogs\boot.log on the USB stick only (nothing is written to
+ * the head unit's drives). Lines from before the stick is mounted are kept in
+ * memory and written as soon as it appears; without a stick they are dropped. */
+static W boot_log_path[300];static char boot_log_mem[6144];static U32 boot_log_mem_n;
+static int boot_log_defer=1;   /* no USB I/O until HGaMedia is closed: every ms before that counts */
+static void boot_log_flush_mem(void){H f;U32 n=0;
+ if(!boot_log_mem_n)return;f=CreateFileW(boot_log_path,0x40000000u,1,0,4,0x80,0);if(f==BAD)return;
+ SetFilePointer(f,0,0,2);WriteFile(f,boot_log_mem,boot_log_mem_n,&n,0);FlushFileBuffers(f);CloseHandle(f);boot_log_mem_n=0;}
+static int boot_log_ready(void){W usb[300],dir[300];
+ if(!ia_isdir(ia_path(usb,IA_USB,0)))return 0;ia_mkdir(ia_path(dir,IA_USB,L"GMarketLogs"));return ia_isdir(dir);}
+static void blog(const char*a,const char*b){char line[400],*p=line;U32 len;p=ia_scat(p,"t=");p=ia_utoa(p,GetTickCount());p=ia_scat(p," ");p=ia_scat(p,a);if(b){p=ia_scat(p,": ");ia_scat(p,b);}
+ if(!boot_log_defer&&boot_log_ready()){boot_log_flush_mem();ia_log(boot_log_path,line);return;}
+ len=ia_len_c(line);if(boot_log_mem_n+len+2<=sizeof boot_log_mem){ia_mcpy(boot_log_mem+boot_log_mem_n,line,len);boot_log_mem_n+=len;boot_log_mem[boot_log_mem_n++]='\r';boot_log_mem[boot_log_mem_n++]='\n';}}
+static void boot_log_open(void){W old[300];U32 a;H f;
+ ia_path(boot_log_path,IA_USB,L"GMarketLogs\\boot.log");
+ if(boot_log_defer||!boot_log_ready())return;
  f=CreateFileW(boot_log_path,0x80000000u,1,0,3,0x80,0);
- if(f!=BAD){a=GetFileSize(f,0);CloseHandle(f);if(a!=0xffffffffu&&a>65536u){ia_path(old,IA_RECOVERY,L"boot.old.log");ia_delete(old);MoveFileW(boot_log_path,old);}}}
+ if(f!=BAD){a=GetFileSize(f,0);CloseHandle(f);if(a!=0xffffffffu&&a>262144u){ia_path(old,IA_USB,L"GMarketLogs\\boot.old.log");ia_delete(old);MoveFileW(boot_log_path,old);}}}
 
 static U32 boot_pending_count(void){W p[300];char t[16];ia_path(p,IA_DIR,L"boot.pending");return ia_read_small(p,t,sizeof t)>0&&t[0]>='0'&&t[0]<='9'?(U32)(t[0]-'0'):0;}
 static int boot_pending_present(void){W p[300];return ia_exists(ia_path(p,IA_DIR,L"boot.pending"));}
@@ -88,11 +110,22 @@ static int boot_take_inbox(void){W pat[300],dir[300],b[300],r[300];IA_FIND fd;H 
  }while(!applied&&FindNextFileW(h,&fd));
  FindClose(h);return applied;}
 
+/* One manifest entry. A file that cannot be opened or read (still held by a
+ * process that is ending, or a passing flash read error) is retried for ~6 s
+ * before it counts as damaged; the first failure logs why (CE error code). */
+static int boot_file_ok(const W*p,const IA_ENTRY*e){U32 k;
+ for(k=0;k<12;k++){U8 h[32];U32 got=0,err;char m[96],*q;
+  if(ia_hash_file(p,h,&got)){if(got==e->size&&!ia_mcmp(h,e->sha,32))return 1;
+   if(!k){q=ia_scat(m,"content differs, size ");ia_utoa(q,got);blog(e->name,m);}return 0;}   /* read fine, bytes differ: really damaged */
+  err=GetLastError();
+  if(!k){q=ia_scat(m,"could not read (in use?), error ");q=ia_utoa(q,err);ia_scat(q,"; retrying");blog(e->name,m);}
+  Sleep(500);}
+ return 0;}
 /* 1 if GMarket.exe and everything listed in manifest.txt verify. */
 static int boot_verify_install(void){W man[300],p[300],nm[64];IA_MANIFEST m;U32 i;int app=0;
  ia_path(man,IA_DIR,L"manifest.txt");if(!ia_manifest_load(man,&m)){blog("verify","manifest.txt missing or unreadable");return 0;}
  for(i=0;i<m.count;i++){ia_ascii(nm,m.e[i].name);ia_path(p,IA_DIR,nm);
-  if(!ia_file_is(p,m.e[i].sha,m.e[i].size)){blog("verify mismatch",m.e[i].name);if(ia_eq(nm,L"GMarket.exe"))return 0;}
+  if(!boot_file_ok(p,&m.e[i])){blog("verify mismatch",m.e[i].name);if(ia_eq(nm,L"GMarket.exe"))return 0;}
   if(ia_eq(nm,L"GMarket.exe"))app=1;}
  if(!app)blog("verify","GMarket.exe is not in the manifest");return app;}
 
@@ -111,18 +144,39 @@ int ia_proc_find(const W*exe,U32*pid);    /* tests/boot_host.c (kernel32 toolhel
 #define BOOT_FACTORY_SETTLE_MS 0u
 #define BOOT_FACTORY_WAIT_MS   25000u     /* never appeared: start G Market anyway */
 typedef struct{U32 size,usage,pid;void*heap;U32 module,threads,parent;int prio;U32 flags;W exe[260];U32 membase,key;} IA_PROCENTRY;   /* CE PROCESSENTRY32 */
+/* Cache toolhelp.dll once instead of LoadLibraryW/FreeLibrary on every poll tick. */
+static H ia_th_lib;
+static H(*ia_th_snap)(U32,U32);
+static int(*ia_th_first)(H,void*),(*ia_th_more)(H,void*),(*ia_th_done)(H);
+static int ia_th_ready(void){
+ if(ia_th_snap&&ia_th_first&&ia_th_more&&ia_th_done)return 1;
+ if(!ia_th_lib)ia_th_lib=LoadLibraryW(L"toolhelp.dll");
+ if(!ia_th_lib)return 0;
+ ia_th_snap=(H(*)(U32,U32))GetProcAddressW(ia_th_lib,L"CreateToolhelp32Snapshot");
+ ia_th_first=(int(*)(H,void*))GetProcAddressW(ia_th_lib,L"Process32First");
+ ia_th_more=(int(*)(H,void*))GetProcAddressW(ia_th_lib,L"Process32Next");
+ ia_th_done=(int(*)(H))GetProcAddressW(ia_th_lib,L"CloseToolhelp32Snapshot");
+ return ia_th_snap&&ia_th_first&&ia_th_more&&ia_th_done;}
 /* 1 found (*pid set), 0 not running, -1 the process list is unavailable. */
-static int ia_proc_find(const W*exe,U32*pid){H lib=LoadLibraryW(L"toolhelp.dll"),s;IA_PROCENTRY p;int found=0,next;
- H(*snap)(U32,U32);int(*first)(H,void*),(*more)(H,void*),(*done)(H);
- if(!lib)return -1;
- snap=(H(*)(U32,U32))GetProcAddressW(lib,L"CreateToolhelp32Snapshot");first=(int(*)(H,void*))GetProcAddressW(lib,L"Process32First");
- more=(int(*)(H,void*))GetProcAddressW(lib,L"Process32Next");done=(int(*)(H))GetProcAddressW(lib,L"CloseToolhelp32Snapshot");
- if(!snap||!first||!more||!done){FreeLibrary(lib);return -1;}
- s=snap(2,0);if(!s||s==BAD){FreeLibrary(lib);return -1;}             /* TH32CS_SNAPPROCESS */
- ia_mset(&p,0,sizeof p);p.size=sizeof p;next=first(s,&p);
- while(next){if(ia_eq(p.exe,exe)){*pid=p.pid;found=1;break;}ia_mset(&p,0,sizeof p);p.size=sizeof p;next=more(s,&p);}
- done(s);FreeLibrary(lib);return found;}
+static int ia_proc_find(const W*exe,U32*pid){H s;IA_PROCENTRY p;int found=0,next;
+ if(!ia_th_ready())return -1;
+ s=ia_th_snap(2,0);if(!s||s==BAD)return -1;                            /* TH32CS_SNAPPROCESS */
+ ia_mset(&p,0,sizeof p);p.size=sizeof p;next=ia_th_first(s,&p);
+ while(next){if(ia_eq(p.exe,exe)){*pid=p.pid;found=1;break;}ia_mset(&p,0,sizeof p);p.size=sizeof p;next=ia_th_more(s,&p);}
+ ia_th_done(s);return found;}
 #endif
+#define GM_BT_TAKEOVER
+extern IA_API H FindWindowW(const W*,const W*);
+#include "bt-bridge.h"
+#include "net-bridge.h"
+/* The car throws away registry changes at every restart (only \DiskA3 files
+ * persist), so Setup's Wi-Fi bridge registration is gone after a reboot.
+ * Register it again once per boot, after G Market starts; the ESP32 firmware
+ * re-enumerates while no driver talks to it, so a board plugged in since
+ * power-on is picked up too. */
+static int boot_net_done;
+static void boot_net_register(void){char why[160];why[0]=0;if(boot_net_done)return;boot_net_done=1;
+ ia_net_install(why);blog("Wi-Fi bridge",why[0]==';'?why+2:why);}
 #define BOOT_FACTORY_EXE L"HGaMedia.exe"
 static int boot_isv;              /* started from the ISV slot */
 static int boot_factory_closed;   /* this launcher closed HGaMedia (so "factory" must start it again) */
@@ -165,10 +219,25 @@ static void boot_guard_factory(void){U32 pid;char c[12];
 #endif
 #define BOOT_LOGS_MAX 3u
 static U32 boot_logs_done,boot_logs_at;
+/* Cloud upload: the same report staged in \DiskA3\GMarket\logstage (ops-logs.h),
+ * which G Market POSTs to /logs when Wi-Fi is online (ui/cloud.c). Only when
+ * G Market has made its car key (cloud in use), with the same limits. */
+static U32 boot_stage_done,boot_stage_at;
+static void boot_stage_logs(const char*reason){W p[300];char why[300];
+ if(!ia_exists(ia_path(p,IA_DIR,L"car-key.txt")))return;
+ if(boot_stage_done>=BOOT_LOGS_MAX||(boot_stage_done&&GetTickCount()-boot_stage_at<BOOT_LOGS_GAP_MS)){blog("logs not staged (limit)",reason);return;}
+ boot_stage_done++;boot_stage_at=GetTickCount();why[0]=0;
+ blog(op_collect_logs_stage("GMarketBoot",reason,why)?"logs staged for the cloud upload":"log staging failed",why);}
 static void boot_auto_logs(const char*reason){W usb[300];char why[300];
+ boot_stage_logs(reason);
  if(!ia_isdir(ia_path(usb,IA_USB,0)))return;
- if(boot_logs_done>=BOOT_LOGS_MAX||(boot_logs_done&&GetTickCount()-boot_logs_at<BOOT_LOGS_GAP_MS)){blog("logs not copied (limit)",reason);return;}
- boot_logs_done++;boot_logs_at=GetTickCount();why[0]=0;
+ /* "user: ..." = the driver asked (RAM report, Send logs, a mirroring attempt it ended):
+  * up to 20 per boot, no gap. Automatic reasons keep BOOT_LOGS_MAX / BOOT_LOGS_GAP_MS. */
+ {static U32 user_done;int user=reason[0]=='u'&&reason[1]=='s'&&reason[2]=='e'&&reason[3]=='r'&&reason[4]==':';
+  if(user){if(user_done>=20){blog("logs not copied (limit)",reason);return;}user_done++;}
+  else{if(boot_logs_done>=BOOT_LOGS_MAX||(boot_logs_done&&GetTickCount()-boot_logs_at<BOOT_LOGS_GAP_MS)){blog("logs not copied (limit)",reason);return;}
+   boot_logs_done++;boot_logs_at=GetTickCount();}}
+ why[0]=0;
  blog(op_collect_logs("GMarketBoot",reason,why)?"logs copied to USB":"log copy failed",reason);}
 /* Freeze watchdog: G Market bumps a shared-memory counter on every UI tick
  * (ui/boot-health.c gm_heartbeat_poll). Stopped for BOOT_FREEZE_LOG_MS: copy
@@ -182,19 +251,75 @@ static void boot_auto_logs(const char*reason){W usb[300];char why[300];
 #define BOOT_FREEZE_KILL_MS 20000u
 #endif
 #define BOOT_FREEZE_EXIT 0x46525a45u     /* exit code given to a frozen G Market ("FRZE") */
-typedef struct{U32 magic,beat,page,tick,step;} BOOT_HEARTBEAT;
+typedef struct{U32 magic,beat,page,tick,step,msg,wparam,msg_tick,spare[8];} BOOT_HEARTBEAT;   /* 64 bytes, ui/boot-health.c */
 static BOOT_HEARTBEAT*boot_hb;static U32 boot_hb_beat,boot_hb_at,boot_hb_logged,boot_hb_seen;
 static void boot_heartbeat_open(void){H m;if(boot_hb)return;m=CreateFileMappingW(BAD,0,4,0,sizeof(BOOT_HEARTBEAT),L"AzeraGMarket.Heartbeat.v1");
  if(m)boot_hb=(BOOT_HEARTBEAT*)MapViewOfFile(m,2,0,0,sizeof(BOOT_HEARTBEAT));}
 static void boot_heartbeat_reset(void){boot_heartbeat_open();boot_hb_at=GetTickCount();boot_hb_logged=0;if(boot_hb){boot_hb->magic=0;boot_hb_beat=boot_hb->beat;}}   /* wait for the new UI's first beat */
+static char*boot_hex(char*o,U32 v){static const char h[]="0123456789abcdef";int k;for(k=0;k<8;k++)*o++=h[(v>>(28-4*k))&15];*o=0;return o;}
+/* exe name of a process id ("?" if unknown) */
+static void boot_proc_name(U32 pid,char*o){
+#ifndef IA_HOST_TEST
+ H s;IA_PROCENTRY p;int next;
+ ia_scat(o,"?");if(!pid||!ia_th_ready())return;
+ if(!(s=ia_th_snap(2,0))||s==BAD)return;
+ ia_mset(&p,0,sizeof p);p.size=sizeof p;next=ia_th_first(s,&p);
+ while(next){if(p.pid==pid){U32 i;for(i=0;p.exe[i]&&i<60;i++)o[i]=(char)p.exe[i];o[i]=0;break;}ia_mset(&p,0,sizeof p);p.size=sizeof p;next=ia_th_more(s,&p);}
+ ia_th_done(s);
+#else
+ (void)pid;ia_scat(o,"host");
+#endif
+}
 /* 1 = G Market was ended because it stayed frozen. */
+/* Where the frozen UI thread is. Read-only.
+ * - kernel context (CE returns the kernel frame when the thread is blocked in a
+ *   system call: a pc 0x8xxxxxxx means "waiting inside CE");
+ * - what G Market's message loop was dispatching (ui/boot-health.c spare[]);
+ * - a scan of 8 KB of its stack below the message loop for words that look like
+ *   return addresses into GMarket.exe (0x0001xxxx-0x001fxxxx) or CE DLLs
+ *   (0x40xxxxxx-0x41xxxxxx), listed deepest first as -offset:value. */
+static void boot_capture_ui(H child){
+#ifndef IA_HOST_TEST
+ static U32 ctx[128] __attribute__((aligned(8)));static U32 stk[128];char d[240],*o;U32 i,n,k,top,base,found=0;H t=boot_child_thread;
+ if(t&&SuspendThread(t)!=0xffffffffu){ia_mset(ctx,0,sizeof ctx);ctx[0]=0x43u;   /* CONTEXT_FULL (ARM) */
+  if(GetThreadContext(t,ctx)){o=ia_scat(d,"pc 0x");o=boot_hex(o,ctx[16]);o=ia_scat(o," lr 0x");o=boot_hex(o,ctx[15]);o=ia_scat(o," sp 0x");boot_hex(o,ctx[14]);blog("freeze regs",d);}
+  ResumeThread(t);}
+ if(!boot_hb||boot_hb->spare[0]!=0x53544b31u){blog("freeze where","no message-loop record (older G Market)");return;}
+ { int(*cls)(H,W*,int)=(void*)GetProcAddressW(GetModuleHandleW(L"coredll.dll"),L"GetClassNameW");W c[40];U32 x;
+   o=ia_scat(d,boot_hb->spare[5]?"inside DispatchMessage: msg 0x":"back in GetMessage; last dispatched msg 0x");o=boot_hex(o,boot_hb->spare[2]);o=ia_scat(o," hwnd 0x");o=boot_hex(o,boot_hb->spare[3]);
+   c[0]=0;if(cls&&cls((H)boot_hb->spare[3],c,39)>0){o=ia_scat(o," class ");for(x=0;c[x]&&x<39;x++)*o++=(char)c[x];*o=0;}
+   o=ia_scat(o,", started ms ago ");o=ia_utoa(o,GetTickCount()-boot_hb->spare[4]);
+   o=ia_scat(o,"; controller window ");o=ia_scat(o,(boot_hb->spare[6]&0x80000000u)?"BUSY with msg 0x":"idle, last msg 0x");o=boot_hex(o,boot_hb->spare[6]&0x7fffffffu);
+   o=ia_scat(o," ms ago ");ia_utoa(o,GetTickCount()-boot_hb->spare[7]);blog("freeze where",d);}
+ top=boot_hb->spare[1]&~3u;base=top-8192u;
+ o=ia_scat(d,"loop sp 0x");o=boot_hex(o,top);
+ for(k=0;k<8192u/sizeof stk&&found<60;k++){U32 at=base+k*sizeof stk;n=0;
+  if(!ReadProcessMemory(child,(const void*)at,stk,sizeof stk,&n)||!n)continue;
+  for(i=0;i<n/4&&found<60;i++){U32 v=stk[i];
+   if((v>=0x10000u&&v<0x200000u)||(v>=0x40000000u&&v<0x42000000u)){
+    if(found%6==0){if(found)blog("freeze stack",d);o=d;*o=0;}
+    o=ia_scat(o," -");o=ia_utoa(o,top-(at+i*4));o=ia_scat(o,":");o=boot_hex(o,v);found++;}}}
+ if(found)blog("freeze stack",d);else{o=ia_scat(d,"no code addresses read, error ");ia_utoa(o,GetLastError());blog("freeze stack",d);}
+#else
+ (void)child;
+#endif
+}
 static int boot_watch_heartbeat(H child){U32 now=GetTickCount(),stale;char r[120],*q;
  boot_heartbeat_open();if(!boot_hb||boot_hb->magic!=0x47484231u){boot_hb_at=now;return 0;}   /* UI not up yet */
  if(boot_hb->beat!=boot_hb_beat){if(!boot_hb_seen){boot_hb_seen=1;blog("G Market UI heartbeat","running (freeze watchdog armed)");}boot_hb_beat=boot_hb->beat;boot_hb_at=now;boot_hb_logged=0;return 0;}
  stale=now-boot_hb_at;
  if(stale>=BOOT_FREEZE_LOG_MS&&!boot_hb_logged){boot_hb_logged=1;q=ia_scat(r,"G Market not responding (screen frozen) on page ");q=ia_utoa(q,boot_hb->page);q=ia_scat(q,", step ");q=ia_utoa(q,boot_hb->step);
+  { char d[200],*o=d;U32 fpid=0;o=ia_scat(o,"last window message 0x");o=boot_hex(o,boot_hb->msg);o=ia_scat(o," wparam 0x");o=boot_hex(o,boot_hb->wparam);
+    o=ia_scat(o,", started ms ago ");o=ia_utoa(o,now-boot_hb->msg_tick);o=ia_scat(o,"; foreground window owner ");
+    
+#ifndef IA_HOST_TEST
+    {H fg=GetForegroundWindow();if(fg)GetWindowThreadProcessId(fg,&fpid);}
+#endif
+    boot_proc_name(fpid,o);blog("freeze detail",d);}
+  boot_capture_ui(child);
   blog("freeze",r);boot_auto_logs(r);}
- if(stale>=BOOT_FREEZE_KILL_MS){blog("freeze","ending the frozen G Market so it starts again");TerminateProcess(child,BOOT_FREEZE_EXIT);WaitForSingleObject(child,5000);return 1;}
+ if(stale>=BOOT_FREEZE_KILL_MS){boot_capture_ui(child);blog("freeze","ending the frozen G Market so it starts again");TerminateProcess(child,BOOT_FREEZE_EXIT);
+  if(WaitForSingleObject(child,30000)!=0)blog("freeze","G Market still has not ended 30 s after TerminateProcess");return 1;}
  return 0;}
 /* G Market's request file: one line, the reason. Read, removed, acted on. */
 static void boot_take_log_request(void){W p[300];static char t[260];int n=ia_read_small(ia_path(p,IA_DIR,L"collect-logs.txt"),t,sizeof t);
@@ -203,8 +328,10 @@ static void boot_take_log_request(void){W p[300];static char t[260];int n=ia_rea
 static W boot_args[512];          /* what UComH passed us: forwarded unchanged to the factory HGaMedia */
 static W boot_gm_args[540];       /* "/ucomh-media [args]": G Market runs as UComH's Media endpoint (runtime/ucomh-media.c) */
 static void boot_run_factory(const char*reason){W exe[300];H p;
+ bt_take_end();
+ if(boot_log_defer){boot_log_defer=0;boot_log_open();}   /* the race is over: write the buffered lines */
  if(boot_isv&&!boot_factory_closed){blog("leaving the factory HGaMedia running",reason);return;}   /* UComH started it and it is still there */
- blog("starting factory HGaMedia",reason);ia_path(exe,IA_FACTORY_AV,0);
+ blog("starting factory HGaMedia",reason);BT_SYS(exe,IA_FACTORY_AV,0);   /* real path also in the emulator build */
  p=boot_spawn(exe,!boot_isv&&boot_args[0]?boot_args:0);
  if(!p){blog("factory start FAILED","HGaMedia.exe could not be started");return;}
  if(boot_isv){CloseHandle(p);return;}                 /* nothing to supervise; exit so the ISV file is not held open */
@@ -237,7 +364,8 @@ int boot_main(void){W usb[300],app[300],*cmd;U32 quick_exits=0,quick_start=0,rou
    else{boot_run_factory("G Market did not start twice in a row (run GMarketSetup Repair)");return 0;}}
   /* ISV seat: close HGaMedia before it registers with UComH (see BOOT_FACTORY_SETTLE_MS),
    * so before the slower update/verification steps; those fall back to starting it again. */
-  if(boot_isv&&!boot_factory_closed&&!boot_close_factory())return 0;   /* HGaMedia keeps the seat */
+  if(boot_isv&&!boot_factory_closed&&!boot_close_factory()){boot_log_defer=0;boot_log_open();blog("log","on the USB stick");return 0;}   /* HGaMedia keeps the seat */
+  if(boot_log_defer){boot_log_defer=0;boot_log_open();blog("log","on the USB stick");}
   { char why[96];why[0]=0;W um[300];ia_path(um,IA_UPDATE,L"manifest.txt");
     if(ia_exists(um)){if(ia_apply_update(why)){boot_trial_set(1);blog("staged update applied",why);fails=0;}else blog("staged update not applied",why);}
     else if(boot_take_inbox())fails=0; }
@@ -245,15 +373,20 @@ int boot_main(void){W usb[300],app[300],*cmd;U32 quick_exits=0,quick_start=0,rou
    if(boot_trial()&&boot_rollback())continue;
    boot_pending_set(2);boot_run_factory("installed G Market failed verification");return 0;}
   boot_pending_set(fails+1);ia_path(app,IA_DIR,L"GMarket.exe");
+  if(boot_isv)bt_take_begin();   /* Bluetooth bridge (bt-bridge.h): before UComH starts HGaPcomH */
   child=boot_spawn(app,boot_gm_args);
   if(!child){blog("GMarket.exe start failed",0);continue;}
   started=GetTickCount();blog("GMarket.exe started",0);boot_heartbeat_reset();
-  for(;;){U32 r=WaitForSingleObject(child,2000);
-   boot_guard_factory();boot_take_log_request();
+  boot_net_register();
+  for(;;){U32 r=WaitForSingleObject(child,bt_state==BT_LOCKED?100u:bt_state==BT_STARTED?250u:2000u);
+   boot_guard_factory();boot_take_log_request();bt_take_poll();
    if(r!=0&&boot_watch_heartbeat(child))r=0;            /* frozen: ended, handled like an exit */
    if(!healthy&&!boot_pending_present()){healthy=1;boot_commit_trial();blog("G Market healthy",0);}
    if(r==0)break;}
   GetExitCodeProcess(child,&code);CloseHandle(child);
+  /* Information > "Open HGaMedia": G Market left open-factory.txt and closed itself. */
+  { W of[300];ia_path(of,IA_DIR,L"open-factory.txt");
+    if(boot_isv&&ia_exists(of)){ia_delete(of);boot_run_factory("switched from G Market (Information > Open HGaMedia)");return 0;}}
   { char c[16];ia_utoa(c,code);blog(healthy?"G Market exited":"G Market exited before it was healthy",c);}
   boot_take_log_request();
   if((!healthy||code>=0x80000000u)&&code!=BOOT_UPDATE_EXIT){char r[96],h[12],*q=r;U32 k;   /* a CE exception exit code is 0xCxxxxxxx */
@@ -267,7 +400,7 @@ int boot_main(void){W usb[300],app[300],*cmd;U32 quick_exits=0,quick_start=0,rou
    continue;}
   (void)started;                                 /* unhealthy: boot.pending stays, loop counts it */
  }
- boot_run_factory("too many restarts");return 0;}
+ boot_run_factory("too many restarts");return 0;}   /* boot_run_factory calls bt_take_end */
 
 #ifndef IA_HOST_TEST
 /* CE starts the thread with SP 4-aligned; the code below needs 8 for 64-bit locals. */

@@ -23,12 +23,18 @@ static volatile unsigned stopping;static unsigned client_prefix;
 static bool framed;
 static ip4_addr_t offered_dns;
 
+/* 2.0.16: ip_napt_enable_no(n,0) frees the NAT tables unconditionally and
+   lwIP's mem_free(NULL) asserts, so disabling NAT that was never enabled (Wi-Fi
+   online before the car's PPP link is up) restarted the board (tiT panic,
+   ip4_napt.c ip_napt_deinit). NAT is disabled only while this owner enabled it. */
+static bool napt_on;
+static void napt_off(void){if(napt_on){ip_napt_enable_no(iface.num,0);napt_on=false;}}
 static void fault(unsigned code){portENTER_CRITICAL(&guard);au_fault(&stream,code);portEXIT_CRITICAL(&guard);}
 static void route(void){bool enable;int ok;
  portENTER_CRITICAL(&guard);enable=wifi_online&&stream.state==AU_LINKED&&!stopping&&netif_is_up(&iface)&&netif_is_link_up(&iface);portEXIT_CRITICAL(&guard);
  /* SDK's pointer API refuses DOWN interfaces, even when disabling. The
     index API also clears NAT after an unexpected PPP link-down callback. */
- if(pcb){if(enable)ok=ip_napt_enable_netif(&iface,1);else{ip_napt_enable_no(iface.num,0);ok=1;}}else ok=0;
+ if(pcb){if(enable){ok=ip_napt_enable_netif(&iface,1);if(ok)napt_on=true;}else{napt_off();ok=1;}}else{napt_on=false;ok=0;}   /* PPP netif gone: nothing to disable */
  portENTER_CRITICAL(&guard);stream.flags=wifi_online?AU_WIFI:0;if(enable&&ok&&wifi_online&&stream.state==AU_LINKED)stream.flags|=AU_NAPT;portEXIT_CRITICAL(&guard);
 }
 static u32_t output(ppp_pcb*p,const void*data,u32_t n,void*arg){int ok;(void)p;(void)arg;
@@ -51,7 +57,7 @@ static void core(void*arg){unsigned op=(unsigned)(uintptr_t)arg;ip4_addr_t local
    else{portENTER_CRITICAL(&guard);if(stream.state==AU_STARTING)stream.state=AU_LISTENING;portEXIT_CRITICAL(&guard);}
   }
  }else if(op==AU_STOP){
-  if(pcb){ip_napt_enable_no(iface.num,0);if(pcb->phase!=PPP_PHASE_DEAD)ppp_close(pcb,1);
+  if(pcb){napt_off();if(pcb->phase!=PPP_PHASE_DEAD)ppp_close(pcb,1);
    if(pcb->phase==PPP_PHASE_DEAD&&ppp_free(pcb)==ERR_OK){pcb=0;core_idle=true;}}
   else core_idle=true;
  }else route();

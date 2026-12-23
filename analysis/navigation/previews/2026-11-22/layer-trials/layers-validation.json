@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "frames": [
+    {
+      "scene": 0,
+      "style": "Illustrated baseline",
+      "sha256": "b65363b5297ed3b6363b444b2d463d08486a477fc8557debb680084f1982f974",
+      "routePixels": 2460
+    },
+    {
+      "scene": 0,
+      "style": "Clean daylight",
+      "sha256": "4aa7af5443513665219df1e4187cc4d1b323a579a08cb001cd353ae4de408114",
+      "routePixels": 1843
+    },
+    {
+      "scene": 0,
+      "style": "Night / depth layers",
+      "sha256": "2468b03232385c567e0dce2d16d1b3de4f23381810b81f59dd08868785864cfc",
+      "routePixels": 1843
+    },
+    {
+      "scene": 0,
+      "style": "Cached aerial hybrid",
+      "sha256": "bfc10c34d1034bf43efe3f7545efe2170f148e78ba17ae31f85123e618edad31",
+      "routePixels": 1843
+    },
+    {
+      "scene": 1,
+      "style": "Illustrated baseline",
+      "sha256": "7b2a8af1b3e85a78b85b86142b5482e6659e2dcfd4eaa1f57abcf9c70b490888",
+      "routePixels": 943
+    },
+    {
+      "scene": 1,
+      "style": "Clean daylight",
+      "sha256": "c6660f03ed8b42fe3d69bc81b18c55756aba355d62a6d5a1c8dea4051ecd9af3",
+      "routePixels": 1201
+    },
+    {
+      "scene": 1,
+      "style": "Night / depth layers",
+      "sha256": "504a6838a537d4e53e7e83b3c36f205344440098017b6aadb6ae41a828c23709",
+      "routePixels": 1201
+    },
+    {
+      "scene": 1,
+      "style": "Cached aerial hybrid",
+      "sha256": "c6660f03ed8b42fe3d69bc81b18c55756aba355d62a6d5a1c8dea4051ecd9af3",
+      "routePixels": 1201
+    }
+  ],
+  "sourceSHA256": {
+    "ui/nav-theme.c": "2a69e950aff041b48f92592f8a0b6026d2932125a1efd0a2b43f9a22b4a9cd66",
+    "ui/nav-aerial.c": "9a9ee8c5fad82f74dec4c96511834bf5aaf3f0196b0423ffddaef62e028f365a",
+    "ui/nav-map.c": "4e26ae866525745c08c0acc8a2f06e8f258e7eaee445af4ac6a7dbbdc7f9de1b",
+    "ui/nav-route.c": "363bebbe7316386d01a21e125054f1ce76253f030c1548c0a8dc16cd7de955e1",
+    "ui/nav-surfaces.c": "80983eff1c27b2372801f4ddcc2d50712e7f6c07b86a6001854df44b64e916b9",
+    "ui/nav-scenery.c": "9843cd5fa8d78606eddddf6d7f41eb223cafaa0884251606f63b6b9b4257012a",
+    "ui/nav-road-text.c": "553eb5a367772deb540820df2102d1e0b74976a9b883096820395da48b54ac0b",
+    "ui/nav-art.c": "6ed1772cb7708ba86036cb75fdb550ea10e5be7e1353145434137273eb71cdfc",
+    "ui/nav-controls.c": "5ba208b71370dd48acc6100425e3b1edaa8f537310a4e189783a6d437ed6e2de",
+    "ui/nav-destination.c": "d54d333f82dba2f9fd022ceebfb1002967212dbd458a005c4da838368b211094",
+    "ui/nav-turn-icon.c": "906f88e30629a71d492287b5280945eebaca26b71f260243d1e57458bb2517f6",
+    "ui/pages.c": "8b0182662cb4816223b55bd91354b5ac40017c4c778d49aa7834b10f5d008d7d",
+    "assets/navigation-slim/packed.h": "3f9ae3725790de418b619c272c8263ed1396d6141a081eb839975169a07981f2",
+    "tests/nav-layer-trial-host.c": "79c6ce1a9f1f4f2a62281708ba543f545821a89fdd6eeff7d271b66fcc7217cb",
+    "tests/nav-drive-host.c": "568761919f70b3c3c3cdf0a3e013021185e7af92b5f56f18730fbe07f7af97a7"
+  },
+  "checks": [
+    "Four real renderer profiles on the same Fort Gordon route position",
+    "Three vector styles on the same Midtown destination approach",
+    "Active route remains present in all eight frames",
+    "Cached aerial is used in coverage and falls back to daylight outside coverage"
+  ],
+  "defaultStyle": "Clean daylight",
+  "physicalHeadunitTested": false,
+  "imagery": {
+    "source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-82.1423%2C33.4048%2C-82.1290%2C33.4156&bboxSR=4326&imageSR=4326&size=2048%2C1660&format=jpg&f=pjson&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A+%22NaturalColor%22%7D",
+    "service": "USGS The National Map / USDA NAIP orthoimagery",
+    "extent": {
+      "xmin": -82.14231216867469,
+      "ymin": 33.4048,
+      "xmax": -82.1289878313253,
+      "ymax": 33.4156,
+      "spatialReference": {
+        "wkid": 4326,
+        "latestWkid": 4326
+      }
+    },
+    "width": 2048,
+    "height": 1660,
+    "format": "AZAR RGB565 little endian, north-to-south rows",
+    "bytes": 6799384,
+    "sha256": "37e5e79be03085a096c84acb7e24b1619965369e197d1f74da4d5a0a49cbc9cd",
+    "limitations": "Bounded historical imagery trial; source date varies. No network is used by the navigation renderer."
+  }
+}

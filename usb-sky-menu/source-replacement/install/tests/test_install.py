@@ -80,12 +80,12 @@ def run(r, timeout=90):
     env = dict(os.environ, FAKE_ROOT=str(r))
     p = subprocess.run([str(boot), str(r)], env=env, capture_output=True, text=True, timeout=timeout)
     runs = (r / 'runs.log').read_text().split('\n') if (r / 'runs.log').exists() else []
-    return [x for x in runs if x], (r / 'DiskA3/GMarketRecovery/boot.log').read_text(errors='replace') if (r / 'DiskA3/GMarketRecovery/boot.log').exists() else ''
+    return [x for x in runs if x], (r / 'DiskB/GMarketLogs/boot.log').read_text(errors='replace') if (r / 'DiskB/GMarketLogs/boot.log').exists() else ''
 
 # The launcher is built with the repo's real public key; rebuild a test variant with the test key.
 test_inc = OUT / 'inc'; test_inc.mkdir()
 (test_inc / 'update-key.h').write_text(make_update.public_header(PUB))
-for h in ('common.h', 'update.h', 'isv.h', 'ops-logs.h', 'ops-startup.h', 'syscfg.h', 'boot.c'): shutil.copy(INSTALL / h, test_inc)
+for h in ('common.h', 'update.h', 'isv.h', 'ops-logs.h', 'bt-bridge.h', 'net-bridge.h', 'ops-startup.h', 'syscfg.h', 'boot.c'): shutil.copy(INSTALL / h, test_inc)
 (test_inc / 'boot_host.c').write_text((HERE / 'boot_host.c').read_text().replace('../boot.c', 'boot.c'))
 boot = cc([test_inc / 'boot_host.c'], BIN / 'boot_test_key.exe')
 
@@ -117,6 +117,11 @@ check('frozen G Market is ended and started again (not left frozen)', runs[:2] =
 r = layout('nousb', 'crash'); shutil.rmtree(r / 'DiskB'); runs, log = run(r)
 check('no USB stick: nothing copied, no error', 'logs copied' not in log and 'log copy failed' not in log, log[-300:])
 
+r = layout('stage', 'crash'); (r / 'DiskA3/GMarket/car-key.txt').write_text('ab' * 32 + '\r\n'); runs, log = run(r)
+st = r / 'DiskA3/GMarket/logstage'
+check('with a car key, a crash also stages the logs for the cloud upload', (st / 'ready.txt').exists() and (st / 'state.txt').exists() and 'logs staged for the cloud upload' in log, log[-500:])
+check('car-key.txt is never copied with the logs (stage or USB)', not [f for f in list(st.glob('*')) + list((r / 'DiskB/GMarketLogs').glob('*')) if 'car-key' in f.name.lower()])
+
 r = layout('corrupt'); (r / 'DiskA3/GMarket/GMarket.exe').write_bytes(app1.read_bytes() + b'x'); runs, log = run(r)
 check('corrupted GMarket.exe is never run (factory instead)', runs == ['factory f factory'], runs)
 
@@ -134,6 +139,11 @@ check('bundle signed by another key rejected', runs[:1] == ['app 1 healthy'] and
 
 r = layout('selfreplace'); bundle(r / 'DiskA3/GMarketInbox/v2.azup', '2', [('GMarketBoot.exe', b'MZ evil')]); runs, log = run(r)
 check('bundle that targets GMarketBoot.exe rejected', runs[:1] == ['app 1 healthy'] and 'GMarketBoot' in log, log[-300:])
+
+r = layout('downgrade'); (r / 'DiskA3/GMarket/manifest.txt').write_bytes(man('1.10', [('GMarket.exe', app1.read_bytes()), ('behavior.txt', b'healthy')]))
+bundle(r / 'DiskA3/GMarketInbox/v19.azup', '1.9', [('GMarket.exe', app2.read_bytes())]); runs, log = run(r)
+check('older signed bundle (1.9 < installed 1.10) refused; installed version runs', runs[:1] == ['app 1 healthy'] and (r / 'DiskA3/GMarketInbox/v19.azup.rejected').exists() and 'downgrade refused' in log, (runs, log[-400:]))
+check('refused downgrade left the installed manifest alone', 'version=1.10' in (r / 'DiskA3/GMarket/manifest.txt').read_text())
 
 r = layout('badupdate'); bundle(r / 'DiskA3/GMarketInbox/v2.azup', '2', [('GMarket.exe', app2.read_bytes()), ('behavior.txt', b'crash')]); runs, log = run(r)
 check('crashing update rolled back to the previous version', runs[:3] == ['app 2 crash', 'app 2 crash', 'app 1 healthy'], (runs, log[-900:]))
@@ -166,7 +176,7 @@ def run_isv(r, timeout=90):
     isv = r / 'DiskA3/Isv'; isv.mkdir(parents=True, exist_ok=True); shutil.copy(boot, isv / 'MatWindowsCE_ha.exe')
     p = subprocess.run([str(isv / 'MatWindowsCE_ha.exe'), str(r)], env=dict(os.environ, FAKE_ROOT=str(r)), capture_output=True, text=True, timeout=timeout)
     runs = [x for x in (r / 'runs.log').read_text().split('\n') if x and not x.startswith('hga ')] if (r / 'runs.log').exists() else []
-    return runs, (r / 'DiskA3/GMarketRecovery/boot.log').read_text(errors='replace') if (r / 'DiskA3/GMarketRecovery/boot.log').exists() else ''
+    return runs, (r / 'DiskB/GMarketLogs/boot.log').read_text(errors='replace') if (r / 'DiskB/GMarketLogs/boot.log').exists() else ''
 def gone(p, wait=3.0):
     t = time.time()
     while p.poll() is None and time.time() - t < wait: time.sleep(0.1)
@@ -210,6 +220,10 @@ FACTORY_CFG = ROOT / 'My Device/DiskA/application/systemCfg.xml'
 for src, args in (('syscfg_host.c', [str(FACTORY_CFG)]), ('startup_host.c', None), ('files_host.c', None), ('isv_host.c', None)):
     exe = cc([HERE / src], BIN / src.replace('.c', '.exe'), extra=['-luser32'])
     root = OUT / ('root-' + src[:-2]); root.mkdir()
+    if src == 'isv_host.c':   # the car's own factory Bluetooth files, for Setup's bridge install (bt-bridge.h)
+        bt = root / 'DiskA/Application/BT'; bt.mkdir(parents=True)
+        for f in (ROOT / 'My Device/DiskA/application/BT').iterdir():
+            if f.is_file() and f.suffix.lower() != '.gcf': shutil.copyfile(f, bt / f.name)
     argv = [str(exe)] + (args if args else [str(root)] + ([str(FACTORY_CFG)] if src == 'startup_host.c' else []))
     r = subprocess.run(argv, capture_output=True, text=True)
     for line in r.stdout.splitlines():

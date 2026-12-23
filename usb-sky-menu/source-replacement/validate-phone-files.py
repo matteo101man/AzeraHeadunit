@@ -141,13 +141,12 @@ def lost_link():
   else:assert 'delete-partial' in x.calls,(fault,x.calls,x.replies)
 check('Epoch/disconnect and inactivity cancel partials; wrong mailbox identity and stale heartbeats cannot write files',lost_link)
 def ui():
- x=Inbox();x.set('gm_page',2);x.touch(100,270);assert x.word('gm_page')==14
- assert not x.jobs and 'Receiving is off' in x.paint()
- x.touch(100,370);assert len(x.jobs)==1 and x.call('gm_files_drained')==0
- x.touch(580,310);assert x.wide(x.word('gm_files_root'))=='\\DiskA3\\GMarketInbox'
- x.call('gm_files_close');assert x.stopped
- assert x.call('gm_files_drained')==0
-check('Large Phone/File transfers UI requires explicit enable; close signals worker and stays pending until terminal join',ui)
+ # 1.9.9: Phone > Files opens the merged Files page on the Phone source, which starts the receiver;
+ # switching source (tap the path bar) stops it again.
+ x=Inbox();x.set('gm_page',2);x.touch(200,190);assert x.word('gm_page')==23 and x.word('gm_fx_source')==2
+ assert x.word('gm_files_thread'),'receiver not started'
+ x.set('gm_fx_thread',0);x.touch(200,72);assert x.word('gm_fx_source')==0 and x.stopped   # (listing worker finished)
+check('Phone > Files opens the merged Files page on the Phone source with the receiver on; switching source stops it',ui)
 report={'passed':True,'compiledARM':True,'checks':len(cases),'cases':cases,'source_sha256':base.pins,
         'scope':'Integrated production ARM UI/worker, real shared framing and streaming receiver; USB/BLE, filesystem and scheduler boundaries are simulated',
         'physicalBluetoothTested':False,'nativeCEFileStorageTested':False}

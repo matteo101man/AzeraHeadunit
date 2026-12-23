@@ -33,7 +33,7 @@ with (BUILD/'collector.elf').open('rb') as f:
  e=ELFFile(f);symbols={s.name:s['st_value'] for s in e.get_section_by_name('.symtab').iter_symbols()};sections=[(s['sh_addr'],s.data()) for s in e.iter_sections() if s['sh_flags']&2 and s['sh_type']!='SHT_NOBITS']
 class UI:
  def __init__(self,available=False,fault=None):
-  self.u=Uc(UC_ARCH_ARM,UC_MODE_ARM);self.u.mem_map(0x10000,0x500000);self.u.mem_map(0x700000,0x200000)
+  self.u=Uc(UC_ARCH_ARM,UC_MODE_ARM);self.u.mem_map(0x10000,0x6f0000);self.u.mem_map(0x700000,0x200000)   # app image + statics up to 0x700000 (cloud features grew .bss past 0x510000)
   for addr,data in sections:self.u.mem_write(addr,data)
   self.available=available;self.fault=fault;self.clock=10000;self.jobs={};self.next_handle=100;self.packets=[];self.labels=[];self.icons=[];self.closed=[];self.state={0:1,1:1,2:255,5:1,6:1,7:0,8:1,10:0x1234,19:0,20:1,21:0}
   self.gdi_next=1000;self.gdi_ptr=0x7b0000;self.gdi_selected={};self.gdi_bitmaps={};self.gdi_headers=[];self.gdi_deleted=[]
@@ -61,7 +61,8 @@ class UI:
   elif name=='SetDIBitsToDevice':self.icons.append((a[1],a[2],a[3],self.words(sp,1)[0]));r=self.words(sp,5)[4]
   elif name=='CreateCompatibleDC':self.gdi_next+=1;r=self.gdi_next
   elif name=='CreateCompatibleBitmap':self.gdi_next+=1;r=self.gdi_next  # navigation bar cache (pages.c)
-  elif name=='BitBlt':r=1
+  elif name in ('CreatePen','CreateSolidBrush'):self.gdi_next+=1;r=self.gdi_next
+  elif name in ('BitBlt','Polyline','Polygon'):r=1
   elif name=='GetWindowThreadProcessId':r=0  # window/process query used by later UI pages; not part of these checks
   elif name in ('CreateFileMappingW','MapViewOfFile','GetModuleFileNameW','CreateProcessW'):r=0  # helper processes (music, video) unavailable in this harness
   elif name=='FindFirstFileW':r=0xffffffff  # update-inbox check (ui/boot-health.c); no inbox in this harness
@@ -94,6 +95,9 @@ class UI:
    self.put(out,value);r=int(self.fault!='timeout')
   elif name=='label':
    tail=self.words(sp,5);self.labels.append((self.wide(a[1]),a[2],a[3],tail[0],tail[1]));r=0
+  elif name=='RegOpenKeyExW':r=2   # 2.0.17 Settings 'Radio view' tile: no saved value (globe)
+  elif name=='LoadLibraryW':r=0   # 2.0.20 GPS reader (ui/gps-feed.c): no toolhelp.dll here, so 'GPS: no process list'
+  elif name=='GetFileAttributesW':r=0xffffffff   # 2.0.20 GPS log: no stick, no file
   elif name in ('shape','icon_poly','logline','bluetooth_menu_background'):pass
   else:raise AssertionError('Unexpected CE boundary '+name)
   self.ret(r)
@@ -116,17 +120,18 @@ class UI:
 cases=[]
 def check(label,fn):fn();cases.append(label)
 def routes():
- for point,page in [((200,108),1),((585,108),0),((200,190),3),((585,190),2)]:
+ for point,page in [((200,108),3),((585,108),2)]:   # 1.9.9: Contacts, Calls (pairing lives on the Bluetooth page)
   x=UI();x.set('gm_page',2);x.touch(*point);assert x.word('bt_menu_open') and x.word('bt_menu_page')==page
   text=x.paint();assert 'Phone' in text and len(x.icons)>=5
   for _,xx,yy,w,h in x.labels:assert xx>=0 and yy>=0 and xx+w<=800 and yy+h<=480
   x.touch(102,438);assert x.word('gm_page')==0 and not x.word('bt_menu_open')
- # Sources > Bluetooth (left column, third row) opens the car-source page for Bluetooth audio (mode 0x20).
- x=UI();x.set('gm_page',1);x.touch(200,272);assert x.word('gm_page')==24 and x.word('gm_cs_mode')==0x20
-check('All four Phone hub tiles route the full menu, Sources Bluetooth opens Bluetooth audio; footer remains usable and label bounds fit',routes)
+ # Sources > Bluetooth (3x3 grid tile 4: row 1, col 1) opens the car-source page for Bluetooth audio (mode 0x20).
+ x=UI();x.set('gm_page',1);x.touch(400,224);assert x.word('gm_page')==2 and x.word('bt_menu_open') and x.word('bt_menu_page')==1 and x.word('gm_bt_return')==1 and x.word('gm_cs_mode')==0x20   # devices page; car still asked for Bluetooth audio
+ x.touch(670,44);assert x.word('gm_page')==1 and not x.word('bt_menu_open')   # close returns to Sources
+check('The Contacts and Calls Phone hub tiles route the full menu, Sources Bluetooth opens the Bluetooth devices page (and asks for Bluetooth audio), closing returns to Sources; footer remains usable and label bounds fit',routes)
 def draft():
  # Manual dialing removed (2026-11-15): the Calls page has no keypad; numbers come from Contacts.
- x=UI();x.set('gm_page',2);x.touch(585,190);x.finish();assert not x.word('bt_owner_thread')
+ x=UI();x.set('gm_page',2);x.touch(585,108);x.finish();assert not x.word('bt_owner_thread')
  for point in [(165,244),(247,244),(329,244),(165,358),(455,358),(595,358)]:x.touch(*point)  # former keypad/Delete/+ spots (centred)
  assert x.wide(symbols['bt_dial_display'])=='' and not x.packets
  text=x.paint();assert 'Choose a contact to call' in text and not any(l[0] in ('1','2','3','Delete','+') for l in x.labels)
@@ -136,6 +141,7 @@ check('Calls page has no manual keypad; explicit Call remains blocked without IP
 def mutations():
  for state in (255,4,0,1):
   x=UI(True);x.connected();x.set('bt_call_ready',1);x.set('bt_call_state',state);x.set('bt_call_at',x.clock);x.set('bt_owner_snapshot_ready',1);x.set('bt_owner_snapshot_at',x.clock)
+  x.set('bt_owner_available',0)   # no bridge endpoint (factory btNeoP): no control
   assert x.call('gm_ui_bt_control_ready')==0
   before=len(x.packets)
   for op in range(1,16):
@@ -144,10 +150,18 @@ def mutations():
   for fn,args in [('bluetooth_owner_play',(0,)),('bluetooth_owner_play',(1,)),('bluetooth_owner_transport',(0,)),('bluetooth_owner_transport',(1,)),('bluetooth_owner_manage',(8,0)),('bluetooth_owner_call',(10,0)),('bluetooth_owner_call',(11,0)),('bluetooth_owner_call',(12,ord('2'))),('bluetooth_owner_call',(13,0)),('bluetooth_owner_call',(14,0)),('bluetooth_select_source',())]:x.call(fn,*args)
   assert len(x.packets)==before and x.call('bluetooth_standalone_idle')==0
   if state==1:assert 'switching unsupported' in x.wide(x.call('bluetooth_call_text'))
-check('Unmanaged connected idle/incoming/active/held endpoint never enables any AB mutation or legacy source request',mutations)
+check('Without the bridge endpoint (factory btNeoP), connected idle/incoming/active/held state never enables any AB mutation or legacy source request',mutations)
+def bridge_grants():
+ # install/bt-bridge.h: AzeraBtOwnerBridge1 exists only in the bridge btNeoP, so an answered PING is the managed backend
+ x=UI(True);x.connected();assert x.call('gm_ui_bt_control_ready')==1
+ before=len(x.packets);x.call('bluetooth_owner_start',8)   # the gate gm_ui_bt_control_ready() guards (car-link/reverse/voice idle checks sit above it)
+ assert x.word('bt_owner_thread'),x.word('bt_owner_result')
+ x.finish()
+ assert any(pk[4]==8 for pk in x.packets[before:]),x.packets[before:]
+check('Bridge endpoint (answered PING) enables control: DISCOVERABLE (op 8) is sent to the bridge',bridge_grants)
 def touched_controls():
  for state in (255,4,0):
-  x=UI(True);x.connected();x.set('gm_page',2);x.set('bt_menu_open',1);x.set('bt_menu_page',2)
+  x=UI(True);x.connected();x.set('bt_owner_available',0);x.set('gm_page',2);x.set('bt_menu_open',1);x.set('bt_menu_page',2)
   x.set('bt_call_ready',1);x.set('bt_call_state',state);x.set('bt_call_at',x.clock)
   before=len(x.packets)
   # Bluetooth dialog is centred: screen x = layout x - 105 (GM_BT_SHIFT)
@@ -157,7 +171,7 @@ def touched_controls():
   x.set('bt_menu_page',0)
   for point in [(195,325),(385,325),(585,325),(205,285),(395,285),(605,285)]:x.touch(*point)
   assert len(x.packets)==before and not x.word('bt_owner_thread')
-check('Actual call/music touch paths remain mutation-free for unmanaged idle/incoming/active service',touched_controls)
+check('Actual call/music touch paths remain mutation-free without the bridge endpoint (idle/incoming/active)',touched_controls)
 def readonly_faults():
  for field,value in [(8,6),(7,1),(7,6)]:
   x=UI(True);x.state[field]=value;x.call('bluetooth_owner_start',1003);x.finish()

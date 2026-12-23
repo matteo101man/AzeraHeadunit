@@ -24,8 +24,11 @@ typedef struct{
 /* Parse a whole file already in memory. Returns 1 when at least one line of
  * timed lyrics was found. Never reads past n. */
 int kl_parse(KL_SONG*s,const unsigned char*text,unsigned n,int kind_hint);
-/* Index of the line to show at time t (ms): the current one, or the next one
- * during a gap; -1 before the first. */
+/* Index of the line to show at time t (ms) with configurable pre-entry lead-in
+ * (lead_ms) and post-end hold (hold_ms). Returns -1 before the first line's
+ * lead-in window, during instrumental gaps, and after the final line's hold. */
+int kl_line_at_ex(const KL_SONG*s,unsigned t,unsigned lead_ms,unsigned hold_ms);
+/* Karaoke default: kl_line_at_ex(s, t, 2500u, 300u). */
 int kl_line_at(const KL_SONG*s,unsigned t);
 /* How much of syllable i is sung at time t, 0..256 (for the colour wipe). */
 int kl_syl_progress(const KL_SONG*s,unsigned i,unsigned t);
