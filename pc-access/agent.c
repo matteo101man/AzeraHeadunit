@@ -12,7 +12,10 @@ extern int BitBlt(void*,int,int,int,int,void*,int,int,uint32_t);
 extern int GetSystemMetrics(int);
 extern void mouse_event(uint32_t,uint32_t,uint32_t,uint32_t,uint32_t);
 extern void keybd_event(uint8_t,uint8_t,uint32_t,uint32_t);
+extern int CreateProcessW(const uint16_t*,const uint16_t*,void*,void*,int,uint32_t,void*,const uint16_t*,void*,void*);
+extern int CloseHandle(void*);
 extern uint32_t GetLastError(void);
+typedef struct {void*process,*thread;uint32_t pid,tid;} PC_PROCINFO;
 typedef struct {uint32_t size;int32_t width,height;uint16_t planes,bits;uint32_t compression,bytes;int32_t x,y;uint32_t used,important,masks[3];} PC_BITMAP;
 static uint32_t pa_get(const uint8_t*p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
 static void pa_put(uint8_t*p,uint32_t n){uint32_t i;for(i=0;i<4;i++)p[i]=(uint8_t)(n>>(8*i));}
@@ -56,6 +59,14 @@ uint32_t azpc_dispatch(AZPC_AGENT*a,const uint8_t*in,uint32_t n,uint8_t*out,uint
   }else if(k==2&&flags<=1&&x>0&&x<256&&y==0){if(flags&&!a->keys[x]){keybd_event((uint8_t)x,0,0,0);a->keys[x]=1;}if(!flags&&a->keys[x]){keybd_event((uint8_t)x,0,2,0);a->keys[x]=0;}status=0;}break;
  case AZPC_RELEASE:if(n==8){pa_release(a);status=0;}break;
  case AZPC_CLOSE:if(n==8)status=azpc_agent_close(a);break;
+ case AZPC_EXEC:if(n>=16){uint32_t alen=pa_get(in+8),rlen;const uint16_t*app=0,*arg=0;PC_PROCINFO pi={0};
+  if(alen>n-12)break;app=pa_path(in+12,alen);if(!app)break;rlen=n-12-alen;
+  if(rlen){arg=pa_path(in+12+alen,rlen);if(!arg)break;}
+  if(CreateProcessW(app,arg,0,0,0,0,0,0,0,&pi)){
+   if(pi.process)CloseHandle(pi.process);if(pi.thread)CloseHandle(pi.thread);
+   pa_put(out+16,pi.pid);pa_put(out+20,pi.tid);extra=8;status=0;
+  }else{status=AZPC_IO;a->files.os_error=GetLastError();}
+ }break;
  default:break;
  }pa_put(out+8,status);if(status==AZPC_IO)pa_put(out+12,a->files.os_error?a->files.os_error:GetLastError());*bytes=16+extra;return 0;
 }

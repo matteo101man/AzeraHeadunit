@@ -47,11 +47,12 @@ uint32_t azpc_files_read(AZPC_FILES*c,const uint16_t*p,uint64_t offset,uint8_t*o
  if(!CloseHandle(c->file)){azpc_zero(out,cap);return azpc_error(c);}c->file=0;if(!ok){azpc_zero(out,cap);c->os_error=error;return AZPC_IO;}*bytes=got;return 0;}
 uint32_t azpc_upload_begin(AZPC_FILES*c,const uint16_t*p,uint64_t expected,uint32_t token){static const uint16_t suffix[]={'.','a','z','p','c','-',0};static const uint16_t ending[]={'.','t','m','p',0};uint32_t n,i,d,attr;
  if(!c||!token||!azpc_path_valid(p)||azpc_len(p)<2)return AZPC_INVALID;if(!azpc_idle(c))return AZPC_BUSY;if(!azpc_plain_path(p))return AZPC_INVALID;
- attr=GetFileAttributesW(p);if(attr!=0xffffffffu)return AZPC_EXISTS;c->os_error=0;azpc_copy(c->final,p);azpc_copy(c->temporary,p);n=azpc_len(p);for(i=0;suffix[i];i++)c->temporary[n++]=suffix[i];for(i=0;i<8;i++){d=(token>>((7-i)*4))&15;c->temporary[n++]=(uint16_t)(d<10?'0'+d:'a'+d-10);}for(i=0;ending[i];i++)c->temporary[n++]=ending[i];c->temporary[n]=0;
+ attr=GetFileAttributesW(p);if(attr!=0xffffffffu&&(attr&0x10u))return AZPC_IO;c->os_error=0;azpc_copy(c->final,p);azpc_copy(c->temporary,p);n=azpc_len(p);for(i=0;suffix[i];i++)c->temporary[n++]=suffix[i];for(i=0;i<8;i++){d=(token>>((7-i)*4))&15;c->temporary[n++]=(uint16_t)(d<10?'0'+d:'a'+d-10);}for(i=0;ending[i];i++)c->temporary[n++]=ending[i];c->temporary[n]=0;
  c->file=CreateFileW(c->temporary,0x40000000u,0,0,1,0,0);if(c->file==(AZPC_H)0xffffffffu){c->file=0;azpc_zero(c->final,sizeof c->final);azpc_zero(c->temporary,sizeof c->temporary);return azpc_error(c);}
  c->upload=1;c->token=token;c->expected=expected;c->written=0;return 0;}
 uint32_t azpc_upload_write(AZPC_FILES*c,uint32_t token,const uint8_t*p,uint32_t n){uint32_t got=0;if(!c||!token||c->token!=token||c->upload!=1||!c->file||(!p&&n)||n>32768)return AZPC_INVALID;if(n>c->expected-c->written)return AZPC_LIMIT;if(!n)return 0;
  if(!WriteFile(c->file,p,n,&got,0)||got!=n){c->upload=3;return azpc_error(c);}c->written+=n;return 0;}
 uint32_t azpc_upload_commit(AZPC_FILES*c,uint32_t token){if(!c||!token||token!=c->token||!c->upload||c->upload==3)return AZPC_INVALID;if(c->written!=c->expected)return AZPC_LIMIT;
  if(c->upload==1){if(!FlushFileBuffers(c->file))return azpc_error(c);if(!CloseHandle(c->file)){c->upload=3;return azpc_error(c);}c->file=0;c->upload=2;}
+ if(GetFileAttributesW(c->final)!=0xffffffffu){if(!DeleteFileW(c->final))return azpc_error(c);}
  if(!MoveFileW(c->temporary,c->final))return azpc_error(c);azpc_zero(c,sizeof(*c));return 0;}

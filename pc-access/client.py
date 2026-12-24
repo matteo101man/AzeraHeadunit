@@ -108,6 +108,14 @@ class Client:
     def pointer(self, flags, x, y):self.call(9,struct.pack('<IIII',1,flags,x,y))
     def key(self, down, vk):self.call(9,struct.pack('<IIII',2,int(down),vk,0))
     def release(self):self.call(10)
+    def exec(self, app, args=''):
+        app_b = path_bytes(app)
+        arg_b = path_bytes(args) if args else b''
+        raw = self.call(12, struct.pack('<I', len(app_b)) + app_b + arg_b)
+        if len(raw) != 8:
+            raise ValueError('Invalid exec response')
+        pid, tid = struct.unpack('<II', raw)
+        return dict(pid=pid, tid=tid)
     def close(self):
         try:self.call(11)
         finally:self.channel.close()
