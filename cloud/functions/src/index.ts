@@ -8,6 +8,15 @@ import { HttpError, authCar, rateLimit, kv, sha256 } from "./guard";
 import * as F from "./features";
 import { STATIONS_MAX, radioCountries, radioStations, stationLine } from "./radio";
 import { chat } from "./chat";
+import {
+  buildOpenApi,
+  claimNextCommand,
+  enqueueCommand,
+  getCommand,
+  handleMcpRequest,
+  listCommands,
+  submitCommandResult,
+} from "./remote";
 
 initializeApp();
 const OPENAI = defineSecret("OPENAI_API_KEY");
@@ -43,9 +52,16 @@ export const api = onRequest({ region: "us-central1", maxInstances: 2, concurren
   const route = r.path.replace(/^\/api/, "").replace(/\/+$/, "") || "/";
   const ep = route.split("/")[1] || "";
   try {
-    const car = await authCar(String(r.headers["x-car-key"] || ""));
-    await rateLimit(car, ep);
     const q = r.query;
+    const bearer = String(r.headers["authorization"] || "").replace(/^Bearer\s+/i, "").trim();
+    const keyHeader = String(r.headers["x-car-key"] || bearer || q.key || "");
+    if (`${r.method} ${route}` === "GET /openapi.json") {
+      const host = String(r.headers["x-forwarded-host"] || r.headers["host"] || "");
+      const proto = String(r.headers["x-forwarded-proto"] || "https");
+      return res.set("Content-Type", "application/json; charset=utf-8").send(buildOpenApi(`${proto}://${host}/api`));
+    }
+    const car = await authCar(keyHeader);
+    await rateLimit(car, ep);
     switch (`${r.method} ${route}`) {
       case "GET /ping": return res.send(kv({ ok: 1, version: API_VERSION }));
       case "GET /time": { const g = await F.geo(clientIp(r));
@@ -102,6 +118,21 @@ export const api = onRequest({ region: "us-central1", maxInstances: 2, concurren
         const out = await F.voice(r.rawBody || Buffer.alloc(0), Number(q.rate || 16000), OPENAI.value(), ctx);
         await getFirestore().collection("voice-log").add({ car: car.slice(0, 12), at: Date.now(), heard: out.heard.slice(0, 300), answer: out.text });
         return res.set("Content-Type", "application/octet-stream").send(Buffer.concat([Buffer.from(`text=${out.text.replace(/[\r\n]+/g, " ")}\n`), out.pcm])); }
+      case "GET /cmd/next": return res.set("Content-Type", "text/plain; charset=utf-8").send(await claimNextCommand(car));
+      case "POST /cmd/result": return res.set("Content-Type", "text/plain; charset=utf-8").send(
+        await submitCommandResult(car, String(q.id || ""), String(q.status || "ok"), r.rawBody || Buffer.alloc(0)));
+      case "POST /mcp": {
+        const body = r.rawBody?.length ? JSON.parse(r.rawBody.toString("utf-8")) : {};
+        const out = await handleMcpRequest(car, body);
+        return out.body ? res.status(out.status).set("Content-Type", "application/json; charset=utf-8").send(out.body) : res.status(out.status).send(""); }
+      case "POST /remote/command": {
+        const body = r.rawBody?.length ? JSON.parse(r.rawBody.toString("utf-8")) : {};
+        const waitS = body.wait_s === undefined ? 25 : Number(body.wait_s);
+        return res.set("Content-Type", "application/json; charset=utf-8").send(await enqueueCommand(car, body, waitS)); }
+      case "GET /remote/command":
+        return res.set("Content-Type", "application/json; charset=utf-8").send(await getCommand(car, String(q.id || "")));
+      case "GET /remote/commands":
+        return res.set("Content-Type", "application/json; charset=utf-8").send(await listCommands(car, Number(q.limit || 20)));
       default: throw new HttpError(404, "unknown");
     }
   } catch (e: any) {

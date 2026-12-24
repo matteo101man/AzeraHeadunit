@@ -29,6 +29,7 @@ export const LIMITS: Record<string, Limit> = {
   art: { perHour: 60 }, radio: { perHour: 600 }, stream: { perHour: 60 }, update: { perDay: 400 },
   logs: { perDay: 20 }, music: { perHour: 300 }, fetch: { perHour: 300 },
   voice: { perMin: 6, perDay: 40 }, chat: { perMin: 6, perDay: 80 },
+  cmd: { perMin: 60 }, remote: { perMin: 60 }, mcp: { perMin: 60 }, openapi: { perMin: 30 },
 };
 // update/music/fetch allow more because large files are fetched in <= 4 MB ranges.
 
