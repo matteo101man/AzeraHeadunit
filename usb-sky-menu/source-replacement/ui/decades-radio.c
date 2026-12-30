@@ -423,7 +423,7 @@ static int gm_decades_autostart_poll(U32 now){
  if(gm_dec_fmt_pending){
   if(gm_dec_scan_state==2u&&gm_dec_total>0){
    gm_dec_fmt_pending=0;
-   if(gm_decades_autostart_apply()&&gm_media_mode)gm_dec_usb_retry_at=(now+1200u)|1u;
+   if(gm_decades_autostart_apply()&&gm_car_mode())gm_dec_usb_retry_at=(now+1200u)|1u;
    return 1;}
   if(gm_dec_scan_state==3u||(gm_dec_scan_state==2u&&!gm_dec_total)){
    gm_dec_fmt_pending=0;
@@ -434,15 +434,15 @@ static int gm_decades_autostart_poll(U32 now){
  if(gm_dec_autostart_done)return 0;
  if(!gm_dec_boot_set){gm_dec_boot_set=1;gm_dec_boot_t0=now;}
  if((U32)(now-gm_dec_boot_t0)>25000u){gm_dec_autostart_done=1;return 0;}
- if(!gm_media_mode||gm_runtime_media_phase()==GM_UM_READY){if(!gm_dec_ready_set){gm_dec_ready_set=1;gm_dec_ready_since=now;}}
+ if(!gm_car_mode()||gm_runtime_media_phase()==GM_UM_READY){if(!gm_dec_ready_set){gm_dec_ready_set=1;gm_dec_ready_since=now;}}
  else gm_dec_ready_set=0;
  if((gm_dec_scan_state==0u||gm_dec_scan_state==3u)&&(!gm_dec_probe_set||(U32)(now-gm_dec_last_probe)>=1000u)){
   gm_dec_probe_set=1;gm_dec_last_probe=now;
   if(GetFileAttributesW(L("\\DiskB\\Decades\\catalog.txt"))!=0xffffffffu||GetFileAttributesW(L("\\DiskA3\\Decades\\catalog.txt"))!=0xffffffffu)
    gm_decades_start_scan();}
- if(gm_dec_scan_state==2u&&gm_dec_total>0&&(!gm_media_mode||(gm_dec_ready_set&&(U32)(now-gm_dec_ready_since)>=450u))){
+ if(gm_dec_scan_state==2u&&gm_dec_total>0&&(!gm_car_mode()||(gm_dec_ready_set&&(U32)(now-gm_dec_ready_since)>=450u))){
   gm_dec_autostart_done=1;
-  if(gm_decades_autostart_apply()){if(gm_media_mode)gm_dec_usb_retry_at=(now+1200u)|1u;return 1;}}
+  if(gm_decades_autostart_apply()){if(gm_car_mode())gm_dec_usb_retry_at=(now+1200u)|1u;return 1;}}
  return 0;}
 
 static W*gm_dec_fmt_time(W*o,U32 ms){U32 s=ms/1000u,h=s/3600u,m=(s/60u)%60u,sec=s%60u;

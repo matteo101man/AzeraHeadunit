@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-2.0-only
+menu "Hyundai Azera HG (HACO Gen2.0 / TI OMAP3530) Board Drivers"
+	depends on ARCH_OMAP3 || ARCH_VIRT || COMPILE_TEST
+
+config AZERA_MICOM
+	tristate "Hyundai Azera HG Vehicle Micom UART1 Driver (MIM1/MIM2)"
+	depends on SERIAL_DEV_BUS
+	select INPUT
+	help
+	  Clean-room Linux serdev + character device driver for the Hyundai
+	  Azera HG vehicle Micom connected on OMAP3530 UART1 (0x4806A000) at
+	  38400 bps 8N1. Implements 0x16 SYN/FN/XOR framing, 0x06 ACK ->
+	  0x01 RST handshake, 6 ms TX spacing, and /dev/azera-micom +
+	  /dev/azera-micom-cd demultiplexing.
+
+config AZERA_SAF7730
+	tristate "Hyundai Azera HG SAF7730 + AK5701 McBSP/McSPI1 Audio Driver"
+	depends on SND_SOC && SPI
+	select MFD_SYSCON
+	help
+	  Clean-room ALSA SoC driver for the Hyundai Azera HG audio subsystem:
+	  McBSP1 TX (I2S Master on external 11.2896 MHz MCBSP_CLKS), McBSP2 TX
+	  (96 MHz PER_96M_FCLK / CLKGDV=67), and AKM AK5701 stereo mic ADC on
+	  McSPI1 CS0 + GPIO27 PDN feeding McBSP1 RX (I2S Slave).
+
+config AZERA_SPI_BACKLIGHT
+	tristate "Hyundai Azera HG Digen LCD Micom SPI1 CS3 Backlight Driver"
+	depends on SPI && BACKLIGHT_CLASS_DEVICE
+	help
+	  Clean-room Linux backlight driver for the Digen LCD Micom on
+	  OMAP3530 McSPI1 Channel 3 (~23.4 kHz, Mode 0, 32-bit) with GPIO118
+	  interrupt handshake.
+
+config AZERA_DIGEN_TOUCH
+	tristate "Hyundai Azera HG Digen 10-bit Resistive Touchscreen Driver"
+	depends on SPI && INPUT_TOUCHSCREEN && AZERA_SPI_BACKLIGHT
+	help
+	  Clean-room Linux touchscreen input driver decoding 32-bit 0xC1/0xC0
+	  touch packets from the Digen LCD Micom on McSPI1 CS3 + GPIO118 with
+	  jitter deadband and factory calibration defaults.
+
+endmenu

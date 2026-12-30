@@ -1,0 +1,383 @@
+/dts-v1/;
+
+/* Reconstructed by revenant — REVIEW BEFORE USE.
+ * Target: Texas Instruments OMAP3530 (Hyundai Azera HG / HACO Gen2.0) (arm/little)
+ * compatible strings and reg sizes are best-effort and marked TODO.
+ */
+
+/ {
+	model = "OMAP3530 (Hyundai Azera HG / HACO Gen2.0)";
+	compatible = "texas-instruments,omap3530";
+	#address-cells = <1>;
+	#size-cells = <1>;
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a8"; /* TODO verify */
+			reg = <0>;
+		};
+	};
+
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0x80000000 0x10000000>; /* Verified Azera OEMAddressTable: 256 MiB contiguous SDRAM */
+	};
+
+	soc {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "simple-bus";
+		ranges;
+
+		azera_ext_uart4: serial@18000000 {
+			compatible = "texas-instruments,uart"; /* TODO verify */
+			reg = <0x18000000 0x400>; /* TODO verify size */
+			/* Azera Ext UART4 (Parrot CK5050P / COM4) — observed in: ebootinand (0x20000..0x43000), nk.exe, ddi.dll */
+			/* pin GPIO28 -> IRQ (in) */
+			/* pin GPIO92 -> RESET_N (out) */
+			status = "okay";
+		};
+
+		scm___padconf: device@48002000 {
+			compatible = "texas-instruments,misc"; /* TODO verify */
+			reg = <0x48002000 0x400>; /* TODO verify size */
+			/* SCM / PADCONF — observed in: xldrinand (0x00000..0x05000), ebootinand (0x20000..0x43000), nk.exe, saf7730wav.dll, ddi.dll, moviDisk.dll */
+			status = "okay";
+		};
+
+		cm: device@48004000 {
+			compatible = "texas-instruments,rcc"; /* TODO verify */
+			reg = <0x48004000 0x400>; /* TODO verify size */
+			/* CM (Clock Manager) — observed in: ddi.dll */
+			status = "okay";
+		};
+
+		dss___dispc___venc: device@48050000 {
+			compatible = "texas-instruments,display"; /* TODO verify */
+			reg = <0x48050000 0x400>; /* TODO verify size */
+			/* DSS / DISPC / VENC — observed in: ebootinand (0x20000..0x43000), bus.dll, ddi.dll, camera.dll */
+			status = "okay";
+		};
+
+		i2c3: i2c@48060000 {
+			compatible = "texas-instruments,i2c"; /* TODO verify */
+			reg = <0x48060000 0x400>; /* TODO verify size */
+			/* I2C3 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		usbtll: usb@48062000 {
+			compatible = "texas-instruments,usb"; /* TODO verify */
+			reg = <0x48062000 0x400>; /* TODO verify size */
+			/* USBTLL — observed in: bus.dll */
+			status = "okay";
+		};
+
+		uart1: serial@4806a000 {
+			compatible = "texas-instruments,uart"; /* TODO verify */
+			reg = <0x4806a000 0x400>; /* TODO verify size */
+			/* UART1 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		uart2: serial@4806c000 {
+			compatible = "texas-instruments,uart"; /* TODO verify */
+			reg = <0x4806c000 0x400>; /* TODO verify size */
+			/* UART2 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		i2c1: i2c@48070000 {
+			compatible = "texas-instruments,i2c"; /* TODO verify */
+			reg = <0x48070000 0x400>; /* TODO verify size */
+			/* I2C1 (TWL4030 PMIC) — observed in: bus.dll */
+			status = "okay";
+		};
+
+		i2c2: i2c@48072000 {
+			compatible = "texas-instruments,i2c"; /* TODO verify */
+			reg = <0x48072000 0x400>; /* TODO verify size */
+			/* I2C2 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		mcbsp1: device@48074000 {
+			compatible = "texas-instruments,i2s"; /* TODO verify */
+			reg = <0x48074000 0x400>; /* TODO verify size */
+			/* McBSP1 — observed in: bus.dll, saf7730wav.dll */
+			status = "okay";
+		};
+
+		gptimer10: timer@48086000 {
+			compatible = "texas-instruments,timer"; /* TODO verify */
+			reg = <0x48086000 0x400>; /* TODO verify size */
+			/* GPTIMER10 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gptimer11: timer@48088000 {
+			compatible = "texas-instruments,timer"; /* TODO verify */
+			reg = <0x48088000 0x400>; /* TODO verify size */
+			/* GPTIMER11 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		mcbsp5: device@48096000 {
+			compatible = "texas-instruments,i2s"; /* TODO verify */
+			reg = <0x48096000 0x400>; /* TODO verify size */
+			/* McBSP5 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		mcspi1: spi@48098000 {
+			compatible = "texas-instruments,spi"; /* TODO verify */
+			reg = <0x48098000 0x400>; /* TODO verify size */
+			/* McSPI1 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		mcspi2: spi@4809a000 {
+			compatible = "texas-instruments,spi"; /* TODO verify */
+			reg = <0x4809a000 0x400>; /* TODO verify size */
+			/* McSPI2 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		hsmmc1: device@4809c000 {
+			compatible = "texas-instruments,sdio"; /* TODO verify */
+			reg = <0x4809c000 0x400>; /* TODO verify size */
+			/* HSMMC1 (moviNAND/SD) — observed in: ebootinand (0x20000..0x43000), bus.dll, moviDisk.dll */
+			status = "okay";
+		};
+
+		musbhsfc: usb@480ab000 {
+			compatible = "texas-instruments,usb"; /* TODO verify */
+			reg = <0x480ab000 0x400>; /* TODO verify size */
+			/* MUSBHSFC (USB OTG) — observed in: ebootinand (0x20000..0x43000), bus.dll, musbotg.dll */
+			status = "okay";
+		};
+
+		hsmmc2: device@480b4000 {
+			compatible = "texas-instruments,sdio"; /* TODO verify */
+			reg = <0x480b4000 0x400>; /* TODO verify size */
+			/* HSMMC2 (moviNAND/eMMC) — observed in: bus.dll */
+			status = "okay";
+		};
+
+		mcspi3: spi@480b8000 {
+			compatible = "texas-instruments,spi"; /* TODO verify */
+			reg = <0x480b8000 0x400>; /* TODO verify size */
+			/* McSPI3 — observed in: bus.dll */
+			/* pin GPIO118 -> IRQ_SYNC (in) */
+			status = "okay";
+		};
+
+		mcspi4: spi@480ba000 {
+			compatible = "texas-instruments,spi"; /* TODO verify */
+			reg = <0x480ba000 0x400>; /* TODO verify size */
+			/* McSPI4 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		isp: device@480bc000 {
+			compatible = "texas-instruments,misc"; /* TODO verify */
+			reg = <0x480bc000 0x400>; /* TODO verify size */
+			/* ISP (Camera Interface) — observed in: bus.dll, camera.dll */
+			status = "okay";
+		};
+
+		prm: device@48306000 {
+			compatible = "texas-instruments,rcc"; /* TODO verify */
+			reg = <0x48306000 0x400>; /* TODO verify size */
+			/* PRM (Power/Reset Manager) — observed in: xldrinand (0x00000..0x05000), ebootinand (0x20000..0x43000), nk.exe */
+			status = "okay";
+		};
+
+		gpio1: gpio@48310000 {
+			compatible = "texas-instruments,gpio"; /* TODO verify */
+			reg = <0x48310000 0x400>; /* TODO verify size */
+			/* GPIO1 (WKUP) — observed in: bus.dll */
+			status = "okay";
+		};
+
+		wdt2: timer@48314000 {
+			compatible = "texas-instruments,timer"; /* TODO verify */
+			reg = <0x48314000 0x400>; /* TODO verify size */
+			/* WDT2 (Watchdog Timer) — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gptimer1: timer@48318000 {
+			compatible = "texas-instruments,timer"; /* TODO verify */
+			reg = <0x48318000 0x400>; /* TODO verify size */
+			/* GPTIMER1 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		32k_sync_timer: timer@48320000 {
+			compatible = "texas-instruments,timer"; /* TODO verify */
+			reg = <0x48320000 0x400>; /* TODO verify size */
+			/* 32K Sync Timer — observed in: bus.dll */
+			status = "okay";
+		};
+
+		uart3: serial@49020000 {
+			compatible = "texas-instruments,uart"; /* TODO verify */
+			reg = <0x49020000 0x400>; /* TODO verify size */
+			/* UART3 (Console/Debug) — observed in: bus.dll */
+			status = "okay";
+		};
+
+		mcbsp2: device@49022000 {
+			compatible = "texas-instruments,i2s"; /* TODO verify */
+			reg = <0x49022000 0x400>; /* TODO verify size */
+			/* McBSP2 — observed in: bus.dll, saf7730wav.dll */
+			status = "okay";
+		};
+
+		mcbsp3: device@49024000 {
+			compatible = "texas-instruments,i2s"; /* TODO verify */
+			reg = <0x49024000 0x400>; /* TODO verify size */
+			/* McBSP3 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		mcbsp4: device@49026000 {
+			compatible = "texas-instruments,i2s"; /* TODO verify */
+			reg = <0x49026000 0x400>; /* TODO verify size */
+			/* McBSP4 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gptimer2: timer@49032000 {
+			compatible = "texas-instruments,timer"; /* TODO verify */
+			reg = <0x49032000 0x400>; /* TODO verify size */
+			/* GPTIMER2 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gptimer3: timer@49034000 {
+			compatible = "texas-instruments,timer"; /* TODO verify */
+			reg = <0x49034000 0x400>; /* TODO verify size */
+			/* GPTIMER3 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gptimer4: timer@49036000 {
+			compatible = "texas-instruments,timer"; /* TODO verify */
+			reg = <0x49036000 0x400>; /* TODO verify size */
+			/* GPTIMER4 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gptimer5: timer@49038000 {
+			compatible = "texas-instruments,timer"; /* TODO verify */
+			reg = <0x49038000 0x400>; /* TODO verify size */
+			/* GPTIMER5 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gptimer6: timer@4903a000 {
+			compatible = "texas-instruments,timer"; /* TODO verify */
+			reg = <0x4903a000 0x400>; /* TODO verify size */
+			/* GPTIMER6 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gptimer7: timer@4903c000 {
+			compatible = "texas-instruments,timer"; /* TODO verify */
+			reg = <0x4903c000 0x400>; /* TODO verify size */
+			/* GPTIMER7 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gptimer8: timer@4903e000 {
+			compatible = "texas-instruments,timer"; /* TODO verify */
+			reg = <0x4903e000 0x400>; /* TODO verify size */
+			/* GPTIMER8 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gptimer9: timer@49040000 {
+			compatible = "texas-instruments,timer"; /* TODO verify */
+			reg = <0x49040000 0x400>; /* TODO verify size */
+			/* GPTIMER9 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gpio2: gpio@49050000 {
+			compatible = "texas-instruments,gpio"; /* TODO verify */
+			reg = <0x49050000 0x400>; /* TODO verify size */
+			/* GPIO2 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gpio3: gpio@49052000 {
+			compatible = "texas-instruments,gpio"; /* TODO verify */
+			reg = <0x49052000 0x400>; /* TODO verify size */
+			/* GPIO3 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gpio4: gpio@49054000 {
+			compatible = "texas-instruments,gpio"; /* TODO verify */
+			reg = <0x49054000 0x400>; /* TODO verify size */
+			/* GPIO4 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gpio5: gpio@49056000 {
+			compatible = "texas-instruments,gpio"; /* TODO verify */
+			reg = <0x49056000 0x400>; /* TODO verify size */
+			/* GPIO5 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		gpio6: gpio@49058000 {
+			compatible = "texas-instruments,gpio"; /* TODO verify */
+			reg = <0x49058000 0x400>; /* TODO verify size */
+			/* GPIO6 — observed in: bus.dll */
+			status = "okay";
+		};
+
+		iva2.2___c64x+_dsp: device@5c000000 {
+			compatible = "texas-instruments,misc"; /* TODO verify */
+			reg = <0x5c000000 0x400>; /* TODO verify size */
+			/* IVA2.2 / C64x+ DSP — observed in: ebootinand (0x20000..0x43000), nk.exe */
+			status = "okay";
+		};
+
+		sms: device@6c000000 {
+			compatible = "texas-instruments,misc"; /* TODO verify */
+			reg = <0x6c000000 0x400>; /* TODO verify size */
+			/* SMS (SDRAM Memory Scheduler) — observed in: ebootinand (0x20000..0x43000), nk.exe */
+			status = "okay";
+		};
+
+		sdrc: device@6d000000 {
+			compatible = "texas-instruments,misc"; /* TODO verify */
+			reg = <0x6d000000 0x400>; /* TODO verify size */
+			/* SDRC (SDRAM Controller) — observed in: ebootinand (0x20000..0x43000), nk.exe, bus.dll */
+			status = "okay";
+		};
+
+		gpmc: device@6e000000 {
+			compatible = "texas-instruments,misc"; /* TODO verify */
+			reg = <0x6e000000 0x400>; /* TODO verify size */
+			/* GPMC (General Purpose Memory Ctrl) — observed in: ebootinand (0x20000..0x43000), nk.exe */
+			status = "okay";
+		};
+
+	};
+};
+
+/* Reconstructed pin map (see pinmap.json/.md):
+ *   GPIO28   IRQ              azera_ext_uart4 [in]
+ *   GPIO29   IRQ              azera_ext_uart5 [in]
+ *   GPIO41   IRQ              azera_ext_uart6 [in]
+ *   GPIO92   RESET_N          azera_ext_uart4 [out]
+ *   GPIO118  IRQ_SYNC         mcspi3 [in]
+ */

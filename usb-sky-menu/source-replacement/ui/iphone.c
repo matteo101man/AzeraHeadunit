@@ -27,8 +27,11 @@ static const W*gm_iphone_identity=L("Drivers\\USB\\ClientDrivers\\GMarketIPhone.
 static const W*gm_iphone_parents[]={L("Drivers\\USB\\LoadClients\\1452_4776\\Default\\Default"),L("Drivers\\USB\\LoadClients\\1452_4779\\Default\\Default")};
 static int gm_iphone_same(const W*a,const W*b){while(*a&&*a==*b){a++;b++;}return *a==*b;}
 static int gm_iphone_sibling(W*path,const W*name){U32 n=GetModuleFileNameW(0,path,260),i;
- if(!n||n>=230)return 0;while(n&&path[n-1]!='\\'&&path[n-1]!='/')n--;if(!n)return 0;for(i=0;name[i];i++)path[n+i]=name[i];path[n+i]=0;
- return GetFileAttributesW(path)!=0xffffffffu;}
+ if(n&&n<230){while(n&&path[n-1]!='\\'&&path[n-1]!='/')n--;if(n){for(i=0;name[i];i++)path[n+i]=name[i];path[n+i]=0;if(GetFileAttributesW(path)!=0xffffffffu)return 1;}}
+ {static const W*dirs[2]={L("\\DiskA3\\GMarket\\"),L("\\DiskB\\GMarketSetup\\")};U32 d;
+  for(d=0;d<2;d++){U32 k=0;for(i=0;dirs[d][i];i++)path[k++]=dirs[d][i];for(i=0;name[i]&&k<258;i++)path[k++]=name[i];path[k]=0;
+   if(GetFileAttributesW(path)!=0xffffffffu)return 1;}}
+ return 0;}
 /* Bind the driver for one product ID. Ownership rules match the iPhone lab:
  * only our own key is written; a bConfigurationValue someone else set is left
  * alone (and reported), never replaced. Capture configuration 5 is preferred:

@@ -99,21 +99,19 @@ static GM_SYSINFO_STORAGE gm_sysinfo_storage_view;   /* owned by UI thread */
 static H gm_sysinfo_storage_thread;
 static int gm_sysinfo_storage_have;
 
-/* Open HGaMedia: tap twice. G Market leaves open-factory.txt next to itself and
- * closes; GMarketBoot then starts the factory HGaMedia (install/boot.c). Its
- * Sound screen has an "Open G Market" button to come back (Isv\MatMessage.dll). */
-static U32 gm_factory_armed_at;
+/* Launch AzeraInstaller.exe directly from Settings -> System Information (replaces legacy HGaMedia). */
 static void gm_clearlogs_draw(H dc);static void gm_clearlogs_tap(void);static const W*gm_clearlogs_note(W*t);   /* ui/clear-logs.c */
 static void gm_app_request_close(H h);   /* scene.c */
 static volatile U32 gm_diag_busy,gm_diag_done_at,gm_diag_result;static W gm_diag_file[80];static void gm_diag_start(void);   /* diagnostics.c */
 static volatile U32 gm_aprobe_busy,gm_aprobe_done_at;static W gm_aprobe_text[200];static void gm_aprobe_start(void);         /* diagnostics.c */
 static void gm_cloud_send_logs(void);static void gm_cloud_info_draw(H dc);   /* ui/cloud.c */
-static void gm_open_factory(void){W p[280];H f;U32 n=0;
- if(!gm_factory_armed_at||GetTickCount()-gm_factory_armed_at>=4000u){gm_factory_armed_at=GetTickCount()|1u;gm_ui_sound(GM_SFX_SELECT);return;}
- gm_factory_armed_at=0;
- if(!gm_boot_managed()||!gm_boot_sibling(p,L("open-factory.txt"))){controller_status=L("HGaMedia can only be opened when G Market was started by its launcher.");return;}
- f=CreateFileW(p,0x40000000u,0,0,2,0x80,0);if(f!=(H)0xffffffffu){WriteFile(f,"1",1,&n,0);CloseHandle(f);}
- logline(L("Information: switching to the factory HGaMedia."));if(app)gm_app_request_close(app);}
+static void gm_launch_installer(void){U32 pi[4]={0,0,0,0};const W*exe=0;
+ if(GetFileAttributesW(L("\\DiskB\\AzeraInstaller.exe"))!=0xffffffffu)exe=L("\\DiskB\\AzeraInstaller.exe");
+ else if(GetFileAttributesW(L("\\DiskB\\AZERA-FLASH\\AzeraInstaller.exe"))!=0xffffffffu)exe=L("\\DiskB\\AZERA-FLASH\\AzeraInstaller.exe");
+ if(!exe){controller_status=L("Plug in USB with AzeraInstaller.exe to open the installer.");gm_ui_sound(GM_SFX_WARN);return;}
+ gm_ui_sound(GM_SFX_SELECT);
+ if(CreateProcessW(exe,0,0,0,0,0,0,0,0,pi)){if(pi[0])CloseHandle((H)pi[0]);if(pi[1])CloseHandle((H)pi[1]);logline(L("Information: launched AzeraInstaller.exe."));}
+ else{controller_status=L("Failed to launch AzeraInstaller.exe.");gm_ui_sound(GM_SFX_ERROR);}}
 
 static void gm_sysinfo_zero(void*dst,U32 n){unsigned char*p=(unsigned char*)dst;U32 i;for(i=0;i<n;i++)p[i]=0;}
 static void gm_sysinfo_copy_bytes(void*dst,const void*src,U32 n){unsigned char*d=(unsigned char*)dst;const unsigned char*s=(const unsigned char*)src;U32 i;for(i=0;i<n;i++)d[i]=s[i];}
@@ -529,9 +527,8 @@ static void gm_system_info_draw(H dc){
   shape(dc,1,410,300,350,40,16,rgb(255,238,190),rgb(72,117,171),2);label(dc,L("Restart to install update"),410,300,350,40,17,rgb(29,61,99),1);}
  else{shape(dc,1,410,300,350,40,16,rgb(227,255,251),rgb(72,117,171),1);
   gm_action_caption(dc,L("Refresh information"),410,300,350,40,1);}
- /* second row: back to the factory media app, and the RAM/state report */
- {int arm=gm_factory_armed_at&&GetTickCount()-gm_factory_armed_at<4000u;
-  shape(dc,1,30,346,350,40,16,arm?rgb(255,238,190):rgb(227,255,251),rgb(72,117,171),arm?2:1);label(dc,arm?L("Tap again: open HGaMedia"):L("Open HGaMedia"),30,346,350,40,17,rgb(29,61,99),1);}
+ /* second row: launch Azera Installer (HGaMedia removed), and the RAM/state report */
+ shape(dc,1,30,346,350,40,16,rgb(227,255,251),rgb(72,117,171),1);label(dc,L("Open Azera Installer"),30,346,350,40,17,rgb(29,61,99),1);
  shape(dc,1,410,346,350,40,16,gm_diag_busy?rgb(225,231,225):rgb(227,255,251),rgb(72,117,171),1);
  label(dc,gm_diag_busy?L("Saving RAM report..."):L("Save RAM report to USB"),410,346,350,40,17,rgb(29,61,99),1);
  {W t[120],*o;U32 ph=gm_runtime_tone_phase();static const W*names[]={L("idle"),L("requesting"),L("granted"),L("releasing"),L("released"),L("unknown"),L("no car link")};
@@ -586,7 +583,7 @@ static int gm_system_info_tap(int x,int y){
  if(x>=610&&x<760&&y>=66&&y<118){gm_cloud_send_logs();return 1;}
  if(x>=610&&x<760&&y>=210&&y<248){gm_clearlogs_tap();return 1;}
  if(x>=30&&x<380&&y>=300&&y<340){gm_desktop_enter();return 1;}
- if(x>=30&&x<380&&y>=346&&y<386){gm_open_factory();return 1;}
+ if(x>=30&&x<380&&y>=346&&y<386){gm_launch_installer();return 1;}
  if(x>=30&&x<760&&y>=254&&y<292){gm_ui_sound(GM_SFX_SELECT);gm_aprobe_start();return 1;}
  if(x>=410&&x<760&&y>=346&&y<386){gm_ui_sound(GM_SFX_SELECT);gm_diag_start();return 1;}
  if(x>=410&&x<760&&y>=300&&y<340){if(gm_update_ready&&gm_boot_managed()){gm_ui_sound(GM_SFX_SELECT);gm_boot_restart_for_update();}else gm_system_info_refresh_core();return 1;}

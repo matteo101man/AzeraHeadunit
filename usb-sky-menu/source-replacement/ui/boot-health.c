@@ -13,7 +13,26 @@ extern int FindClose(void*);
 extern int ReadFile(H,void*,U32,U32*,void*);
 static U32 gm_boot_started,gm_boot_marked,gm_boot_checked,gm_update_ready,gm_exit_code;
 static W gm_boot_version[32];
-static int gm_boot_sibling(W*out,const W*name){U32 n=GetModuleFileNameW(0,out,260);W*p;if(!n||n>=200)return 0;p=out+n;while(p>out&&p[-1]!='\\')p--;if(p==out)return 0;while(*name)*p++=*name++;*p=0;return 1;}
+static int gm_boot_in_windows_dir(const W*path){static const W win[]={'\\','w','i','n','d','o','w','s','\\',0};U32 i;
+ for(i=0;win[i];i++){W c=path[i];if(c>='A'&&c<='Z')c=(W)(c+32);if(c!=win[i])return 0;}return 1;}
+static void gm_boot_join(W*out,const W*dir,const W*name){W*p=out;while(*dir)*p++=*dir++;*p++='\\';while(*name)*p++=*name++;*p=0;}
+static int gm_boot_sibling(W*out,const W*name){U32 n=GetModuleFileNameW(0,out,260);W*p;
+ if(!n||n>=200)return 0;p=out+n;while(p>out&&p[-1]!='\\')p--;if(p==out)return 0;while(*name)*p++=*name++;*p=0;
+ /* ROM-resident \Windows\GMarket.exe: resolve helpers (AzeraCamera, AzeraSTT,
+  * audio_probe, manifest) from \DiskA3\GMarket or \DiskB\GMarketSetup, and store
+  * persistent settings on \DiskA3\GMarket when available. */
+ if(gm_boot_in_windows_dir(out)){W alt[280];
+  if(GetFileAttributesW(out)!=0xffffffffu)return 1;
+  gm_boot_join(alt,L("\\DiskA3\\GMarket"),name);
+  if(GetFileAttributesW(alt)!=0xffffffffu){p=out;for(n=0;alt[n];n++)*p++=alt[n];*p=0;return 1;}
+  gm_boot_join(alt,L("\\DiskB\\GMarketSetup"),name);
+  if(GetFileAttributesW(alt)!=0xffffffffu){p=out;for(n=0;alt[n];n++)*p++=alt[n];*p=0;return 1;}
+  if(GetFileAttributesW(L("\\DiskA3"))!=0xffffffffu){
+   CreateDirectoryW(L("\\DiskA3\\GMarket"),0);
+   gm_boot_join(out,L("\\DiskA3\\GMarket"),name);
+  }
+ }
+ return 1;}
 static void gm_boot_read_version(void){W path[280];H f;char t[128];U32 n=0,i,k=0;
  gm_boot_version[0]=0;if(!gm_boot_sibling(path,L("manifest.txt")))return;
  f=CreateFileW(path,0x80000000u,1,0,3,0x80,0);if(f==(H)0xffffffffu)return;

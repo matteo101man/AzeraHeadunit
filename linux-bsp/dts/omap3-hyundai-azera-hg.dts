@@ -1,0 +1,838 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Device Tree Source for 2013 Hyundai Azera HG (HACO Gen2.0) Headunit
+ * SoC: Texas Instruments OMAP3530 (Cortex-A8)
+ *
+ * All hardware parameters derived from static analysis of the OEM WinCE 6.0
+ * BSP (ddi.dll, digen_touch.dll, camera.dll, quart.dll, gpio.dll, bus.dll,
+ * saf7730wav.dll, moviDisk.dll) and platform registry hives.
+ * See: linux-bsp/specs/DISPLAY-TOUCH-CAMERA-UART-SPEC.md
+ */
+
+/dts-v1/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/pinctrl/omap.h>
+#include "omap34xx.dtsi"
+
+/ {
+	model = "Hyundai Azera HG (HACO Gen2.0) OMAP3530 Headunit";
+	compatible = "hyundai,azera-hg", "ti,omap3430", "ti,omap3";
+
+	cpus {
+		cpu@0 {
+			/* Verified from OMAP3530 MPU DPLL1: 26MHz * 300 / 13 = 600 MHz */
+			cpu0-supply = <&vcc>;
+		};
+	};
+
+	aliases {
+		display0 = &lcd0;
+		serial0 = &uart1;
+		serial1 = &uart2;
+		serial2 = &uart3;
+		serial3 = &ext_uart4;
+		serial4 = &ext_uart5;
+		serial5 = &ext_uart6;
+	};
+
+	chosen {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		/*
+		 * NO UART3 earlycon (UART3 clock may be gated by retail WinCE -> L4 abort!).
+		 * earlycon=azerafb prints every kernel log line from t=0.000s directly onto the
+		 * car's 800x480 RGB565 LCD at 0x84000000 (fbcon disabled so nothing blanks VRAM;
+		 * simplefb still exposes /dev/fb0 for azera-fb-ui!).
+		 */
+		bootargs = "earlycon=azerafb keep_bootcon console=ttyO2,115200n8 loglevel=7 panic=30 rootwait clk_ignore_unused pd_ignore_unused";
+
+		/*
+		 * Pre-initialized OMAP3530 DISPC 800x480 RGB565 linear framebuffer at 0x84000000
+		 * (locked to stride=1600 & LOADMODE=2 by AzeraChainload boot_stub.S).
+		 */
+		framebuffer0: framebuffer@84000000 {
+			compatible = "simple-framebuffer";
+			reg = <0x84000000 0x00100000>;
+			width = <800>;
+			height = <480>;
+			stride = <1600>;
+			format = "r5g6b5";
+			status = "okay";
+		};
+	};
+
+	/* Verified Azera OEMAddressTable: 256 MiB contiguous SDRAM */
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0x80000000 0x10000000>;
+	};
+
+	/* Reserve live 800x480 framebuffer (no-map required for ARM32 simplefb ioremap_wc) */
+	reserved-memory {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		vram_reserved: framebuffer@84000000 {
+			reg = <0x84000000 0x00400000>;
+			no-map;
+		};
+
+		/* Persistent 1 MiB top-SDRAM crash log mirror (0x8F800000) */
+		ramlog_reserved: ramlog@8f800000 {
+			reg = <0x8f800000 0x00100000>;
+			no-map;
+		};
+	};
+
+	/* Fixed 3.3V / 1.8V board rails for moviNAND and DSS DPI */
+	vmmcsd_fixed: fixedregulator-mmc {
+		compatible = "regulator-fixed";
+		regulator-name = "vmmcsd_fixed";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
+	};
+
+	vdds_dsi_fixed: fixedregulator-vdds-dsi {
+		compatible = "regulator-fixed";
+		regulator-name = "vdds_dsi_fixed";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		regulator-always-on;
+	};
+
+	/* NXP SAF7730 DSP passive I2S sink (control plane is via Micom UART1) */
+	saf7730_codec: audio-codec-saf7730 {
+		compatible = "hyundai,azera-hg-saf7730";
+		#sound-dai-cells = <0>;
+	};
+
+	/* Hyundai Azera HG ALSA SoC audio machine glue (McBSP1/McBSP2 + AK5701) */
+	sound {
+		compatible = "hyundai,azera-hg-audio";
+		ti,scm = <&scm_conf>;
+		hyundai,mcbsp-main = <&mcbsp1>;
+		hyundai,mcbsp-nav = <&mcbsp2>;
+		hyundai,saf7730-codec = <&saf7730_codec>;
+		hyundai,ak5701-codec = <&azera_ak5701>;
+	};
+
+	/*
+	 * 800x480 18-bit TFT LCD Panel (Digen module)
+	 * Exact timings recovered from ddi.dll LcdPdd_LCD_Initialize (0xC08F0F90):
+	 *   DISPC_CONTROL   = 0x00018209 (TFT, 18-bit RGB666)
+	 *   DISPC_TIMING_H  = 0x05F05F3E (HSW=63, HFP=96, HBP=96)
+	 *   DISPC_TIMING_V  = 0x02100901 (VSW=2,  VFP=9,  VBP=33)
+	 *   DISPC_POL_FREQ  = 0x00027000 (IVS=1, IHS=1, IPC=1, IEO=0, ONOFF=1)
+	 *   DISPC_DIVISOR   = 0x00010003 (LCD=1, PCD=3 -> DSS1_FCLK / 3)
+	 *   DISPC_SIZE_LCD  = 0x01DF031F (800 x 480)
+	 */
+	lcd0: display {
+		compatible = "panel-dpi";
+		label = "lcd";
+		/* Backlight driver probes independently on McSPI1 CS3 so panel-dpi never defers /dev/fb0 */
+
+		panel-timing {
+			/* 96 MHz DSS1_ALWON_FCLK / 3 = 32.0 MHz (~57.89 Hz); [HW-VERIFY] */
+			clock-frequency = <32000000>;
+			hactive = <800>;
+			vactive = <480>;
+			hfront-porch = <96>;
+			hback-porch = <96>;
+			hsync-len = <63>;
+			vfront-porch = <9>;
+			vback-porch = <33>;
+			vsync-len = <2>;
+			hsync-active = <0>;	/* DISPC_POL_FREQ.IHS = 1 (active low) */
+			vsync-active = <0>;	/* DISPC_POL_FREQ.IVS = 1 (active low) */
+			de-active = <1>;	/* DISPC_POL_FREQ.IEO = 0 (active high) */
+			pixelclk-active = <1>;	/* DISPC_POL_FREQ.IPC = 1 (drive falling, sample rising) */
+		};
+
+		port {
+			lcd_in: endpoint {
+				remote-endpoint = <&dpi_out>;
+			};
+		};
+	};
+
+	/* Parrot CK5050P Bluetooth module reset line (GPIO92 = gpio3[28]) */
+	parrot_bt_reset: parrot-bt-reset {
+		compatible = "gpio-hog";
+		status = "disabled"; /* Controlled by userspace / serdev driver */
+	};
+};
+
+&omap3_pmx_core {
+	/*
+	 * Auto-merged from native-firmware/docs/padconf-pinmux.json
+	 * Total verified pads: 219 (xldrinand=214, ebootinand=218, nk_overrides=1)
+	 * Recovered by executing real ARMv7 pinmux routines in Unicorn.
+	 */
+	dss_dpi_pins: pinmux-dss-dpi-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x20d4, PIN_OUTPUT | MUX_MODE0) /* dss_pclk.dss_pclk */
+			OMAP3_CORE1_IOPAD(0x20d6, PIN_OUTPUT | MUX_MODE0) /* dss_hsync.dss_hsync */
+			OMAP3_CORE1_IOPAD(0x20d8, PIN_OUTPUT | MUX_MODE0) /* dss_vsync.dss_vsync */
+			OMAP3_CORE1_IOPAD(0x20da, PIN_OUTPUT | MUX_MODE0) /* dss_acbias.dss_acbias */
+			OMAP3_CORE1_IOPAD(0x20dc, PIN_OUTPUT | MUX_MODE0) /* dss_data0.dss_data0 */
+			OMAP3_CORE1_IOPAD(0x20de, PIN_OUTPUT | MUX_MODE0) /* dss_data1.dss_data1 */
+			OMAP3_CORE1_IOPAD(0x20e0, PIN_OUTPUT | MUX_MODE0) /* dss_data2.dss_data2 */
+			OMAP3_CORE1_IOPAD(0x20e2, PIN_OUTPUT | MUX_MODE0) /* dss_data3.dss_data3 */
+			OMAP3_CORE1_IOPAD(0x20e4, PIN_OUTPUT | MUX_MODE0) /* dss_data4.dss_data4 */
+			OMAP3_CORE1_IOPAD(0x20e6, PIN_OUTPUT | MUX_MODE0) /* dss_data5.dss_data5 */
+			OMAP3_CORE1_IOPAD(0x20e8, PIN_OUTPUT | MUX_MODE0) /* dss_data6.dss_data6 */
+			OMAP3_CORE1_IOPAD(0x20ea, PIN_OUTPUT | MUX_MODE0) /* dss_data7.dss_data7 */
+			OMAP3_CORE1_IOPAD(0x20ec, PIN_OUTPUT | MUX_MODE0) /* dss_data8.dss_data8 */
+			OMAP3_CORE1_IOPAD(0x20ee, PIN_OUTPUT | MUX_MODE0) /* dss_data9.dss_data9 */
+			OMAP3_CORE1_IOPAD(0x20f0, PIN_OUTPUT | MUX_MODE0) /* dss_data10.dss_data10 */
+			OMAP3_CORE1_IOPAD(0x20f2, PIN_OUTPUT | MUX_MODE0) /* dss_data11.dss_data11 */
+			OMAP3_CORE1_IOPAD(0x20f4, PIN_OUTPUT | MUX_MODE0) /* dss_data12.dss_data12 */
+			OMAP3_CORE1_IOPAD(0x20f6, PIN_OUTPUT | MUX_MODE0) /* dss_data13.dss_data13 */
+			OMAP3_CORE1_IOPAD(0x20f8, PIN_OUTPUT | MUX_MODE0) /* dss_data14.dss_data14 */
+			OMAP3_CORE1_IOPAD(0x20fa, PIN_OUTPUT | MUX_MODE0) /* dss_data15.dss_data15 */
+			OMAP3_CORE1_IOPAD(0x20fc, PIN_OUTPUT | MUX_MODE0) /* dss_data16.dss_data16 */
+			OMAP3_CORE1_IOPAD(0x20fe, PIN_OUTPUT | MUX_MODE0) /* dss_data17.dss_data17 */
+		>;
+	};
+
+	mcspi1_pins: pinmux-mcspi1-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x21c8, PIN_INPUT | MUX_MODE0) /* mcspi1_clk.mcspi1_clk */
+			OMAP3_CORE1_IOPAD(0x21ca, PIN_OUTPUT | MUX_MODE0) /* mcspi1_simo.mcspi1_simo */
+			OMAP3_CORE1_IOPAD(0x21cc, PIN_INPUT | MUX_MODE0) /* mcspi1_somi.mcspi1_somi */
+			OMAP3_CORE1_IOPAD(0x21ce, PIN_OUTPUT | MUX_MODE0) /* mcspi1_cs0.mcspi1_cs0 */
+			OMAP3_CORE1_IOPAD(0x21d4, PIN_OUTPUT | MUX_MODE0) /* mcspi1_cs3.mcspi1_cs3 */
+		>;
+	};
+
+	mcspi2_pins: pinmux-mcspi2-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x21d6, PIN_INPUT | MUX_MODE0) /* mcspi2_clk.mcspi2_clk */
+			OMAP3_CORE1_IOPAD(0x21d8, PIN_INPUT | MUX_MODE0) /* mcspi2_simo.mcspi2_simo */
+			OMAP3_CORE1_IOPAD(0x21da, PIN_OUTPUT | MUX_MODE0) /* mcspi2_somi.mcspi2_somi */
+			OMAP3_CORE1_IOPAD(0x21dc, PIN_INPUT | MUX_MODE0) /* mcspi2_cs0.mcspi2_cs0 */
+		>;
+	};
+
+	mcspi3_pins: pinmux-mcspi3-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x2100, PIN_INPUT | MUX_MODE2) /* dss_data18.mcspi3_clk */
+			OMAP3_CORE1_IOPAD(0x2102, PIN_INPUT | MUX_MODE2) /* dss_data19.mcspi3_simo */
+			OMAP3_CORE1_IOPAD(0x2104, PIN_OUTPUT | MUX_MODE2) /* dss_data20.mcspi3_somi */
+			OMAP3_CORE1_IOPAD(0x2106, PIN_INPUT | MUX_MODE2) /* dss_data21.mcspi3_cs0 */
+		>;
+	};
+
+	mcbsp1_pins: pinmux-mcbsp1-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x218c, PIN_INPUT | MUX_MODE0) /* mcbsp1_clkr.mcbsp1_clkr */
+			OMAP3_CORE1_IOPAD(0x218e, PIN_INPUT | MUX_MODE0) /* mcbsp1_fsr.mcbsp1_fsr */
+			OMAP3_CORE1_IOPAD(0x2190, PIN_OUTPUT | MUX_MODE0) /* mcbsp1_dx.mcbsp1_dx */
+			OMAP3_CORE1_IOPAD(0x2192, PIN_INPUT | MUX_MODE0) /* mcbsp1_dr.mcbsp1_dr */
+			OMAP3_CORE1_IOPAD(0x2196, PIN_INPUT | MUX_MODE0) /* mcbsp1_fsx.mcbsp1_fsx */
+			OMAP3_CORE1_IOPAD(0x2198, PIN_OUTPUT | MUX_MODE0) /* mcbsp1_clkx.mcbsp1_clkx */
+		>;
+	};
+
+	mcbsp2_pins: pinmux-mcbsp2-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x213c, PIN_INPUT | MUX_MODE0) /* mcbsp2_fsx.mcbsp2_fsx */
+			OMAP3_CORE1_IOPAD(0x213e, PIN_OUTPUT | MUX_MODE0) /* mcbsp2_clkx.mcbsp2_clkx */
+			OMAP3_CORE1_IOPAD(0x2142, PIN_OUTPUT | MUX_MODE0) /* mcbsp2_dx.mcbsp2_dx */
+		>;
+	};
+
+	mcbsp_aux_pins: pinmux-mcbsp-aux-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x2194, PIN_INPUT | MUX_MODE0) /* mcbsp_clks.mcbsp_clks */
+		>;
+	};
+
+	isp_bt656_pins: pinmux-isp-bt656-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x2112, PIN_INPUT_PULLUP | MUX_MODE0) /* cam_pclk.cam_pclk */
+			OMAP3_CORE1_IOPAD(0x2116, PIN_INPUT | MUX_MODE0) /* cam_d0.cam_d0 */
+			OMAP3_CORE1_IOPAD(0x2118, PIN_INPUT | MUX_MODE0) /* cam_d1.cam_d1 */
+			OMAP3_CORE1_IOPAD(0x211a, PIN_INPUT | MUX_MODE0) /* cam_d2.cam_d2 */
+			OMAP3_CORE1_IOPAD(0x211c, PIN_INPUT | MUX_MODE0) /* cam_d3.cam_d3 */
+			OMAP3_CORE1_IOPAD(0x211e, PIN_INPUT | MUX_MODE0) /* cam_d4.cam_d4 */
+			OMAP3_CORE1_IOPAD(0x2120, PIN_INPUT | MUX_MODE0) /* cam_d5.cam_d5 */
+			OMAP3_CORE1_IOPAD(0x2122, PIN_INPUT | MUX_MODE0) /* cam_d6.cam_d6 */
+			OMAP3_CORE1_IOPAD(0x2124, PIN_INPUT | MUX_MODE0) /* cam_d7.cam_d7 */
+		>;
+	};
+
+	mmc1_pins: pinmux-mmc1-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x2144, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc1_clk.sdmmc1_clk */
+			OMAP3_CORE1_IOPAD(0x2146, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc1_cmd.sdmmc1_cmd */
+			OMAP3_CORE1_IOPAD(0x2148, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc1_dat0.sdmmc1_dat0 */
+			OMAP3_CORE1_IOPAD(0x214a, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc1_dat1.sdmmc1_dat1 */
+			OMAP3_CORE1_IOPAD(0x214c, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc1_dat2.sdmmc1_dat2 */
+			OMAP3_CORE1_IOPAD(0x214e, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc1_dat3.sdmmc1_dat3 */
+			OMAP3_CORE1_IOPAD(0x2150, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc1_dat4.sdmmc1_dat4 */
+			OMAP3_CORE1_IOPAD(0x2152, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc1_dat5.sdmmc1_dat5 */
+			OMAP3_CORE1_IOPAD(0x2154, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc1_dat6.sdmmc1_dat6 */
+			OMAP3_CORE1_IOPAD(0x2156, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc1_dat7.sdmmc1_dat7 */
+		>;
+	};
+
+	mmc2_pins: pinmux-mmc2-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x2158, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc2_clk.sdmmc2_clk */
+			OMAP3_CORE1_IOPAD(0x215a, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc2_cmd.sdmmc2_cmd */
+			OMAP3_CORE1_IOPAD(0x215c, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc2_dat0.sdmmc2_dat0 */
+			OMAP3_CORE1_IOPAD(0x215e, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc2_dat1.sdmmc2_dat1 */
+			OMAP3_CORE1_IOPAD(0x2160, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc2_dat2.sdmmc2_dat2 */
+			OMAP3_CORE1_IOPAD(0x2162, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc2_dat3.sdmmc2_dat3 */
+			OMAP3_CORE1_IOPAD(0x2164, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc2_dat4.sdmmc2_dat4 */
+			OMAP3_CORE1_IOPAD(0x216a, PIN_INPUT_PULLUP | MUX_MODE0) /* sdmmc2_dat7.sdmmc2_dat7 */
+		>;
+	};
+
+	hsusb0_pins: pinmux-hsusb0-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x21a2, PIN_INPUT | MUX_MODE0) /* hsusb0_clk.hsusb0_clk */
+			OMAP3_CORE1_IOPAD(0x21a4, PIN_OUTPUT_PULLUP | MUX_MODE0) /* hsusb0_stp.hsusb0_stp */
+			OMAP3_CORE1_IOPAD(0x21a6, PIN_INPUT | MUX_MODE0) /* hsusb0_dir.hsusb0_dir */
+			OMAP3_CORE1_IOPAD(0x21a8, PIN_INPUT | MUX_MODE0) /* hsusb0_nxt.hsusb0_nxt */
+			OMAP3_CORE1_IOPAD(0x21aa, PIN_INPUT | MUX_MODE0) /* hsusb0_data0.hsusb0_data0 */
+			OMAP3_CORE1_IOPAD(0x21ac, PIN_INPUT | MUX_MODE0) /* hsusb0_data1.hsusb0_data1 */
+			OMAP3_CORE1_IOPAD(0x21ae, PIN_INPUT | MUX_MODE0) /* hsusb0_data2.hsusb0_data2 */
+			OMAP3_CORE1_IOPAD(0x21b0, PIN_INPUT | MUX_MODE0) /* hsusb0_data3.hsusb0_data3 */
+			OMAP3_CORE1_IOPAD(0x21b2, PIN_INPUT | MUX_MODE0) /* hsusb0_data4.hsusb0_data4 */
+			OMAP3_CORE1_IOPAD(0x21b4, PIN_INPUT | MUX_MODE0) /* hsusb0_data5.hsusb0_data5 */
+			OMAP3_CORE1_IOPAD(0x21b6, PIN_INPUT | MUX_MODE0) /* hsusb0_data6.hsusb0_data6 */
+			OMAP3_CORE1_IOPAD(0x21b8, PIN_INPUT | MUX_MODE0) /* hsusb0_data7.hsusb0_data7 */
+		>;
+	};
+
+	i2c1_pins: pinmux-i2c1-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x21ba, PIN_INPUT | MUX_MODE0) /* i2c1_scl.i2c1_scl */
+			OMAP3_CORE1_IOPAD(0x21bc, PIN_INPUT | MUX_MODE0) /* i2c1_sda.i2c1_sda */
+		>;
+	};
+
+	i2c2_pins: pinmux-i2c2-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x21be, PIN_INPUT | MUX_MODE0) /* i2c2_scl.i2c2_scl */
+			OMAP3_CORE1_IOPAD(0x21c0, PIN_INPUT | MUX_MODE0) /* i2c2_sda.i2c2_sda */
+		>;
+	};
+
+	i2c3_pins: pinmux-i2c3-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x21c2, PIN_INPUT | MUX_MODE0) /* i2c3_scl.i2c3_scl */
+			OMAP3_CORE1_IOPAD(0x21c4, PIN_INPUT | MUX_MODE0) /* i2c3_sda.i2c3_sda */
+		>;
+	};
+
+	uart1_pins: pinmux-uart1-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x217c, PIN_OUTPUT | MUX_MODE0) /* uart1_tx.uart1_tx */
+			OMAP3_CORE1_IOPAD(0x2182, PIN_INPUT_PULLUP | MUX_MODE0) /* uart1_rx.uart1_rx */
+		>;
+	};
+
+	uart2_pins: pinmux-uart2-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x2170, PIN_OUTPUT | MUX_MODE1) /* mcbsp3_clkx.uart2_tx */
+			OMAP3_CORE1_IOPAD(0x2172, PIN_INPUT_PULLUP | MUX_MODE1) /* mcbsp3_fsx.uart2_rx */
+		>;
+	};
+
+	uart3_pins: pinmux-uart3-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x219e, PIN_INPUT_PULLUP | MUX_MODE0) /* uart3_rx_irrx.uart3_rx_irrx */
+			OMAP3_CORE1_IOPAD(0x21a0, PIN_OUTPUT | MUX_MODE0) /* uart3_tx_irtx.uart3_tx_irtx */
+		>;
+	};
+
+	gpmc_pins: pinmux-gpmc-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x207a, PIN_OUTPUT | MUX_MODE0) /* gpmc_a1.gpmc_a1 */
+			OMAP3_CORE1_IOPAD(0x207c, PIN_OUTPUT | MUX_MODE0) /* gpmc_a2.gpmc_a2 */
+			OMAP3_CORE1_IOPAD(0x2082, PIN_OUTPUT | MUX_MODE0) /* gpmc_a5.gpmc_a5 */
+			OMAP3_CORE1_IOPAD(0x2084, PIN_OUTPUT | MUX_MODE0) /* gpmc_a6.gpmc_a6 */
+			OMAP3_CORE1_IOPAD(0x208c, PIN_OUTPUT | MUX_MODE0) /* gpmc_a10.gpmc_a10 */
+			OMAP3_CORE1_IOPAD(0x208e, PIN_INPUT | MUX_MODE0) /* gpmc_d0.gpmc_d0 */
+			OMAP3_CORE1_IOPAD(0x2090, PIN_INPUT | MUX_MODE0) /* gpmc_d1.gpmc_d1 */
+			OMAP3_CORE1_IOPAD(0x2092, PIN_INPUT | MUX_MODE0) /* gpmc_d2.gpmc_d2 */
+			OMAP3_CORE1_IOPAD(0x2094, PIN_INPUT | MUX_MODE0) /* gpmc_d3.gpmc_d3 */
+			OMAP3_CORE1_IOPAD(0x2096, PIN_INPUT | MUX_MODE0) /* gpmc_d4.gpmc_d4 */
+			OMAP3_CORE1_IOPAD(0x2098, PIN_INPUT | MUX_MODE0) /* gpmc_d5.gpmc_d5 */
+			OMAP3_CORE1_IOPAD(0x209a, PIN_INPUT | MUX_MODE0) /* gpmc_d6.gpmc_d6 */
+			OMAP3_CORE1_IOPAD(0x209c, PIN_INPUT | MUX_MODE0) /* gpmc_d7.gpmc_d7 */
+			OMAP3_CORE1_IOPAD(0x209e, PIN_INPUT | MUX_MODE0) /* gpmc_d8.gpmc_d8 */
+			OMAP3_CORE1_IOPAD(0x20a0, PIN_INPUT | MUX_MODE0) /* gpmc_d9.gpmc_d9 */
+			OMAP3_CORE1_IOPAD(0x20a2, PIN_INPUT | MUX_MODE0) /* gpmc_d10.gpmc_d10 */
+			OMAP3_CORE1_IOPAD(0x20a4, PIN_INPUT | MUX_MODE0) /* gpmc_d11.gpmc_d11 */
+			OMAP3_CORE1_IOPAD(0x20a6, PIN_INPUT | MUX_MODE0) /* gpmc_d12.gpmc_d12 */
+			OMAP3_CORE1_IOPAD(0x20a8, PIN_INPUT | MUX_MODE0) /* gpmc_d13.gpmc_d13 */
+			OMAP3_CORE1_IOPAD(0x20aa, PIN_INPUT | MUX_MODE0) /* gpmc_d14.gpmc_d14 */
+			OMAP3_CORE1_IOPAD(0x20ac, PIN_INPUT | MUX_MODE0) /* gpmc_d15.gpmc_d15 */
+			OMAP3_CORE1_IOPAD(0x20ae, PIN_OUTPUT_PULLUP | MUX_MODE0) /* gpmc_ncs0.gpmc_ncs0 */
+			OMAP3_CORE1_IOPAD(0x20b4, PIN_OUTPUT_PULLUP | MUX_MODE0) /* gpmc_ncs3.gpmc_ncs3 */
+			OMAP3_CORE1_IOPAD(0x20b6, PIN_OUTPUT_PULLUP | MUX_MODE0) /* gpmc_ncs4.gpmc_ncs4 */
+			OMAP3_CORE1_IOPAD(0x20b8, PIN_OUTPUT_PULLUP | MUX_MODE0) /* gpmc_ncs5.gpmc_ncs5 */
+			OMAP3_CORE1_IOPAD(0x20bc, PIN_OUTPUT | MUX_MODE1) /* gpmc_ncs7.gpmc_io_dir */
+			OMAP3_CORE1_IOPAD(0x20c0, PIN_OUTPUT | MUX_MODE0) /* gpmc_nadv_ale.gpmc_nadv_ale */
+			OMAP3_CORE1_IOPAD(0x20c2, PIN_OUTPUT | MUX_MODE0) /* gpmc_noe.gpmc_noe */
+			OMAP3_CORE1_IOPAD(0x20c4, PIN_OUTPUT | MUX_MODE0) /* gpmc_nwe.gpmc_nwe */
+			OMAP3_CORE1_IOPAD(0x20cc, PIN_INPUT_PULLUP | MUX_MODE0) /* gpmc_wait0.gpmc_wait0 */
+			OMAP3_CORE1_IOPAD(0x20d2, PIN_INPUT_PULLUP | MUX_MODE0) /* gpmc_wait3.gpmc_wait3 */
+		>;
+	};
+
+	board_gpio_pins: pinmux-board-gpio-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x207e, PIN_INPUT | MUX_MODE4) /* gpmc_a3.gpio_36 */
+			OMAP3_CORE1_IOPAD(0x2080, PIN_INPUT | MUX_MODE4) /* gpmc_a4.gpio_37 */
+			OMAP3_CORE1_IOPAD(0x2086, PIN_OUTPUT | MUX_MODE4) /* gpmc_a7.gpio_40 */
+			OMAP3_CORE1_IOPAD(0x2088, PIN_INPUT_PULLUP | MUX_MODE4) /* gpmc_a8.gpio_41 */
+			OMAP3_CORE1_IOPAD(0x208a, PIN_OUTPUT_PULLDOWN | MUX_MODE4) /* gpmc_a9.gpio_42 */
+			OMAP3_CORE1_IOPAD(0x20ba, PIN_INPUT | MUX_MODE4) /* gpmc_ncs6.gpio_57 */
+			OMAP3_CORE1_IOPAD(0x20be, PIN_OUTPUT_PULLDOWN | MUX_MODE4) /* gpmc_clk.gpio_59 */
+			OMAP3_CORE1_IOPAD(0x20c6, PIN_INPUT_PULLDOWN | MUX_MODE4) /* gpmc_nbe0_cle.gpio_60 */
+			OMAP3_CORE1_IOPAD(0x20c8, PIN_INPUT_PULLUP | MUX_MODE4) /* gpmc_nbe1.gpio_61 */
+			OMAP3_CORE1_IOPAD(0x20ca, PIN_OUTPUT_PULLUP | MUX_MODE4) /* gpmc_nwp.gpio_62 */
+			OMAP3_CORE1_IOPAD(0x2108, PIN_OUTPUT | MUX_MODE4) /* dss_data22.gpio_92 */
+			OMAP3_CORE1_IOPAD(0x210a, PIN_INPUT_PULLUP | MUX_MODE4) /* dss_data23.gpio_93 */
+			OMAP3_CORE1_IOPAD(0x210c, PIN_INPUT_PULLUP | MUX_MODE4) /* cam_hs.gpio_94 */
+			OMAP3_CORE1_IOPAD(0x210e, PIN_INPUT_PULLUP | MUX_MODE4) /* cam_vs.gpio_95 */
+			OMAP3_CORE1_IOPAD(0x2110, PIN_INPUT_PULLUP | MUX_MODE4) /* cam_xclka.gpio_96 */
+			OMAP3_CORE1_IOPAD(0x2114, PIN_INPUT_PULLUP | MUX_MODE4) /* cam_fld.gpio_98 */
+			OMAP3_CORE1_IOPAD(0x2126, PIN_OUTPUT | MUX_MODE4) /* cam_d8.gpio_107 */
+			OMAP3_CORE1_IOPAD(0x2128, PIN_INPUT | MUX_MODE4) /* cam_d9.gpio_108 */
+			OMAP3_CORE1_IOPAD(0x212a, PIN_INPUT | MUX_MODE4) /* cam_d10.gpio_109 */
+			OMAP3_CORE1_IOPAD(0x212c, PIN_INPUT | MUX_MODE4) /* cam_d11.gpio_110 */
+			OMAP3_CORE1_IOPAD(0x212e, PIN_OUTPUT | MUX_MODE4) /* cam_xclkb.gpio_111 */
+			OMAP3_CORE1_IOPAD(0x2130, PIN_OUTPUT_PULLUP | MUX_MODE4) /* cam_wen.gpio_167 */
+			OMAP3_CORE1_IOPAD(0x2132, PIN_INPUT | MUX_MODE4) /* cam_strobe.gpio_126 */
+			OMAP3_CORE1_IOPAD(0x2140, PIN_INPUT_PULLUP | MUX_MODE4) /* mcbsp2_dr.gpio_118 */
+			OMAP3_CORE1_IOPAD(0x2166, PIN_INPUT_PULLDOWN | MUX_MODE4) /* sdmmc2_dat5.gpio_137 */
+			OMAP3_CORE1_IOPAD(0x2168, PIN_INPUT_PULLUP | MUX_MODE4) /* sdmmc2_dat6.gpio_138 */
+			OMAP3_CORE1_IOPAD(0x216c, PIN_INPUT | MUX_MODE4) /* mcbsp3_dx.gpio_140 */
+			OMAP3_CORE1_IOPAD(0x216e, PIN_OUTPUT | MUX_MODE4) /* mcbsp3_dr.gpio_141 */
+			OMAP3_CORE1_IOPAD(0x217e, PIN_OUTPUT | MUX_MODE4) /* uart1_rts.gpio_149 */
+			OMAP3_CORE1_IOPAD(0x2180, PIN_OUTPUT | MUX_MODE4) /* uart1_cts.gpio_150 */
+			OMAP3_CORE1_IOPAD(0x219a, PIN_OUTPUT | MUX_MODE4) /* uart3_cts_rctx.gpio_163 */
+			OMAP3_CORE1_IOPAD(0x219c, PIN_OUTPUT | MUX_MODE4) /* uart3_rts_sd.gpio_164 */
+			OMAP3_CORE1_IOPAD(0x21c6, PIN_OUTPUT | MUX_MODE4) /* hdq_sio.gpio_170 */
+			OMAP3_CORE1_IOPAD(0x21de, PIN_INPUT | MUX_MODE4) /* mcspi2_cs1.gpio_182 */
+			OMAP3_CORE1_IOPAD(0x21e0, PIN_INPUT_PULLUP | OFF_EN | PIN_OFF_WAKEUPENABLE | MUX_MODE4) /* sys_nirq.gpio_0 */
+			OMAP3_CORE1_IOPAD(0x21e2, PIN_OUTPUT | MUX_MODE4) /* sys_clkout2.gpio_186 */
+		>;
+	};
+
+	sdrc_pins: pinmux-sdrc-pins {
+		pinctrl-single,pins = <
+			OMAP3_CORE1_IOPAD(0x2030, PIN_INPUT | MUX_MODE0) /* sdrc_d0.sdrc_d0 */
+			OMAP3_CORE1_IOPAD(0x2032, PIN_INPUT | MUX_MODE0) /* sdrc_d1.sdrc_d1 */
+			OMAP3_CORE1_IOPAD(0x2034, PIN_INPUT | MUX_MODE0) /* sdrc_d2.sdrc_d2 */
+			OMAP3_CORE1_IOPAD(0x2036, PIN_INPUT | MUX_MODE0) /* sdrc_d3.sdrc_d3 */
+			OMAP3_CORE1_IOPAD(0x2038, PIN_INPUT | MUX_MODE0) /* sdrc_d4.sdrc_d4 */
+			OMAP3_CORE1_IOPAD(0x203a, PIN_INPUT | MUX_MODE0) /* sdrc_d5.sdrc_d5 */
+			OMAP3_CORE1_IOPAD(0x203c, PIN_INPUT | MUX_MODE0) /* sdrc_d6.sdrc_d6 */
+			OMAP3_CORE1_IOPAD(0x203e, PIN_INPUT | MUX_MODE0) /* sdrc_d7.sdrc_d7 */
+			OMAP3_CORE1_IOPAD(0x2040, PIN_INPUT | MUX_MODE0) /* sdrc_d8.sdrc_d8 */
+			OMAP3_CORE1_IOPAD(0x2042, PIN_INPUT | MUX_MODE0) /* sdrc_d9.sdrc_d9 */
+			OMAP3_CORE1_IOPAD(0x2044, PIN_INPUT | MUX_MODE0) /* sdrc_d10.sdrc_d10 */
+			OMAP3_CORE1_IOPAD(0x2046, PIN_INPUT | MUX_MODE0) /* sdrc_d11.sdrc_d11 */
+			OMAP3_CORE1_IOPAD(0x2048, PIN_INPUT | MUX_MODE0) /* sdrc_d12.sdrc_d12 */
+			OMAP3_CORE1_IOPAD(0x204a, PIN_INPUT | MUX_MODE0) /* sdrc_d13.sdrc_d13 */
+			OMAP3_CORE1_IOPAD(0x204c, PIN_INPUT | MUX_MODE0) /* sdrc_d14.sdrc_d14 */
+			OMAP3_CORE1_IOPAD(0x204e, PIN_INPUT | MUX_MODE0) /* sdrc_d15.sdrc_d15 */
+			OMAP3_CORE1_IOPAD(0x2050, PIN_INPUT | MUX_MODE0) /* sdrc_d16.sdrc_d16 */
+			OMAP3_CORE1_IOPAD(0x2052, PIN_INPUT | MUX_MODE0) /* sdrc_d17.sdrc_d17 */
+			OMAP3_CORE1_IOPAD(0x2054, PIN_INPUT | MUX_MODE0) /* sdrc_d18.sdrc_d18 */
+			OMAP3_CORE1_IOPAD(0x2056, PIN_INPUT | MUX_MODE0) /* sdrc_d19.sdrc_d19 */
+			OMAP3_CORE1_IOPAD(0x2058, PIN_INPUT | MUX_MODE0) /* sdrc_d20.sdrc_d20 */
+			OMAP3_CORE1_IOPAD(0x205a, PIN_INPUT | MUX_MODE0) /* sdrc_d21.sdrc_d21 */
+			OMAP3_CORE1_IOPAD(0x205c, PIN_INPUT | MUX_MODE0) /* sdrc_d22.sdrc_d22 */
+			OMAP3_CORE1_IOPAD(0x205e, PIN_INPUT | MUX_MODE0) /* sdrc_d23.sdrc_d23 */
+			OMAP3_CORE1_IOPAD(0x2060, PIN_INPUT | MUX_MODE0) /* sdrc_d24.sdrc_d24 */
+			OMAP3_CORE1_IOPAD(0x2062, PIN_INPUT | MUX_MODE0) /* sdrc_d25.sdrc_d25 */
+			OMAP3_CORE1_IOPAD(0x2064, PIN_INPUT | MUX_MODE0) /* sdrc_d26.sdrc_d26 */
+			OMAP3_CORE1_IOPAD(0x2066, PIN_INPUT | MUX_MODE0) /* sdrc_d27.sdrc_d27 */
+			OMAP3_CORE1_IOPAD(0x2068, PIN_INPUT | MUX_MODE0) /* sdrc_d28.sdrc_d28 */
+			OMAP3_CORE1_IOPAD(0x206a, PIN_INPUT | MUX_MODE0) /* sdrc_d29.sdrc_d29 */
+			OMAP3_CORE1_IOPAD(0x206c, PIN_INPUT | MUX_MODE0) /* sdrc_d30.sdrc_d30 */
+			OMAP3_CORE1_IOPAD(0x206e, PIN_INPUT | MUX_MODE0) /* sdrc_d31.sdrc_d31 */
+			OMAP3_CORE1_IOPAD(0x2070, PIN_INPUT | MUX_MODE0) /* sdrc_clk.sdrc_clk */
+			OMAP3_CORE1_IOPAD(0x2072, PIN_INPUT | MUX_MODE0) /* sdrc_dqs0.sdrc_dqs0 */
+			OMAP3_CORE1_IOPAD(0x2074, PIN_INPUT | MUX_MODE0) /* sdrc_dqs1.sdrc_dqs1 */
+			OMAP3_CORE1_IOPAD(0x2076, PIN_INPUT | MUX_MODE0) /* sdrc_dqs2.sdrc_dqs2 */
+			OMAP3_CORE1_IOPAD(0x2078, PIN_INPUT | MUX_MODE0) /* sdrc_dqs3.sdrc_dqs3 */
+			OMAP3_CORE1_IOPAD(0x2262, PIN_OUTPUT | MUX_MODE0) /* sdrc_cke0.sdrc_cke0 */
+			OMAP3_CORE1_IOPAD(0x2264, PIN_OUTPUT | MUX_MODE0) /* sdrc_cke1.sdrc_cke1 */
+		>;
+	};
+
+};
+
+&omap3_pmx_core2 {
+	mcbsp5_etk_pins: pinmux-mcbsp5-etk-pins {
+		pinctrl-single,pins = <
+			OMAP3430_CORE2_IOPAD(0x25d8, PIN_INPUT | MUX_MODE1) /* etk_clk.mcbsp5_clkx */
+			OMAP3430_CORE2_IOPAD(0x25e4, PIN_INPUT | MUX_MODE1) /* etk_d4.mcbsp5_dr */
+			OMAP3430_CORE2_IOPAD(0x25e6, PIN_INPUT | MUX_MODE1) /* etk_d5.mcbsp5_fsx */
+		>;
+	};
+
+	etk_gpio_pins: pinmux-etk-gpio-pins {
+		pinctrl-single,pins = <
+			OMAP3430_CORE2_IOPAD(0x25f0, PIN_OUTPUT | MUX_MODE4) /* etk_d10.gpio_24 */
+			OMAP3430_CORE2_IOPAD(0x25f2, PIN_INPUT_PULLUP | MUX_MODE4) /* etk_d11.gpio_25 */
+			OMAP3430_CORE2_IOPAD(0x25f4, PIN_INPUT | MUX_MODE4) /* etk_d12.gpio_26 */
+			OMAP3430_CORE2_IOPAD(0x25f6, PIN_OUTPUT | MUX_MODE4) /* etk_d13.gpio_27 */
+			OMAP3430_CORE2_IOPAD(0x25f8, PIN_INPUT | MUX_MODE4) /* etk_d14.gpio_28 */
+			OMAP3430_CORE2_IOPAD(0x25fa, PIN_INPUT | MUX_MODE4) /* etk_d15.gpio_29 */
+		>;
+	};
+};
+
+&omap3_pmx_wkup {
+	wkup_pins: pinmux-wkup-pins {
+		pinctrl-single,pins = <
+			OMAP3_WKUP_IOPAD(0x2a00, PIN_INPUT | MUX_MODE0) /* i2c4_scl.i2c4_scl */
+			OMAP3_WKUP_IOPAD(0x2a02, PIN_INPUT | MUX_MODE0) /* i2c4_sda.i2c4_sda */
+			OMAP3_WKUP_IOPAD(0x2a06, PIN_OUTPUT | MUX_MODE4) /* sys_clkreq.gpio_1 */
+			OMAP3_WKUP_IOPAD(0x2a0a, PIN_INPUT_PULLDOWN | MUX_MODE4) /* sys_boot0.gpio_2 */
+			OMAP3_WKUP_IOPAD(0x2a10, PIN_OUTPUT | MUX_MODE4) /* sys_boot3.gpio_5 */
+			OMAP3_WKUP_IOPAD(0x2a14, PIN_OUTPUT | MUX_MODE4) /* sys_boot5.gpio_7 */
+			OMAP3_WKUP_IOPAD(0x2a18, PIN_OUTPUT | MUX_MODE4) /* sys_off_mode.gpio_9 */
+			OMAP3_WKUP_IOPAD(0x2a1a, PIN_OUTPUT | MUX_MODE0) /* sys_clkout1.sys_clkout1 */
+		>;
+	};
+};
+
+/*
+ * Display Subsystem (DSS / DISPC at 0x48050000, IRQ 25)
+ * Kept disabled while simple-framebuffer owns WinCE's pre-initialized 800x480 RGB666 DISPC
+ * timing so ti-sysc soft-reset never blanks or glitches the live dashboard LCD.
+ */
+&dss {
+	status = "disabled";
+	ti,no-reset-on-init;
+	ti,no-idle-on-init;
+	ti,no-idle;
+	vdds_dsi-supply = <&vdds_dsi_fixed>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&dss_dpi_pins>;
+
+	dispc@48050400 {
+		ti,no-reset-on-init;
+		ti,no-idle-on-init;
+		ti,no-idle;
+	};
+
+	port {
+		dpi_out: endpoint {
+			remote-endpoint = <&lcd_in>;
+			data-lines = <18>; /* Verified DISPC_CONTROL.TFTDATALINES = 2 */
+		};
+	};
+};
+
+/*
+ * External GPMC 16550 UARTs (quart.dll: COM4/COM5/COM6)
+ *   - 2-byte register stride (reg-shift = <1>)
+ *   - 18.432 MHz crystal (quart.dll GetDeviceRegistryParams default 0x01194000)
+ *   - Rising-edge GPIO interrupts (gpio.dll SetMode = 3)
+ * Keep GPMC untouched on init and ext_uart4/5 disabled until live CS numbers are
+ * verified from Linux boot dump (prevents L3 external abort on unmapped CS).
+ */
+&gpmc {
+	status = "okay";
+	ti,no-reset-on-init;
+	ti,no-idle-on-init;
+	#address-cells = <2>;
+	#size-cells = <1>;
+
+	/* Ranges map GPMC CS windows for external 16550 UARTs [HW-VERIFY CS numbers] */
+	ranges = <3 0 0x18000000 0x00100000>,
+		 <4 0 0x18200000 0x00100000>,
+		 <5 0 0x18400000 0x00100000>;
+
+	/* COM4: Parrot CK5050P Bluetooth / HFP UART */
+	ext_uart4: serial@3,0 {
+		compatible = "ns16550a";
+		reg = <3 0 0x100>;
+		reg-shift = <1>;
+		reg-io-width = <1>;
+		clock-frequency = <18432000>;
+		interrupt-parent = <&gpio1>;
+		interrupts = <28 IRQ_TYPE_EDGE_RISING>; /* GPIO28 (WinCE IRQ 156) */
+		/* Parrot CK5050P active-low reset on GPIO92 (gpio3 pin 28) */
+		reset-gpios = <&gpio3 28 GPIO_ACTIVE_LOW>;
+		status = "disabled";
+	};
+
+	/* COM5: GPS / Auxiliary external 16550 UART */
+	ext_uart5: serial@4,0 {
+		compatible = "ns16550a";
+		reg = <4 0 0x100>;
+		reg-shift = <1>;
+		reg-io-width = <1>;
+		clock-frequency = <18432000>;
+		interrupt-parent = <&gpio1>;
+		interrupts = <29 IRQ_TYPE_EDGE_RISING>; /* GPIO29 (WinCE IRQ 157) */
+		status = "disabled";
+	};
+
+	/* COM6: Auxiliary external 16550 UART (disabled by default: gated on 2-port DUART boards) */
+	ext_uart6: serial@5,0 {
+		compatible = "ns16550a";
+		reg = <5 0 0x100>;
+		reg-shift = <1>;
+		reg-io-width = <1>;
+		clock-frequency = <18432000>;
+		interrupt-parent = <&gpio2>;
+		interrupts = <9 IRQ_TYPE_EDGE_RISING>; /* GPIO41 = gpio2[9] (WinCE IRQ 169) */
+		status = "disabled";
+	};
+};
+
+/* HSMMC1: Internal moviNAND (DiskA / DiskA2 / DiskA3, 4-bit, 48 MHz) */
+&mmc1 {
+	status = "okay";
+	vmmc-supply = <&vmmcsd_fixed>;
+	bus-width = <4>;
+	max-frequency = <48000000>;
+	non-removable;
+};
+
+/* HSMMC2: Secondary eMMC / SDIO (observed in bus.dll @ 0x480B4000) */
+&mmc2 {
+	status = "okay";
+	vmmc-supply = <&vmmcsd_fixed>;
+	bus-width = <4>;
+	non-removable;
+};
+
+/* I2C1 (0x48070000): TI TWL4030 / TPS65950 PMIC
+ * NOTE: Do NOT include twl4030_omap3.dtsi (it remuxes Azera GPIO_9 @ 0x2a18 to sys_off_mode!)
+ * and do NOT bind ti,twl4030-power (preserve OEM PMIC power scripts). Keep all rails always-on! */
+&i2c1 {
+	status = "okay";
+	clock-frequency = <400000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c1_pins>;
+
+	twl: twl@48 {
+		reg = <0x48>;
+		interrupts = <7>; /* SYS_NIRQ cascaded to INTC IRQ 7 */
+		interrupt-parent = <&intc>;
+	};
+};
+
+#include "twl4030.dtsi"
+
+/* Keep ALL TWL4030 rails always-on so regulator_init_complete never cuts LCD/USB/MMC power */
+&vaux1    { regulator-always-on; };
+&vaux2    { regulator-always-on; };
+&vaux3    { regulator-always-on; };
+&vaux4    { regulator-always-on; };
+&vcc      { regulator-always-on; };
+&vdac     { regulator-always-on; };
+&vio      { regulator-always-on; };
+&vintana1 { regulator-always-on; };
+&vintana2 { regulator-always-on; };
+&vintdig  { regulator-always-on; };
+&vmmc1    { regulator-always-on; };
+&vmmc2    { regulator-always-on; };
+&vpll1    { regulator-always-on; };
+&vpll2    { regulator-always-on; };
+&vsim     { regulator-always-on; };
+&vusb1v5  { regulator-always-on; };
+&vusb1v8  { regulator-always-on; };
+&vusb3v1  { regulator-always-on; };
+
+/*
+ * I2C2 (0x48072000): Analog Devices ADV7180 Composite Video Decoder
+ * Verified from camera.dll:
+ *   - I2COpen(OMAP_DEVICE_I2C2 = 0x0F), 7-bit addr 0x21
+ *   - GPIO186 (gpio6[26]) = PWRDWN_N (active-low)
+ *   - GPIO149 (gpio5[21]) = RESET_N  (active-low)
+ *   - BT.656 8-bit embedded syncs -> OMAP3530 ISP CCDC
+ */
+&i2c2 {
+	status = "okay";
+	clock-frequency = <400000>;
+
+	adv7180: video-decoder@21 {
+		compatible = "adi,adv7180";
+		reg = <0x21>;
+		powerdown-gpios = <&gpio6 26 GPIO_ACTIVE_LOW>; /* GPIO186 (0xBA) */
+		reset-gpios = <&gpio5 21 GPIO_ACTIVE_LOW>;     /* GPIO149 (0x95) */
+
+		port {
+			adv7180_out: endpoint {
+				bus-type = <6>; /* MEDIA_BUS_TYPE_BT656 */
+				bus-width = <8>;
+				remote-endpoint = <&ccdc_ep>;
+			};
+		};
+	};
+};
+
+/* I2C3 (0x48060000): Auxiliary I2C (SAF7730 is Micom-controlled over UART1) */
+&i2c3 {
+	status = "okay";
+	clock-frequency = <400000>;
+};
+
+/* OMAP3530 ISP (0x480BC000, IRQ 24) — Rear-View Camera BT.656 Capture */
+&isp {
+	status = "okay";
+
+	ports {
+		port@0 {
+			reg = <0>;
+			ccdc_ep: endpoint {
+				remote-endpoint = <&adv7180_out>;
+				bus-type = <6>; /* BT.656 embedded syncs */
+				bus-width = <8>;
+			};
+		};
+	};
+};
+
+/*
+ * McSPI1 (0x48098000, IRQ 65): Digen LCD Micom (Backlight + Touchscreen)
+ * Verified from ddi.dll (0xC08E3CBC / 0xC08E7170):
+ *   - Channel 3 (CS3 active-low), SPI Mode 0, 32-bit word, ~23.4 kHz (CLKD=11)
+ *   - GPIO118 (gpio4[22]) falling-edge interrupt from LCD Micom
+ *   - Single SPI slave handles both backlight (0x30/0x10/0x20) and touch (0xC1/0xC0)
+ */
+&mcspi1 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&mcspi1_pins>;
+
+	/*
+	 * AKM AK5701 Stereo Microphone ADC (I2S Master -> McBSP1 RX)
+	 * Verified from saf7730wav.dll: McSPI1 CS0, Mode 0, 3.0 MHz, 16-bit TX-only,
+	 * GPIO27 (gpio1[27]) active-low PDN reset.
+	 */
+	azera_ak5701: audio-adc@0 {
+		compatible = "hyundai,azera-hg-ak5701", "hyundai,azera-ak5701";
+		reg = <0>; /* McSPI1 Channel 0 (CS0) */
+		spi-max-frequency = <3000000>;
+		pdn-gpios = <&gpio1 27 GPIO_ACTIVE_LOW>; /* GPIO27 */
+		hyundai,mic-boost-db = <15>;
+		#sound-dai-cells = <0>;
+	};
+
+	azera_backlight: digen-lcd@3 {
+		compatible = "hyundai,azera-digen-lcd", "hyundai,azera-spi-backlight";
+		reg = <3>; /* McSPI1 Channel 3 (CS3) */
+		spi-max-frequency = <23437>; /* 48 MHz / 2048 (CH3CONF.CLKD = 0xB) */
+		interrupt-parent = <&gpio4>;
+		interrupts = <22 IRQ_TYPE_EDGE_FALLING>; /* GPIO118 (gpio4[22]) */
+
+		/* Backlight properties */
+		max-brightness = <255>;
+		default-brightness-level = <128>;
+
+		/*
+		 * Integrated Digen Touchscreen child properties
+		 * 10-bit raw X/Y (0..1023) with factory default.hv calibration:
+		 * "421,405 185,180 189,635 661,640 656,177"
+		 */
+		touchscreen-size-x = <800>;
+		touchscreen-size-y = <480>;
+		hyundai,cal-x-min = <25>;
+		hyundai,cal-x-max = <817>;
+		hyundai,cal-y-min = <28>;
+		hyundai,cal-y-max = <786>;
+		hyundai,jitter-dx = <6>;
+		hyundai,jitter-dy = <8>;
+	};
+};
+
+/*
+ * McSPI3 (0x480B8000): Enabled on bus per bus.dll inventory.
+ * NOTE: Backlight/touch is verified on McSPI1 ch3 (0x48098000), NOT McSPI3.
+ */
+&mcspi3 {
+	status = "okay";
+};
+
+/*
+ * McBSP1 (0x48074000): Main Media TX (I2S Master, external 11.2896 MHz MCBSP_CLKS
+ * via CONTROL_DEVCONF0[2]) + AK5701 Mic RX (I2S Slave). Verified from saf7730wav.dll.
+ */
+&mcbsp1 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&mcbsp1_pins>;
+};
+
+/*
+ * McBSP2 (0x49022000): Nav/System Audio TX to SAF7730 DSP (I2S Master, internal
+ * 96 MHz PER_96M_FCLK / CLKGDV=67 -> 44.118 kHz). Verified from saf7730wav.dll.
+ */
+&mcbsp2 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&mcbsp2_pins>;
+};
+
+/* McBSP3 (0x49024000): Secondary PCM audio (HKLM\Drivers\BuiltIn\MCP3) */
+&mcbsp3 {
+	status = "okay";
+};
+
+/*
+ * UART1 (0x4806A000, IRQ 72): Hyundai Vehicle Micom (MIM1: / MIM2:)
+ * Verified from omap2430_micommgr_cdp.dll: 38400 bps 8N1, 0x16 SYN + FN + XOR,
+ * 0x06 ACK -> 0x01 RST handshake, 6 ms inter-frame TX guard.
+ */
+&uart1 {
+	status = "okay";
+	ti,no-reset-on-init;
+	ti,no-idle-on-init;
+	/delete-property/ dmas;
+	/delete-property/ dma-names;
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart1_pins>;
+
+	azera_micom: micom {
+		compatible = "hyundai,azera-hg-micom";
+		current-speed = <38400>;
+	};
+};
+
+/* UART2 (0x4806C000, IRQ 73): Auxiliary serial (XcvrEnableGpio=213 in registry) */
+&uart2 {
+	status = "okay";
+};
+
+/* UART3 (0x49020000, IRQ 74): Debug Console (115200 8N1) */
+&uart3 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart3_pins>;
+};
+
+/* MUSBHSFC USB OTG (0x480AB000, IRQ 92/93) — USB Host / DiskB */
+&usb_otg_hs {
+	status = "okay";
+	interface-type = <0>;
+	usb-phy = <&usb2_phy>;
+	phys = <&usb2_phy>;
+	phy-names = "usb2-phy";
+	dr_mode = "host";
+	mode = <1>; /* Host mode (InitialRoleMaster = 1 in registry) */
+	power = <500>;
+};

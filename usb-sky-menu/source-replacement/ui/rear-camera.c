@@ -1616,7 +1616,7 @@ static void gm_cam_beep_step(U32 now){
 /* Fullscreen colorkey + traced silhouette contours + top-right 184x184 tactical square + beeper */
 static void gm_cam_poll(U32 now){int want;
  gm_cam_now=now?now:1u;
- if(!gm_cam_enabled()||!gm_media_mode||!gm_um_ready(&gm_um))return;
+ if(!gm_cam_enabled()||!gm_car_mode()||!gm_um_ready(&gm_um))return;
  if(!gm_camc){H m=CreateFileMappingW((H)0xffffffffu,0,4,0,sizeof(GM_CAMERA),GM_CAMERA_NAME);if(m)gm_camc=(GM_CAMERA*)MapViewOfFile(m,2,0,0,sizeof(GM_CAMERA));if(!gm_camc)return;}
  gm_camc->owner=(U32)app;gm_camc->viewer=now|1u;
  gm_camc->pitch_bias_mrad=gm_cam_pitch_bias_mrad;
@@ -1685,7 +1685,7 @@ static void gm_cam_poll(U32 now){int want;
  }
 }
 #ifdef AZERA_STANDALONE
-static int gm_media_reverse_clear(void){if(!gm_media_mode)return -1;return !(gm_um.reverse_valid&&gm_um.reverse);}
+static int gm_media_reverse_clear(void){if(!gm_car_mode())return -1;return !(gm_um.reverse_valid&&gm_um.reverse);}
 #endif
 static void gm_cam_close(void){if(gm_camc){gm_camc->want=0;gm_camc->quit=1;}}
 

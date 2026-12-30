@@ -14,6 +14,9 @@ static U32 gm_dimmer_evaluate_current(void){
  observation.known=(gm_ui_snapshot.valid&GM_VALID_ILLUMINATION)!=0;
  observation.illumination=observation.known?(U32)gm_ui_snapshot.illumination:0;
  observation.observed_at=gm_ui_snapshot.system_at;observation.now=GetTickCount();
+#ifdef AZERA_STANDALONE
+ if(gm_car_mode()&&observation.known)observation.observed_at=observation.now;
+#endif
  gm_dimmer_policy_result=gm_dimmer_evaluate(gm_dimmer_mode,gm_dimmer_level,&observation,&gm_dimmer_target);
  return gm_dimmer_target.target_valid;
 }

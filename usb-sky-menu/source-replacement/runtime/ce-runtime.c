@@ -61,8 +61,21 @@ static GM_U32 gm_transport_view,gm_transport_view_error;
 static int gm_lock_now(void){return gm_lock&&WaitForSingleObject(gm_lock,0)==0;}
 /* Car link selection. Media mode never opens MIM1:; standalone never looks
  * for UComH. Worker-owned; the UI reads only the published views. */
-static GM_U32 gm_media_mode,gm_link_error;
+static GM_U32 gm_media_mode,gm_native_mim_mode,gm_native_mim_pending,gm_link_error;
+static GM_U32 gm_mim_wdt_pong,gm_mim_wdt_count,gm_mim_acc_pong;
+static int gm_car_mode(void){return (gm_media_mode||gm_native_mim_mode)?1:0;}
+static void gm_runtime_enable_native_mim(void){gm_native_mim_pending=1u;}
 #include "ucomh-media-ce.c"
+/* Native ROM supervisor passes /native-mim to grant direct MIM1: ownership. */
+static int gm_runtime_native_mim_requested(void){const GM_OW*s,*c,*t=GM_L("/native-mim");GM_U32 i;
+ if(!gm_umce_bind()||!(s=gm_umce.api.command_line()))return 0;
+ for(c=s;*c;c++){
+  if(c!=s&&c[-1]!=' '&&c[-1]!='\t'&&c[-1]!='"')continue;
+  for(i=0;t[i];i++){GM_OW x=c[i];if(x>='A'&&x<='Z')x+=32;if(x!=t[i])break;}
+  if(!t[i]&&(c[i]==0||c[i]==' '||c[i]=='\t'||c[i]=='"'))return 1;
+ }
+ return 0;
+}
 static GM_U32 gm_link_write(const GM_U8*p,GM_U32 n,GM_U32*actual){GM_U32 r;
  if(gm_media_mode){r=gm_umce_write(p,n,actual);gm_link_error=gm_umce.error;return r;}
  r=gm_mim_write(&gm_link,p,n,actual);gm_link_error=gm_link.error;return r;
@@ -114,7 +127,7 @@ static int gm_port_start(void*unused,GM_U32 mode,int argument){(void)unused;
  if(mode!=GM_MODE_RADIO||argument<0)return 0;
  if(gm_radio_begin(&gm_radio,&gm_core.boot,&gm_status_init,gm_transport_epoch,1,(GM_U32)argument,gm_mode_now)!=GM_ACCEPTED)return 0;
  gm_mode.authority=GM_MODE_RADIO;
- if(gm_sound_owner_ok()){gm_sound_begin(&gm_sound,&gm_core.boot,&gm_status_init,gm_transport_epoch,1,gm_mode_now);gm_sound.hold_values=gm_media_mode;}
+ if(gm_sound_owner_ok()){gm_sound_begin(&gm_sound,&gm_core.boot,&gm_status_init,gm_transport_epoch,1,gm_mode_now);gm_sound.hold_values=gm_car_mode();}
  return GM_MODE_RADIO;
 }
 static void gm_port_end(void*unused,GM_U32 mode,GM_U32 handoff){(void)unused;
@@ -198,11 +211,14 @@ static GM_U32 gm_worker(void*unused){GM_COMMAND command;GM_U8 packet[GM_MAX_PACK
   if(gm_media_mode){if(gm_factory_media_absent()&&gm_umce_open())live=1;else if(!gm_umce.error)gm_umce.error=170;}
   else if(gm_factory_owners_absent()&&gm_mim_open(&gm_link)&&gm_mim_start(&gm_link))live=1;
   if(WaitForSingleObject(gm_lock,100)==0){
-   if(live){if(gm_media_mode)gm_um_attach(&gm_um,(GM_U32)gm_umce.peer,(GM_U32)gm_umce.window,GetTickCount());
-    else gm_boot_attach(&gm_core.boot,GetTickCount(),5000);
+   if(live){GM_U32 t0=GetTickCount();
+    if(++gm_transport_epoch==0)gm_transport_epoch=1;
+    if(gm_media_mode)gm_um_attach(&gm_um,(GM_U32)gm_umce.peer,(GM_U32)gm_umce.window,t0);
+    else{gm_boot_attach(&gm_core.boot,t0,5000);
+     if(gm_native_mim_mode){gm_um_reset(&gm_um);gm_um.epoch=gm_transport_epoch;gm_um.phase=GM_UM_REGISTERED;gm_um.attached_at=t0;gm_um.registered_at=t0;}}
     gm_transport=GM_TRANSPORT_ATTACHED;
-    if(++gm_transport_epoch==0)gm_transport_epoch=1;gm_radio_attach(&gm_radio,gm_transport_epoch);gm_mode_reset(&gm_mode);
-    gm_vui_route_attach(&gm_vui_route,gm_runtime_vui_write,gm_runtime_vui_clock,0);gm_tone.no_ack=gm_media_mode?1u:0u;gm_speech_reset(&gm_tone);}
+    gm_radio_attach(&gm_radio,gm_transport_epoch);gm_mode_reset(&gm_mode);
+    gm_vui_route_attach(&gm_vui_route,gm_runtime_vui_write,gm_runtime_vui_clock,0);gm_tone.no_ack=gm_car_mode()?1u:0u;gm_speech_reset(&gm_tone);}
    else{gm_transport=GM_TRANSPORT_FAILED;gm_transport_error=gm_media_mode?gm_umce.error:gm_link.error?gm_link.error:170;}
    gm_transport_view=gm_transport;gm_transport_view_error=gm_transport_error;
    ReleaseMutex(gm_lock);
@@ -228,6 +244,21 @@ static GM_U32 gm_worker(void*unused){GM_COMMAND command;GM_U8 packet[GM_MAX_PACK
      /* Endpoint first: an ACC-on from initOfAvApp opens the gates before
       * the replayed E0 14 source-on reaches the mode coordinator. */
      gm_um_receive(&gm_um,packet,n,now);gm_um_gates(&gm_um,&gm_core.boot,&gm_status_init);
+    }else if(gm_native_mim_mode){
+     /* OEM UComH_New.exe @ 0x44408[7] -> 0x1e6f8: Micom watchdog poll E0 xx 18
+      * MUST be answered immediately with E0 01 08 or Micom hardware-resets the AP! */
+     if(packet[0]==0xe0&&n>=3&&packet[2]==0x18){
+      gm_mim_wdt_pong=1u;gm_mim_wdt_count++;
+     }else{
+      if(packet[0]==0xe0&&n>=4&&packet[2]==0x12&&gm_core.boot.phase==GM_BOOT_HANDOFF)gm_mim_acc_pong=1u;
+      /* Decode reverse (E0 95), climate DATC (31 92/9A/93), USB keys (AD 52/58),
+       * and car power/source frames directly from MIM1:. */
+      gm_um_receive(&gm_um,packet,n,now);
+      /* Discard UComH-only LibSystem replies (E0 02 02/03 70), keep display ACK (E0 06 0B). */
+      while(gm_um.count){GM_U8 tmp[GM_MAX_PACKET];GM_U32 tn=0;
+       if(gm_um.out[gm_um.head][0]==0xe0&&gm_um.out[gm_um.head][2]==0x0b)break;
+       gm_um_next(&gm_um,tmp,&tn);}
+     }
     }
     gm_receive(&gm_core,packet,n,now);
     gm_vui_route_receive(&gm_vui_route,packet,n,0,1,now);gm_speech_receive(&gm_tone,packet,n,1,now);
@@ -245,12 +276,12 @@ static GM_U32 gm_worker(void*unused){GM_COMMAND command;GM_U8 packet[GM_MAX_PACK
   if(gm_sound.exclusive&&!gm_sound_owner_ok())gm_sound_stop(1167);
   if(gm_sound_refresh_request){gm_sound_refresh_request=0;
    if(gm_sound_owner_ok()&&!gm_sound.pending&&!gm_sound.inflight&&!gm_sound_out_n){
-    if(!gm_sound.exclusive){gm_sound_begin(&gm_sound,&gm_core.boot,&gm_status_init,gm_transport_epoch,1,now);gm_sound.hold_values=gm_media_mode;}
+    if(!gm_sound.exclusive){gm_sound_begin(&gm_sound,&gm_core.boot,&gm_status_init,gm_transport_epoch,1,now);gm_sound.hold_values=gm_car_mode();}
     else gm_sound.query_valid=0;
    }
   }
   gm_transport_view=gm_transport;gm_transport_view_error=gm_transport_error;
-  if(fault){if(gm_media_mode){gm_um_detach(&gm_um);gm_um_gates(&gm_um,&gm_core.boot,&gm_status_init);}gm_radio_stop(gm_transport_error);gm_init_abort(&gm_status_init,gm_transport_error);gm_disconnected(&gm_core,now);gm_vui_route_disconnect(&gm_vui_route);gm_speech_disconnect(&gm_tone);fault=0;}
+  if(fault){gm_mim_wdt_pong=gm_mim_acc_pong=0;if(gm_car_mode()){gm_um_detach(&gm_um);if(gm_media_mode)gm_um_gates(&gm_um,&gm_core.boot,&gm_status_init);}gm_radio_stop(gm_transport_error);gm_init_abort(&gm_status_init,gm_transport_error);gm_disconnected(&gm_core,now);gm_vui_route_disconnect(&gm_vui_route);gm_speech_disconnect(&gm_tone);fault=0;}
   if(stopping){GM_VUI_USE*s=&gm_vui_route.use;
    if(stopping==1){gm_radio_stop(995);
     if(s->phase==GM_VUI_ACQUIRING&&s->attempts)gm_vui_unknown(s,995);
@@ -276,11 +307,30 @@ static GM_U32 gm_worker(void*unused){GM_COMMAND command;GM_U8 packet[GM_MAX_PACK
    }
   }
   if(gm_media_mode&&live&&!fault&&gm_um.phase==GM_UM_REGISTERED){gm_um_tick(&gm_um,GetTickCount());if(gm_um.phase==GM_UM_READY){gm_um_gates(&gm_um,&gm_core.boot,&gm_status_init);gm_event_set(gm_wake);}}
-  gm_media_view_phase=gm_media_mode?gm_um.phase:0;
-  have=live&&!fault?gm_boot_next(&gm_core.boot,packet,&n,&ticket):0;
-  init_write=0;epoch=gm_core.boot.epoch;
+  /* Native MIM1: Run-state promotion. Let normal E0 13 + E0 12 -> E0 01 02
+   * (AN_SYS_ACC_ON, UComH 0x15394 -> 0x14b34) complete whenever possible; if the
+   * MCU was already awake (no cold-start burst after 1.5 s), still queue E0 01 02
+   * via GM_BOOT_SEND_ACC instead of skipping straight to HANDOFF! */
+  if(gm_native_mim_mode&&live&&!fault){
+   if(gm_core.boot.phase==GM_BOOT_WAITING&&(GM_U32)(now-gm_core.boot.started_at)>=1500u){
+    gm_core.boot.seen_ready=1;gm_core.boot.seen_acc=1;gm_core.boot.phase=GM_BOOT_ACC_PENDING;gm_core.boot.pending=GM_BOOT_SEND_ACC;gm_core.boot.inflight=0;
+   }
+   if(gm_core.boot.phase==GM_BOOT_HANDOFF&&gm_um.phase!=GM_UM_READY){
+    gm_um.phase=GM_UM_READY;gm_um.ready_reason=gm_um.acc_on?GM_UM_READY_ACC:GM_UM_READY_RUN;
+   }
+  }
+  gm_media_view_phase=gm_car_mode()?gm_um.phase:0;
+  have=0;init_write=0;epoch=gm_core.boot.epoch;
+  /* Highest priority in /native-mim: Micom watchdog pong (E0 01 08) and ACC_ON reply (E0 01 02). */
+  if(gm_native_mim_mode&&live&&!fault&&gm_mim_wdt_pong){
+   gm_mim_wdt_pong=0;packet[0]=0xe0;packet[1]=1;packet[2]=0x08;n=3;have=1;init_write=10;
+  }else if(gm_native_mim_mode&&live&&!fault&&gm_mim_acc_pong){
+   gm_mim_acc_pong=0;packet[0]=0xe0;packet[1]=1;packet[2]=0x02;n=3;have=1;init_write=10;
+  }else{
+   have=live&&!fault?gm_boot_next(&gm_core.boot,packet,&n,&ticket):0;
+  }
   /* Media's own LibSystem replies (E0 02 02/03 70, display-change ACK). */
-  if(gm_media_mode&&live&&!fault&&!have&&(gm_um.phase==GM_UM_REGISTERED||gm_um.phase==GM_UM_READY)&&gm_um_next(&gm_um,packet,&n)){have=1;init_write=8;}
+  if(gm_car_mode()&&live&&!fault&&!have&&(gm_um.phase==GM_UM_REGISTERED||gm_um.phase==GM_UM_READY)&&gm_um_next(&gm_um,packet,&n)){have=1;init_write=8;}
   if(live&&gm_core.boot.phase==GM_BOOT_UNKNOWN){fault=1;gm_transport_error=1460;}
   /* Media mode: UComH initOfAvApp 0x17648 submits these three queries itself. */
   if(!gm_media_mode&&live&&!fault&&gm_core.boot.phase==GM_BOOT_HANDOFF&&WaitForSingleObject(gm_media_event,0)==0){
@@ -309,7 +359,7 @@ static GM_U32 gm_worker(void*unused){GM_COMMAND command;GM_U8 packet[GM_MAX_PACK
   if(have){
    ReleaseMutex(gm_lock);result=gm_link_write(packet,n,&actual);
    if(WaitForSingleObject(gm_lock,100)!=0){fault=1;gm_transport_error=170;continue;}
-   if(init_write==8||init_write==9){}
+   if(init_write==8||init_write==9||init_write==10){}
    else if(init_write==7)gm_source_written=result==GM_SUBMITTED&&actual==n?1:2;
    else if(init_write==6)gm_speech_written(&gm_tone,epoch,ticket,result,actual,gm_link_error,GetTickCount());
    else if(init_write==5)gm_sound_written(&gm_sound,epoch,ticket,result,actual,gm_link_error,GetTickCount());
@@ -349,13 +399,13 @@ static GM_U32 gm_worker(void*unused){GM_COMMAND command;GM_U8 packet[GM_MAX_PACK
  if(vui_error){gm_transport=GM_TRANSPORT_UNKNOWN;gm_transport_error=vui_error;}
  if(WaitForSingleObject(gm_lock,100)==0){
   if(gm_transport_requested)gm_disconnected(&gm_core,GetTickCount());
-  gm_init_detach(&gm_status_init);if(gm_media_mode){gm_um_detach(&gm_um);gm_media_view_phase=gm_um.phase;}
+  gm_init_detach(&gm_status_init);if(gm_car_mode()){gm_um_detach(&gm_um);gm_media_view_phase=gm_um.phase;}
   gm_vui_route_disconnect(&gm_vui_route);gm_speech_disconnect(&gm_tone);gm_radio_stop(1167);gm_radio_disconnect(&gm_radio);gm_radio_publish(GetTickCount());gm_sound_publish(GetTickCount());
   gm_transport_view=gm_transport;gm_transport_view_error=gm_transport_error;ReleaseMutex(gm_lock);
  }
  return gm_transport==GM_TRANSPORT_UNKNOWN?3:0;
 }
-/* 0: no car link; 1: own MIM1: (emulator probe); 2: Media mode behind UComH. */
+/* 0: no car link; 1: own MIM1: (raw probe or /native-mim); 2: Media mode behind UComH. */
 static int gm_runtime_start_mode(int transport_requested){GM_U32 session;
  if(transport_requested<0||transport_requested>2)return 0;
  gm_singleton=CreateMutexW(0,0,GM_L("GMarketReplacement-v1-runtime"));
@@ -368,7 +418,8 @@ static int gm_runtime_start_mode(int transport_requested){GM_U32 session;
  gm_init_reset(&gm_status_init);
  gm_vui_route_reset(&gm_vui_route);
  gm_radio_reset(&gm_radio);gm_sound_reset(&gm_sound);gm_sound_out_n=gm_sound_ui_queued=gm_sound_refresh_request=0;gm_mode_reset(&gm_mode);gm_radio_publish(GetTickCount());gm_sound_publish(GetTickCount());
- gm_media_mode=transport_requested==2;gm_core.keep_state=gm_media_mode;gm_radio_hold=gm_media_mode;gm_um_reset(&gm_um);gm_media_view_phase=0;gm_link_error=0;
+ gm_media_mode=transport_requested==2;gm_native_mim_mode=(transport_requested==1&&gm_native_mim_pending)?1u:0u;gm_native_mim_pending=0u;
+ gm_core.keep_state=gm_car_mode();gm_radio_hold=gm_car_mode();gm_um_reset(&gm_um);gm_media_view_phase=0;gm_link_error=0;
  gm_transport_requested=transport_requested!=0;gm_transport=gm_transport_requested?GM_TRANSPORT_STARTING:GM_TRANSPORT_DISABLED;gm_transport_error=0;
  gm_transport_view=gm_transport;gm_transport_view_error=0;
  gm_thread=CreateThread(0,0,gm_worker,0,0,0);return gm_thread!=0;
@@ -376,8 +427,8 @@ static int gm_runtime_start_mode(int transport_requested){GM_U32 session;
 /* Normal candidate startup never attaches hardware. Explicit transport mode is
  * for the original-ROM integration probe until activation gates are complete. */
 static int gm_runtime_start(void){return gm_runtime_start_mode(0);}
-/* UI: 0 outside Media mode, else the endpoint phase (GM_UM_*). */
-static GM_U32 gm_runtime_media_phase(void){GM_U32 r;if(!gm_media_mode)return 0;if(!gm_lock_now())return GM_UM_REGISTERING;r=gm_media_view_phase;ReleaseMutex(gm_lock);return r;}
+/* UI: 0 outside car-link mode, else the endpoint phase (GM_UM_*). */
+static GM_U32 gm_runtime_media_phase(void){GM_U32 r;if(!gm_car_mode())return 0;if(!gm_lock_now())return GM_UM_REGISTERING;r=gm_media_view_phase;ReleaseMutex(gm_lock);return r;}
 static void gm_runtime_media_ready(void){if(gm_media_event)gm_event_set(gm_media_event);if(gm_wake)gm_event_set(gm_wake);}
 static GM_U32 gm_runtime_receive(const void*bytes,GM_U32 count){GM_U32 result;
  if(!gm_lock_now())return GM_BUSY;result=gm_enqueue(&gm_core,bytes,count);ReleaseMutex(gm_lock);

@@ -1,0 +1,510 @@
+{
+  "schema_version": "1.0",
+  "target": "2013 Hyundai Azera HG (HACO Gen2.0, TI OMAP3530, WinCE 6.0 ARMv7)",
+  "emmc_reserved_prefix_map": {
+    "sector_size_bytes": 512,
+    "reserved_prefix_sectors": 131070,
+    "reserved_prefix_sectors_hex": "0x1FFFE",
+    "reserved_prefix_bytes": 67107840,
+    "reserved_prefix_bytes_hex": "0x03FFFC00",
+    "os_visible_sector_offset": "0x1FFFE",
+    "regions": [
+      {
+        "name": "CHSETTINGS + GP Header + XLDR (xldrinand)",
+        "tag_movidisk": "BRAW (or IOCTL 0xBDD for XLDR)",
+        "start_sector": "0x0000",
+        "end_sector_exclusive": "0x0100",
+        "byte_offset": "0x000000",
+        "max_bytes": "0x006000 (XLDR payload max 0x5FF8 + 0x208 header = 0x30 sectors)",
+        "load_pa": "0x40206000 (OMAP3530 Internal SRAM)",
+        "romhdr_ptoc": "0x40209c48",
+        "romhdr_offtoc": "0x3c48",
+        "notes": "Sector 0 (0x000..0x1FF) is OMAP3530 ROM CHSETTINGS header; 0x200..0x207 is GP size (0x5FF8) + load_addr (0x40206000); 0x208..0x4FFF is xldrinand."
+      },
+      {
+        "name": "EBOOT (ebootinand)",
+        "tag_movidisk": "BIPO",
+        "start_sector": "0x0100",
+        "end_sector_exclusive": "0x0300",
+        "byte_offset": "0x020000",
+        "max_bytes": "0x040000 (0x200 sectors = 256 KiB; EBOOT WriteFlashEBOOT caps at 0x3FE00)",
+        "load_pa": "0x87E00000",
+        "romhdr_ptoc": "0x87e21a00",
+        "romhdr_offtoc": "0x21a00",
+        "build_timestamp": "Nov 17 2011 16:00:55",
+        "version_printed": "6.07.00",
+        "notes": "Loaded by xldrinand!0x402081cc..0x4020823c (4 retries) from byte offset 0x20000, length 0x40000 into PA 0x87E00000. Runs with MMU OFF (OALPAtoVA @ 0x87e0d7e4 is `bx lr`)."
+      },
+      {
+        "name": "Boot Splash Bitmap (LOGO)",
+        "tag_movidisk": "LOGO",
+        "start_sector": "0x0300",
+        "end_sector_exclusive": "0x0BFF (moviDisk allows <= 0x0C00, which overlaps CONF at 0x0BFF!)",
+        "byte_offset": "0x060000",
+        "safe_max_bytes": "0x11FE00 (0x8FF sectors; BMP read by EBOOT!0x87e110c0 is 800x480 24bpp = 0xBB800 pixel bytes after bfOffBits)",
+        "notes": "EBOOT!0x87e10d2c calls ShowLogo(0x4809C000, 0x60000). Checks 'BM' (0x4D42), reads bfOffBits at +0x0A, copies 0xBB800 bytes to framebuffer."
+      },
+      {
+        "name": "Boot Configuration (GFCB / CONF)",
+        "tag_movidisk": "CONF",
+        "start_sector": "0x0BFF",
+        "end_sector_exclusive": "0x0C00",
+        "byte_offset": "0x17FE00",
+        "size_bytes": 512,
+        "active_struct_bytes": 100,
+        "notes": "Read/written by EBOOT BLReadBootCfg (0x87e10a70) / BLWriteBootCfg (0x87e10bcc) and Gen20_update_ver7.exe (0x138e0/0x13a78)."
+      },
+      {
+        "name": "Windows CE OS Image (NK / KERN)",
+        "tag_movidisk": "KERN",
+        "start_sector": "0x0C00",
+        "end_sector_exclusive": "0x18BF8",
+        "byte_offset": "0x180000",
+        "max_sectors": "0x17FF8 (98,296 sectors)",
+        "max_bytes": "0x02FFF000 (50,327,552 bytes = 47.996 MiB)",
+        "load_pa": "0x80001000",
+        "romhdr_kva_base": "0x84001000",
+        "stock_span_bytes": 21977108,
+        "stock_span_hex": "0x014f5814",
+        "stock_entry_pa": "0x8000aadc",
+        "notes": "EBOOT WriteFlashNK (0x87e107d0) and moviDisk.dll (0x1000e698) both enforce exact max span 0x02FFF000 (end sector 0x18BF8). Remaining sectors 0x18BF8..0x1FFFD are unused reserved space before visible partition table at 0x1FFFE."
+      }
+    ]
+  },
+  "gfcb_sector_0xBFF": {
+    "sector": "0xBFF",
+    "byte_offset": "0x17FE00",
+    "total_bytes": 512,
+    "eboot_copied_bytes": 100,
+    "fields": [
+      {
+        "offset": "0x00",
+        "size": 4,
+        "name": "checksum",
+        "stock_value": "0xd4dfac6b",
+        "notes": "Two's-complement 32-bit additive checksum so sum(dwords[0..127]) mod 2^32 == 0. Computed by Gen20_update_ver7.exe!0x1390c..0x13928; NOT checked by EBOOT OEMPreDownload!"
+      },
+      {
+        "offset": "0x04",
+        "size": 4,
+        "name": "signature",
+        "stock_value": "0x42434647 ('GFCB')",
+        "notes": "Checked by EBOOT OEMPreDownload @ 0x87e0d3cc."
+      },
+      {
+        "offset": "0x08",
+        "size": 4,
+        "name": "version",
+        "stock_value": "0x00000001",
+        "notes": "Must equal 1 (checked by EBOOT @ 0x87e0d3d8)."
+      },
+      {
+        "offset": "0x0C",
+        "size": 4,
+        "name": "bootDevLoc.IfcType",
+        "stock_value": "0x00000000",
+        "notes": "InterfaceTypeInternal = 0."
+      },
+      {
+        "offset": "0x10",
+        "size": 4,
+        "name": "bootDevLoc.BusNumber",
+        "stock_value": "0x00000000"
+      },
+      {
+        "offset": "0x14",
+        "size": 4,
+        "name": "bootDevLoc.LogicalLoc",
+        "stock_value": "0x00000000 (defaults to 0x4809C020)",
+        "notes": "Valid values in EBOOT @ 0x87e0d3ec..0x87e0d40c: 0x15000000 (LAN9115), 0x480AB000 (USBFn RNDIS), 0x4809C020 (iNAND/HSMMC1). Stock sector has 0x00000000 so EBOOT prints 'Setting defaults' and selects 0x4809C020 (iNAND)!"
+      },
+      {
+        "offset": "0x18",
+        "size": 4,
+        "name": "bootDevLoc.PhysicalLoc",
+        "stock_value": "0x00000000"
+      },
+      {
+        "offset": "0x1C",
+        "size": 4,
+        "name": "bootDevLoc.Pin",
+        "stock_value": "0x00000000"
+      },
+      {
+        "offset": "0x20",
+        "size": 20,
+        "name": "kitlDevLoc (DEVICE_LOCATION)",
+        "stock_value": "all zero (defaults LogicalLoc=0x15000000)"
+      },
+      {
+        "offset": "0x34",
+        "size": 4,
+        "name": "kitlFlags",
+        "stock_value": "0x00000000",
+        "notes": "bit0=KITL enable, bit2=DHCP, bit3=VMINI, bit4=polled(1)/irq(0)"
+      },
+      {
+        "offset": "0x38",
+        "size": 4,
+        "name": "ipAddress",
+        "stock_value": "0x00000000 (default 0x0300A8C0 = 192.168.0.3)"
+      },
+      {
+        "offset": "0x3C",
+        "size": 4,
+        "name": "ipMask",
+        "stock_value": "0x00000000 (default 0x00FFFFFF = 255.255.255.0)"
+      },
+      {
+        "offset": "0x40",
+        "size": 4,
+        "name": "ipRoute",
+        "stock_value": "0x00000000"
+      },
+      {
+        "offset": "0x44",
+        "size": 4,
+        "name": "deviceID",
+        "stock_value": "0x00000000"
+      },
+      {
+        "offset": "0x48",
+        "size": 4,
+        "name": "osPartitionSize",
+        "stock_value": "0x00000000 (default 0x02FFF000)"
+      },
+      {
+        "offset": "0x4C",
+        "size": 4,
+        "name": "nkImageStartPA",
+        "stock_value": "0x80001000",
+        "notes": "Physical SDRAM start 0x80001000 (corresponding to ROMHDR KVA 0x84001000 via OEMAddressTable)."
+      },
+      {
+        "offset": "0x50",
+        "size": 4,
+        "name": "nkImageLength",
+        "stock_value": "0x014f5814",
+        "notes": "Matches ROMHDR physlast - physfirst (0x854F6814 - 0x84001000)."
+      },
+      {
+        "offset": "0x54",
+        "size": 4,
+        "name": "nkEntryPA",
+        "stock_value": "0x8000aadc",
+        "notes": "Physical entry address recorded by updater; EBOOT BLFlashDownload actually jumps to 0x80001000 (which has `b StartUp` -> 0x8000AADC)!"
+      },
+      {
+        "offset": "0x58",
+        "size": 4,
+        "name": "nkChecksumChunk0",
+        "stock_value": "0xba215316",
+        "notes": "32-bit additive DWORD sum of bytes [0 .. 10,000,000)."
+      },
+      {
+        "offset": "0x5C",
+        "size": 4,
+        "name": "nkChecksumChunk1",
+        "stock_value": "0x8fe2386c",
+        "notes": "32-bit additive DWORD sum of bytes [10,000,000 .. 20,000,000)."
+      },
+      {
+        "offset": "0x60",
+        "size": 4,
+        "name": "nkChecksumChunk2",
+        "stock_value": "0x9d896edb",
+        "notes": "32-bit additive DWORD sum of remaining bytes [20,000,000 .. nkImageLength), ceil(rem/4) DWORDs."
+      }
+    ],
+    "verified_against_stock_files": true
+  },
+  "eboot_key_functions": {
+    "StartUp": "0x87e01000",
+    "OEMAddressTable": "0x87e01070",
+    "OEMMapMemAddr": "0x87e0cf4c",
+    "OEMIsFlashAddr": "0x87e0d010",
+    "OEMPlatformInit": "0x87e0d14c",
+    "OEMPreDownload": "0x87e0d360",
+    "OEMLaunch": "0x87e0d624",
+    "OALPAtoVA": "0x87e0d7e4 (bx lr \u2014 MMU OFF)",
+    "OALVAtoPA": "0x87e0d7e8",
+    "BLDownload_Network_RNDIS": "0x87e0d8e4",
+    "BLMenu": "0x87e0dc5c",
+    "PlatformSetup": "0x87e0fb64",
+    "ConfigurePadMux": "0x87e0f104",
+    "Launch_Jump": "0x87e0fb80 (mov pc, r0)",
+    "CheckAndDumpRomHdr": "0x87e0ff20",
+    "BLFlashDownload_ReadNK": "0x87e10130",
+    "WriteFlashXLDR": "0x87e1036c",
+    "WriteFlashEBOOT": "0x87e10570",
+    "WriteFlashNK": "0x87e10718",
+    "BLFlashDownload_Dispatch": "0x87e109e0",
+    "OEMWriteFlash": "0x87e10a14",
+    "BLReadBootCfg": "0x87e10a70",
+    "BLWriteBootCfg": "0x87e10bcc",
+    "BLShowLogo_Wrapper": "0x87e10d2c",
+    "OEMDebugInit_UART3": "0x87e10d50",
+    "OEMWriteDebugByte": "0x87e10de4",
+    "OEMReadDebugByte": "0x87e10e14",
+    "ShowLogo_BMP": "0x87e110c0",
+    "FMD_Init": "0x87e11314",
+    "FMD_ReadSector": "0x87e11c64",
+    "FMD_WriteSector": "0x87e11d54",
+    "OALBLMenuReadKey": "0x87e13710",
+    "OALBLMenuShow": "0x87e1374c",
+    "DownloadImage": "0x87e1516c",
+    "BootloaderMain": "0x87e15338"
+  },
+  "eboot_uart_and_menu": {
+    "uart_peripheral": "OMAP3530 UART3 (PA 0x49020000)",
+    "baud_rate": 115200,
+    "divisor_dll": "0x1A (26)",
+    "divisor_dlh": "0x00",
+    "framing": "8N1 (LCR=0x03, FCR=0x01, MDR1=0x00)",
+    "menu_entry_key": "0x20 (ASCII SPACE)",
+    "menu_countdown_seconds": 0,
+    "menu_entry_conditions": [
+      "Non-blocking UART3 byte received == 0x20 (SPACE) during OEMPreDownload -> BLMenu(0) @ 0x87e0dc78..0x87e0dc90",
+      "Automatic fallback: BLFlashDownload returns -1 (BL_ERROR, e.g., missing 'ECEC' at sector 0xC00+0x40 or MMC read failure) -> OEMPreDownload loops to BLMenu(force=1) @ 0x87e0d5dc..0x87e0d5e0"
+    ],
+    "gpio_menu_trigger": null,
+    "usbfn_rndis_entry": "Select Boot Device -> USBFn RNDIS (LogicalLoc=0x480AB000) inside EBOOT serial Main Menu (or pre-configured in GFCB[+0x14]). Drives GPIO2[10] (GPIO_42) LOW via GPIO2+0x90 before initializing MUSB OTG RNDIS KITL transport (0x87e0d93c..0x87e0d954)."
+  },
+  "startup_executables": {
+    "hklm_init_chain": [
+      {
+        "launch": 20,
+        "exe": "device.dll",
+        "depends": []
+      },
+      {
+        "launch": 25,
+        "exe": "AVNSysInit.exe",
+        "depends": [
+          20
+        ]
+      },
+      {
+        "launch": 30,
+        "exe": "gwes.dll",
+        "depends": [
+          25
+        ]
+      },
+      {
+        "launch": 60,
+        "exe": "servicesStart.exe",
+        "depends": [
+          20
+        ]
+      },
+      {
+        "launch": 100,
+        "exe": "AutoStartUp.exe",
+        "depends": [
+          30
+        ]
+      }
+    ],
+    "AVNSysInit_exe": {
+      "image_base": "0x00010000",
+      "entry_point": "0x00011c74",
+      "pdata_func_count": 14,
+      "user_functions": {
+        "0x0001157c": "SignalInitStarted \u2014 enumerates HKLM\\init for REG_SZ 'Launch*' == 'AVNSysInit.exe', parses numeric suffix via _wtol, calls SignalStarted(25).",
+        "0x00011700": "WinMain \u2014 raises thread priority to 248, waits up to 1s (20x50ms) for \\DISKA3\\System\\calib.bak or calib.cgf, validates 4-byte length prefix == FileSize-4, writes HKLM\\HARDWARE\\DEVICEMAP\\TOUCH\\CalibrationData (REG_SZ) and CalibCheck=0 (REG_DWORD), then calls 0x1157c -> SignalStarted(25)."
+      },
+      "crt_functions_count": 12,
+      "calls_signal_started": true,
+      "verdict": "KEEP UNTOUCHED in custom WinCE ROM. Zero bloat or MICOM/UI side effects; essential for restoring persistent touchscreen calibration before gwes.dll (Depend30=25) loads digen_touch.dll and for unblocking gwes.dll via SignalStarted(25)."
+    },
+    "AutoStartUp_exe": {
+      "image_base": "0x00010000",
+      "entry_point": "0x00012160",
+      "pdata_func_count": 17,
+      "user_functions": {
+        "0x00011894": "CheckGpioRecoveryMode \u2014 opens GIO1:, calls DeviceIoControl(0x00220C0C, in=2, out=&bit) reading GPIO_2 (sys_boot0, configured as input+pulldown 0x010C by EBOOT). Returns bit (1 = force update).",
+        "0x00011958": "CheckTouchCalib \u2014 reads HKLM\\HARDWARE\\DEVICEMAP\\TOUCH\\CalibCheck; returns 1 iff value == 0, else 0.",
+        "0x00011a18": "ApplyPendingUComUpdate \u2014 if \\DiskA\\install.a and \\DiskA\\Application\\UComH_New.up both exist, deletes UComH_New.EXE and renames .up to .EXE (no backup).",
+        "0x00011b90": "ProtectMoviNand \u2014 if /DiskA3/writable.cgf does NOT exist, opens DSK1:, sets PARTITION_ATTRIBUTE_READONLY (|= 2) on Part00 (DiskA) and Part02 (DiskA2), leaving Part01 (DiskA3) writable.",
+        "0x00011cf8": "WinMain \u2014 runs ProtectMoviNand -> CheckGpioRecoveryMode (if 1: Sleep 2000ms, copies DiskB/DiskA AVNRecovery.exe to \\Temp\\AVNRecovery.exe and ShellExecuteEx, fallback \\Windows\\explorer.exe) -> CheckTouchCalib (if 0: ShellExecuteEx Touch_Calib.EXE) -> ApplyPendingUComUpdate -> CreateProcessW(\\DiskA\\Application\\UComH_New.EXE, fallback explorer.exe)."
+      },
+      "crt_functions_count": 12,
+      "calls_signal_started": false,
+      "imports_signal_started": false,
+      "replacement_notes": "Replacement AzeraBootSupervisor.exe should still call SignalStarted(_wtol(lpCmdLine)) as WinCE best practice, skip UComH_New.EXE, and optionally preserve /DiskA3/writable.cgf or recovery hook."
+    }
+  },
+  "movidisk_ioctl_0xBBD": {
+    "driver": "moviDisk.dll (DSK1:)",
+    "dsk_iocontrol_va": "0x1000ea10",
+    "handler_va": "0x1000e3c0",
+    "low_level_read_va": "0x1000d290 (DoDiskRead)",
+    "low_level_write_va": "0x1000d750 (DoDiskWrite)",
+    "cmd_translate_va": "0x100139c8 (mLD_SendCommand, raw flag check @ 0x10013abc..0x10013ad0)",
+    "bonus_ioctl_0xBDD_va": "0x1000e928 (writes XLDR 0x30 sectors @ sector 0 with embedded 0x208 CHSETTINGS+GP header)",
+    "input_struct_bytes": 36,
+    "input_struct_layout": [
+      {
+        "offset": "0x00",
+        "size": 1,
+        "name": "drive_flag",
+        "gen20_value": "0x01",
+        "notes": "Ignored by moviDisk.dll"
+      },
+      {
+        "offset": "0x01",
+        "size": 1,
+        "name": "opcode",
+        "values": {
+          "0": "INIT_READ",
+          "1": "READ",
+          "2": "INIT_WRITE",
+          "3": "WRITE",
+          "5": "INIT_READ (alias of 0)"
+        }
+      },
+      {
+        "offset": "0x02",
+        "size": 2,
+        "name": "pad0"
+      },
+      {
+        "offset": "0x04",
+        "size": 4,
+        "name": "reserved0",
+        "gen20_value": "0x00000000"
+      },
+      {
+        "offset": "0x08",
+        "size": 4,
+        "name": "tag",
+        "values": [
+          "KERN",
+          "CONF",
+          "LOGO",
+          "BIPO",
+          "BRAW",
+          "DMPR",
+          "DMPW"
+        ]
+      },
+      {
+        "offset": "0x0C",
+        "size": 4,
+        "name": "reserved1"
+      },
+      {
+        "offset": "0x10",
+        "size": 1,
+        "name": "legacy_bdk_8",
+        "gen20_value": "0x08",
+        "notes": "Ignored by moviDisk.dll"
+      },
+      {
+        "offset": "0x14",
+        "size": 4,
+        "name": "start_sector",
+        "notes": "Used by DMPR/DMPW INIT; 0 for fixed-tag modes"
+      },
+      {
+        "offset": "0x18",
+        "size": 4,
+        "name": "byte_length_or_total_sectors",
+        "notes": "For READ/WRITE: byte count. For DMPR/DMPW INIT: overwritten IN-PLACE by driver with di_total_sectors + 0x1FFFE!"
+      },
+      {
+        "offset": "0x1C",
+        "size": 1,
+        "name": "legacy_bdk_16",
+        "gen20_value": "0x10",
+        "notes": "Ignored by moviDisk.dll"
+      },
+      {
+        "offset": "0x20",
+        "size": 4,
+        "name": "user_buffer_ptr",
+        "notes": "Pointer to caller data buffer (marshaled via CeOpenCallerBuffer)"
+      }
+    ],
+    "return_value_contract": {
+      "deviceiocontrol_return_bool": "ALWAYS FALSE (0)! Handler 0x1000e3c0 returns 0 at 0x1000e8e0, and DSK_IOControl @ 0x1000ed94 ignores r0 and returns r5 (initialized to 0 at 0x1000ea30)!",
+      "pOutBuf_requirement": "MUST BE NON-NULL (4-byte DWORD). Handler unconditionally executes `str r3, [sb]` (writing 0) at 0x1000e80c / 0x1000e8d0 with NO null check.",
+      "gen20_success_check": "Gen20_update_ver7.exe ignores DeviceIoControl() BOOL return and checks `*(DWORD*)pOutBuf == 0`.",
+      "critical_driver_caveat": "moviDisk.dll writes 0 to *pOutBuf even on bounds rejection or DoDiskRead/DoDiskWrite failure (ignores r0 and sr_status). Callers MUST pre-initialize *pOutBuf = 0xFFFFFFFF and MUST perform read-back verification after every write."
+    },
+    "tags": {
+      "LOGO": {
+        "state_id": 3,
+        "ops": [
+          "INIT_WRITE(2)",
+          "WRITE(3)"
+        ],
+        "start_sector": "0x0300",
+        "limit_check": "end_sec <= 0x0C00 (safe <= 0x0BFF!)",
+        "gen20_chunk_bytes": "0x1000"
+      },
+      "BIPO": {
+        "state_id": 1,
+        "ops": [
+          "INIT_WRITE(2)",
+          "WRITE(3)"
+        ],
+        "start_sector": "0x0100",
+        "limit_check": "end_sec < 0x0300",
+        "gen20_chunk_bytes": "0x0200"
+      },
+      "KERN": {
+        "state_id": 2,
+        "ops": [
+          "INIT_WRITE(2)",
+          "WRITE(3)"
+        ],
+        "start_sector": "0x0C00",
+        "limit_check": "end_sec <= 0x18BF8 (max 0x2FFF000 bytes)",
+        "gen20_chunk_bytes": "0x2000"
+      },
+      "BRAW": {
+        "state_id": 5,
+        "ops": [
+          "INIT_WRITE(2)",
+          "WRITE(3)"
+        ],
+        "start_sector": "0x0000",
+        "limit_check": "end_sec <= 0x0C00",
+        "gen20_chunk_bytes": "0x0200"
+      },
+      "CONF": {
+        "state_id": 6,
+        "ops": [
+          "INIT_READ(0/5)",
+          "READ(1)",
+          "INIT_WRITE(2)",
+          "WRITE(3)"
+        ],
+        "start_sector": "0x0BFF",
+        "limit_check": "end_sec <= 0x0C00 (1 sector max; READ does NOT advance cursor)",
+        "gen20_chunk_bytes": "0x0200"
+      },
+      "DMPR": {
+        "state_id": 7,
+        "ops": [
+          "INIT_READ(0/5)",
+          "READ(1)"
+        ],
+        "start_sector": "inBuf+0x14",
+        "limit_check": "end_sec <= di_total_sectors + 0x1FFFE",
+        "gen20_chunk_bytes": "0x01000000 (16 MiB)"
+      },
+      "DMPW": {
+        "state_id": 8,
+        "ops": [
+          "INIT_WRITE(2)",
+          "WRITE(3)"
+        ],
+        "start_sector": "inBuf+0x14",
+        "limit_check": "end_sec <= di_total_sectors + 0x1FFFE"
+      }
+    }
+  }
+}

@@ -198,9 +198,9 @@ static int gm_clock_phone_take(void){GM_PHONE_TIME p;GM_CLOCK_TIME t;U32 local,a
  local=p.utc_low+(U32)p.tz_seconds+age/1000u;gm_clock_from_epoch(local,&t);
  if(!gm_clock_valid(&t)||!SetLocalTime(&t)){gm_clock_log(L("Clock: phone time could not be set"),&t);return 0;}
  gm_clock_log(L("Clock: set from the iPhone"),&t);gm_clock_save();gm_clock_push_dash(&t);gm_clock_phone_last=GetTickCount();return 1;}
-/* UI timer (20 ms); cheap except once every 2 seconds. */
+/* UI timer (20 ms); polls every 500 ms until initial GPS atomic lock, then every 2 s. */
 static void gm_clock_keep_poll(void){static U32 next;U32 now=GetTickCount();
- if((int)(now-next)<0)return;next=now+2000u;
+ if((int)(now-next)<0)return;next=now+(gm_clock_gps_synced?2000u:500u);
  if(gm_clock_gps_take()){gm_toast_show(GM_TOAST_TEXT,gm_clock_zone_toast_msg(gm_clock_gps_bias,gm_clock_gps_dst),0);}
  else if(!gm_clock_gps_synced&&gm_clock_phone_take()){gm_toast_show(GM_TOAST_TEXT,L("Clock set from your iPhone."),0);}
  if(!gm_clock_saved_at||now-gm_clock_saved_at>=300000u)gm_clock_save();}

@@ -1,13 +1,20 @@
 /* Observation-only page: never switches camera, display or audio. */
 static U32 gm_vehicle_reverse_view,gm_vehicle_illumination_view;
 static U32 gm_vehicle_age=0xffffffffu,gm_vehicle_transport;
+static int gm_vehicle_keep_state(void){
+#ifdef AZERA_STANDALONE
+ return gm_car_mode();
+#else
+ return 0;
+#endif
+}
 /* view: 0 unknown,1 off,2 on,3 stale,4 connection unavailable,5 invalid */
 static U32 gm_vehicle_status_view(const GM_SNAPSHOT*s,U32 bit,int value,U32 now){
  U32 age=now-s->system_at;
  if(gm_transport_view!=GM_TRANSPORT_ATTACHED)return 4;
  if(value!=0&&value!=1)return (s->valid&bit)?5:0;
- if(age>3000)return 3;
  if(!(s->valid&bit))return 0;
+ if(!gm_vehicle_keep_state()&&age>3000)return 3;
  return value?2:1;
 }
 static const W*gm_vehicle_status_value(U32 view){
@@ -32,6 +39,7 @@ static void gm_vehicle_status_draw(H dc){
  else if(gm_vehicle_reverse_view==3||gm_vehicle_illumination_view==3)controller_copy(text,L("No recent vehicle update. Waiting for fresh information."));
  else if(gm_vehicle_reverse_view==0&&gm_vehicle_illumination_view==0)controller_copy(text,L("Connected. Waiting for vehicle information."));
  else if(gm_vehicle_reverse_view==5||gm_vehicle_illumination_view==5)controller_copy(text,L("Vehicle information could not be verified."));
+ else if(gm_vehicle_keep_state()&&gm_vehicle_age>3000u)controller_copy(text,L("Connected. Live car signals active."));
  else{
   out=controller_copy(text,L("Last vehicle update: "));
   out=controller_number(out,(int)(gm_vehicle_age/1000));controller_copy(out,L(" seconds ago."));

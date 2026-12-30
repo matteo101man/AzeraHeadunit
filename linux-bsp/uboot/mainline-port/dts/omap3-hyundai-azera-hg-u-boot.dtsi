@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * omap3-hyundai-azera-hg-u-boot.dtsi — U-Boot Driver Model pre-relocation
+ * overrides complementing linux-bsp/dts/omap3-hyundai-azera-hg.dts.
+ */
+
+/ {
+	chosen {
+		stdout-path = &uart3;
+		tick-timer = &timer1;
+	};
+};
+
+&omap3_pmx_core {
+	bootph-all;
+};
+
+&omap3_pmx_wkup {
+	bootph-all;
+};
+
+&uart3 {
+	bootph-all;
+};
+
+&mmc1 {
+	bootph-all;
+	bus-width = <8>;
+	non-removable;
+};
+
+&wdt2 {
+	bootph-all;
+	status = "okay";
+};
+
+&usb_otg_hs {
+	bootph-some-ram;
+	dr_mode = "otg";
+};

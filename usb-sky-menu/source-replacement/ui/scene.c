@@ -15,6 +15,7 @@ extern U32 GetWindowThreadProcessId(H,U32*);
 extern int GetClientRect(H,void*);
 extern int GetWindowTextW(H,W*,int);
 extern H GetForegroundWindow(void);
+extern int SetForegroundWindow(H);
 extern H SetCapture(H);
 extern H GetCapture(void);
 extern int ReleaseCapture(void);
@@ -2496,7 +2497,7 @@ static void gm_home_partial(H h){U32 tick=GetTickCount(),now=tick-started,key;RE
  key=badge?(tick/160):(lyrics||stt_card)?0:(now/40);
  if(!lyrics&&!stt_card&&key!=gm_home_title_key){gm_home_title_key=key;
   if(badge){BitBlt(surface,GM_KK_X+78,104,86,92,backdrop.dc,GM_KK_X+78,104,0x00cc0020);d[n++]=(RECT){GM_KK_X+78,104,GM_KK_X+164,196};}
-  else{int logo_pad=(gm_usb_decades_logo_idx()||gm_fm_home_logo_idx())?74:0,total=logo_pad+glyph_count*glyph_width,left=GM_KK_X+120-total/2;if(left+total>796)left=796-total;if(left<205)left=205;BitBlt(surface,left,84,total,134,backdrop.dc,left,84,0x00cc0020);d[n++]=(RECT){left,84,left+total,218};}
+  else{BitBlt(surface,205,84,591,134,backdrop.dc,205,84,0x00cc0020);d[n++]=(RECT){205,84,796,218};}
   home_title(surface);}
  /* K.K.: new nod pose every ~56 ms; always while following a tap or the beat.
   * Performance dance mode is paced smoothly at ~30-33 FPS (30 ms) unless clouds forced a redraw. */
@@ -2553,13 +2554,43 @@ static void gm_perf_add(int kind,U32 ms){U32 now=GetTickCount();gm_perf_n[kind]+
     for(i=0;t[i]&&i<160;i++)a[i]=(char)t[i];a[i++]='\r';a[i++]='\n';SetFilePointer(f,0,0,2);WriteFile(f,a,i,&w,0);CloseHandle(f);}}}}}
 static void gm_redraw_request(H h,int force){
  if(gm_cam.showing)return;   /* 1.9.7: reverse - any paint (home partial frames went through GetDC) tore the camera overlay */
- int visible=IsWindowVisible(h)&&GetForegroundWindow()==h;
+ H fg=GetForegroundWindow();
+ int visible=IsWindowVisible(h)&&(fg==h||!fg||!IsWindowVisible(fg));
  int animated=gm_call_cs_needs_anim()||(tap_active&&(U32)(GetTickCount()-tap_started)<480)||(!gm_page&&!bt_menu_open)||(gm_page==21&&gm_lyrics_thread)||(gm_page==19&&gm_microphone_thread&&!gm_microphone_closing)||(gm_page==22&&gm_iphone_armed&&gm_iphone_needs_paint())||(gm_page==20&&gm_carplay_video_thread)||(gm_page==27&&ks_sing_active())||(gm_page==29&&gm_globe_dragging())||(gm_page==30&&gm_chat_state==GM_CHAT_REC);
  if(gm_redraw_due(&gm_redraw,GetTickCount(),gm_redraw_mode(),visible,animated,force)){
   if(!force&&animated&&gm_home_partial_ok()){U32 t0=GetTickCount();gm_home_partial(h);gm_perf_add(1,GetTickCount()-t0);}
   else if(!force&&animated&&ks_sing_partial_ok()){U32 t0=GetTickCount();ks_sing_partial(h);gm_perf_add(1,GetTickCount()-t0);}
   else InvalidateRect(h,0,0);}
 }
+#ifdef AZERA_STANDALONE
+/* Pre-initialize all media/car sources on startup so Sources (Decades, USB, Radio,
+ * Storage, Bluetooth) are ready immediately instead of waiting for manual page taps. */
+static void gm_sources_startup_init(U32 now){
+ static int phase;static U32 ready_at;
+ if(!phase){
+  phase=1;
+  /* 1. Immediately start scanning Decades & USB storage catalogs in background */
+  if(gm_dec_scan_state==0u&&(GetFileAttributesW(L("\\DiskB\\Decades\\catalog.txt"))!=0xffffffffu||GetFileAttributesW(L("\\DiskA3\\Decades\\catalog.txt"))!=0xffffffffu))
+   gm_decades_start_scan();
+  gm_storage_open();
+  bluetooth_poll();
+ }
+ if(phase==1&&gm_car_mode()&&gm_transport_view==GM_TRANSPORT_ATTACHED&&gm_core.boot.phase==GM_BOOT_HANDOFF&&gm_status_init.phase==GM_INIT_SUBMITTED){
+  if(!ready_at)ready_at=now|1u;
+  if((U32)(now-ready_at)>=900u){
+   GM_U32 src=0,auth=0,wr=0;
+   phase=2;
+   if(gm_runtime_source(&src,&auth,&wr)&&src==0&&!gm_usb_on()){
+    /* If car hasn't reported an active audio source yet, select USB (if Decades/Music present) or FM Radio */
+    if(gm_dec_scan_state==1u||gm_dec_scan_state==2u||GetFileAttributesW(L("\\DiskB\\Music"))!=0xffffffffu)
+     gm_runtime_source_request(GM_MODE_USB);
+    else
+     gm_runtime_source_request(GM_MODE_RADIO);
+   }
+  }
+ }
+}
+#endif
 #ifdef AZERA_STANDALONE
 static U32 voice_close_pending;
 static void gm_app_request_close(H h){GM_U32 e=gm_ui_voice_shutdown();gm_stt_close();gm_cloud_close();gm_dimmer_control_disable();gm_brightness_close();gm_storage_close();gm_decades_close();gm_lyrics_close();gm_files_close();gm_wifi_close();gm_carplay_close();gm_iphone_close();gm_music_close();gm_fx_close();gm_sfx_close();gm_microphone_shutdown();bluetooth_workers_shutdown();voice_close_pending=1;if(e==GM_OK&&gm_cloud_drained()&&gm_ui_voice_drained()&&gm_brightness_drained()&&gm_storage_drained()&&gm_decades_drained()&&gm_lyrics_drained()&&gm_files_drained()&&gm_wifi_drained()&&gm_carplay_drained()&&gm_iphone_drained()&&gm_fx_drained()&&gm_microphone_drained()&&bluetooth_workers_drained())DestroyWindow(h);}
@@ -2615,6 +2646,7 @@ static int appproc(H h,U32 m,U32 w,U32 l){gm_heartbeat_msg(m,w);
     if(kr!=seen_kr){U32 rnow=GetTickCount();seen_kr=kr;if(gm_usb_is_decades()&&(!last_kr_at||(U32)(rnow-last_kr_at)>=350u)){last_kr_at=rnow|1u;gm_ui_sound(GM_SFX_SELECT);gm_usb_decades_random();gm_redraw_request(h,1);}}}}}
  gm_heartbeat_step_set(29);bluetooth_menu_poll();
  gm_heartbeat_step_set(33);if(gm_cloud_poll(GetTickCount()))gm_redraw_request(h,1);   /* internet features (ui/cloud.c) */
+ gm_sources_startup_init(GetTickCount());
  {int dp=gm_decades_poll(),da=gm_decades_autostart_poll(GetTickCount());if((dp&&gm_page==32)||da)gm_redraw_request(h,1);}   /* Decades USB catalog scan & startup auto-resume */
  if(gm_tuner_poll(GetTickCount()))gm_redraw_request(h,1);   /* FM page 17 live updates & safe auto-step tuning */
  if(gm_stt_poll(GetTickCount())){if(gm_page==0){if(gm_home_partial_ok())gm_redraw_request(h,0);else gm_redraw_request(h,1);}else if(gm_page==17||gm_page==32)gm_redraw_request(h,1);}   /* Live Captions (ui/live-captions.c) */
@@ -2647,7 +2679,7 @@ InvalidateRect(h,0,0);return 0;}
   if(b==1)gm_usb_play_pause();else gm_usb_seek(b==2);}InvalidateRect(h,0,0);return 0;}
  if(x>=GM_DEC_RND_X&&x<GM_DEC_RND_X+GM_DEC_RND_W&&y>=GM_DEC_RND_Y&&y<GM_DEC_RND_Y+GM_DEC_RND_H&&gm_usb_is_decades()){
   look_at(x,y);selection_sound(3);notice_until=GetTickCount()+1800;gm_usb_decades_random();InvalidateRect(h,0,0);return 0;}
- if(x>=GM_SRC_PILL_X&&x<GM_SRC_PILL_X+GM_SRC_PILL_W){for(i=1;i<5;i++){int yy=GM_SRC_PILL_Y0+(i-1)*GM_SRC_PILL_STEP;if(y>=yy&&y<yy+GM_SRC_PILL_H){
+ if(x>=GM_SRC_PILL_X-4&&x<GM_SRC_PILL_X+GM_SRC_PILL_W+4){for(i=1;i<5;i++){int yy=GM_SRC_PILL_Y0+(i-1)*GM_SRC_PILL_STEP;if(y>=yy-4&&y<yy+GM_SRC_PILL_H+4){
 #ifdef AZERA_STANDALONE
  selected=i;
 #endif

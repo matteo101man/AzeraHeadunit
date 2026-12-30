@@ -150,7 +150,7 @@ static void gm_usb_seek(int next){
  if(gm_usb_radio){if(gm_usb_on()&&gm_usb_radio_n)gm_usb_radio_play(next?(gm_usb_radio_i+1)%gm_usb_radio_n:(gm_usb_radio_i+gm_usb_radio_n-1)%gm_usb_radio_n);return;}
  if(gm_usb_on()){gm_usb_lc_reset();gm_music_clock_reset();gm_music_command(next?GM_MUSIC_CMD_NEXT:GM_MUSIC_CMD_PREV);}}
 /* Another source was chosen: pause the Music folder (it can be resumed from the tile). */
-static void gm_usb_leave(void){if(gm_usb_on()&&gm_music->state==GM_MUSIC_PLAYING)gm_music_command((gm_usb_radio||gm_usb_decades)?GM_MUSIC_CMD_STOP:GM_MUSIC_CMD_PAUSE);gm_usb_folder[0]=0;gm_usb_radio=0;gm_usb_decades=0;gm_decades_cancel_autostart();}
+static void gm_usb_leave(void){if(gm_usb_on()&&(gm_music->state==GM_MUSIC_PLAYING||gm_music->state==GM_MUSIC_PAUSED))gm_music_command((gm_usb_radio||gm_usb_decades)?GM_MUSIC_CMD_STOP:GM_MUSIC_CMD_PAUSE);gm_usb_folder[0]=0;gm_usb_radio=0;gm_usb_decades=0;gm_decades_cancel_autostart();}
 /* Song time: shared lock-free monotonic playback clock plus optional per-song
  * "<song>.lrc.sync" offset (- = lyrics earlier -> lookup clock ahead). */
 static U32 gm_usb_time(U32 now){U32 base;long t;

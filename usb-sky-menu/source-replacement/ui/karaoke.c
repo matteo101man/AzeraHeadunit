@@ -97,7 +97,9 @@ static void ks_sync_save(void){H f;char b[16];U32 n=0,w=0,v,d=100000;
  WriteFile(f,b,n,&w,0);FlushFileBuffers(f);CloseHandle(f);}
 static void ks_sync_nudge(int d){if(ks_sync_ms+d>60000||ks_sync_ms+d<-60000)return;ks_sync_ms+=d;ks_sync_dirty=1;ks_sync_dirty_at=GetTickCount()|1u;ks_sing_full_valid=0;ks_sing_last_key=0xffffffffu;}
 static void gm_decades_cancel_autostart(void);
+static void gm_usb_leave(void);
 static void ks_play(U32 index){const KS_ENTRY*e=&ks_songs[index];int n;U32 i,now=GetTickCount();
+ gm_usb_leave();
  gm_decades_cancel_autostart();
  if(ks_sync_dirty){ks_sync_dirty=0;ks_sync_save();}
  ks_ready=0;ks_note=0;ks_sync_ms=0;ks_sync_file[0]=0;ks_sing_full_valid=0;ks_song_gen++;

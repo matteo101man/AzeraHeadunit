@@ -9,11 +9,23 @@ static void status_update_schedule(void){
 static void homebrew_foreground_sync(void){
  H front;U32 pid=0,other=0;RECT r;
  if(!app||!IsWindow(app))return;front=GetForegroundWindow();
- GetWindowThreadProcessId(app,&pid);GetWindowThreadProcessId(front,&other);
- if(front!=app&&pid&&other==pid&&entryshot(front,&r,pid)){
+ if(front==app)return;
+ GetWindowThreadProcessId(app,&pid);
+ if(front)GetWindowThreadProcessId(front,&other);
+ if(pid&&other==pid&&entryshot(front,&r,pid)){
   logline(L("OEM radio/sound/clock shot foreground: restoring open Homebrew popup."));
   SetWindowPos(app,GM_APP_Z,GM_APP_X,0,0,0,0x41);
+  return;
  }
+#ifdef AZERA_STANDALONE
+ /* Native WinCE mode: background helpers (AzeraMusic, btNeoP, HGaPcomH, DrFish)
+  * create hidden/0x0 windows ~5s after launch and briefly steal GetForegroundWindow(),
+  * which previously froze K.K. Slider until tapped. Reclaim foreground whenever the
+  * stealing window is NULL or invisible (never interrupting visible apps like AzeraInstaller). */
+ if(IsWindowVisible(app)&&(!front||!IsWindowVisible(front))){
+  SetForegroundWindow(app);
+ }
+#endif
 }
 static void status_update(void){
  U32 now=GetTickCount();int oldsource=controller_active_source,oldvolume=controller_volume,oldfreq=controller_frequency;

@@ -13,7 +13,7 @@ static int gm_factory_owner_scan(int media){GM_OH lib=LoadLibraryW(GM_OL("toolhe
  if(!snap||!first||!more||!close_snapshot){FreeLibrary(lib);return 0;}
  snapshot=snap(2,0);if(!snapshot||snapshot==(GM_OH)0xffffffffu){FreeLibrary(lib);return 0;}
  p.size=sizeof p;next=first(snapshot,&p);if(!next)ok=0;
- while(next){if(media){if(gm_owner_eq(p.exe,GM_OL("HGAMedia.exe")))ok=0;}else if(gm_owner_eq(p.exe,GM_OL("HGAMedia.exe"))||gm_owner_eq(p.exe,GM_OL("UComH_New.exe"))||gm_owner_eq(p.exe,GM_OL("UComH.exe"))||gm_owner_eq(p.exe,GM_OL("btNeoP.exe"))||gm_owner_eq(p.exe,GM_OL("HGaPcomH.exe"))||gm_owner_eq(p.exe,GM_OL("HGAVoiceHandler.exe"))||gm_owner_eq(p.exe,GM_OL("CDPCore.exe"))||gm_owner_eq(p.exe,GM_OL("XMDataHandler.exe"))||gm_owner_eq(p.exe,GM_OL("SUDataHandler.exe"))||gm_owner_eq(p.exe,GM_OL("MatWindowsCE_ha.exe")))ok=0;p.size=sizeof p;next=more(snapshot,&p);}
+ while(next){if(media){if(gm_owner_eq(p.exe,GM_OL("HGAMedia.exe")))ok=0;}else if(gm_owner_eq(p.exe,GM_OL("HGAMedia.exe"))||gm_owner_eq(p.exe,GM_OL("UComH_New.exe"))||gm_owner_eq(p.exe,GM_OL("UComH.exe"))||gm_owner_eq(p.exe,GM_OL("HGAVoiceHandler.exe"))||gm_owner_eq(p.exe,GM_OL("CDPCore.exe"))||gm_owner_eq(p.exe,GM_OL("XMDataHandler.exe"))||gm_owner_eq(p.exe,GM_OL("SUDataHandler.exe"))||gm_owner_eq(p.exe,GM_OL("MatWindowsCE_ha.exe")))ok=0;p.size=sizeof p;next=more(snapshot,&p);}
  close_snapshot(snapshot);FreeLibrary(lib);return ok;
 }
 /* Standalone: G Market owns MIM1:, so every factory owner must be absent. */

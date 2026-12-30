@@ -118,10 +118,12 @@ static void gm_gps_drop(void){if(gm_gps_process)CloseHandle(gm_gps_process);gm_g
 #else
 #define GM_GPS_READ_GAP 100u
 #endif
-/* called from the UI timer: at most 10-20 reads/s, one process lookup every 10 s */
-static int gm_gps_poll(U32 now){static unsigned char chk[GM_GPS_SIZE];U32 i,old=gm_gps_state,seq;int changed=0;
+/* called from the UI timer: at most 10-20 reads/s; fast 400 ms attach on cold boot */
+static int gm_gps_poll(U32 now){static unsigned char chk[GM_GPS_SIZE];static U32 first_try;U32 i,old=gm_gps_state,seq,gap;int changed=0;
  if(!gm_gps_process){
-  if(gm_gps_last_try&&(U32)(now-gm_gps_last_try)<10000u)return 0;gm_gps_last_try=now|1;
+  if(!first_try)first_try=now|1u;
+  gap=(U32)(now-first_try)<30000u?400u:2000u;
+  if(gm_gps_last_try&&(U32)(now-gm_gps_last_try)<gap)return 0;gm_gps_last_try=now|1;
   gm_gps_pid=gm_gps_find(&gm_gps_navi);
   if(gm_gps_pid){gm_gps_process=OpenProcess(0x10,0,gm_gps_pid);gm_gps_state=gm_gps_process?GM_GPS_WAITING:GM_GPS_OPEN_FAILED;}
   else if(gm_gps_state!=GM_GPS_NO_TOOLHELP)gm_gps_state=GM_GPS_NO_DRFISH;

@@ -213,8 +213,10 @@ void CollectorEntry(void){WC c={0};MSG message={0};
 #ifdef GM_VEHICLE_UI_FIXTURE
  if(!gm_vehicle_fixture_enabled()||!gm_runtime_start_mode(1)){gm_runtime_close();ExitThread(1);return;}
 #else
- /* PATH_Av seat: GMarketBoot.exe passes /ucomh-media (UCOMH-MEDIA-NOTES.md). */
- if(!gm_runtime_start_mode(gm_runtime_media_requested()?2:gm_transport_emulator_marker())){gm_runtime_close();ExitThread(1);return;}
+ /* PATH_Av seat: GMarketBoot.exe passes /ucomh-media (UCOMH-MEDIA-NOTES.md).
+  * Native ROM supervisor: /native-mim grants direct MIM1: hardware ownership. */
+ {int m=gm_runtime_media_requested()?2:gm_runtime_native_mim_requested()?(gm_runtime_enable_native_mim(),1):gm_transport_emulator_marker();
+  if(!gm_runtime_start_mode(m)){gm_runtime_close();ExitThread(1);return;}}
 #endif
  gm_clock_format_load();
  triedlog=1;startlog();

@@ -20,7 +20,8 @@ static U32 gm_diag_run(void*unused){char*o=gm_diag_text;GM_SYSTEM_MEMORY m;H lib
  o=gm_diag_s(o,"\r\n[memory]\r\n");o=gm_diag_kv(o,"load %: ",m.load);o=gm_diag_kv(o,"physical KiB: ",m.total_physical/1024);o=gm_diag_kv(o,"physical free KiB: ",m.available_physical/1024);
  o=gm_diag_kv(o,"virtual KiB: ",m.total_virtual/1024);o=gm_diag_kv(o,"virtual free KiB (G Market): ",m.available_virtual/1024);
  o=gm_diag_s(o,"\r\n[G Market state]\r\n");
- o=gm_diag_kv(o,"page: ",(U32)gm_page);o=gm_diag_kv(o,"media mode: ",(U32)gm_media_mode);o=gm_diag_kv(o,"car link phase: ",gm_runtime_media_phase());
+ o=gm_diag_kv(o,"page: ",(U32)gm_page);o=gm_diag_kv(o,"media mode: ",(U32)gm_media_mode);o=gm_diag_kv(o,"native mim mode: ",(U32)gm_native_mim_mode);o=gm_diag_kv(o,"car link phase: ",gm_runtime_media_phase());
+ o=gm_diag_kv(o,"transport: ",gm_transport_view);o=gm_diag_kv(o,"transport error: ",gm_transport_view_error);o=gm_diag_kv(o,"boot phase: ",gm_core.boot.phase);o=gm_diag_kv(o,"init phase: ",gm_status_init.phase);o=gm_diag_kv(o,"mim rx packets: ",gm_link.received);o=gm_diag_kv(o,"mim wdt pongs: ",gm_mim_wdt_count);
  o=gm_diag_kv(o,"UComH packets received: ",gm_um.received);o=gm_diag_kv(o,"UComH packets ignored: ",gm_um.ignored);
  o=gm_diag_kv(o,"snapshot valid bits: ",gm_ui_snapshot.valid);o=gm_diag_kv(o,"volume: ",(U32)gm_ui_snapshot.volume);
  o=gm_diag_kv(o,"UI sounds played: ",gm_sfx_played);o=gm_diag_kv(o,"UI sounds dropped: ",gm_sfx_dropped);o=gm_diag_kv(o,"audio route phase: ",gm_runtime_tone_phase());

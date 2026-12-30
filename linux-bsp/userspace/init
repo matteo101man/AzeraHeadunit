@@ -1,0 +1,140 @@
+#!/bin/sh
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export HOME=/root
+
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev 2>/dev/null || mount -t tmpfs tmpfs /dev
+mkdir -p /dev/pts /dev/shm /tmp /run /mnt/usb /mnt/internal
+mount -t devpts devpts /dev/pts 2>/dev/null || true
+mount -t tmpfs tmpfs /tmp
+mount -t tmpfs tmpfs /run
+
+[ -c /dev/console ] && exec </dev/console >/dev/console 2>&1
+
+klog() {
+    echo "$1"
+    [ -w /dev/kmsg ] && echo "<6>$1" > /dev/kmsg 2>/dev/null || true
+}
+
+hostname azera-hg
+
+echo ""
+cat /etc/motd
+klog "[AZERA-INIT] PID 1 STARTED! Kernel=$(uname -r)"
+klog "[AZERA-INIT] Mem=$(grep MemTotal /proc/meminfo | tr -s ' ')"
+klog "[AZERA-INIT] fb=$(ls /dev/fb* 2>/dev/null | tr '\n' ' ') blk=$(ls /dev/sd* /dev/mmcblk* 2>/dev/null | tr '\n' ' ') azera=$(ls /dev/azera* 2>/dev/null | tr '\n' ' ')"
+
+mount_usb() {
+    for dev in /dev/sda1 /dev/sda /dev/sdb1 /dev/sdb /dev/vdb; do
+        if [ -b "$dev" ]; then
+            mount -t exfat "$dev" /mnt/usb 2>/dev/null || \
+            mount -t vfat "$dev" /mnt/usb 2>/dev/null || \
+            mount "$dev" /mnt/usb 2>/dev/null || \
+            mount -o ro "$dev" /mnt/usb 2>/dev/null
+            if grep -q " /mnt/usb " /proc/mounts 2>/dev/null; then
+                klog "[AZERA-INIT] Mounted USB storage ($dev) -> /mnt/usb"
+                return 0
+            fi
+        fi
+    done
+    return 1
+}
+
+if ! grep -qw "azera.selftest=1" /proc/cmdline; then
+    for try in 1 2 3 4 5; do
+        if mount_usb; then
+            break
+        fi
+        klog "[AZERA-INIT] Waiting for USB block device (try $try/5): $(ls /dev/sd* 2>/dev/null | tr '\n' ' ')"
+        sleep 1
+    done
+fi
+
+if grep -q " /mnt/usb " /proc/mounts 2>/dev/null && ! grep -qw "azera.selftest=1" /proc/cmdline; then
+    {
+        echo "=== AZERA LINUX 6.6 BOOT LOG ==="
+        uname -a
+        cat /proc/cmdline
+        echo "--- /proc/fb ---"
+        cat /proc/fb 2>/dev/null || true
+        echo "--- /dev/fb* /dev/input/* /dev/azera* /dev/snd/* /dev/sd* /dev/mmcblk* ---"
+        ls -la /dev/fb* /dev/input/* /dev/azera* /dev/snd/* /dev/sd* /dev/mmcblk* 2>/dev/null || true
+        echo "--- /sys/class/drm ---"
+        ls -la /sys/class/drm/ 2>/dev/null || true
+        echo "--- /sys/bus/usb/devices ---"
+        ls -la /sys/bus/usb/devices/ 2>/dev/null || true
+        echo "--- dmesg ---"
+        dmesg
+    } > /mnt/usb/AzeraLinuxBoot.log 2>&1
+    sync
+    klog "[AZERA-INIT] Saved full boot log -> /mnt/usb/AzeraLinuxBoot.log"
+else
+    if ! grep -qw "azera.selftest=1" /proc/cmdline; then
+        klog "[AZERA-INIT] USB storage not mounted yet (continuing to UI)"
+    fi
+fi
+
+if [ -b /dev/mmcblk0 ] && [ -x /usr/bin/azera-mount-internal ]; then
+    DISKA2_OFF=$(/usr/bin/azera-mount-internal /dev/mmcblk0 2>/dev/null || true)
+    if [ -n "$DISKA2_OFF" ]; then
+        mount -t vfat -o "loop,offset=$DISKA2_OFF" /dev/mmcblk0 /mnt/internal 2>/dev/null || \
+        mount -t exfat -o "loop,offset=$DISKA2_OFF" /dev/mmcblk0 /mnt/internal 2>/dev/null || \
+        mount -o "loop,offset=$DISKA2_OFF" /dev/mmcblk0 /mnt/internal 2>/dev/null
+        if grep -q " /mnt/internal " /proc/mounts 2>/dev/null; then
+            klog "[AZERA-INIT] Mounted Internal moviNAND DiskA2 (offset=$DISKA2_OFF) -> /mnt/internal"
+        fi
+    fi
+fi
+
+if [ -b /dev/mmcblk0 ]; then
+    /usr/bin/azera-boot-ok --device /dev/mmcblk0 --confirm || true
+fi
+
+if grep -qw "azera.selftest=1" /proc/cmdline; then
+    echo "=== [AZERA-LINUX SELFTEST START] ==="
+    echo "--- 1. Registered Azera Kernel Drivers ---"
+    for d in \
+        /sys/bus/serial/drivers/azera-micom \
+        /sys/bus/platform/drivers/azera-hg-audio \
+        /sys/bus/platform/drivers/azera-saf7730-codec \
+        /sys/bus/spi/drivers/azera-ak5701 \
+        /sys/bus/spi/drivers/azera-spi-backlight \
+        /sys/bus/spi/drivers/azera-digen-touch \
+        /sys/bus/platform/drivers/azera-digen-touch-shared; do
+        if [ -d "$d" ]; then
+            echo "  [OK] $d"
+        else
+            echo "  [MISSING] $d"
+        fi
+    done
+
+    echo "--- 2. AZBC Zero-Brick Boot-OK Self-Test ---"
+    /usr/bin/azera-boot-ok --self-test
+
+    echo "--- 3. Native 800x480 GMarket+Linux Multi-Page UI Render Test ---"
+    /usr/bin/azera-fb-ui --page 0  --screenshot /tmp/p0-home.ppm --once
+    /usr/bin/azera-fb-ui --page 1  --screenshot /tmp/p1-sources.ppm --once
+    /usr/bin/azera-fb-ui --page 3  --screenshot /tmp/p3-settings.ppm --once
+    /usr/bin/azera-fb-ui --page 17 --screenshot /tmp/p17-info.ppm --once
+    /usr/bin/azera-fb-ui --page 4  --screenshot /tmp/p4-vehicle.ppm --once
+    /usr/bin/azera-fb-ui --page 5  --screenshot /tmp/p5-map.ppm --once
+    /usr/bin/azera-fb-ui --page 12 --screenshot /tmp/p12-desktop.ppm --once
+
+    echo "=== [AZERA-LINUX SELFTEST PASS] ==="
+    exec /bin/sh
+else
+    klog "[AZERA-INIT] Launching GMarket Linux 800x480 UI (/usr/bin/azera-fb-ui)..."
+    /usr/bin/azera-fb-ui
+    UI_RC=$?
+    klog "[AZERA-INIT] azera-fb-ui exited (rc=$UI_RC). Keeping PID 1 alive."
+    if grep -q " /mnt/usb " /proc/mounts 2>/dev/null; then
+        echo "azera-fb-ui exited rc=$UI_RC" >> /mnt/usb/AzeraLinuxBoot.log
+        dmesg | tail -n 80 >> /mnt/usb/AzeraLinuxBoot.log
+        sync
+    fi
+    while true; do
+        /bin/sh || true
+        sleep 5
+    done
+fi

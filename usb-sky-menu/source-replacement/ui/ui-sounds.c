@@ -141,22 +141,20 @@ static void gm_sfx_poll(U32 now){U32 phase;
  if(gm_sfx_pending){
   if(phase==GM_SPEECH_DETACHED||phase==0xffffffffu){         /* no car link: play directly (bench / emulator) */
    gm_sfx_start(gm_sfx_pending,now);gm_sfx_pending=0;}
-  else if(phase==GM_SPEECH_GRANTED){if(gm_media_mode&&gm_sfx_waiting&&(U32)(now-gm_sfx_wait_since)<250u)return;   /* Media mode: 'granted' = request submitted; let the car switch the route */
+  else if(phase==GM_SPEECH_GRANTED){if(gm_car_mode()&&gm_sfx_waiting&&(U32)(now-gm_sfx_wait_since)<250u)return;   /* Car link: 'granted' = request submitted; let the car switch the route */
    gm_sfx_leased=1;gm_sfx_start(gm_sfx_pending,now);gm_sfx_pending=0;gm_sfx_waiting=0;}
   else if(!gm_sfx_waiting){GM_U32 t=gm_runtime_tone(0);if(t==GM_ACCEPTED){gm_sfx_waiting=1;gm_sfx_wait_since=now;}
-   else if(gm_media_mode){gm_sfx_note(L("UI sound: route request refused, playing directly"),t);gm_sfx_start(gm_sfx_pending,now);gm_sfx_pending=0;}
+   else if(gm_car_mode()){gm_sfx_note(L("UI sound: route request refused, playing directly"),t);gm_sfx_start(gm_sfx_pending,now);gm_sfx_pending=0;}
    else{gm_sfx_note(L("UI sound dropped: route request refused"),t);gm_sfx_dropped++;gm_sfx_pending=0;}}
-  /* Media mode (UComH seat): the car's grant reply goes to the factory voice
-   * handler, not to G Market, so it never arrives here (1.3.0-1.5.0: every
-   * click silent). Play after 300 ms anyway; the lease then times out to
-   * UNKNOWN and is released below, handing the route back. */
-  else if(gm_media_mode&&((U32)(now-gm_sfx_wait_since)>300||phase==GM_SPEECH_UNKNOWN)){gm_sfx_note(L("UI sound: no grant from the car, playing directly"),phase);gm_sfx_start(gm_sfx_pending,now);gm_sfx_pending=0;gm_sfx_waiting=0;}
+  /* Car link (UComH or native MIM): D0 12 grant reply may not arrive here; play
+   * after 300 ms anyway and release cleanly afterwards so clicks stay audible. */
+  else if(gm_car_mode()&&((U32)(now-gm_sfx_wait_since)>300||phase==GM_SPEECH_UNKNOWN)){gm_sfx_note(L("UI sound: no grant from the car, playing directly"),phase);gm_sfx_start(gm_sfx_pending,now);gm_sfx_pending=0;gm_sfx_waiting=0;}
   else if((U32)(now-gm_sfx_wait_since)>1500||phase==GM_SPEECH_UNKNOWN){gm_sfx_note(L("UI sound dropped: no grant from the car"),phase);gm_sfx_dropped++;gm_sfx_pending=0;gm_sfx_waiting=0;}
  }
  if(gm_sfx_hold&&!gm_sfx_pending&&!gm_sfx_waiting&&(phase==GM_SPEECH_IDLE||phase==GM_SPEECH_RELEASED)&&gm_runtime_tone(0)==GM_ACCEPTED){gm_sfx_waiting=1;gm_sfx_wait_since=now;}
  if(gm_sfx_waiting&&!gm_sfx_pending&&(phase==GM_SPEECH_GRANTED||(U32)(now-gm_sfx_wait_since)>1500))gm_sfx_waiting=0;
  /* Hand the route back 400 ms after the last sound so the car's own audio resumes. */
- if(!gm_sfx_hold&&!gm_sfx_pending&&!gm_sfx_playing&&phase==GM_SPEECH_GRANTED&&(int)(now-gm_sfx_ends)>=(gm_media_mode?1200:400)){gm_runtime_tone(1);gm_sfx_leased=0;}
+ if(!gm_sfx_hold&&!gm_sfx_pending&&!gm_sfx_playing&&phase==GM_SPEECH_GRANTED&&(int)(now-gm_sfx_ends)>=(gm_car_mode()?1200:400)){gm_runtime_tone(1);gm_sfx_leased=0;}
  if(phase==GM_SPEECH_UNKNOWN&&!gm_sfx_pending&&!gm_sfx_playing)gm_runtime_tone(1);
 }
 static void gm_sfx_close(void){gm_sfx_pending=0;gm_sfx_stop_wave();gm_sfx_ext_pcm=0;gm_sfx_ext_frames=0;}

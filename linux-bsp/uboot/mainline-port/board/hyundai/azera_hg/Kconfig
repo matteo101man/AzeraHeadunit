@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+if TARGET_HYUNDAI_AZERA_HG
+
+config SYS_BOARD
+	default "azera_hg"
+
+config SYS_VENDOR
+	default "hyundai"
+
+config SYS_CONFIG_NAME
+	default "hyundai_azera_hg"
+
+config AZERA_HG_GOLDEN_EBOOT_SEC
+	hex "moviNAND sector of preserved Golden Stock EBOOT (256 KiB)"
+	default 0x0900
+	help
+	  Sector offset inside the verified 0x120000..0x17FDFF zero gap where
+	  AzeraFlasher preserves a bit-exact 256 KiB backup of Hyundai stock
+	  ebootinand for zero-brick fallback.
+
+config AZERA_HG_AZBC_PRIMARY_SEC
+	hex "moviNAND sector of primary AZBC boot control block"
+	default 0x0B00
+
+config AZERA_HG_AZBC_MIRROR_SEC
+	hex "moviNAND sector of mirror AZBC boot control block"
+	default 0x0B08
+
+endif

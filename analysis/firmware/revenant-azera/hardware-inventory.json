@@ -1,0 +1,2022 @@
+{
+  "soc_identification": {
+    "vendor": "Texas Instruments",
+    "family": "OMAP3530",
+    "evidence": [
+      "MMIO map matches Texas Instruments OMAP3530: 0x18000000=Azera Ext UART4 (Parrot CK5050P / COM4), 0x48002000=SCM / PADCONF, 0x48004000=CM (Clock Manager), 0x48050000=DSS / DISPC / VENC, 0x48060000=I2C3, 0x48062000=USBTLL, 0x4806a000=UART1, 0x4806c000=UART2, 0x48070000=I2C1 (TWL4030 PMIC), 0x48072000=I2C2, 0x48074000=McBSP1, 0x48086000=GPTIMER10, 0x48088000=GPTIMER11, 0x48096000=McBSP5, 0x48098000=McSPI1, 0x4809a000=McSPI2, 0x4809c000=HSMMC1 (moviNAND/SD), 0x480ab000=MUSBHSFC (USB OTG), 0x480b4000=HSMMC2 (moviNAND/eMMC), 0x480b8000=McSPI3, 0x480ba000=McSPI4, 0x480bc000=ISP (Camera Interface), 0x48306000=PRM (Power/Reset Manager), 0x48310000=GPIO1 (WKUP), 0x48314000=WDT2 (Watchdog Timer), 0x48318000=GPTIMER1, 0x48320000=32K Sync Timer, 0x49020000=UART3 (Console/Debug), 0x49022000=McBSP2, 0x49024000=McBSP3, 0x49026000=McBSP4, 0x49032000=GPTIMER2, 0x49034000=GPTIMER3, 0x49036000=GPTIMER4, 0x49038000=GPTIMER5, 0x4903a000=GPTIMER6, 0x4903c000=GPTIMER7, 0x4903e000=GPTIMER8, 0x49040000=GPTIMER9, 0x49050000=GPIO2, 0x49052000=GPIO3, 0x49054000=GPIO4, 0x49056000=GPIO5, 0x49058000=GPIO6, 0x5c000000=IVA2.2 / C64x+ DSP, 0x6c000000=SMS (SDRAM Memory Scheduler), 0x6d000000=SDRC (SDRAM Controller), 0x6e000000=GPMC (General Purpose Memory Ctrl)"
+    ]
+  },
+  "total_peripherals": 48,
+  "total_modules_scanned": 22,
+  "total_pdata_functions": 2602,
+  "peripherals": [
+    {
+      "base_pa": "0x18000000",
+      "peripheral": "Azera Ext UART4 (Parrot CK5050P / COM4)",
+      "kind": "uart",
+      "total_hits": 14,
+      "modules": [
+        "ebootinand (0x20000..0x43000)",
+        "nk.exe",
+        "ddi.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48002000",
+      "peripheral": "SCM / PADCONF",
+      "kind": "misc",
+      "total_hits": 19,
+      "modules": [
+        "xldrinand (0x00000..0x05000)",
+        "ebootinand (0x20000..0x43000)",
+        "nk.exe",
+        "saf7730wav.dll",
+        "ddi.dll",
+        "moviDisk.dll",
+        "musbotg.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48004000",
+      "peripheral": "CM (Clock Manager)",
+      "kind": "rcc",
+      "total_hits": 1,
+      "modules": [
+        "ddi.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48050000",
+      "peripheral": "DSS / DISPC / VENC",
+      "kind": "display",
+      "total_hits": 9,
+      "modules": [
+        "ebootinand (0x20000..0x43000)",
+        "bus.dll",
+        "ddi.dll",
+        "camera.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48060000",
+      "peripheral": "I2C3",
+      "kind": "i2c",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48062000",
+      "peripheral": "USBTLL",
+      "kind": "usb",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x4806a000",
+      "peripheral": "UART1",
+      "kind": "uart",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x4806c000",
+      "peripheral": "UART2",
+      "kind": "uart",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48070000",
+      "peripheral": "I2C1 (TWL4030 PMIC)",
+      "kind": "i2c",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48072000",
+      "peripheral": "I2C2",
+      "kind": "i2c",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48074000",
+      "peripheral": "McBSP1",
+      "kind": "i2s",
+      "total_hits": 2,
+      "modules": [
+        "bus.dll",
+        "saf7730wav.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48086000",
+      "peripheral": "GPTIMER10",
+      "kind": "timer",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48088000",
+      "peripheral": "GPTIMER11",
+      "kind": "timer",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48096000",
+      "peripheral": "McBSP5",
+      "kind": "i2s",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48098000",
+      "peripheral": "McSPI1",
+      "kind": "spi",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x4809a000",
+      "peripheral": "McSPI2",
+      "kind": "spi",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x4809c000",
+      "peripheral": "HSMMC1 (moviNAND/SD)",
+      "kind": "sdio",
+      "total_hits": 8,
+      "modules": [
+        "ebootinand (0x20000..0x43000)",
+        "bus.dll",
+        "moviDisk.dll"
+      ]
+    },
+    {
+      "base_pa": "0x480ab000",
+      "peripheral": "MUSBHSFC (USB OTG)",
+      "kind": "usb",
+      "total_hits": 8,
+      "modules": [
+        "ebootinand (0x20000..0x43000)",
+        "bus.dll",
+        "musbotg.dll"
+      ]
+    },
+    {
+      "base_pa": "0x480b4000",
+      "peripheral": "HSMMC2 (moviNAND/eMMC)",
+      "kind": "sdio",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x480b8000",
+      "peripheral": "McSPI3",
+      "kind": "spi",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x480ba000",
+      "peripheral": "McSPI4",
+      "kind": "spi",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x480bc000",
+      "peripheral": "ISP (Camera Interface)",
+      "kind": "misc",
+      "total_hits": 3,
+      "modules": [
+        "bus.dll",
+        "camera.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48306000",
+      "peripheral": "PRM (Power/Reset Manager)",
+      "kind": "rcc",
+      "total_hits": 35,
+      "modules": [
+        "xldrinand (0x00000..0x05000)",
+        "ebootinand (0x20000..0x43000)",
+        "nk.exe"
+      ]
+    },
+    {
+      "base_pa": "0x48310000",
+      "peripheral": "GPIO1 (WKUP)",
+      "kind": "gpio",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48314000",
+      "peripheral": "WDT2 (Watchdog Timer)",
+      "kind": "timer",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48318000",
+      "peripheral": "GPTIMER1",
+      "kind": "timer",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x48320000",
+      "peripheral": "32K Sync Timer",
+      "kind": "timer",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49020000",
+      "peripheral": "UART3 (Console/Debug)",
+      "kind": "uart",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49022000",
+      "peripheral": "McBSP2",
+      "kind": "i2s",
+      "total_hits": 2,
+      "modules": [
+        "bus.dll",
+        "saf7730wav.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49024000",
+      "peripheral": "McBSP3",
+      "kind": "i2s",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49026000",
+      "peripheral": "McBSP4",
+      "kind": "i2s",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49032000",
+      "peripheral": "GPTIMER2",
+      "kind": "timer",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49034000",
+      "peripheral": "GPTIMER3",
+      "kind": "timer",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49036000",
+      "peripheral": "GPTIMER4",
+      "kind": "timer",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49038000",
+      "peripheral": "GPTIMER5",
+      "kind": "timer",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x4903a000",
+      "peripheral": "GPTIMER6",
+      "kind": "timer",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x4903c000",
+      "peripheral": "GPTIMER7",
+      "kind": "timer",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x4903e000",
+      "peripheral": "GPTIMER8",
+      "kind": "timer",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49040000",
+      "peripheral": "GPTIMER9",
+      "kind": "timer",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49050000",
+      "peripheral": "GPIO2",
+      "kind": "gpio",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49052000",
+      "peripheral": "GPIO3",
+      "kind": "gpio",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49054000",
+      "peripheral": "GPIO4",
+      "kind": "gpio",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49056000",
+      "peripheral": "GPIO5",
+      "kind": "gpio",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x49058000",
+      "peripheral": "GPIO6",
+      "kind": "gpio",
+      "total_hits": 1,
+      "modules": [
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x5c000000",
+      "peripheral": "IVA2.2 / C64x+ DSP",
+      "kind": "misc",
+      "total_hits": 2,
+      "modules": [
+        "ebootinand (0x20000..0x43000)",
+        "nk.exe"
+      ]
+    },
+    {
+      "base_pa": "0x6c000000",
+      "peripheral": "SMS (SDRAM Memory Scheduler)",
+      "kind": "misc",
+      "total_hits": 5,
+      "modules": [
+        "ebootinand (0x20000..0x43000)",
+        "nk.exe"
+      ]
+    },
+    {
+      "base_pa": "0x6d000000",
+      "peripheral": "SDRC (SDRAM Controller)",
+      "kind": "misc",
+      "total_hits": 5,
+      "modules": [
+        "ebootinand (0x20000..0x43000)",
+        "nk.exe",
+        "bus.dll"
+      ]
+    },
+    {
+      "base_pa": "0x6e000000",
+      "peripheral": "GPMC (General Purpose Memory Ctrl)",
+      "kind": "misc",
+      "total_hits": 4,
+      "modules": [
+        "ebootinand (0x20000..0x43000)",
+        "nk.exe"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "name": "xldrinand (0x00000..0x05000)",
+      "role": "Bootloader stage",
+      "size": 20480,
+      "pdata_functions": 0,
+      "exports": 0,
+      "mmio_hits": [
+        {
+          "base_pa": "0x48002000",
+          "peripheral": "SCM / PADCONF",
+          "kind": "misc",
+          "count": 2,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x30",
+            "0x30"
+          ]
+        },
+        {
+          "base_pa": "0x48306000",
+          "peripheral": "PRM (Power/Reset Manager)",
+          "kind": "rcc",
+          "count": 2,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0xd00",
+            "0x1200"
+          ]
+        }
+      ],
+      "key_strings": []
+    },
+    {
+      "name": "ebootinand (0x20000..0x43000)",
+      "role": "Bootloader stage",
+      "size": 143360,
+      "pdata_functions": 0,
+      "exports": 0,
+      "mmio_hits": [
+        {
+          "base_pa": "0x4809c000",
+          "peripheral": "HSMMC1 (moviNAND/SD)",
+          "kind": "sdio",
+          "count": 5,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x20",
+            "0x20",
+            "0x20",
+            "0x20",
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x480ab000",
+          "peripheral": "MUSBHSFC (USB OTG)",
+          "kind": "usb",
+          "count": 4,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x400",
+            "0x100",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48306000",
+          "peripheral": "PRM (Power/Reset Manager)",
+          "kind": "rcc",
+          "count": 4,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x1200",
+            "0x1200",
+            "0xd00",
+            "0x1200"
+          ]
+        },
+        {
+          "base_pa": "0x48050000",
+          "peripheral": "DSS / DISPC / VENC",
+          "kind": "display",
+          "count": 3,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x400",
+            "0x400",
+            "0x400"
+          ]
+        },
+        {
+          "base_pa": "0x6c000000",
+          "peripheral": "SMS (SDRAM Memory Scheduler)",
+          "kind": "misc",
+          "count": 3,
+          "via": [
+            "cached:OMAP3530 SMS",
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0",
+            "0x0",
+            "0x1ad"
+          ]
+        },
+        {
+          "base_pa": "0x18000000",
+          "peripheral": "Azera Ext UART4 (Parrot CK5050P / COM4)",
+          "kind": "uart",
+          "count": 2,
+          "via": [
+            "cached:GPMC CS external 16550 UART4/5/6 (COM4/5/6)",
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48002000",
+          "peripheral": "SCM / PADCONF",
+          "kind": "misc",
+          "count": 2,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x30",
+            "0x30"
+          ]
+        },
+        {
+          "base_pa": "0x6d000000",
+          "peripheral": "SDRC (SDRAM Controller)",
+          "kind": "misc",
+          "count": 2,
+          "via": [
+            "cached:OMAP3530 SDRC",
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x6e000000",
+          "peripheral": "GPMC (General Purpose Memory Ctrl)",
+          "kind": "misc",
+          "count": 2,
+          "via": [
+            "cached:OMAP3530 GPMC registers",
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x5c000000",
+          "peripheral": "IVA2.2 / C64x+ DSP",
+          "kind": "misc",
+          "count": 1,
+          "via": [
+            "cached:OMAP3530 IVA2.2 DSP subsystem"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        }
+      ],
+      "key_strings": [
+        "EVM3530-",
+        "Got EDBG_CMD_CONFIG, flags:0x%X",
+        "RNDISMINI --- RESET ---",
+        "RNdis:: Too much outgoing, bailing out!",
+        "ASSERT! Rndis::MddSendRndisMessageComplete return FALSE",
+        "RNdis:: No mem for INITIALIZE_COMPLETE.",
+        "RNdis:: Should not happen!",
+        "RNDISMINI Err!! unsupported RNDIS host ver.",
+        "RndisMdd:: PDD's max RX buffer = [%d] bytes.",
+        "ERROR! RndisInitialize msg received!!!",
+        "RndisMini recv REMOTE_NDIS_HALT_MSG from host!",
+        "rndis.cpp",
+        "RndisMini rcv REMOTE_NDIS_RESET_MSG from host!",
+        "RNdis:: Unknown RNDIS msg, buff[0x%x] l=[%d]!",
+        "RNdis:: Invalid RndisPacket l[%d] rem [%d]",
+        "Rndis:: initialization: Fail!",
+        "Rndis:: initialization: Success",
+        "Rndis:: Get MAC address %x,%x,%x",
+        "Rndis:: Err no MAC address read from PDD.",
+        "Rndis:: PDDInit Success!"
+      ]
+    },
+    {
+      "name": "nk.exe",
+      "role": "WinCE 6.0 OAL / Kernel",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\nk.exe",
+      "size": 117248,
+      "image_base": "0x84001000",
+      "entry_va": "0x8400aadc",
+      "pdata_functions": 301,
+      "exports": 0,
+      "total_symbols": 302,
+      "import_dlls": [],
+      "mmio_hits": [
+        {
+          "base_pa": "0x48306000",
+          "peripheral": "PRM (Power/Reset Manager)",
+          "kind": "rcc",
+          "count": 29,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0xd00",
+            "0xc00",
+            "0xa00",
+            "0x900",
+            "0xd00",
+            "0xc00"
+          ]
+        },
+        {
+          "base_pa": "0x48002000",
+          "peripheral": "SCM / PADCONF",
+          "kind": "misc",
+          "count": 9,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x30",
+            "0x270",
+            "0x270",
+            "0x974",
+            "0x934",
+            "0x910"
+          ]
+        },
+        {
+          "base_pa": "0x18000000",
+          "peripheral": "Azera Ext UART4 (Parrot CK5050P / COM4)",
+          "kind": "uart",
+          "count": 2,
+          "via": [
+            "cached:GPMC CS external 16550 UART4/5/6 (COM4/5/6)",
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x6c000000",
+          "peripheral": "SMS (SDRAM Memory Scheduler)",
+          "kind": "misc",
+          "count": 2,
+          "via": [
+            "cached:OMAP3530 SMS",
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x6d000000",
+          "peripheral": "SDRC (SDRAM Controller)",
+          "kind": "misc",
+          "count": 2,
+          "via": [
+            "cached:OMAP3530 SDRC",
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x6e000000",
+          "peripheral": "GPMC (General Purpose Memory Ctrl)",
+          "kind": "misc",
+          "count": 2,
+          "via": [
+            "cached:OMAP3530 GPMC registers",
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x5c000000",
+          "peripheral": "IVA2.2 / C64x+ DSP",
+          "kind": "misc",
+          "count": 1,
+          "via": [
+            "cached:OMAP3530 IVA2.2 DSP subsystem"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        }
+      ],
+      "key_strings": [
+        "kernel.dll",
+        "EVM3530-",
+        "Hyundai Autonet Windows CE Kernel for EVM 3530,Built %S at %S",
+        "@WARN: I2C::OALI2CPollStatus - check has timed out actual(0x%04X), expect(0x%04X)",
+        "WARN: I2C::OALI2CResetDevice - failed to reset device",
+        "WARN: I2C: Write failed (SA=0x%02X, register=0x%08X)",
+        "WARN: I2C: Read failed (slave addr=0x%02X, register=0x%08X)",
+        "-OALIntrRequestIrqs(rc = %d)",
+        "+OALIntrRequestIrqs(0x%08x->%d/%d/0x%08x/%d, 0x%08x, 0x%08x)",
+        "-OALIntrEnableIrqs(rc = %d)",
+        "+OALntrEnableIrqs(%d, 0x%08x)",
+        "-OALIntrDisableIrqs",
+        "+OALIntrDisableIrqs(%d, 0x%08x)",
+        "-OALIntrDoneIrqs",
+        "+OALIntrDoneIrqs(%d, 0x%08x)"
+      ]
+    },
+    {
+      "name": "AutoStartUp.exe",
+      "role": "ROM Startup Manager / Write-Protect / Recovery",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\AutoStartUp.exe",
+      "size": 7680,
+      "image_base": "0x00010000",
+      "entry_va": "0x00012160",
+      "pdata_functions": 17,
+      "exports": 0,
+      "total_symbols": 17,
+      "import_dlls": [
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [],
+      "key_strings": [
+        "AutoStartUp.pdb",
+        "\\Windows\\AVNRecovery.exe",
+        "\\Temp\\AVNRecovery.exe",
+        "\\DiskA\\AVNRecovery.exe",
+        "\\DiskB\\AVNRecovery.exe",
+        "\\DiskA\\install.a",
+        "\\DiskA\\Application\\UComH_New.up",
+        "\\DiskA\\Application\\UComH_New.EXE",
+        "GPIO GET BIT Failed!",
+        "GPIO Driver Open Failed!!",
+        "TOUCH_CALIB:RegQueryValueEx error",
+        "TOUCH_CALIB:Not found registry Key",
+        "HARDWARE\\DEVICEMAP\\TOUCH",
+        "moviNAND protection succeed.",
+        "/DiskA3/writable.cgf"
+      ]
+    },
+    {
+      "name": "AVNSysInit.exe",
+      "role": "ROM Early System Init",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\AVNSysInit.exe",
+      "size": 6656,
+      "image_base": "0x00010000",
+      "entry_va": "0x00011c74",
+      "pdata_functions": 14,
+      "exports": 0,
+      "total_symbols": 14,
+      "import_dlls": [
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [],
+      "key_strings": [
+        "AVNSysInit.pdb",
+        "rndisfn.dll",
+        "AVNSysInit:Not found AVNSysInit.exe in HKLM\\init!",
+        "AVNSysInit.exe",
+        "AVNSysInit:Not found init reg",
+        "AVNSysInit[%d]-",
+        "TOUCH_CALIB:RegSetValueEx error",
+        "TOUCH_CALIB:Not found registry Key",
+        "HARDWARE\\DEVICEMAP\\TOUCH",
+        "\\DISKA3\\System\\calib.cgf",
+        "AVNSysInit+",
+        "\\DISKA3\\System\\calib.bak"
+      ]
+    },
+    {
+      "name": "AVNRecovery.exe",
+      "role": "ROM Recovery Launcher",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\AVNRecovery.exe",
+      "size": 7680,
+      "image_base": "0x00010000",
+      "entry_va": "0x000118b4",
+      "pdata_functions": 16,
+      "exports": 0,
+      "total_symbols": 16,
+      "import_dlls": [
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [],
+      "key_strings": [
+        "AVNRecovery.pdb",
+        "\\DiskA\\install.exe",
+        "\\DiskB\\install.exe",
+        "MICOM FACTORY MODE !!!",
+        "micomm ERROR = 0x%X",
+        "MIM1:",
+        "AVNRecovery"
+      ]
+    },
+    {
+      "name": "bus.dll",
+      "role": "OMAP3530 Bus / PRCM Power & Clock Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\bus.dll",
+      "size": 22528,
+      "image_base": "0xc07b0000",
+      "entry_va": "0xc07b4eb0",
+      "pdata_functions": 137,
+      "exports": 5,
+      "total_symbols": 137,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [
+        {
+          "base_pa": "0x48050000",
+          "peripheral": "DSS / DISPC / VENC",
+          "kind": "display",
+          "count": 2,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0",
+            "0xc00"
+          ]
+        },
+        {
+          "base_pa": "0x480bc000",
+          "peripheral": "ISP (Camera Interface)",
+          "kind": "misc",
+          "count": 2,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0",
+            "0x1800"
+          ]
+        },
+        {
+          "base_pa": "0x48060000",
+          "peripheral": "I2C3",
+          "kind": "i2c",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48062000",
+          "peripheral": "USBTLL",
+          "kind": "usb",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x4806a000",
+          "peripheral": "UART1",
+          "kind": "uart",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x4806c000",
+          "peripheral": "UART2",
+          "kind": "uart",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48070000",
+          "peripheral": "I2C1 (TWL4030 PMIC)",
+          "kind": "i2c",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48072000",
+          "peripheral": "I2C2",
+          "kind": "i2c",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48074000",
+          "peripheral": "McBSP1",
+          "kind": "i2s",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48086000",
+          "peripheral": "GPTIMER10",
+          "kind": "timer",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48088000",
+          "peripheral": "GPTIMER11",
+          "kind": "timer",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48096000",
+          "peripheral": "McBSP5",
+          "kind": "i2s",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48098000",
+          "peripheral": "McSPI1",
+          "kind": "spi",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x4809a000",
+          "peripheral": "McSPI2",
+          "kind": "spi",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x4809c000",
+          "peripheral": "HSMMC1 (moviNAND/SD)",
+          "kind": "sdio",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x480ab000",
+          "peripheral": "MUSBHSFC (USB OTG)",
+          "kind": "usb",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x480b4000",
+          "peripheral": "HSMMC2 (moviNAND/eMMC)",
+          "kind": "sdio",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x480b8000",
+          "peripheral": "McSPI3",
+          "kind": "spi",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x480ba000",
+          "peripheral": "McSPI4",
+          "kind": "spi",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48310000",
+          "peripheral": "GPIO1 (WKUP)",
+          "kind": "gpio",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48314000",
+          "peripheral": "WDT2 (Watchdog Timer)",
+          "kind": "timer",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48318000",
+          "peripheral": "GPTIMER1",
+          "kind": "timer",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x48320000",
+          "peripheral": "32K Sync Timer",
+          "kind": "timer",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49020000",
+          "peripheral": "UART3 (Console/Debug)",
+          "kind": "uart",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49022000",
+          "peripheral": "McBSP2",
+          "kind": "i2s",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49024000",
+          "peripheral": "McBSP3",
+          "kind": "i2s",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49026000",
+          "peripheral": "McBSP4",
+          "kind": "i2s",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49032000",
+          "peripheral": "GPTIMER2",
+          "kind": "timer",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49034000",
+          "peripheral": "GPTIMER3",
+          "kind": "timer",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49036000",
+          "peripheral": "GPTIMER4",
+          "kind": "timer",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49038000",
+          "peripheral": "GPTIMER5",
+          "kind": "timer",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x4903a000",
+          "peripheral": "GPTIMER6",
+          "kind": "timer",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x4903c000",
+          "peripheral": "GPTIMER7",
+          "kind": "timer",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x4903e000",
+          "peripheral": "GPTIMER8",
+          "kind": "timer",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49040000",
+          "peripheral": "GPTIMER9",
+          "kind": "timer",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49050000",
+          "peripheral": "GPIO2",
+          "kind": "gpio",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49052000",
+          "peripheral": "GPIO3",
+          "kind": "gpio",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49054000",
+          "peripheral": "GPIO4",
+          "kind": "gpio",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49056000",
+          "peripheral": "GPIO5",
+          "kind": "gpio",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x49058000",
+          "peripheral": "GPIO6",
+          "kind": "gpio",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        },
+        {
+          "base_pa": "0x6d000000",
+          "peripheral": "SDRC (SDRAM Controller)",
+          "kind": "misc",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x0"
+          ]
+        }
+      ],
+      "key_strings": [
+        "evm3530_bus.pdb"
+      ]
+    },
+    {
+      "name": "dma.dll",
+      "role": "OMAP3530 SDMA Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\dma.dll",
+      "size": 12800,
+      "image_base": "0xc07c0000",
+      "entry_va": "0xc07c302c",
+      "pdata_functions": 41,
+      "exports": 5,
+      "total_symbols": 41,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [],
+      "key_strings": [
+        "omap3430_dma.pdb",
+        "DMA.dll",
+        "DMA_Close",
+        "DMA_Deinit",
+        "DMA_IOControl",
+        "DMA_Init",
+        "DMA_Open",
+        "DmaMediator::InterruptHandler: exception in interrupt handler",
+        "failed to clear dma interrupt mask",
+        "failed to get dma interrupt mask",
+        "WARN! DmaMediator::ProcessInterrupt:",
+        "ERROR! DmaMediator::SetEventHandler: unable to duplicate event handle err(0x%08X)",
+        "ERROR! DmaMediator::SetEventHandler: Unable to get process handle (err=0x%08X)",
+        "WARN! DmaMediator::SetEventHandler: SIH already exists(%d)",
+        "ERROR! DmaMediator::Initialize: memory allocation failed for array"
+      ]
+    },
+    {
+      "name": "gpio.dll",
+      "role": "OMAP3530 GPIO1-6 Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\gpio.dll",
+      "size": 11776,
+      "image_base": "0xc07d0000",
+      "entry_va": "0xc07d2dd4",
+      "pdata_functions": 42,
+      "exports": 7,
+      "total_symbols": 42,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [],
+      "key_strings": [
+        "gpio.pdb",
+        "gpio.dll",
+        "ERROR: GIO_Init: Failed to initialize Gpio table index(%d)",
+        "GIO: WARN! Unable to set gpio(%d) bit",
+        "GIO: WARN! Unable to clr gpio(%d) bit",
+        "GIO: WARN! Unable to get gpio(%d) bit",
+        "GIO: WARN! Unable to set gpio(%d) mode",
+        "GIO: WARN! Unable to get gpio(%d) mode",
+        "GIO: WARN! Unable to set/get gpio(%d) power state",
+        "GIO: WARN! Unable to set gpio(%d) debounce time",
+        "OmapGpioLen",
+        "OmapGpio",
+        "ERROR: OmapGpioIOControl: IOCTL_GPIO_SET_POWER_STATE - Invalid parameter"
+      ]
+    },
+    {
+      "name": "spi.dll",
+      "role": "OMAP3530 McSPI1-4 Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\spi.dll",
+      "size": 13312,
+      "image_base": "0xc0810000",
+      "entry_va": "0xc081315c",
+      "pdata_functions": 33,
+      "exports": 7,
+      "total_symbols": 33,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [],
+      "key_strings": [
+        "omap3430_spi.pdb",
+        "SPI.dll",
+        "SPI_Close",
+        "SPI_Deinit",
+        "SPI_IOControl",
+        "SPI_Init",
+        "SPI_Open",
+        "SPI_Read",
+        "SPI_Write",
+        "D:\\WINCE600\\PLATFORM\\TI_EVM_3530\\SRC\\CSP\\OMAP3430\\SPI\\.\\spi.c",
+        "SPI: ERROR holding in reset.",
+        "SPI: Unknown IOCTL_xxx(0x%0.8X)"
+      ]
+    },
+    {
+      "name": "uart.dll",
+      "role": "OMAP3530 UART1-3 Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\uart.dll",
+      "size": 25600,
+      "image_base": "0xc0850000",
+      "entry_va": "0xc0856328",
+      "pdata_functions": 81,
+      "exports": 12,
+      "total_symbols": 81,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [],
+      "key_strings": [
+        "omap3430_uart.pdb",
+        "XcvrEnableGpio",
+        "RxDmaBufferSize",
+        "RxDmaRequest",
+        "TxDmaBufferSize",
+        "TxDmaRequest",
+        "UART:HWDeinit:DmaEnableInterrupts failed",
+        "TX DMA Status is 0x%x",
+        "ERROR: IST_TxDMA: Failed to Signal DMA TX interrupt completion",
+        "TX DMA timeout",
+        "TX DMA failed",
+        "!!!! DMA status is 0x%x",
+        "ERROR: Failed to Signal DMA TX interrupt completion",
+        "ERROR:Failed to enable DMA TX interrupt"
+      ]
+    },
+    {
+      "name": "quart.dll",
+      "role": "Azera External GPMC 16550 Quad-UART (COM4 Parrot BT)",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\quart.dll",
+      "size": 29696,
+      "image_base": "0xc0860000",
+      "entry_va": "0xc0867238",
+      "pdata_functions": 124,
+      "exports": 12,
+      "total_symbols": 124,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [],
+      "key_strings": [
+        "omap3430_quart.pdb",
+        "CNSUart_Init %x",
+        "XcvrEnableGpio",
+        "Duart Mode_2",
+        "Duart Mode",
+        "Duart_LCR[%x]"
+      ]
+    },
+    {
+      "name": "mcbsp.dll",
+      "role": "OMAP3530 McBSP Audio Interface Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\mcbsp.dll",
+      "size": 16896,
+      "image_base": "0xc0830000",
+      "entry_va": "0xc0833f64",
+      "pdata_functions": 68,
+      "exports": 5,
+      "total_symbols": 68,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [],
+      "key_strings": [
+        "omap3430_mcbsp.pdb",
+        "MCBSP.dll",
+        "EnableMcBSPRxChannels",
+        "EnableMcBSPTxChannels",
+        "UseRegForMcbsp",
+        "DmaRxSyncMap",
+        "DmaTxSyncMap",
+        "McBSPProfile",
+        "MCBSP"
+      ]
+    },
+    {
+      "name": "saf7730wav.dll",
+      "role": "NXP SAF7730 Audio DSP / Wave Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\saf7730wav.dll",
+      "size": 40960,
+      "image_base": "0xc0870000",
+      "entry_va": "0xc0879b44",
+      "pdata_functions": 229,
+      "exports": 5,
+      "total_symbols": 229,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [
+        {
+          "base_pa": "0x48002000",
+          "peripheral": "SCM / PADCONF",
+          "kind": "misc",
+          "count": 2,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x270",
+            "0x30"
+          ]
+        },
+        {
+          "base_pa": "0x48074000",
+          "peripheral": "McBSP1",
+          "kind": "i2s",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x8"
+          ]
+        },
+        {
+          "base_pa": "0x49022000",
+          "peripheral": "McBSP2",
+          "kind": "i2s",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x8"
+          ]
+        }
+      ],
+      "key_strings": [
+        "saf7730wav.pdb",
+        "SAF7730WAV.dll",
+        "Spi Tx Wait Timeout!!"
+      ]
+    },
+    {
+      "name": "ddi.dll",
+      "role": "OMAP3530 DSS Display & SPI Backlight Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\ddi.dll",
+      "size": 275456,
+      "image_base": "0xc08e0000",
+      "entry_va": "0xc090ee1c",
+      "pdata_functions": 619,
+      "exports": 3,
+      "total_symbols": 619,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [
+        {
+          "base_pa": "0x18000000",
+          "peripheral": "Azera Ext UART4 (Parrot CK5050P / COM4)",
+          "kind": "uart",
+          "count": 10,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x8",
+            "0x8",
+            "0x8",
+            "0x8",
+            "0x8",
+            "0x8"
+          ]
+        },
+        {
+          "base_pa": "0x48050000",
+          "peripheral": "DSS / DISPC / VENC",
+          "kind": "display",
+          "count": 3,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x400",
+            "0xc00",
+            "0x400"
+          ]
+        },
+        {
+          "base_pa": "0x48002000",
+          "peripheral": "SCM / PADCONF",
+          "kind": "misc",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x270"
+          ]
+        },
+        {
+          "base_pa": "0x48004000",
+          "peripheral": "CM (Clock Manager)",
+          "kind": "rcc",
+          "count": 1,
+          "via": [
+            "cached:OMAP3530 L4_CORE + L4_WKUP"
+          ],
+          "sample_offsets": [
+            "0xa20"
+          ]
+        }
+      ],
+      "key_strings": [
+        "DC_OMAPSGXDDGPE",
+        "TOUCH:0x48004A20=0x%08X",
+        "TOUCH:nRead=%d(%d)",
+        "TOUCH:Rcv LCD Micom Handler Version %d",
+        "TOUCH:LCD Version Frame Len error(%d)",
+        "TOUCH:Rcv LCD Micom Version %d",
+        "TOUCH:Bright Frame Len error(%d)",
+        "TOUCH:Rcv Brightness %d",
+        "TOUCH:Touch up Frame Len error(%d)",
+        "TOUCH:Touch down Frame Len error(%d)",
+        "TOUCH:Cleared Rx Buff",
+        "TOUCH:Read Error = %d",
+        "DISPLAY_REMOTE_TOUCH_DISABLE",
+        "LCD Update CheckSum error, retry=%d (ret=0x%08X)",
+        "SyncLostIst: Disable LCD"
+      ]
+    },
+    {
+      "name": "digen_touch.dll",
+      "role": "Touchscreen Controller Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\digen_touch.dll",
+      "size": 12800,
+      "image_base": "0xc0840000",
+      "entry_va": "0xc08425e8",
+      "pdata_functions": 43,
+      "exports": 9,
+      "total_symbols": 43,
+      "import_dlls": [
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [],
+      "key_strings": [
+        "digen_touch.pdb",
+        "TOUCH.dll",
+        "TouchPanelCalibrateAPoint",
+        "TouchPanelDisable",
+        "TouchPanelEnable",
+        "TouchPanelGetDeviceCaps",
+        "TouchPanelPowerHandler",
+        "TouchPanelReadCalibrationAbort",
+        "TouchPanelReadCalibrationPoint",
+        "TouchPanelSetCalibration",
+        "TouchPanelSetMode",
+        "TouchPanelGetDeviceCaps: invalid parameter.",
+        "KCH:DdsiTouchPanelSetMode",
+        "HARDWARE\\DEVICEMAP\\TOUCH",
+        "Touch Logging Start"
+      ]
+    },
+    {
+      "name": "camera.dll",
+      "role": "Rearview Camera / ISP Capture Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\camera.dll",
+      "size": 18944,
+      "image_base": "0xc0880000",
+      "entry_va": "0xc0882d78",
+      "pdata_functions": 35,
+      "exports": 7,
+      "total_symbols": 35,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [
+        {
+          "base_pa": "0x48050000",
+          "peripheral": "DSS / DISPC / VENC",
+          "kind": "display",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x400"
+          ]
+        },
+        {
+          "base_pa": "0x480bc000",
+          "peripheral": "ISP (Camera Interface)",
+          "kind": "misc",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x600"
+          ]
+        }
+      ],
+      "key_strings": [
+        "camera.pdb",
+        "camera.dll",
+        "Camera::WaitForGWES",
+        "Camera::CameraIst",
+        "+I2COpen(OMAP_DEVICE_I2C2) '%x'",
+        "Camera::Init",
+        "Camera::Deinit",
+        "Camera::Open",
+        "%s: camera driver open",
+        "CAM_Close:: Error opening the GPIO driver!",
+        "Camera::Close",
+        "%s: camera driver close",
+        "CAMERA: IOCTL_ERROR[%d]",
+        "CAMERA: Unknown video decoder type!",
+        "CAMERA:dwPhysicalBuffer=0x%X"
+      ]
+    },
+    {
+      "name": "omap2430_micommgr_cdp.dll",
+      "role": "Hyundai Micom Manager (MIM1:) Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\omap2430_micommgr_cdp.dll",
+      "size": 31744,
+      "image_base": "0xc0930000",
+      "entry_va": "0xc09355f8",
+      "pdata_functions": 128,
+      "exports": 12,
+      "total_symbols": 128,
+      "import_dlls": [
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [],
+      "key_strings": [
+        "omap2430_micommgr_cdp.pdb",
+        "OMAP2430_MICOMMGR.dll",
+        "MIM:RST FRAME RCV MICOM_FN=0x%X",
+        "Init_MicomManager-",
+        "DeInit_MicomManager+",
+        "Drivers\\BuiltIn\\MicomMgr",
+        "Error allocating memory for pSerialHead, Init_MicomManager failed",
+        "CDP Micom manager(frame num). 2010.01.20"
+      ]
+    },
+    {
+      "name": "moviDisk.dll",
+      "role": "Samsung moviNAND eMMC / HSMMC & 0xBBD Flash Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\moviDisk.dll",
+      "size": 98816,
+      "image_base": "0x10000000",
+      "entry_va": "0x1000f198",
+      "pdata_functions": 135,
+      "exports": 8,
+      "total_symbols": 135,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [
+        {
+          "base_pa": "0x4809c000",
+          "peripheral": "HSMMC1 (moviNAND/SD)",
+          "kind": "sdio",
+          "count": 2,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x120",
+            "0x120"
+          ]
+        },
+        {
+          "base_pa": "0x48002000",
+          "peripheral": "SCM / PADCONF",
+          "kind": "misc",
+          "count": 1,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x270"
+          ]
+        }
+      ],
+      "key_strings": [
+        "mCmd_GetHostConf",
+        "InitDMA",
+        "UnInitDMA",
+        "mLD_GetHostConf",
+        "RecvData_DMA",
+        "SendData_DMA",
+        "SDIO_InitDMA",
+        "mOAM_GetDMABufVA",
+        "mOAM_GetDMABufPA",
+        "mOAM_AllocDMABuf",
+        "moviDisk.pdb",
+        "moviDisk.dll",
+        "ImageUpdate : MOVI DUMP READ INIT g_dwSecterNum : 0x%x",
+        "ImageUpdate : CONFIG READ g_dwSecterNum : 0x%x",
+        "MOVINAND_TOTAL_DUMP_READ : sr_start : %x"
+      ]
+    },
+    {
+      "name": "musbotg.dll",
+      "role": "OMAP3530 MUSB OTG Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\musbotg.dll",
+      "size": 37376,
+      "image_base": "0xc0890000",
+      "entry_va": "0xc089899c",
+      "pdata_functions": 171,
+      "exports": 10,
+      "total_symbols": 171,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [
+        {
+          "base_pa": "0x480ab000",
+          "peripheral": "MUSBHSFC (USB OTG)",
+          "kind": "usb",
+          "count": 3,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x200",
+            "0x400",
+            "0x100"
+          ]
+        },
+        {
+          "base_pa": "0x48002000",
+          "peripheral": "SCM / PADCONF",
+          "kind": "misc",
+          "count": 2,
+          "via": [
+            "physical"
+          ],
+          "sample_offsets": [
+            "0x30",
+            "0x270"
+          ]
+        }
+      ],
+      "key_strings": [
+        "omap3430_musbotg.pdb",
+        "omap3430_musbotg.dll",
+        "OTGUSBClock",
+        "########### kt: USB Presence interrupt ############",
+        "USBChargerNotify",
+        "OMAPMHSUSBOTG::PostInit(): Start.",
+        "Drivers\\BuiltIn\\MUSBOTG\\USBFN",
+        "USB Connection for Host Side",
+        "DMAIrq",
+        "UsbFn",
+        "musb_otg"
+      ]
+    },
+    {
+      "name": "musbhcd.dll",
+      "role": "OMAP3530 USB Host Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\musbhcd.dll",
+      "size": 72704,
+      "image_base": "0xc08c0000",
+      "entry_va": "0xc08d0bc4",
+      "pdata_functions": 347,
+      "exports": 10,
+      "total_symbols": 347,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [],
+      "key_strings": [
+        "omap3430_musbhcd.pdb",
+        "omap3430_musbhcd.dll",
+        "OTGUSBClock",
+        "MUSBOTG.DLL",
+        "IOCTL_USB_STATUS",
+        "###########EXT_USB_POWERUP##################",
+        "###########EXT_USB_POWERDOWN################",
+        "EXT_USB_Off",
+        "EXT_USB_Off2",
+        "IOCTL_USB_MP3_STATUS[%d]",
+        "DEVICE_CONFIG_STATUS_INVALID",
+        "DEVICE_CONFIG_STATUS_DONE",
+        "DEVICE_CONFIG_STATUS_FAILED",
+        "DEVICE_CONFIG_STATUS_SIGNAL_NEW_DEVICE_ENTER_OPERATIONAL_STATE",
+        "DEVICE_CONFIG_STATUS_INSERT_NEW_DEVICE_INTO_UPSTREAM_HUB_PORT_ARRAY"
+      ]
+    },
+    {
+      "name": "rtc.dll",
+      "role": "RTC / TWL4030 Clock Driver",
+      "path": "D:\\AzeraHeadunit\\analysis\\firmware\\os-extracted\\fs\\Windows\\rtc.dll",
+      "size": 6656,
+      "image_base": "0xc0820000",
+      "entry_va": "0xc0821804",
+      "pdata_functions": 21,
+      "exports": 5,
+      "total_symbols": 21,
+      "import_dlls": [
+        "CEDDK.dll",
+        "COREDLL.dll"
+      ],
+      "mmio_hits": [],
+      "key_strings": [
+        "omap3430_rtc.pdb"
+      ]
+    }
+  ]
+}

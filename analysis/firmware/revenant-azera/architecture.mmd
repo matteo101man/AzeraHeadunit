@@ -1,0 +1,104 @@
+flowchart LR
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0["OMAP3530 (Hyundai Azera HG / HACO Gen2.0)"]
+    p_azera_ext_uart4["azera_ext_uart4 (uart)\n0x18000000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_azera_ext_uart4
+    g_azera_ext_uart4GPIO28["GPIO28: IRQ"]
+    p_azera_ext_uart4 --> g_azera_ext_uart4GPIO28
+    g_azera_ext_uart4GPIO92["GPIO92: RESET_N"]
+    p_azera_ext_uart4 --> g_azera_ext_uart4GPIO92
+    p_scm___padconf["scm___padconf (misc)\n0x48002000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_scm___padconf
+    p_cm["cm (rcc)\n0x48004000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_cm
+    p_dss___dispc___venc["dss___dispc___venc (display)\n0x48050000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_dss___dispc___venc
+    p_i2c3["i2c3 (i2c)\n0x48060000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_i2c3
+    p_usbtll["usbtll (usb)\n0x48062000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_usbtll
+    p_uart1["uart1 (uart)\n0x4806a000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_uart1
+    p_uart2["uart2 (uart)\n0x4806c000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_uart2
+    p_i2c1["i2c1 (i2c)\n0x48070000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_i2c1
+    p_i2c2["i2c2 (i2c)\n0x48072000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_i2c2
+    p_mcbsp1["mcbsp1 (i2s)\n0x48074000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_mcbsp1
+    p_gptimer10["gptimer10 (timer)\n0x48086000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gptimer10
+    p_gptimer11["gptimer11 (timer)\n0x48088000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gptimer11
+    p_mcbsp5["mcbsp5 (i2s)\n0x48096000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_mcbsp5
+    p_mcspi1["mcspi1 (spi)\n0x48098000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_mcspi1
+    p_mcspi2["mcspi2 (spi)\n0x4809a000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_mcspi2
+    p_hsmmc1["hsmmc1 (sdio)\n0x4809c000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_hsmmc1
+    p_musbhsfc["musbhsfc (usb)\n0x480ab000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_musbhsfc
+    p_hsmmc2["hsmmc2 (sdio)\n0x480b4000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_hsmmc2
+    p_mcspi3["mcspi3 (spi)\n0x480b8000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_mcspi3
+    g_mcspi3GPIO118["GPIO118: IRQ_SYNC"]
+    p_mcspi3 --> g_mcspi3GPIO118
+    p_mcspi4["mcspi4 (spi)\n0x480ba000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_mcspi4
+    p_isp["isp (misc)\n0x480bc000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_isp
+    p_prm["prm (rcc)\n0x48306000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_prm
+    p_gpio1["gpio1 (gpio)\n0x48310000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gpio1
+    p_wdt2["wdt2 (timer)\n0x48314000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_wdt2
+    p_gptimer1["gptimer1 (timer)\n0x48318000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gptimer1
+    p_32k_sync_timer["32k_sync_timer (timer)\n0x48320000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_32k_sync_timer
+    p_uart3["uart3 (uart)\n0x49020000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_uart3
+    p_mcbsp2["mcbsp2 (i2s)\n0x49022000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_mcbsp2
+    p_mcbsp3["mcbsp3 (i2s)\n0x49024000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_mcbsp3
+    p_mcbsp4["mcbsp4 (i2s)\n0x49026000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_mcbsp4
+    p_gptimer2["gptimer2 (timer)\n0x49032000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gptimer2
+    p_gptimer3["gptimer3 (timer)\n0x49034000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gptimer3
+    p_gptimer4["gptimer4 (timer)\n0x49036000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gptimer4
+    p_gptimer5["gptimer5 (timer)\n0x49038000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gptimer5
+    p_gptimer6["gptimer6 (timer)\n0x4903a000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gptimer6
+    p_gptimer7["gptimer7 (timer)\n0x4903c000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gptimer7
+    p_gptimer8["gptimer8 (timer)\n0x4903e000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gptimer8
+    p_gptimer9["gptimer9 (timer)\n0x49040000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gptimer9
+    p_gpio2["gpio2 (gpio)\n0x49050000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gpio2
+    p_gpio3["gpio3 (gpio)\n0x49052000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gpio3
+    p_gpio4["gpio4 (gpio)\n0x49054000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gpio4
+    p_gpio5["gpio5 (gpio)\n0x49056000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gpio5
+    p_gpio6["gpio6 (gpio)\n0x49058000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gpio6
+    p_iva2_2___c64x__dsp["iva2.2___c64x+_dsp (misc)\n0x5c000000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_iva2_2___c64x__dsp
+    p_sms["sms (misc)\n0x6c000000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_sms
+    p_sdrc["sdrc (misc)\n0x6d000000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_sdrc
+    p_gpmc["gpmc (misc)\n0x6e000000"]
+    soc_OMAP3530__Hyundai_Azera_HG___HACO_Gen2_0 --> p_gpmc

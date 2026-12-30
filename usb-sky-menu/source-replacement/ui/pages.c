@@ -252,7 +252,7 @@ static void gm_events_poll(U32 now){static U32 started,primed,last_page,iphone,s
   kk_listen_poll(now,home,factory_music);gm_heartbeat_step_set(44);if(home)kk_fx_update(now);gm_heartbeat_step_set(45);}
  if(!started){started=now|1u;last_page=(U32)gm_page;gm_iphone_presence_wanted=1;return;}
  if(!primed){if((U32)(now-started)<1500)return;primed=1;
-  iphone=(U32)gm_iphone_present();stream=(U32)gm_iphone_streaming();usb=(U32)gm_usb_present();gm_ui_sound(GM_SFX_BOOT);return;}
+  iphone=(U32)gm_iphone_present();stream=(U32)gm_iphone_streaming();usb=(U32)gm_usb_present();return;}
  if((U32)gm_page!=last_page){gm_ui_sound(gm_events_depth(gm_page)<gm_events_depth((int)last_page)?GM_SFX_BACK:GM_SFX_OPEN);last_page=(U32)gm_page;}
  v=(U32)gm_iphone_present();if(v!=iphone){gm_ui_sound(v?GM_SFX_CONNECT:GM_SFX_DISCONNECT);iphone=v;}
  v=(U32)gm_iphone_streaming();if(v!=stream){gm_ui_sound(v?GM_SFX_CONNECT:GM_SFX_DISCONNECT);stream=v;}
